@@ -1502,23 +1502,33 @@
     }
     return b;
   }
+  // Free version (bm-unlock.js): missions only send a child to games that are open.
+  function missionOpen(m) { try { return !window.BMUnlock || !BMUnlock.lockedUrl(m.url); } catch (e) { return true; } }
   function choose(ds) {
     var n = dayNum(ds), out = [];
     MISSION_CATS.forEach(function (c) {
-      var list = MISSIONS.filter(function (m) { return m.cat === c; });
+      var list = MISSIONS.filter(function (m) { return m.cat === c && missionOpen(m); });
       var len = list.length;
       if (!len) return;
       var cycle = Math.floor(n / len), pos = n - cycle * len;
-      var k = len === 2 ? (n % 2 + hashStr(c) % 2) % 2 : bagAt(c, len, cycle)[pos];
+      var k = len === 1 ? 0 : len === 2 ? (n % 2 + hashStr(c) % 2) % 2 : bagAt(c, len, cycle)[pos];
       out.push(list[k].id);
     });
+    // a category with nothing open: fill from the other open missions (still 3 a day)
+    if (out.length < 3) {
+      var rest = MISSIONS.filter(function (m) { return missionOpen(m) && out.indexOf(m.id) < 0; });
+      for (var i = 0; out.length < 3 && rest.length; i++) {
+        var j = (n * 7 + i * 3) % rest.length;
+        out.push(rest.splice(j, 1)[0].id);
+      }
+    }
     return out;
   }
   // Today's ids are stored on first use, so a registry change in an update
   // never swaps a mission mid-day.
   function todaysIds(s, ds) {
     var d = dayRec(s, ds);
-    var ok = Array.isArray(d.ms) && d.ms.length === 3 && d.ms.every(function (id) { return !!missionById(id); });
+    var ok = Array.isArray(d.ms) && d.ms.length === 3 && d.ms.every(function (id) { var m = missionById(id); return !!m && missionOpen(m); });
     if (!ok) d.ms = choose(ds);
     return d.ms;
   }

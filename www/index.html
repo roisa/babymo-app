@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <script src="bm-fit.js"></script>
+<script src="bm-unlock.js"></script>
 <script>
 /* Season (Umm al-Qura date on the device): sets html.season-ramadan / season-eid before first paint; bm-season.js draws the rest.
    Preview: ?season=ramadan&rday=12 | eid | pre&rday=3 | auto */
@@ -2186,6 +2187,10 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
       </div>
 
 
+      <!-- Free version / the full Baby Mo (bm-unlock.js): status, Unlock everything, Restore purchase -->
+      <div class="list-group-title" id="bmFullTitle" data-i18n="full_group" hidden>Baby Mo Lengkap</div>
+      <div id="bmFullCard" hidden></div>
+
       <!-- Play time & prayer (parents only: every change goes through the parental gate) -->
       <div class="list-group-title" data-i18n="guard_group">Waktu Main &amp; Sholat</div>
       <style>#guardGroup .lrow-sub{white-space:normal;overflow:visible;text-overflow:clip}#guardGroup .lrow-body{min-width:150px}</style>
@@ -2366,7 +2371,7 @@ const I18N={
   doa_dua_s:{id:'Cocokkan doa dengan artinya',en:'Match duas with their meanings'},
   doa_dream_s:{id:'Doa & rutinitas tidur',en:'Dua & bedtime routine'},
   foot_doa:{id:'Ya Tuhanku, tambahkanlah ilmuku',en:'O my Lord, increase me in knowledge'},
-  about_title:{id:'Orang Tua',en:'Parents'},guard_group:{id:'Waktu Main & Sholat',en:'Play Time & Prayer'},guard_timer:{id:'Istirahat setiap',en:'Break every'},guard_daily:{id:'Batas main per hari',en:'Daily play limit'},guard_pray:{id:'Pengingat waktu sholat',en:'Prayer time reminder'},guard_off:{id:'Mati',en:'Off'},disp_group:{id:'Tampilan & Suara',en:'Display & Sound'},theme_row:{id:'Tema',en:'Theme'},theme_auto:{id:'Otomatis',en:'Auto'},theme_light:{id:'☀️ Terang',en:'☀️ Light'},theme_dark:{id:'🌙 Gelap',en:'🌙 Dark'},sound_row:{id:'Suara & musik',en:'Sound & music'},sound_sub:{id:'Efek suara dan bacaan',en:'Sound effects and read-aloud'},sound_on:{id:'Nyala',en:'On'},sound_off:{id:'Mati',en:'Off'},lang_group:{id:'Bahasa / Language',en:'Language / Bahasa'},
+  about_title:{id:'Orang Tua',en:'Parents'},guard_group:{id:'Waktu Main & Sholat',en:'Play Time & Prayer'},full_group:{id:'Baby Mo Lengkap',en:'The full Baby Mo'},guard_timer:{id:'Istirahat setiap',en:'Break every'},guard_daily:{id:'Batas main per hari',en:'Daily play limit'},guard_pray:{id:'Pengingat waktu sholat',en:'Prayer time reminder'},guard_off:{id:'Mati',en:'Off'},disp_group:{id:'Tampilan & Suara',en:'Display & Sound'},theme_row:{id:'Tema',en:'Theme'},theme_auto:{id:'Otomatis',en:'Auto'},theme_light:{id:'☀️ Terang',en:'☀️ Light'},theme_dark:{id:'🌙 Gelap',en:'🌙 Dark'},sound_row:{id:'Suara & musik',en:'Sound & music'},sound_sub:{id:'Efek suara dan bacaan',en:'Sound effects and read-aloud'},sound_on:{id:'Nyala',en:'On'},sound_off:{id:'Mati',en:'Off'},lang_group:{id:'Bahasa / Language',en:'Language / Bahasa'},
   about_app:{id:'Aplikasi',en:'App'},about_ver:{id:'Versi',en:'Version'},about_ver_web:{id:'Versi web · play.babymo.id',en:'Web version · play.babymo.id'},
   about_total:{id:'Total Game',en:'Total Games'},about_total_s:{id:'19 game siap dimainkan',en:'19 games ready to play'},
   cat_tenis_t:{id:'Akademi Tenis Kak Adam',en:"Kak Adam's Tennis Academy"},cat_tenis_s:{id:'Belajar tenis dari bola merah sampai bertanding',en:'Learn tennis from the red ball to your first match'},
@@ -2723,6 +2728,16 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>
+<script>
+/* Parents tab: free version / the full Baby Mo card (bm-unlock.js) */
+(function(){
+  function show(){ var U=window.BMUnlock, el=document.getElementById('bmFullCard'), t=document.getElementById('bmFullTitle'); if(!U||!el) return;
+    U.card(el); if(t) t.hidden=el.hidden; }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',show); else show();
+  if(window.BMUnlock) BMUnlock.onChange(show);
+  var _set=window.setLang; if(typeof _set==='function') window.setLang=function(){ var r=_set.apply(this,arguments); show(); return r; };
+})();
+</script>
 <script src="/bm-prayertimes.js" defer></script>
 <script src="/bm-prayer.js" defer></script>
 <script>
@@ -2980,7 +2995,10 @@ document.addEventListener('DOMContentLoaded',function(){
          sore:['🌇','Sore','Evening','yeyy'], malam:['🌙','Malam','Night','thank-you']};
   function nowWaktu(){ var h=new Date().getHours(); return (h>=4&&h<10)?'pagi':(h>=10&&h<15)?'siang':(h>=15&&h<18)?'sore':'malam'; }
   function dayKey(off){ var t=new Date(); t.setDate(t.getDate()+(off||0)); return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(); }
-  function dodDua(){ var t=new Date(), n=Math.floor(new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime()/864e5); return DOAS[((n*5)%DOAS.length+DOAS.length)%DOAS.length]; }
+  function dodDua(){ var t=new Date(), n=Math.floor(new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime()/864e5);
+    /* free version: the du'a of the day is one of the free du'as (bm-unlock.js) — same pick as Doa Harian */
+    var pool=DOAS.filter(function(x){ return !window.BMUnlock||BMUnlock.duaFree(x[0]); }); if(!pool.length) pool=DOAS;
+    return pool[((n*5)%pool.length+pool.length)%pool.length]; }
   function load(){
     var st={}; try{ st=JSON.parse(localStorage.getItem('bm_doa_harian_v2')||'{}')||{}; }catch(e){}
     var learned=st.learned||{}, reads=st.reads||{}, s=st.streak||{};
