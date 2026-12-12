@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <script src="bm-theme.js"></script>
+<script src="bm-unlock.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <script src="bm-fit.js"></script>
@@ -335,6 +336,10 @@ body:has(#completeScreen.active) #bm-mo{display:none!important;}
 .sound-btn{box-shadow:0 10px 22px -10px rgba(18,161,90,.75);}
 </style>
 <link rel="stylesheet" href="bm-buttons.css">
+<style>/* free version: locked du'as (bm-unlock.js) */
+.dh-pic .bmu-badge{top:10px;right:10px;width:30px;height:30px}.dh-pic .bmu-badge svg{width:16px;height:16px}
+.dh-pic.bmu-lk>:not(.bmu-badge):not(.cap){filter:saturate(.55) brightness(.97)}
+.bk-it{position:relative}.bk-it .bmu-badge{top:4px;right:6px;width:22px;height:22px}.bk-it .bmu-badge svg{width:12px;height:12px}</style>
 <style id="bm-fixes">
 /* English mode: the meaning is already shown in English above */
 html[data-lang="en"] .meaning-en{display:none;}
@@ -2101,7 +2106,12 @@ function showToast(e, t){
   function totalStars(){ return DUAS.reduce(function(a,d){ return a+starsOf(d.id); },0); }
   function dayKey(off){ var t=new Date(); t.setDate(t.getDate()+(off||0)); return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate(); }
   function streakNow(){ var s=ST.streak; return (s.last===dayKey(0)||s.last===dayKey(-1))?s.n:0; }
-  function dodDua(){ var t=new Date(), n=Math.floor(new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime()/864e5); return DUAS[((n*5)%DUAS.length+DUAS.length)%DUAS.length]; }
+  /* free version (bm-unlock.js): some du'as are free, the rest open with the full Baby Mo */
+  function duaFree(id){ return !window.BMUnlock||BMUnlock.duaFree(id); }
+  function askDua(d){ if(window.BMUnlock) BMUnlock.ask({title:d?[trTitle(d),trTitle(d)]:['Doa ini','This du\'a'],icon:'doa-harian'}); }
+  function dodDua(){ var t=new Date(), n=Math.floor(new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime()/864e5);
+    var pool=DUAS.filter(function(d){ return duaFree(d.id); }); if(!pool.length) pool=DUAS;
+    return pool[((n*5)%pool.length+pool.length)%pool.length]; }
   function sfx(n){ try{ if(window.BabyMo&&BabyMo.sfx) BabyMo.sfx(n); else playTone(660,.08,'triangle',.2); }catch(e){} }
   function trTitle(d){ return T(d.title); }
 
@@ -2141,14 +2151,15 @@ function showToast(e, t){
       t+='<button type="button" role="tab" class="dh-tab t-'+x.k+(x.k===SEL?' on':'')+'" aria-selected="'+(x.k===SEL)+'" data-k="'+x.k+'"><span class="ti">'+TICON[x.k]+'</span><b>'+L(x.id,x.en)+'</b><small>'+cnt+' '+L('doa',cnt>1?"du'as":"du'a")+'</small>'+(x.k===now?'<span class="nowtag">'+L('Sekarang','Now')+'</span>':'')+'</button>'; });
     t+='</div><div class="dh-pics">';
     DUAS.filter(function(d){return d.waktu===SEL;}).forEach(function(d){ var n=starsOf(d.id), tt=trTitle(d);
-      t+='<button type="button" class="dh-pic'+(n>=3?' gold':'')+'" data-id="'+d.id+'" aria-label="'+tt.replace(/"/g,'&quot;')+'">'
+      var lk=!duaFree(d.id);
+      t+='<button type="button" class="dh-pic'+(n>=3?' gold':'')+(lk?' bmu-lk':'')+'" data-id="'+d.id+'" aria-label="'+tt.replace(/"/g,'&quot;')+(lk?' 🔒':'')+'">'+(lk?'<span class="bmu-badge dh-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg></span>':'')
         +(window.doaSceneArt?doaSceneArt(d.id,'h'):doaIcon(d))
         +(ST.learned[d.id]?'<span class="done"><svg viewBox="0 0 24 24"><path d="M9.5 16.6 5.4 12.5l-1.6 1.6 5.7 5.7L20.6 8.7 19 7.1z"/></svg>'+L('Sudah','Done')+'</span>':'')
         +'<span class="cap"><b>'+tt+'</b>'+doaStars(n)+'</span></button>'; });
     var sb=document.getElementById('dhNow'), day=document.getElementById('dhDay'); day.innerHTML=t+'</div>';
     var pics=day.querySelector('.dh-pics'); if(sb&&pics) day.insertBefore(sb,pics);
     day.querySelectorAll('.dh-tab').forEach(function(b){ b.onclick=function(){ if(SEL===b.dataset.k) return; SEL=b.dataset.k; sfx('tap'); renderPics(); }; });
-    day.querySelectorAll('.dh-pic').forEach(function(b){ b.onclick=function(){ tapTile(b,b.dataset.id); }; });
+    day.querySelectorAll('.dh-pic').forEach(function(b){ b.onclick=function(){ if(!duaFree(b.dataset.id)){ askDua(DUAS[idxOf(b.dataset.id)]); return; } tapTile(b,b.dataset.id); }; });
   }
   window.goHome=function(){ closeCele(); renderHome(); showScreen('welcomeScreen'); };
   /* a tile squishes, wiggles and pings before the du'a opens */
@@ -2173,21 +2184,25 @@ function showToast(e, t){
     var h='<div class="bk-grab"></div><div class="bk-head"><h3>🏅 '+T('Buku Stiker')+'</h3><button class="bk-x" type="button" aria-label="Tutup">✕</button></div>'
       +'<div class="bk-sub">'+T(nLearned()+' / '+DUAS.length+' stiker')+' · ⭐ '+totalStars()+' / '+(DUAS.length*3)+'<br>'+T('Ketuk stiker untuk membaca doanya')+'</div><div class="bk-grid">';
     DUAS.forEach(function(d,i){ var n=starsOf(d.id);
-      h+='<button class="bk-it" type="button" data-id="'+d.id+'" style="--rot:'+((i%3)-1)*4+'deg">'+doaIcon(d,n?'':'off')+'<b>'+L(d.short[0],d.short[1])+'</b>'+doaStars(n)+'</button>'; });
+      var lk=!duaFree(d.id);
+      h+='<button class="bk-it'+(lk?' bmu-lk':'')+'" type="button" data-id="'+d.id+'" style="--rot:'+((i%3)-1)*4+'deg">'+(lk?'<span class="bmu-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg></span>':'')+doaIcon(d,n?'':'off')+'<b>'+L(d.short[0],d.short[1])+'</b>'+doaStars(n)+'</button>'; });
     var sh=document.getElementById('bkSheet'); sh.innerHTML=h+'</div>';
     var bx=document.getElementById('book'); bx.classList.add('on');
     sh.querySelector('.bk-x').onclick=closeBook;
     bx.onclick=function(e){ if(e.target===bx) closeBook(); };
-    sh.querySelectorAll('.bk-it').forEach(function(b){ b.onclick=function(){ closeBook(); sfx('tap'); startOne(b.dataset.id); }; });
+    sh.querySelectorAll('.bk-it').forEach(function(b){ b.onclick=function(){ if(!duaFree(b.dataset.id)){ askDua(DUAS[idxOf(b.dataset.id)]); return; } closeBook(); sfx('tap'); startOne(b.dataset.id); }; });
   }
   function closeBook(){ document.getElementById('book').classList.remove('on'); }
 
   /* ─── playlists ─── */
   var PLAY=[], pos=0, groupKey=null;
   function idxOf(id){ return DUAS.findIndex(function(d){return d.id===id;}); }
-  window.startGroup=function(k){ groupKey=k; PLAY=DUAS.map(function(d,i){return d.waktu===k?i:-1;}).filter(function(i){return i>=0;}); begin(); };
-  window.startAll=function(){ groupKey=null; PLAY=DUAS.map(function(d,i){return i;}); begin(); };
-  function startOne(id){ groupKey='one'; PLAY=[idxOf(id)]; begin(); }
+  function freeOnly(ix){ return ix.filter(function(i){ return duaFree(DUAS[i].id); }); }
+  window.startGroup=function(k){ var ix=freeOnly(DUAS.map(function(d,i){return d.waktu===k?i:-1;}).filter(function(i){return i>=0;}));
+    if(!ix.length){ var w=W(k); if(window.BMUnlock) BMUnlock.ask({title:['Doa '+w.id,w.en+" du'as"],icon:'doa-harian'}); return; }
+    groupKey=k; PLAY=ix; begin(); };
+  window.startAll=function(){ groupKey=null; PLAY=freeOnly(DUAS.map(function(d,i){return i;})); if(!PLAY.length) PLAY=[0]; begin(); };
+  function startOne(id){ if(!duaFree(id)){ askDua(DUAS[idxOf(id)]); return; } groupKey='one'; PLAY=[idxOf(id)]; begin(); }
   window.startLearning=window.startAll;
   function begin(){ pos=0; buildTimeline(); loadDua(PLAY[0]); showScreen('learnScreen'); }
 
@@ -2652,8 +2667,9 @@ function showToast(e, t){
 
   /* ─── deep links from the Game Hub: ?doa=parents · ?waktu=malam · ?buku=1 (sticker book) ─── */
   if(SER&&SER.init) SER.init({ ST:ST, save:save, L:L, T:T, W:W, muted:muted, sfx:sfx, starsOf:starsOf, nLearned:nLearned, idxOf:idxOf,
-    startOne:startOne, startList:function(ix){ groupKey='list'; PLAY=ix.slice(); begin(); }, renderHome:renderHome, stageOf:stageOf, stageLabel:stageLabel, play:function(){ return PLAY; }, pos:function(){ return pos; } });
+    startOne:startOne, startList:function(ix){ var f=freeOnly(ix); if(!f.length){ askDua(null); return; } groupKey='list'; PLAY=f; begin(); }, renderHome:renderHome, stageOf:stageOf, stageLabel:stageLabel, play:function(){ return PLAY; }, pos:function(){ return pos; } });
   renderHome();
+  if(window.BMUnlock) BMUnlock.onChange(function(){ try{ renderHome(); }catch(e){} });
   var q=new URLSearchParams(location.search), did=q.get('doa'), wk=q.get('waktu');
   if(did && idxOf(did)>=0) startOne(did); else if(wk && W(wk)) startGroup(wk); else if(q.has('buku')) document.addEventListener('DOMContentLoaded',openBook);
 })();
