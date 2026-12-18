@@ -62,7 +62,9 @@
     colour:   { title: ["Mewarnai Baby Mo", "Colour Baby Mo"], unit: ["Halaman mewarnai berikutnya", "More colouring pages"], icon: "puzzle", free: 5 }
   };
   var FEATURES = {
-
+    // Doa Harian "Dengarkan Semua": the free version plays the first du'a of the playlist
+    listen: { title: ["Dengarkan semua doa tanpa henti", "Listen to every du'a, hands-free"], icon: "doa-harian",
+      heading: ["Mo mau membacakan semua doanya untukmu!", "Mo would love to read you every du'a!"] }
   };
   var APP_STORE = "https://apps.apple.com/app/baby-mo-islamic-kids-games/id6831891898";
   var CONFIG_URL = "https://play.babymo.id/bm-unlock-config.json";
@@ -204,7 +206,7 @@
   function feature(f, o) {
     if (featureOpen(f)) return true;
     var x = FEATURES[f]; o = o || {};
-    ask({ title: o.title || x.title, icon: x.icon, kind: "feature", onDone: o.onDone });
+    ask({ title: o.title || x.title, heading: o.heading || x.heading, icon: x.icon, kind: "feature", onDone: o.onDone });
     return false;
   }
 
@@ -399,8 +401,10 @@
         "<li><i>✓</i>" + L("Semua level di setiap game: 28 huruf hijaiyah, semua musim Pulau Hijaiyah, semua ruangan, latihan, dan kata",
           "Every level of every game: all 28 hijaiyah letters, every Hijaiyah Island season, every room, drill and word group") + "</li>" +
         "<li><i>✓</i>" + L("Semua 40 halaman Mewarnai Baby Mo", "All 40 Colour Baby Mo pages") + "</li>" +
+        "<li><i>✓</i>" + L("🎧 Dengarkan Semua: doa pagi, siang, sore, dan malam diputar berurutan, bisa diulang 3× untuk menghafal",
+          "🎧 Listen to All: the morning, daytime, evening and night du'as play one after another, with 3× repeat for memorising") + "</li>" +
         "<li><i>✓</i>" + L("Semua level dan game baru berikutnya", "Every new level and game we add") + "</li>" +
-        "<li><i>♡</i>" + L("Semua doa tetap gratis untuk dibaca dan didengar", "Every du'a stays free to read and listen to") + "</li>" +
+        "<li><i>♡</i>" + L("Setiap doa tetap gratis untuk dibaca dan didengar satu per satu", "Every du'a stays free to read and listen to, one at a time") + "</li>" +
       "</ul>" +
       '<div class="bmu-pills"><span>' + L("Sekali bayar", "Pay once") + "</span><span>" + L("Tanpa langganan", "No subscription") + "</span><span>" +
         L("Tanpa iklan", "No ads") + "</span><span>" + L("Satu keluarga (Family Sharing)", "Whole family (Family Sharing)") + "</span></div>" +
