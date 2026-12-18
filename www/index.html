@@ -2921,7 +2921,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>
 /* Pojok Doa (Doa tab). Mirrors Doa Harian's data so both screens agree:
-   same 23 du'as in the same order (du'a of the day = DUAS[(day*5) % 23]),
+   same 32 du'as in the same order (du'a of the day = DUAS[(day*5) % 32]),
    same time-of-day buckets and the same save (bm_doa_harian_v2). */
 (function(){
   /* du'a glyphs — copied from babymo-doa-harian.html (keep in sync) */
@@ -2967,7 +2967,16 @@ document.addEventListener('DOMContentLoaded',function(){
     sneeze:'<path class="w" d="M8 25h32v13a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/><path class="w" d="M18 25c0-8 4-14 11-16-2 5 2 9 2 16z"/><path class="ks" d="M14 31h20" opacity=".35"/>'+spark(40,10,3.6),
     angry:heart(24,25,2.7,'w')+'<path class="ks" stroke-width="2" d="M18.5 22.5q2-2 4 0M25.5 22.5q2-2 4 0"/>'+spark(40,9,4,'y')+spark(9,12,2.6),
     visit_sick:heart(24,25,2.7,'w')+'<path class="ks" stroke-width="2.8" d="M24 17.5v9M19.5 22h9"/>'+spark(40,10,3.6,'y'),
-    after_rain:'<path class="ws" d="M5 33a19 19 0 0 1 38 0"/><path class="ws" opacity=".7" d="M11 33a13 13 0 0 1 26 0"/><path class="w" d="M14 41a5 5 0 0 1-.4-10A7 7 0 0 1 27 30a5.4 5.4 0 0 1 .3 11z"/>'
+    after_rain:'<path class="ws" d="M5 33a19 19 0 0 1 38 0"/><path class="ws" opacity=".7" d="M11 33a13 13 0 0 1 26 0"/><path class="w" d="M14 41a5 5 0 0 1-.4-10A7 7 0 0 1 27 30a5.4 5.4 0 0 1 .3 11z"/>',
+    morning_dhikr:'<path class="y" d="M12 32a12 12 0 0 1 24 0z"/><path class="ws" d="M5 32h38M24 8v6M11 14l3.5 3.5M37 14l-3.5 3.5"/><path class="ws" stroke-width="2.6" d="M13 37.5h22M18 42h12" opacity=".85"/>',
+    salam:'<path class="w" d="M18 40V22a3 3 0 0 1 6 0v-8a3 3 0 0 1 6 0v8a3 3 0 0 1 6 0v6c0 7-4 12-10 12z"/><path class="ws" stroke-width="2.6" d="M9 14q-3 4 0 8M13 11q-5 7 0 14"/>',
+    thanks:'<rect class="w" x="9" y="20" width="30" height="20" rx="3"/><rect class="w" x="7" y="14" width="34" height="8" rx="2.5"/><path class="k" d="M22 14h4v26h-4z"/><path class="ws" d="M24 14c-4-7-11-5-8 0M24 14c4-7 11-5 8 0"/>',
+    mashaallah:'<circle class="y" cx="24" cy="18" r="6"/>'+(function(){var h='';for(var i=0;i<8;i++){var a=i*Math.PI/4;h+='<ellipse class="w" cx="'+(24+Math.cos(a)*11).toFixed(1)+'" cy="'+(18+Math.sin(a)*11).toFixed(1)+'" rx="5" ry="3" transform="rotate('+(a*180/Math.PI).toFixed(0)+' '+(24+Math.cos(a)*11).toFixed(1)+' '+(18+Math.sin(a)*11).toFixed(1)+')"/>';}return h;})()+'<path class="ws" d="M24 30v12"/>',
+    after_adhan:'<rect class="w" x="14" y="14" width="10" height="28" rx="2"/><path class="w" d="M13 14c0-4 6-6 6-10 0 4 6 6 6 10z"/><path class="ws" stroke-width="2.6" d="M30 14q4 5 0 10M35 10q7 9 0 18"/>',
+    good_news:spark(24,22,15,'y')+spark(39,9,4.5)+spark(9,38,3.6),
+    istighfar:'<path class="w" d="M14 10h14l-2 26h-10z"/><path class="k" d="M15.4 20h11.2l-1.2 15h-8.8z" opacity=".55"/>'+drop(36,34,1.2)+spark(38,12,3.6,'y'),
+    afraid:'<path class="w" d="M14 24a7 7 0 0 1-.6-14A10 10 0 0 1 32.6 9a7.5 7.5 0 0 1 .4 15z"/><path class="y" d="M24 22l-5 9h5l-3 9 9-12h-5l3-6z"/>',
+    rabbana:'<path class="w" d="M8 40c0-8 2-16 6-22 2-3 5-2 5 1v12M40 40c0-8-2-16-6-22-2-3-5-2-5 1v12"/>'+spark(24,12,6,'y')+spark(14,8,2.6)+spark(34,6,2.4)
   };
   /* door glyphs */
   var DOOR={
@@ -3007,7 +3016,16 @@ document.addEventListener('DOMContentLoaded',function(){
     ['sneeze','siang','Doa Ketika Bersin',"Du'a When Sneezing",'Bersin','Sneeze'],
     ['angry','sore','Doa Ketika Marah',"Du'a When Angry",'Marah','Angry'],
     ['visit_sick','sore','Doa Menjenguk Orang Sakit',"Du'a for Visiting the Sick",'Menjenguk','Visiting'],
-    ['after_rain','sore','Doa Sesudah Hujan',"Du'a After the Rain",'Pelangi','Rainbow']
+    ['after_rain','sore','Doa Sesudah Hujan',"Du'a After the Rain",'Pelangi','Rainbow'],
+    ['morning_dhikr','pagi','Dzikir Pagi',"Morning Dhikr",'Dzikir pagi','Morning'],
+    ['salam','siang','Mengucap dan Menjawab Salam',"Giving and Returning Salam",'Salam','Salam'],
+    ['thanks','siang','Berterima Kasih',"Saying Thank You",'Terima kasih','Thank you'],
+    ['mashaallah','siang','Melihat Sesuatu yang Indah',"Seeing Something Wonderful",'Masya Allah','Masha Allah'],
+    ['after_adhan','sore','Doa Sesudah Adzan',"Du'a After the Adhan",'Adzan','Adhan'],
+    ['good_news','sore','Mendapat Kabar Gembira',"When Something Good Happens",'Hore!','Hooray!'],
+    ['istighfar','sore','Istighfar Saat Berbuat Salah',"Saying Sorry to Allah",'Istighfar','Sorry'],
+    ['afraid','malam','Doa Ketika Takut',"Du'a When Afraid",'Takut','Afraid'],
+    ['rabbana','malam','Doa Kebaikan Dunia Akhirat',"Du'a for Good in This Life and the Next",'Rabbana','Rabbana']
   ];
   var W={pagi:['🌅','Pagi','Morning','pose-41'], siang:['☀️','Siang','Daytime','yes'],
          sore:['🌇','Sore','Evening','yeyy'], malam:['🌙','Malam','Night','thank-you']};
