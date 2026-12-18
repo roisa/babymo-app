@@ -15760,5 +15760,228 @@
   ],
   "ok": false,
   "file": "www/voice/lines-69aef6ac.mp3"
+ },
+ {
+  "text": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Memakai Baju — Alḥamdulillāhil-ladhī kasānī hādhath-thauba wa razaqanīhi min ghairi ḥaulin minnī wa lā quwwah",
+  "heard": [
+   "الحمد لله الذي كساني هذا الثوب ورزقنيه من غير حول مني ولا قوه",
+   "الحمد لله الذي كساني هذا الثوب ورزقنيه من غير حول مني ولاقوه",
+   "الحمدلله الذي كساني هذا الثوب ورزقنيه من غير حول مني ولا قوه"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-dressing.mp3"
+ },
+ {
+  "text": "اللَّهُمَّ أَنْتَ حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Bercermin — Allāhumma anta ḥassanta khalqī fa ḥassin khuluqī",
+  "heard": [
+   "اللهم انت حسنت خلقي فحسن خلقي",
+   "اللهم انت حسنت خلقي فاحسن خلقي"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-mirror.mp3"
+ },
+ {
+  "text": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Sesudah Wudhu — Asyhadu an lā ilāha illallāhu waḥdahū lā syarīka lah, wa asyhadu anna Muḥammadan 'abduhū wa rasūluh",
+  "heard": [
+   "اشهد ان لا اله الا الله وحده لا شريك له واشهد ان محمدا عبده ورسوله",
+   "اشهد ان لا اله الا الله وحده لا شريك له واشهد ان محمد عبده ورسوله",
+   "اشهد ان لا اله الا الله وحده لا شريك له واشهد ان محمدا عبده و رسوله"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-wudhu.mp3"
+ },
+ {
+  "text": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Masuk Masjid — Allāhummaftaḥ lī abwāba raḥmatik",
+  "heard": [
+   "اللهم افتح لي ابواب رحمتك"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-mosque_in.mp3"
+ },
+ {
+  "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Keluar Masjid — Allāhumma innī as'aluka min faḍlik",
+  "heard": [
+   "اللهم اني اسالك من فضلك",
+   "اللهم انى اسالك من فضلك"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-mosque_out.mp3"
+ },
+ {
+  "text": "الْحَمْدُ لِلَّهِ، يَرْحَمُكَ اللَّهُ، يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Ketika Bersin — Alḥamdulillāh · Yarḥamukallāh · Yahdīkumullāhu wa yuṣliḥu bālakum",
+  "heard": [
+   "الحمد لله يرحمك الله يهديكم الله ويصلح بالكم",
+   "الحمدلله يرحمك الله يهديكم الله ويصلح بالكم"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-sneeze.mp3"
+ },
+ {
+  "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Ketika Marah — A'ūdhu billāhi minasy-syaiṭānir-rajīm",
+  "heard": [
+   "اعوذ بالله من الشيطان الرجيم"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-angry.mp3"
+ },
+ {
+  "text": "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Menjenguk Orang Sakit — Lā ba'sa ṭahūrun in syā' Allāh",
+  "heard": [
+   "لا باس طهور ان شاء الله",
+   "لاباس طهور ان شاء الله",
+   "لا باس طهورا ان شاء الله"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-visit_sick.mp3"
+ },
+ {
+  "text": "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Sesudah Hujan — Muṭirnā bifaḍlillāhi wa raḥmatih",
+  "heard": [
+   "وصلنا بفضل الله ورحمته",
+   "موترنا بفضل الله ورحمته",
+   "موترن بفضل الله ورحمته"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-after_rain.mp3"
+ },
+ {
+  "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Dzikir Pagi — Aṣbaḥnā wa aṣbaḥal-mulku lillāh, walḥamdu lillāh",
+  "heard": [
+   "اصبحنا واصبح الملك لله والحمد لله",
+   "اصبحنا واصبح الملك لله والحمدلله",
+   "اصبحنا و اصبح الملك لله و الحمد لله"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-morning_dhikr.mp3"
+ },
+ {
+  "text": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Mengucap dan Menjawab Salam — Assalāmu 'alaikum wa raḥmatullāhi wa barakātuh · Wa 'alaikumus-salām wa raḥmatullāhi wa barakātuh",
+  "heard": [
+   "السلام عليكم ورحمه الله وبركاته وعليكم السلام ورحمه الله وبركاته",
+   "السلام عليكم ورحمه الله وبركاته وعليكم السلام ورحمه الله و بركاته",
+   "السلام عليكم و رحمه الله و بركاته و عليكم السلام و رحمه الله و بركاته"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-salam.mp3"
+ },
+ {
+  "text": "جَزَاكَ اللَّهُ خَيْرًا",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Berterima Kasih — Jazākallāhu khairā",
+  "heard": [
+   "جزاك الله خيرا",
+   "جزاك الله خير",
+   "وجزاك الله خيرا"
+  ],
+  "ok": true,
+  "file": "www/doa-voice/d-thanks.mp3"
+ },
+ {
+  "text": "مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Melihat Sesuatu yang Indah — Mā syā' Allāh, lā quwwata illā billāh",
+  "heard": [
+   "ما شاء الله لا قوه الا بالله",
+   "ماشاء الله لاقوه الا بالله",
+   "ماشاء الله لا قوه الا بالله"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-mashaallah.mp3"
+ },
+ {
+  "text": "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Sesudah Adzan — Allāhumma rabba hādhihid-da'watit-tāmmah, waṣ-ṣalātil-qā'imah, āti Muḥammadanil-wasīlata wal-faḍīlah, wab'ath-hu maqāmam maḥmūdanil-ladhī wa'adtah",
+  "heard": [
+   "اللهم رب هذه الدعوه التامه والصلاه القائمه ات محمدا الوسيله والفضيله وابعثه مقاما محمودا الذي وعدته",
+   "اللهم رب هذه الدعوه التامه والصلاه القائمه اتي محمد الوسيله والفضيله وابعثه مقاما محمودا الذي وعدته"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-after_adhan.mp3"
+ },
+ {
+  "text": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Mendapat Kabar Gembira — Alḥamdulillāhil-ladhī bi ni'matihī tatimmuṣ-ṣāliḥāt",
+  "heard": [
+   "الحمد لله الذي بنعمته تتم الصالحات",
+   "الحمدلله الذي بنعمته تتم الصالحات",
+   "الحمد لله الذى بنعمته تتم الصالحات"
+  ],
+  "ok": true,
+  "file": "www/doa-voice/d-good_news.mp3"
+ },
+ {
+  "text": "أَسْتَغْفِرُ اللَّهَ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Istighfar Saat Berbuat Salah — Astaghfirullāh",
+  "heard": [
+   "استغفر الله"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-istighfar.mp3"
+ },
+ {
+  "text": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Ketika Takut — Ḥasbunallāhu wa ni'mal-wakīl",
+  "heard": [
+   "حسبنا الله ونعم الوكيل",
+   "حسبنا الله و نعم الوكيل"
+  ],
+  "ok": true,
+  "file": "www/doa-voice/d-afraid.mp3"
+ },
+ {
+  "text": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+  "lang": "ar",
+  "sec": "doa",
+  "hint": "Doa Kebaikan Dunia Akhirat — Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā 'adhāban-nār",
+  "heard": [
+   "ربنا اتنا في الدنيا حسنه وفي الاخره حسنه وقنا عذاب النار",
+   "ربنا اتنا فى الدنيا حسنه وفى الاخره حسنه وقنا عذاب النار",
+   "ربنا اتنا في الدنيا حسنه وفي الاخره حسنه و قنا عذاب النار"
+  ],
+  "ok": false,
+  "file": "www/doa-voice/d-rabbana.mp3"
  }
 ]
