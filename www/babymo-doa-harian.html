@@ -1477,6 +1477,7 @@ html[data-bm-theme="classic"] #learnScreen .rd-pin,html[data-bm-theme="dark"] #l
 
 
 <script src="doa-voice/voice.js"></script>
+<script src="doa-listen.js"></script>
 <script>
 // ═══════════════════════════════════════
 // DATA
@@ -2158,6 +2159,14 @@ function showToast(e, t){
         +'<span class="cap"><b>'+tt+'</b>'+doaStars(n)+'</span></button>'; });
     var sb=document.getElementById('dhNow'), day=document.getElementById('dhDay'); day.innerHTML=t+'</div>';
     var pics=day.querySelector('.dh-pics'); if(sb&&pics) day.insertBefore(sb,pics);
+    /* 🎧 Listen to All — the whole time of day, hands-free (doa-listen.js) */
+    var sel=DUAS.filter(function(d){return d.waktu===SEL;});
+    if(window.doaListen&&pics&&sel.length>1){
+      var lb=document.createElement('button'); lb.type='button'; lb.className='dh-listen'; lb.id='dhListen';
+      lb.innerHTML='🎧 '+L('Dengarkan Semua','Listen to All')+' <small>· '+sel.length+' '+L('doa',"du'as")+'</small>';
+      lb.onclick=function(){ sfx('tap'); doaListen({k:SEL, name:[g.id,g.en], sky:g.sky, dark:g.dark, list:sel}); };
+      day.insertBefore(lb,pics);
+    }
     day.querySelectorAll('.dh-tab').forEach(function(b){ b.onclick=function(){ if(SEL===b.dataset.k) return; SEL=b.dataset.k; sfx('tap'); renderPics(); }; });
     day.querySelectorAll('.dh-pic').forEach(function(b){ b.onclick=function(){ if(!duaFree(b.dataset.id)){ askDua(DUAS[idxOf(b.dataset.id)]); return; } tapTile(b,b.dataset.id); }; });
   }
