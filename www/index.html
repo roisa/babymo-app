@@ -2921,7 +2921,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>
 /* Pojok Doa (Doa tab). Mirrors Doa Harian's data so both screens agree:
-   same 14 du'as in the same order (du'a of the day = DUAS[(day*5) % 14]),
+   same 23 du'as in the same order (du'a of the day = DUAS[(day*5) % 23]),
    same time-of-day buckets and the same save (bm_doa_harian_v2). */
 (function(){
   /* du'a glyphs — copied from babymo-doa-harian.html (keep in sync) */
@@ -2958,7 +2958,16 @@ document.addEventListener('DOMContentLoaded',function(){
     /* a loop of prayer beads with a tassel (bedtime tasbih) */
     bedtime_tasbih:(function(){ var h='<circle class="ws" stroke-width="1.6" cx="24" cy="19" r="12.5" opacity=".55"/>';
       for(var i=1;i<12;i++){ var a=Math.PI/2+i*Math.PI*2/12; h+='<circle class="'+(i===6?'y':'w')+'" cx="'+(24+12.5*Math.cos(a)).toFixed(1)+'" cy="'+(19+12.5*Math.sin(a)).toFixed(1)+'" r="3.1"/>'; }
-      return h+'<circle class="w" cx="24" cy="34.2" r="3.9"/><path class="w" d="M24 37.4l-4.6 7.6h9.2z"/><path class="ks" stroke-width="1.6" d="M24 39.5v4.6" opacity=".45"/>'; })()
+      return h+'<circle class="w" cx="24" cy="34.2" r="3.9"/><path class="w" d="M24 37.4l-4.6 7.6h9.2z"/><path class="ks" stroke-width="1.6" d="M24 39.5v4.6" opacity=".45"/>'; })(),
+    dressing:'<path class="w" d="M17 9l-10 6 4 8 5-2.5V40h16V20.5l5 2.5 4-8-10-6c-1.5 3-4 4.5-7 4.5S18.5 12 17 9z"/>'+spark(39,9,4,'y'),
+    mirror:'<ellipse class="w" cx="24" cy="19" rx="11.5" ry="13.5"/><path class="ks" d="M18 13.5l5-4.5" opacity=".5"/><path class="ws" d="M24 33v6M16 41h16"/>'+spark(39,10,4,'y'),
+    wudhu:'<path class="w" d="M7 11h18a7 7 0 0 1 7 7v3h-6v-3a1 1 0 0 0-1-1H7z"/><rect class="w" x="13" y="6" width="6" height="6" rx="1.5"/>'+drop(29,31,1.25)+drop(29,42,.85),
+    mosque_in:'<path class="w" d="M12 40V24h26v16z"/><path class="w" d="M15 24c0-6.5 10-8.5 10-15 0 6.5 10 8.5 10 15z"/><path class="k" d="M21 40v-6a4 4 0 0 1 8 0v6z"/><path class="ws" d="M3 34h6M7 31l3 3-3 3"/>',
+    mosque_out:'<path class="w" d="M10 40V24h26v16z"/><path class="w" d="M13 24c0-6.5 10-8.5 10-15 0 6.5 10 8.5 10 15z"/><path class="k" d="M19 40v-6a4 4 0 0 1 8 0v6z"/><path class="ws" d="M38 34h7M42 31l3 3-3 3"/>',
+    sneeze:'<path class="w" d="M8 25h32v13a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/><path class="w" d="M18 25c0-8 4-14 11-16-2 5 2 9 2 16z"/><path class="ks" d="M14 31h20" opacity=".35"/>'+spark(40,10,3.6),
+    angry:heart(24,25,2.7,'w')+'<path class="ks" stroke-width="2" d="M18.5 22.5q2-2 4 0M25.5 22.5q2-2 4 0"/>'+spark(40,9,4,'y')+spark(9,12,2.6),
+    visit_sick:heart(24,25,2.7,'w')+'<path class="ks" stroke-width="2.8" d="M24 17.5v9M19.5 22h9"/>'+spark(40,10,3.6,'y'),
+    after_rain:'<path class="ws" d="M5 33a19 19 0 0 1 38 0"/><path class="ws" opacity=".7" d="M11 33a13 13 0 0 1 26 0"/><path class="w" d="M14 41a5 5 0 0 1-.4-10A7 7 0 0 1 27 30a5.4 5.4 0 0 1 .3 11z"/>'
   };
   /* door glyphs */
   var DOOR={
@@ -2989,7 +2998,16 @@ document.addEventListener('DOMContentLoaded',function(){
     ['evening_dhikr','sore','Dzikir Sore','Evening Dhikr','Dzikir','Evening'],
     ['parents','malam','Doa untuk Orang Tua',"Du'a for Parents",'Orang tua','Parents'],
     ['bedtime_tasbih','malam','Tasbih Sebelum Tidur','Tasbih Before Sleeping','Tasbih','Tasbih'],
-    ['sleep','malam','Doa Sebelum Tidur',"Du'a Before Sleeping",'Tidur','Sleep']
+    ['sleep','malam','Doa Sebelum Tidur',"Du'a Before Sleeping",'Tidur','Sleep'],
+    ['dressing','pagi','Doa Memakai Baju',"Du'a for Getting Dressed",'Berpakaian','Dressing'],
+    ['mirror','pagi','Doa Bercermin',"Du'a When Looking in the Mirror",'Cermin','Mirror'],
+    ['wudhu','pagi','Doa Sesudah Wudhu',"Du'a After Wudhu",'Wudhu','Wudhu'],
+    ['mosque_in','siang','Doa Masuk Masjid',"Du'a for Entering the Mosque",'Ke masjid','Mosque'],
+    ['mosque_out','siang','Doa Keluar Masjid',"Du'a for Leaving the Mosque",'Pulang masjid','After mosque'],
+    ['sneeze','siang','Doa Ketika Bersin',"Du'a When Sneezing",'Bersin','Sneeze'],
+    ['angry','sore','Doa Ketika Marah',"Du'a When Angry",'Marah','Angry'],
+    ['visit_sick','sore','Doa Menjenguk Orang Sakit',"Du'a for Visiting the Sick",'Menjenguk','Visiting'],
+    ['after_rain','sore','Doa Sesudah Hujan',"Du'a After the Rain",'Pelangi','Rainbow']
   ];
   var W={pagi:['🌅','Pagi','Morning','pose-41'], siang:['☀️','Siang','Daytime','yes'],
          sore:['🌇','Sore','Evening','yeyy'], malam:['🌙','Malam','Night','thank-you']};
