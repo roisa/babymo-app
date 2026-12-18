@@ -989,6 +989,8 @@ function renderMap(){
     total+=DATA.stars[i];
     var open=unlocked(i), b=document.createElement("button");
     b.className="node"+(open?"":" locked");
+    /* free version (bm-unlock.js): the first drills are free */
+    var bmLk=window.BMUnlock&&!BMUnlock.levelFree('tenis',i); if(bmLk){ b.classList.add('bmu-lk'); b.style.position='relative'; }
     if(open && !DATA.stars[i] && !nextSet){ b.classList.add("next"); nextSet=true; }
     var col=BALL[st.ball];
     var isDrill = graduated() && i===drillIndex();
@@ -996,6 +998,7 @@ function renderMap(){
       '<span class="t"><b>'+st.title+'</b><small>'+st.short+'</small></span>'+
       '<span class="st">'+(tnIc("star").repeat(DATA.stars[i])+tnIc("star-off").repeat(3-DATA.stars[i]))+'</span>';
     if(open) b.addEventListener("click",function(){ sfx("tap"); PENDING=isDrill&&!drillDone()?"drill":null; openIntro(i); });
+    if(bmLk) b.insertAdjacentHTML("beforeend",BMUnlock.badge());
     p.appendChild(b);
   });
   $("mapStars").innerHTML=tnIc("star")+total+" / "+(STATIONS.length*3);
@@ -1024,6 +1027,7 @@ var CUR=0;
 var READY="fh-two-1"; /* ready position: knees bent, racket in front, both hands on the grip */
 var INTRO_POSE=["hold-ball","backhand-two-3",READY,"punch-6","shuffle-3","serve-blue-1","wave-3"];
 function openIntro(i){
+  if(window.BMUnlock && !BMUnlock.allow('tenis',i,{onDone:function(){ renderMap(); openIntro(i); }})) return;
   CUR=i; var st=STATIONS[i];
   $("introKicker").innerHTML = PENDING==="drill" ? tnIc("target")+'<span>'+L("Target hari ini: ","Today's target: ")+drillTarget(i)+'</span>' : '<span>Latihan '+(i+1)+'</span>';
   $("introTitle").textContent=st.title;
@@ -1627,5 +1631,6 @@ document.addEventListener("visibilitychange",function(){ if(!document.hidden && 
   document.querySelectorAll('img').forEach(fix);
 })();
 </script>
+<script>if(window.BMUnlock) BMUnlock.onChange(function(){ try{ renderMap(); }catch(e){} });</script>
 </body>
 </html>

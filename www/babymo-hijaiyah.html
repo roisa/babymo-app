@@ -3391,6 +3391,8 @@ tick();
     setNight(r===2);
   }
   function startRound(r, quiet){
+    /* free version (bm-unlock.js): season 1 (the 28 letters) is free; seasons 2 and 3 open with the full Baby Mo */
+    if(window.BMUnlock && !BMUnlock.levelFree('pulau',1)){ if(!quiet) BMUnlock.allow('pulau',1,{onDone:()=>startRound(r)}); return; }
     S.s2.started = true; S.s2.active = r; save();
     fontReady.then(()=>{
       buildRound(r);
@@ -3530,6 +3532,7 @@ tick();
   }
   function offerRound(r){
     if(talkOpen) return;
+    if(window.BMUnlock && !BMUnlock.allow('pulau',1,{onDone:()=>offerRound(r)})) return;
     const H=HAR[r], P0=HAR[r-1];
     const intro = r===1
       ? TT('Lihat, langit sudah <b>senja</b> 🌇. Huruf sekarang memakai <b>kasrah</b> ('+ar('ـِ')+' garis kecil di bawah). '+ar('بِ')+' dibaca "bi".',
@@ -3864,6 +3867,7 @@ tick();
   /* — quests — */
   function offerWord(q){
     if(q<0) return;
+    if(window.BMUnlock && !BMUnlock.allow('pulau',2,{onDone:()=>offerWord(q)})) return;
     const W=WORDS[q];
     Z.talk(W.npc, [
       TT('Assalamu\'alaikum, Ibra! ','Assalamu\'alaikum, Ibra! ')+TT(W.ask[0],W.ask[1]),

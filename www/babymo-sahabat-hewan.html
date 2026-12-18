@@ -1301,17 +1301,27 @@ async function sleep(){
   await pop("☀️ "+L("Hari ","Day ")+D.day+"<small>Alhamdulillahilladzi ahyana ba'da ma amatana wa ilaihin nusyur</small>",2300);
   await welcomeNew(nd.newcomer, nd.chicks);
   todLock=false; pose("idle"); busy=false; renderTools();
+  if(nd.locked) hewanInvite(nd.locked);
 }
 /* the night's changes (shared by 🌙 Tidur and the real-date morning) */
+/* a new friend is waiting behind the full version: invite a grown-up; after unlocking the friend arrives at once */
+function hewanInvite(k){
+  var a=ANIMALS[k];
+  BMUnlock.allow('hewan', ORDER.indexOf(k), { heading:[a.id+" "+a.e+" ingin bergabung di peternakan Mo!", "A "+a.en.toLowerCase()+" "+a.e+" wants to join Mo's farm!"], onDone:function(){
+    if(D.have.indexOf(k)<0){ D.have.push(k); D.st[k]=freshAnimal(); D.st[k].clean=false; save(); renderAll(); welcomeNew(k,false); } } });
+}
 function advanceDay(){
   D.day++;
   D.have.forEach(function(k){ var s=D.st[k]; s.fed=false; s.water=false; s.pet=false; s.got=false; s.clean=Math.random()<.6; });
   var newcomer=null;
   ORDER.forEach(function(k){ if(!newcomer && D.have.indexOf(k)<0 && ANIMALS[k].day<=D.day){ newcomer=k; } });
+  /* free version (bm-unlock.js): the first animal friends are free; the next ones come with the full Baby Mo */
+  var lockedFriend=null;
+  if(newcomer && window.BMUnlock && !BMUnlock.levelFree('hewan', ORDER.indexOf(newcomer))){ lockedFriend=newcomer; newcomer=null; }
   if(newcomer){ D.have.push(newcomer); D.st[newcomer]=freshAnimal(); D.st[newcomer].clean=false; }
   var chicksNow = !D.chicks && D.day>=3;
   if(chicksNow) D.chicks=true;
-  return { newcomer:newcomer, chicks:chicksNow };
+  return { newcomer:newcomer, chicks:chicksNow, locked:lockedFriend };
 }
 async function welcomeNew(newcomer, chicksNow){
   if(newcomer){

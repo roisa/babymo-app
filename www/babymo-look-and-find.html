@@ -1203,7 +1203,9 @@ X.torch=X.torch||{};X.secret=X.secret||{};
 function saveX(){try{localStorage.setItem('bmo2_x',JSON.stringify(X));}catch(e){}}
 function saveProg(){try{localStorage.setItem('bmo2',JSON.stringify(prog));}catch(e){}}
 let OBJS=[],mode='normal',t0=0,hintsUsed=0,secretNow=false;
-function isUnlocked(i){return i===0||prog[LEVELS[i-1].id]>0;}
+/* free version (bm-unlock.js): the first rooms are free, the rest open with the full Baby Mo */
+function bmFree(i){return !window.BMUnlock||BMUnlock.levelFree('find',i);}
+function isUnlocked(i){return (i===0||prog[LEVELS[i-1].id]>0)&&bmFree(i);}
 function doneRooms(){return LEVELS.filter(lv=>prog[lv.id]>0).length;}
 function todayStr(){try{if(window.BabyMo&&BabyMo.daily)return BabyMo.daily.today();}catch(e){}const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 // today's mission room: picked once a day from the unlocked places
@@ -1692,6 +1694,7 @@ function showScreen(name){
 }
 
 function startLevel(idx,m){
+  if(!bmFree(idx)){BMUnlock.allow('find',idx,{onDone:()=>{buildMap();startLevel(idx,m);}});return;}
   curLv=idx;found=new Set();hintOn=false;
   const lv=LEVELS[idx];
   mode=m==='torch'?'torch':'normal';t0=Date.now();doneShown=false;hintsUsed=0;secretNow=false;
@@ -1856,13 +1859,13 @@ function buildMap(){
     const isCur=unlocked&&!completed&&curIdx===LEVELS.length;
     if(isCur)curIdx=i;
     const p=ps[i];
-    const cls='map-node '+(!unlocked?'is-locked':isCur?'is-cur':completed?'is-done':'is-open');
+    const cls='map-node '+(!unlocked?'is-locked':isCur?'is-cur':completed?'is-done':'is-open')+(bmFree(i)?'':' bmu-lk');
     const starHtml=unlocked?`<div class="mp-stars">${[1,2,3].map(s=>`<i class="${s<=stars?'on':''}">★</i>`).join('')}</div>`:'';
     html+=`<div class="${cls}" data-idx="${i}" style="left:${p.x}px;top:${p.y}px" aria-label="${lv.name}">
       ${isCur?'<span class="mp-ring"></span><span class="mp-ring r2"></span>':''}
       <div class="mp-disc"><img class="mp-thumb" src="${sceneThumb(lv.id)}" alt="" draggable="false"></div>
       <span class="mp-num">${i+1}</span>
-      ${completed?'<span class="mp-ok">✓</span>':''}${!unlocked?'<span class="mp-lock">🔒</span>':''}
+      ${completed?'<span class="mp-ok">✓</span>':''}${!unlocked&&bmFree(i)?'<span class="mp-lock">🔒</span>':''}${bmFree(i)?'':BMUnlock.badge()}
       ${unlocked&&lv.id===dRoom&&!missionDone()?'<span class="mp-gift">🎁</span>':''}${X.torch[lv.id]?'<span class="mp-torch">🔦</span>':''}
       ${starHtml}<div class="mp-label">${lv.name}</div>
       ${isCur?`<img class="mp-mo" src="baby-mo-poses/baby-mo-pose-24.webp" alt=""><span class="mp-play ${p.x<187?'r':'l'}">MAIN ▶</span>`:''}
@@ -1879,6 +1882,7 @@ function buildMap(){
   document.getElementById('map-star-of').textContent='/'+(LEVELS.length*3);
   world.querySelectorAll('.map-node').forEach(node=>{
     node.addEventListener('click',()=>{
+      if(node.classList.contains('bmu-lk')&&!BMUnlock.allow('find',+node.dataset.idx,{onDone:buildMap}))return;
       if(node.classList.contains('is-locked')){
         sfx(260,0.05,0.12);node.classList.remove('shake');void node.offsetWidth;node.classList.add('shake');return;
       }
@@ -3295,5 +3299,6 @@ window.addEventListener('load',()=>{
 });
 </script>
 <script src="/bm-kit.js" defer></script>
+<script>if(window.BMUnlock) BMUnlock.onChange(function(){ try{ buildMap(); }catch(e){} });</script>
 </body>
 </html>

@@ -2251,6 +2251,7 @@ const SPEED_N = 5, SPEED_MS = 75000, SPEED_UNLOCK = 21;
 const speed = { queue: [], pos: 0, t0: 0, timer: null, score: 0, done: 0 };
 function stopSpeed() { clearInterval(speed.timer); speed.timer = null; }
 function startSpeed() {
+  if (window.BMUnlock && !BMUnlock.allow('kata', SECTIONS.length, { heading: ['Mode Kilat ada di Baby Mo Lengkap', 'Speed mode is in the full Baby Mo'], onDone: startSpeed })) return;
   cancelSpeech(); stopSpeed();
   const idx = WORDS.map(function (_, i) { return i; });
   for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
@@ -2386,6 +2387,10 @@ function renderMenu() {
       '</div>' +
       '<div class="cards" id="cards-' + sec.id + '"></div>';
     container.appendChild(sectionEl);
+    if (window.BMUnlock && !BMUnlock.levelFree('kata', SECTIONS.indexOf(sec))) {
+      const hd = sectionEl.querySelector('.section-header'); hd.classList.add('bmu-lk'); hd.style.position = 'relative';
+      hd.insertAdjacentHTML('beforeend', BMUnlock.badge().replace('class="bmu-badge"', 'class="bmu-badge" style="position:relative;top:auto;right:auto;flex:none"'));
+    }
 
     const cardsEl = sectionEl.querySelector('.cards');
     words.forEach(function (w) {
@@ -2416,6 +2421,9 @@ function renderMenu() {
 /* ----- Game ----- */
 function startGame(startIdx) {
   if (typeof startIdx !== 'number') startIdx = 0;
+  /* free version (bm-unlock.js): the first word groups are free; the word of the day is always free */
+  var bmSec = WORDS[startIdx] ? SECTIONS.findIndex(function (s) { return s.id === WORDS[startIdx].section; }) : 0;
+  if (window.BMUnlock && !BMUnlock.allow('kata', bmSec, { onDone: function () { renderMenu(); startGame(startIdx); } })) return;
   state.roundN = 0;
   cancelSpeech(); stopSpeed();
   state.mode = 'learn';
@@ -2969,5 +2977,6 @@ document.addEventListener('visibilitychange', function () {
 });
 </script>
 <script src="/bm-kit.js" defer></script>
+<script>if(window.BMUnlock) BMUnlock.onChange(function(){ try{ renderMenu(); }catch(e){} });</script>
 </body>
 </html>
