@@ -112,6 +112,7 @@ bash tools/voice/cloudshell.sh ar-XA-Chirp3-HD-Algenib     # everything (518 cli
 bash tools/voice/cloudshell.sh app                          # only the app Arabic + Cari names (keeps the 181)
 bash tools/voice/cloudshell.sh lines                        # only the Indonesian + English lines not made yet
 bash tools/voice/cloudshell.sh ramadan                      # only the missing Doa Ramadan du'as (11) + missing lines (22)
+bash tools/voice/cloudshell.sh doa                          # only the missing Doa Harian du'as (the 18 added in Dec 2026)
 bash tools/voice/cloudshell.sh compare                      # samples to choose an Arabic voice
 ```
 

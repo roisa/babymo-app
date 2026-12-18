@@ -1,5 +1,6 @@
 /* Baby Mo — Doa Harian illustrated scenes, set 2 (9 du'as added Dec 2026):
-   dressing, mirror, wudhu, mosque_in, mosque_out, sneeze, angry, visit_sick, after_rain.
+   dressing, mirror, wudhu, mosque_in, mosque_out, sneeze, angry, visit_sick, after_rain;
+   set 3: morning_dhikr, salam, thanks, mashaallah, after_adhan, good_news, istighfar, afraid, rabbana.
    Same engine, frame and style as doa-scenes.js, registered through doaScenesExtend().
    Frame: x 0…400, y -120…180, Baby Mo's feet at y≈128 on the right. Every scene is drawn
    in its END state; pre() hides what the tap brings in, run() plays it.
@@ -13,7 +14,7 @@
 
   window.doaScenesExtend(function (K) {
     var lg = K.lg, rg = K.rg, f = K.f, bg = K.bg, band = K.band, shadow = K.shadow, gloss = K.gloss, cloud = K.cloud, star = K.star,
-      sparkle = K.sparkle, heart = K.heart, sun = K.sun, tree = K.tree, bush = K.bush, plant = K.plant, rug = K.rug,
+      sparkle = K.sparkle, heart = K.heart, sun = K.sun, tree = K.tree, bush = K.bush, plant = K.plant, rug = K.rug, bunting = K.bunting,
       windowFrame = K.windowFrame, floorShine = K.floorShine, bird = K.bird, at = K.at, burst = K.burst, say = K.say,
       pre = K.pre, geo = K.geo, run = K.run, mo = K.mo, SPRING = K.SPRING;
 
@@ -63,7 +64,10 @@
       "baby-mo-gw-proud": [0.246, 0.033, 0.758, 0.96, 1], "baby-mo-pose-16": [0.273, 0.148, 0.671, 0.906, 1],
       "baby-mo-gw-eid": [0.267, 0.042, 0.735, 0.963, 1], "baby-mo-yes": [0.287, 0.142, 0.775, 0.906, 1],
       "baby-mo-pose-37": [0.244, 0.152, 0.656, 0.906, 1], "baby-mo-gw-calm": [0.242, 0.031, 0.76, 0.96, 1],
-      "baby-mo-gw-flowers": [0.244, 0.044, 0.76, 0.963, 1], "baby-mo-yeyy": [0.24, 0.169, 0.742, 0.906, 1]
+      "baby-mo-gw-flowers": [0.244, 0.044, 0.76, 0.963, 1], "baby-mo-yeyy": [0.24, 0.169, 0.742, 0.906, 1],
+      "baby-mo-gw-hope": [0.252, 0.073, 0.752, 0.963, 1], "baby-mo-pose-26": [0.29, 0.15, 0.681, 0.908, 1],
+      "baby-mo-pose-40": [0.298, 0.25, 0.685, 0.906, 1], "baby-mo-pose-28": [0.304, 0.179, 0.69, 0.906, 1],
+      "baby-mo-gw-trust": [0.25, 0.04, 0.752, 0.963, 1]
     };
 
     var scenes = {
@@ -303,6 +307,209 @@
             bird(300, -60, 0.8, "#5A6A8A");
         }
       }
+      ,
+
+      /* ── set 3 ── */
+      /* Dzikir pagi — a big sunrise over the hills seen from the porch; tap: the sun rises, the sky warms */
+      morning_dhikr: {
+        pose: "baby-mo-gw-hope", mo: { x: 310, y: 128, h: 198 },
+        svg: function () {
+          return "<defs>" + lg("dsMdSky", ["#8FB8F2", "#FFC3A0@.55", "#FFE9C0"]) + lg("dsMdHill", ["#A9DE8F", "#6CC06A"]) + lg("dsMdHill2", ["#C7E9A6", "#94D17E"]) +
+            lg("dsMdPorch", ["#E9C29A", "#CF9C6A"]) + "</defs>" +
+            bg("url(#dsMdSky)") +
+            '<g class="axpop" style="--d:.2s">' + sun(150, -40, 26, true) + "</g>" +
+            '<rect class="axout" opacity="0" style="--d:.3s;--t:1.2s" x="-800" y="-900" width="2000" height="1500" fill="#3A3F86" fill-opacity=".35"/>' +
+            cloud(60, -88, 0.55, "drift") + cloud(270, -100, 0.5, "drift d2") + bird(210, -74, 0.9, "#7A5A6A") + bird(236, -84, 0.7, "#7A5A6A", "k2") +
+            '<path d="M-800 0Q-100-30 60-6Q160-34 260-4Q360-24 1200 0V300H-800Z" fill="url(#dsMdHill2)"/>' +
+            '<path d="M-800 26Q0 4 120 20Q240 0 400 22Q700 6 1200 24V300H-800Z" fill="url(#dsMdHill)"/>' +
+            tree(30, 24, 0.7) + tree(240, 20, 0.6) + bush(120, 30, 0.7, true) +
+            band(52, "url(#dsMdPorch)") + floorShine(52) + '<rect x="-800" y="44" width="2000" height="8" fill="#B9844E"/>' +
+            [20, 70, 120, 170, 220].map(function (x) { return '<rect x="' + x + '" y="10" width="7" height="36" rx="3" fill="#FFF3E2"/>'; }).join("") + '<rect x="-800" y="8" width="2000" height="6" rx="3" fill="#FFF3E2"/>' +
+            plant(-40, 60, 1, "sway") + plant(440, 60, 1.05, "sway") +
+            at("axpop", 1.0, sparkle(110, -70, 0.9, "twinkle", "#FFF3B0")) + at("axpop", 1.15, sparkle(196, -56, 0.7, "twinkle t2", "#fff")) + burst(150, -40, 40, "#FFE07A", 0.9);
+        }
+      },
+
+      /* Salam — the school gate in the morning sun; tap: Mo waves and says salam, hearts float */
+      salam: {
+        pose: "baby-mo-pose-15", flip: true, mo: { x: 312, y: 128, h: 196 },
+        svg: function () {
+          return "<defs>" + lg("dsSlSky", ["#8FD3FF", "#D8F0FF"]) + lg("dsSlWall", ["#FFF3D6", "#F5DDAA"]) + lg("dsSlRoof", ["#7FCB8F", "#3E9B5A"]) +
+            lg("dsSlGr", ["#A4D489", "#7CBE6A"]) + lg("dsSlPath", ["#F2E2C8", "#E0C9A6"]) + "</defs>" +
+            bg("url(#dsSlSky)") + sun(360, -94, 16, true) + cloud(80, -96, 0.5, "drift") + cloud(230, -90, 0.45, "drift d2") +
+            // school building
+            shadow(120, 40, 140, 8) + '<rect x="0" y="-64" width="240" height="104" rx="6" fill="url(#dsSlWall)"/>' +
+            '<path d="M-14-58L120-108L254-58Z" fill="url(#dsSlRoof)" stroke="url(#dsSlRoof)" stroke-width="8" stroke-linejoin="round"/>' +
+            [18, 70, 150, 202].map(function (x) { return '<rect x="' + x + '" y="-40" width="34" height="30" rx="5" fill="#BFE6FF" stroke="#fff" stroke-width="3"/>'; }).join("") +
+            '<rect x="100" y="-36" width="40" height="76" rx="5" fill="#C98A52"/><circle cx="132" cy="4" r="3" fill="url(#dsGold)"/>' +
+            '<rect x="60" y="-100" width="120" height="20" rx="6" fill="#fff"/><text x="120" y="-85" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-weight="700" font-size="12" fill="#3E9B5A">' + L("SEKOLAH", "SCHOOL") + "</text>" +
+            // fence + gate
+            band(40, "url(#dsSlGr)") + '<path d="M90 40h60l40 100H50z" fill="url(#dsSlPath)"/>' +
+            [-40, -20, 0, 20, 40, 60, 160, 180, 200, 220, 240, 260].map(function (x) { return '<rect x="' + x + '" y="20" width="8" height="34" rx="3" fill="#fff"/>'; }).join("") +
+            '<rect x="-60" y="30" width="148" height="6" rx="3" fill="#fff"/><rect x="152" y="30" width="130" height="6" rx="3" fill="#fff"/>' +
+            bush(-60, 62, 0.9, true) + bush(250, 62, 0.8, true) + bush(460, 62, 1, true) +
+            at("axpop", 0.8, heart(230, -60, 0.8, "url(#dsPink)", "float")) + at("axpop", 0.95, heart(208, -40, 0.55, "#FFB0C4", "float2"));
+        },
+        fx: function (card) { return card ? "" : say(206, -102, "Assalamu'alaikum!", 0.3, 286, -70); }
+      },
+
+      /* Berterima kasih — a friend's gift on the table (a wrapped box and cookies); tap: the bow pops,
+         hearts, "Jazakallahu khairan!" */
+      thanks: {
+        pose: "baby-mo-thank-you", mo: { x: 312, y: 128, h: 196 },
+        svg: function () {
+          return "<defs>" + lg("dsThWall", ["#FFF0F4", "#FFDCE6"]) + lg("dsThFl", ["#F0CFA6", "#DDAD78"]) + lg("dsThTab", ["#9ED8F5", "#5AB0DE"]) +
+            lg("dsThBox", ["#9BE07F", "#4FB05A"]) + lg("dsThSky", ["#A8DBFF", "#E2F4FF"]) + "</defs>" +
+            bg("url(#dsThWall)") + windowFrame("dsThWin", 40, -102, 100, 80, 14, '<rect x="40" y="-102" width="100" height="80" fill="url(#dsThSky)"/>' + cloud(80, -64, 0.5) + sun(120, -82, 10)) +
+            bunting(160, 400, -112, ["#FF8FB0", "#FFD25A", "#7FD3F7", "#9BE07F"]) +
+            band(40, "url(#dsThFl)") + floorShine(40) + rug(150, 110, 130, 16, "#FFE29A", "#fff") +
+            // table
+            shadow(130, 92, 100, 7) + '<rect x="40" y="20" width="180" height="12" rx="6" fill="url(#dsThTab)"/><rect x="54" y="32" width="8" height="60" rx="3" fill="#4A9CCB"/><rect x="198" y="32" width="8" height="60" rx="3" fill="#4A9CCB"/>' +
+            // gift box
+            '<rect x="70" y="-18" width="58" height="38" rx="5" fill="url(#dsThBox)"/><rect x="94" y="-18" width="10" height="38" fill="#FFD34D"/>' +
+            '<rect x="66" y="-26" width="66" height="12" rx="4" fill="#7CCB66"/><rect x="94" y="-26" width="10" height="12" fill="#FFC23D"/>' +
+            '<g class="axpop" style="--d:.3s"><path d="M99-26c-10-14-24-8-16 0zM99-26c10-14 24-8 16 0z" fill="#FF8FB0"/><circle cx="99" cy="-26" r="4" fill="#FF6B95"/></g>' +
+            // cookies
+            '<ellipse cx="174" cy="16" rx="30" ry="6" fill="#fff"/>' + [[160, 8], [176, 6], [190, 9], [168, 0], [184, 0]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#E7A45A"/><circle cx="' + (p[0] - 2) + '" cy="' + (p[1] - 1) + '" r="1.4" fill="#6A3A1A"/><circle cx="' + (p[0] + 2) + '" cy="' + (p[1] + 2) + '" r="1.2" fill="#6A3A1A"/>'; }).join("") +
+            burst(99, -30, 22, "#FF8FB0", 0.35) +
+            at("axpop", 0.7, heart(140, -60, 0.8, "url(#dsPink)", "float")) + at("axpop", 0.85, heart(60, -40, 0.6, "#FFB0C4", "float2")) +
+            plant(-40, 52, 1, "sway") + plant(440, 52, 1.05, "sway");
+        },
+        fx: function (card) { return card ? "" : say(210, -100, "Jazakallahu khairan!", 0.6, 288, -70); }
+      },
+
+      /* Masya Allah — a tall, colourful block tower and a big flower in the garden; tap: sparkles, "MasyaAllah!" */
+      mashaallah: {
+        pose: "baby-mo-wow", mo: { x: 312, y: 128, h: 196 },
+        svg: function () {
+          return "<defs>" + lg("dsMaSky", ["#9FD6FF", "#E8F6FF"]) + lg("dsMaGr", ["#A4D489", "#7CBE6A"]) + lg("dsMaStem", ["#6FC06A", "#3E9B4A"]) + "</defs>" +
+            bg("url(#dsMaSky)") + sun(40, -88, 18, true) + cloud(160, -96, 0.5, "drift") + cloud(300, -84, 0.5, "drift d2") +
+            '<path d="M-800 20Q0-6 120 12Q260-8 400 12Q700 0 1200 16V300H-800Z" fill="#C3E5A2"/>' + tree(-20, 30, 0.8) + tree(450, 26, 0.8) +
+            band(50, "url(#dsMaGr)") +
+            // a giant sunflower
+            '<path d="M80 60C80 20 84-20 80-50" stroke="url(#dsMaStem)" stroke-width="7" fill="none"/><path d="M80 20c-20-6-28-20-26-26 10 2 22 10 26 26zM82 0c20-6 28-20 26-26-10 2-22 10-26 26z" fill="#6FC06A"/>' +
+            (function () { var h = ""; for (var i = 0; i < 14; i++) { var a = i * Math.PI / 7; h += '<ellipse cx="' + f(80 + Math.cos(a) * 24) + '" cy="' + f(-62 + Math.sin(a) * 24) + '" rx="12" ry="6" transform="rotate(' + f(a * 180 / Math.PI) + " " + f(80 + Math.cos(a) * 24) + " " + f(-62 + Math.sin(a) * 24) + ')" fill="#FFD34D"/>'; } return h; })() +
+            '<circle cx="80" cy="-62" r="17" fill="#8A5A2A"/><circle cx="74" cy="-68" r="4" fill="#B07A44" opacity=".7"/>' +
+            // block tower
+            [[160, 44, "#FF8A8A"], [160, 18, "#FFC266"], [160, -8, "#7FD3F7"], [160, -34, "#9BE07F"], [160, -60, "#B49BFF"]].map(function (b, i) {
+              return '<rect x="' + (b[0] - 14 + (i % 2 ? 3 : -2)) + '" y="' + (b[1] - 13) + '" width="28" height="26" rx="5" fill="' + b[2] + '"/><rect x="' + (b[0] - 10 + (i % 2 ? 3 : -2)) + '" y="' + (b[1] - 10) + '" width="20" height="7" rx="3" fill="#fff" opacity=".35"/>';
+            }).join("") + '<path d="M160-73l5 9h-10z" fill="#FF6B95"/>' + shadow(160, 58, 24, 4) +
+            bush(220, 60, 0.8, true) + bush(-60, 60, 1, true) +
+            at("axpop", 0.3, sparkle(126, -86, 1.1, "twinkle", "#FFF3B0")) + at("axpop", 0.45, sparkle(196, -40, 0.8, "twinkle t2", "#fff")) +
+            at("axpop", 0.6, sparkle(40, -20, 0.8, "twinkle t3", "#FFF3B0")) + burst(160, -60, 22, "#FFE07A", 0.25);
+        },
+        fx: function (card) { return card ? "" : say(220, -104, "MasyaAllah!", 0.5, 290, -70); }
+      },
+
+      /* Sesudah adzan — a mosque at sunset with the call to prayer ringing out from the minaret
+         (sound rings, no people); Mo sits quietly on the porch and listens; tap: the rings pulse */
+      after_adhan: {
+        pose: "baby-mo-pose-12", mo: { x: 314, y: 130, h: 140 },
+        svg: function () {
+          return "<defs>" + lg("dsAdSky", ["#FF9C82", "#FFC3A0@.5", "#FFE9CF"]) + lg("dsAdWall", ["#FFFFFF", "#F1EEE8"]) + lg("dsAdDome", ["#8FEBC0", "#1FA971@.6", "#0E7A4C"], "d") +
+            lg("dsAdGr", ["#A4D489", "#7CBE6A"]) + lg("dsAdPorch", ["#E8D6C0", "#D2B894"]) + "</defs>" +
+            bg("url(#dsAdSky)") + sun(250, -86, 18, true) + cloud(250, -96, 0.5, "drift d2", 1, "#FFE4D6") + cloud(20, -100, 0.5, "drift", 1, "#FFE4D6") +
+            '<path d="M-800 14Q-100-10 0 10Q140-16 260 6Q340-8 400 6Q600-14 1200 6V300H-800Z" fill="#C7C48F"/>' +
+            // minaret with sound rings
+            '<rect x="40" y="-90" width="30" height="140" rx="6" fill="url(#dsAdWall)"/><rect x="36" y="-60" width="38" height="7" rx="3" fill="#DCE6F0"/>' + dome(55, -90, 32, 24, "url(#dsAdDome)") +
+            '<rect x="49" y="-80" width="12" height="16" rx="6" fill="#BFE3F7"/>' +
+            [0, 1, 2].map(function (i) { return '<g class="axpop" style="--d:' + (0.2 + i * 0.25) + 's"><path class="ad-ring" d="M' + (78 + i * 14) + " " + (-96 - i * 6) + "a" + (26 + i * 14) + " " + (26 + i * 14) + " 0 0 1 0 " + (44 + i * 14) + '" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="' + (0.9 - i * 0.2) + '"/></g>'; }).join("") +
+            // mosque body
+            shadow(170, 50, 90, 7) + dome(170, -34, 90, 44, "url(#dsAdDome)") + '<rect x="96" y="-36" width="148" height="86" rx="6" fill="url(#dsAdWall)"/>' +
+            arch(110, -14, 26, 40, "#BFE3F7") + arch(204, -14, 26, 40, "#BFE3F7") + arch(150, -24, 40, 74, "#E8B046") + arch(154, -20, 32, 70, "#FFEFC2") +
+            band(50, "url(#dsAdGr)") + '<rect x="-800" y="96" width="2000" height="300" fill="url(#dsAdPorch)"/><rect x="-800" y="92" width="2000" height="6" fill="#C9AE88"/>' +
+            rug(314, 132, 70, 12, "#3FB37A", "#9FE3C4") + bush(-40, 60, 1, true) + bush(268, 60, 0.8, true) +
+            at("axpop", 1.1, sparkle(120, -90, 0.8, "twinkle", "#FFF3B0"));
+        }
+      },
+
+      /* Kabar gembira — a present opens with confetti and a gold star for Mo; tap: lid pops, confetti */
+      good_news: {
+        pose: "baby-mo-pose-26", mo: { x: 312, y: 128, h: 196 },
+        svg: function () {
+          return "<defs>" + lg("dsGnWall", ["#EEF0FF", "#DCE0FF"]) + lg("dsGnFl", ["#F0CFA6", "#DDAD78"]) + lg("dsGnBox", ["#FF8FB0", "#E2557F"]) + "</defs>" +
+            bg("url(#dsGnWall)") + '<circle cx="130" cy="-30" r="150" fill="#fff" opacity=".4"/>' +
+            bunting(-20, 260, -110, ["#FF8FB0", "#FFD25A", "#7FD3F7", "#9BE07F"]) +
+            band(40, "url(#dsGnFl)") + floorShine(40) + rug(150, 108, 130, 16, "#C9E9FF", "#fff") +
+            // open present
+            shadow(130, 86, 50, 6) + '<rect x="92" y="34" width="76" height="52" rx="6" fill="url(#dsGnBox)"/><rect x="124" y="34" width="12" height="52" fill="#FFD34D"/>' +
+            '<g class="axpop" style="--d:.25s"><g transform="rotate(-24 90 20)"><rect x="70" y="14" width="80" height="16" rx="5" fill="#FF6B95"/><rect x="104" y="14" width="12" height="16" fill="#FFC23D"/></g></g>' +
+            // a big gold star rising from the box
+            '<g class="axpop" style="--d:.45s">' + '<circle cx="130" cy="-24" r="40" fill="url(#dsHalo)"/>' + star(130, -24, 26, "", "#FFD34D") + '<circle cx="122" cy="-30" r="3" fill="#7A4A10"/><circle cx="138" cy="-30" r="3" fill="#7A4A10"/><path d="M123-20q7 6 14 0" fill="none" stroke="#7A4A10" stroke-width="2.4" stroke-linecap="round"/></g>' +
+            // confetti
+            [[60, -60, "#FF8FB0", 20], [90, -90, "#7FD3F7", -30], [180, -80, "#9BE07F", 40], [210, -40, "#FFC266", -10], [40, -20, "#B49BFF", 60], [200, -100, "#FF8A8A", 15]].map(function (c, i) {
+              return at("axpop", 0.5 + i * 0.07, '<rect x="' + c[0] + '" y="' + c[1] + '" width="9" height="5" rx="2" fill="' + c[2] + '" transform="rotate(' + c[3] + " " + c[0] + " " + c[1] + ')"/>');
+            }).join("") + burst(130, -24, 34, "#FFE07A", 0.4) +
+            plant(-40, 52, 1, "sway") + plant(440, 52, 1.05, "sway");
+        }
+      },
+
+      /* Istighfar — oops, a cup of juice spilled; Mo says astaghfirullah and wipes it up; tap: the spill
+         disappears, the cup stands up again, sparkles */
+      istighfar: {
+        pose: "baby-mo-pose-40", mo: { x: 312, y: 128, h: 172 },
+        svg: function () {
+          return "<defs>" + lg("dsIsWall", ["#FFF7E4", "#FFE8C2"]) + lg("dsIsFl", ["#EBD3AE", "#D6B585"]) + lg("dsIsTab", ["#E9AE78", "#C27E46"]) + lg("dsIsSky", ["#A8DBFF", "#E2F4FF"]) + "</defs>" +
+            bg("url(#dsIsWall)") + windowFrame("dsIsWin", 30, -100, 100, 80, 14, '<rect x="30" y="-100" width="100" height="80" fill="url(#dsIsSky)"/>' + cloud(70, -62, 0.5) + tree(116, -20, 0.5)) +
+            band(40, "url(#dsIsFl)") + floorShine(40) +
+            // low table
+            shadow(150, 76, 90, 6) + '<rect x="70" y="30" width="160" height="12" rx="6" fill="url(#dsIsTab)"/><rect x="84" y="42" width="8" height="34" rx="3" fill="#A86A38"/><rect x="208" y="42" width="8" height="34" rx="3" fill="#A86A38"/>' +
+            '<ellipse cx="110" cy="28" rx="20" ry="4" fill="#fff"/><circle cx="104" cy="22" r="6" fill="#FF8A8A"/><circle cx="116" cy="23" r="5" fill="#FFC266"/>' +
+            // the spill (fades) and the cup lying down (fades) → the cup standing (pops)
+            '<g class="axout" opacity="0" style="--d:.5s;--t:.6s"><ellipse cx="176" cy="96" rx="40" ry="8" fill="#FFA94D" opacity=".85"/><ellipse cx="166" cy="94" rx="12" ry="2.5" fill="#fff" opacity=".5"/>' +
+            '<g transform="rotate(90 170 24)"><path d="M160 10h20l-3 26h-14z" fill="url(#dsGlass)"/></g></g>' +
+            '<g class="axpop" style="--d:.8s"><path d="M168 4h20l-3 26h-14z" fill="url(#dsGlass)"/><rect x="171" y="16" width="14" height="13" fill="#FFA94D" opacity=".75"/></g>' +
+            // cloth
+            '<g class="axpop" style="--d:.4s"><path d="M200 100c10-6 30-4 36 2-6 6-28 8-36-2z" fill="#7FD3F7"/></g>' +
+            at("axpop", 1.0, sparkle(176, 80, 0.9, "twinkle", "#fff")) + at("axpop", 1.15, sparkle(140, 90, 0.6, "twinkle t2", "#FFF3B0")) +
+            plant(-40, 52, 1, "sway") + plant(440, 52, 1.05, "sway");
+        }
+      },
+
+      /* Ketika takut — a stormy night outside the window; Mo is a little scared, then the night light
+         glows and the teddy keeps him company; tap: lightning fades, the lamp lights up, stars */
+      afraid: {
+        pose: "baby-mo-pose-28", mo: { x: 312, y: 128, h: 188 },
+        svg: function () {
+          return "<defs>" + lg("dsAfWall", ["#3A3F86", "#2B2F66"]) + lg("dsAfFl", ["#4E4A8A", "#3A3670"]) + lg("dsAfSky", ["#1E2450", "#3A3F86"]) + lg("dsAfQuilt", ["#86CDF8", "#4E9DEA"]) +
+            lg("dsAfWood", ["#B98A62", "#8E6440"]) + "</defs>" +
+            bg("url(#dsAfWall)") +
+            windowFrame("dsAfWin", 40, -102, 110, 86, 14, '<rect x="40" y="-102" width="110" height="86" fill="url(#dsAfSky)"/>' +
+              cloud(80, -70, 0.55, "", 1, "#5A6090") + cloud(120, -80, 0.45, "", 1, "#5A6090") +
+              '<g class="axout" opacity="0" style="--d:.1s;--t:.5s"><path d="M100-60l-8 16h9l-6 16 16-22h-9l6-10z" fill="#FFE07A"/></g>' +
+              '<g fill="#9FB6E8" opacity=".7">' + [52, 70, 88, 106, 124, 142].map(function (x, i) { return '<rect x="' + x + '" y="' + (-50 + (i % 3) * 8) + '" width="2" height="10" rx="1"/>'; }).join("") + "</g>", "#C9C2F0") +
+            band(40, "url(#dsAfFl)") + floorShine(40) + rug(170, 110, 120, 16, "#6E6AB8", "#9C98E0") +
+            // bed with the teddy
+            shadow(90, 84, 100, 8) + '<rect x="-20" y="-20" width="20" height="104" rx="9" fill="url(#dsAfWood)"/>' +
+            '<rect x="-14" y="34" width="190" height="42" rx="12" fill="url(#dsAfWood)"/><rect x="-14" y="22" width="190" height="24" rx="12" fill="#E6ECF5"/>' +
+            '<path d="M40 24c30-10 110-8 136 0v40c-16 6-110 6-136 0z" fill="url(#dsAfQuilt)"/>' +
+            '<g transform="translate(20 30) scale(.8)"><ellipse cx="0" cy="-14" rx="15" ry="16" fill="#C98A52"/><circle cx="0" cy="-34" r="14" fill="#C98A52"/><circle cx="-11" cy="-44" r="6" fill="#C98A52"/><circle cx="11" cy="-44" r="6" fill="#C98A52"/><ellipse cx="0" cy="-29" rx="6.5" ry="5" fill="#F6D2A8"/><circle cx="-5" cy="-37" r="1.8" fill="#3A2418"/><circle cx="5" cy="-37" r="1.8" fill="#3A2418"/><ellipse cx="0" cy="-31" rx="2.2" ry="1.6" fill="#3A2418"/></g>' +
+            // night light on the nightstand: glows on tap
+            shadow(214, 90, 24, 5) + '<rect x="194" y="44" width="40" height="46" rx="8" fill="url(#dsAfWood)"/>' +
+            '<g class="axpop" style="--d:.55s"><circle cx="214" cy="22" r="46" fill="url(#dsHalo)"/></g>' +
+            '<rect x="211" y="26" width="6" height="18" rx="3" fill="#C9B6F2"/><path d="M200 28h28l-6-22h-16z" fill="#FFE08A"/>' +
+            at("axpop", 0.9, star(200, -70, 5, "twinkle", "#FFE27A")) + at("axpop", 1.0, star(240, -90, 4, "twinkle t2", "#FFE27A")) + at("axpop", 1.1, heart(250, -40, 0.6, "url(#dsPink)", "float"));
+        }
+      },
+
+      /* Rabbana atina — a calm starry night on the balcony, the moon and lanterns of the town; Mo makes du'a;
+         tap: stars twinkle in */
+      rabbana: {
+        pose: "baby-mo-gw-trust", mo: { x: 312, y: 128, h: 198 },
+        svg: function () {
+          return "<defs>" + lg("dsRbSky", ["#1E2450", "#3A3F86@.6", "#6E5FB0"]) + lg("dsRbHill", ["#2E3A6A", "#232C52"]) + lg("dsRbBal", ["#5A5498", "#3E3A78"]) + "</defs>" +
+            bg("url(#dsRbSky)") + K.moon(80, -70, 22, "#2B3470") +
+            [[150, -96, 3], [200, -70, 2.4], [250, -100, 3.2], [30, -30, 2], [340, -80, 2.6], [380, -40, 2]].map(function (p, i) { return star(p[0], p[1], p[2], "twinkle t" + (i % 4 + 1), "#FFE27A"); }).join("") +
+            [[120, -40], [180, -50], [230, -30]].map(function (p, i) { return at("axpop", 0.3 + i * 0.2, sparkle(p[0], p[1], 0.8, "twinkle", "#FFF3B0")); }).join("") +
+            '<path d="M-800 20Q-100 0 40 14Q160-6 280 12Q400 0 1200 14V300H-800Z" fill="url(#dsRbHill)"/>' +
+            // little town lights + a mosque silhouette
+            [[10, 6], [40, 10], [190, 4], [230, 8], [260, 10]].map(function (p) { return '<rect x="' + p[0] + '" y="' + (p[1] - 18) + '" width="22" height="22" rx="3" fill="#232C52"/><rect x="' + (p[0] + 7) + '" y="' + (p[1] - 12) + '" width="7" height="7" rx="1" fill="#FFE08A"/>'; }).join("") +
+            '<path d="M110 14v-22a14 14 0 0 1 28 0v22z" fill="#232C52"/><rect x="146" y="-26" width="7" height="40" fill="#232C52"/><circle cx="124" cy="-24" r="2" fill="#FFE08A"/>' +
+            // balcony
+            band(52, "url(#dsRbBal)") + '<rect x="-800" y="40" width="2000" height="8" rx="4" fill="#8A84C8"/>' +
+            plant(-30, 60, 1, "sway") + plant(440, 60, 1.05, "sway");
+        }
+      }
     };
 
     var css = [
@@ -320,6 +527,18 @@
       mo("angry", "animation:dmBreath 1.4s ease-in-out .1s both"),
       mo("visit_sick", "animation:dmStep .8s ease-in-out .2s both"),
       mo("after_rain", "animation:dmHop .6s " + SPRING + " .8s both"),
+      mo("morning_dhikr", "animation:dmBreath 1.4s ease-in-out .6s both"),
+      mo("salam", "animation:dmWave .9s ease-in-out .2s both"),
+      mo("thanks", "animation:dmBow .8s ease-in-out .3s both"),
+      mo("mashaallah", "animation:dmHop .55s " + SPRING + " .2s both"),
+      mo("after_adhan", "animation:dmBreath 1.4s ease-in-out .9s both"),
+      mo("good_news", "animation:dmHop .6s " + SPRING + " .45s both"),
+      mo("istighfar", "animation:dmBow .8s ease-in-out .2s both"),
+      mo("afraid", "animation:dmAchoo .5s ease .05s both"),
+      mo("rabbana", "animation:dmBreath 1.6s ease-in-out .2s both"),
+      "@keyframes dmBow{0%,100%{transform:none}45%{transform:rotate(4deg) translateY(4px)}}",
+      run(".ad-ring", "animation:dmRing 1s ease-out var(--d,0s) 2 both"),
+      "@keyframes dmRing{0%{opacity:0;transform:translateX(-6px)}40%{opacity:1}100%{opacity:.8;transform:none}}",
       "@keyframes dmHop{0%{transform:none}35%{transform:translateY(-16px) scale(1.02,.98)}70%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}",
       "@keyframes dmStep{0%{transform:none}50%{transform:translateX(-10px) rotate(-2deg)}100%{transform:none}}",
       "@keyframes dmWave{0%,100%{transform:none}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}",
@@ -338,14 +557,27 @@
         sneeze: function (T) { T.tone(0.05, 420, 0.25, { f2: 700, vol: 0.05 }); T.noise(0.33, 0.22, { f: 3000, f2: 900, q: 0.8, vol: 0.22 }); T.pop(0.6); T.pop(0.75, 1.2); T.chime(0.95, 784, 0.7, 0.05); },
         angry: function (T) { T.tone(0.05, 110, 0.4, { type: "sawtooth", lp: 300, vol: 0.06 }); T.whoosh(0.3, 0.9, 900, 300, 0.07); [523, 659, 784, 1047].forEach(function (fr, k) { T.chime(1.0 + k * 0.1, fr, 0.9, 0.05); }); },
         visit_sick: function (T) { T.tone(0, 300, 0.25, { f2: 520, vol: 0.07 }); T.pop(0.45); T.pop(0.65, 1.2); T.sparkle(0.85); },
+        morning_dhikr: function (T) { [523, 659, 784, 1047].forEach(function (fr, k) { T.chime(0.3 + k * 0.15, fr, 1.0, 0.06); }); T.tone(1.2, 2600, 0.08, { f2: 3400, vol: 0.05 }); T.tone(1.32, 2900, 0.1, { f2: 3700, vol: 0.05 }); },
+        salam: function (T) { T.chime(0.25, 659, 0.8, 0.06); T.chime(0.4, 784, 0.9, 0.06); T.pop(0.8); T.pop(0.95, 1.2); },
+        thanks: function (T) { T.pop(0.3, 1.3); T.whoosh(0.32, 0.3, 1200, 3000, 0.06); T.pop(0.7); T.pop(0.85, 1.2); T.chime(0.6, 784, 0.8, 0.05); },
+        mashaallah: function (T) { T.sparkle(0.25); T.sparkle(0.55); T.chime(0.5, 1047, 0.9, 0.05); },
+        after_adhan: function (T) { [392, 440, 392].forEach(function (fr, k) { T.tone(0.2 + k * 0.3, fr, 0.5, { vol: 0.05, a: 0.1 }); }); T.chime(1.1, 784, 1.0, 0.04); },
+        good_news: function (T) { T.pop(0.25, 1.1); T.whoosh(0.3, 0.3, 800, 3000, 0.08); [523, 659, 784, 1047].forEach(function (fr, k) { T.chime(0.45 + k * 0.08, fr, 0.8, 0.06); }); },
+        istighfar: function (T) { T.whoosh(0.4, 0.4, 1600, 600, 0.07); T.pop(0.8); T.sparkle(1.0); },
+        afraid: function (T) { T.noise(0.05, 0.6, { type: "lowpass", f: 400, f2: 120, vol: 0.18 }); T.click(0.55); [784, 988, 1175].forEach(function (fr, k) { T.chime(0.7 + k * 0.12, fr, 0.9, 0.04); }); },
+        rabbana: function (T) { [1568, 1760, 2093].forEach(function (fr, k) { T.chime(0.3 + k * 0.2, fr, 0.8, 0.04); }); },
         after_rain: function (T) { T.whoosh(0.1, 0.6, 1200, 400, 0.06); [523, 587, 659, 784, 880, 1047].forEach(function (fr, k) { T.chime(0.55 + k * 0.08, fr, 0.8, 0.04); }); }
       },
       thumb: {
         dressing: [0, -112, 240, 220], mirror: [30, -116, 220, 210], wudhu: [10, -110, 240, 220], mosque_in: [10, -120, 250, 230],
         mosque_out: [-10, -110, 250, 230], sneeze: [100, -104, 240, 220], angry: [30, -100, 270, 230], visit_sick: [20, -80, 250, 220],
-        after_rain: [20, -110, 260, 240]
+        after_rain: [20, -110, 260, 240], morning_dhikr: [30, -110, 250, 230], salam: [0, -116, 250, 230], thanks: [30, -104, 230, 210],
+        mashaallah: [30, -110, 220, 210], after_adhan: [10, -110, 240, 220], good_news: [40, -116, 220, 210], istighfar: [60, -90, 220, 200],
+        afraid: [10, -110, 260, 230], rabbana: [20, -110, 260, 230]
       },
-      actMs: { dressing: 1600, mirror: 1700, wudhu: 1700, mosque_in: 1600, mosque_out: 1600, sneeze: 1600, angry: 1900, visit_sick: 1600, after_rain: 1700 }
+      night: ["afraid", "rabbana"],
+      actMs: { dressing: 1600, mirror: 1700, wudhu: 1700, mosque_in: 1600, mosque_out: 1600, sneeze: 1600, angry: 1900, visit_sick: 1600, after_rain: 1700,
+        morning_dhikr: 1700, salam: 1500, thanks: 1600, mashaallah: 1300, after_adhan: 1900, good_news: 1500, istighfar: 1500, afraid: 1500, rabbana: 1300 }
     };
   });
 })();
