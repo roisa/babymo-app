@@ -1776,6 +1776,11 @@ function renderStickerNote(isNew){
 }
 /* colouring page in this game's own look: the same sky, clouds, hills, trees, fence and flowers behind it */
 function openColour(o){
+  /* free version (bm-unlock.js): 5 colouring pages are free; saved ones always open again */
+  if (window.BMUnlock && !BMUnlock.owned() && !o.resume) {
+    const w = (window.MoColor && MoColor.works()) || [];
+    if (!w.some(x => x.key === o.key) && !BMUnlock.allow('colour', w.length, { onDone: () => openColour(o) })) return;
+  }
   MoColor.open(o);
   const mc = document.getElementById('moColor'), sc = document.querySelector('.pz2');
   if (mc && sc && !mc.querySelector('.pz2')) { const c = sc.cloneNode(true); c.classList.add('mc-pz2'); mc.insertBefore(c, mc.firstChild); }

@@ -1002,10 +1002,14 @@ async function selectBed(i){
 function seedPicker(){
   return new Promise(function(res){
     var h='<h2>'+L("Mau tanam apa?","What shall we plant?")+'</h2><p style="font-size:14px;color:var(--soft)">'+L("Pilih satu benih.","Pick one seed.")+'</p><div class="seeds">';
-    ORDER.forEach(function(k){ h+='<button class="seed" data-k="'+k+'"><span>'+ic(k)+'</span><b>'+cname(k)+'</b><small>'+(D.book[k]?"✓ ":"")+L("4 hari","4 days")+'</small></button>'; });
+    /* free version (bm-unlock.js): the first seeds are free, the rest carry the full-version lock */
+    ORDER.forEach(function(k,i){ var lk=window.BMUnlock&&!BMUnlock.levelFree('kebun',i);
+      h+='<button class="seed'+(lk?' bmu-lk':'')+'" data-k="'+k+'"'+(lk?' data-lk="'+i+'" style="position:relative"':'')+'><span>'+ic(k)+'</span><b>'+cname(k)+'</b><small>'+(D.book[k]?"✓ ":"")+L("4 hari","4 days")+'</small>'+(lk?BMUnlock.badge():'')+'</button>'; });
     h+='</div><div class="row"><button class="btn-sec" data-k="">'+L("Batal","Cancel")+'</button></div>';
     openModal(h);
-    $("mcard").querySelectorAll("[data-k]").forEach(function(b){ b.onclick=function(){ sfx("tap"); closeModal(); res(b.dataset.k||null); }; });
+    $("mcard").querySelectorAll("[data-k]").forEach(function(b){ b.onclick=function(){ sfx("tap");
+      if(b.dataset.lk){ var k=b.dataset.k; closeModal(); res(null); BMUnlock.allow('kebun',+b.dataset.lk,{heading:[cname(k)+" ada di Baby Mo Lengkap", cname(k)+" is in the full Baby Mo"]}); return; }
+      closeModal(); res(b.dataset.k||null); }; });
   });
 }
 function dropsOn(i,n){

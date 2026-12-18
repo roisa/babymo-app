@@ -1633,7 +1633,13 @@ function goTo(id) {
 /* ════════════════════════════════════════════
    GAME INIT
    ════════════════════════════════════════════ */
+/* free version (bm-unlock.js): Mudah, Pemula, Sedang and the daily deck are free; the other levels open with the full Baby Mo */
+const MM_ORDER = ['easy','starter','medium','hard','dreamtime','expert','master','champion','hijaiyah_easy','hijaiyah'];
+function mmFree(m){ const i=MM_ORDER.indexOf(m); return i<0 || !window.BMUnlock || BMUnlock.levelFree('memory',i); }
+function mmBadges(){ document.querySelectorAll('.mode-card[data-mode]').forEach(mc=>{ const lk=!mmFree(mc.dataset.mode);
+  mc.classList.toggle('bmu-lk',lk); let b=mc.querySelector(':scope>.bmu-badge'); if(lk&&!b){ mc.style.position='relative'; mc.insertAdjacentHTML('beforeend',BMUnlock.badge()); } else if(!lk&&b) b.remove(); }); }
 function startGame(mode) {
+  if (!mmFree(mode)) { BMUnlock.allow('memory', MM_ORDER.indexOf(mode), { onDone: ()=>{ mmBadges(); startGame(mode); } }); return; }
   G = { mode, cards:[], selected:[], matched:new Set(), moves:0, canFlip:true, missStreak:0 };
   const cfg = MODES[mode];
 
@@ -2189,6 +2195,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   if (window.speechSynthesis) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices(); }
 
   // Mode cards
+  if (window.BMUnlock) { mmBadges(); BMUnlock.onChange(()=>{ mmBadges(); try{ renderPlayButton(); }catch(e){} }); }
   document.querySelectorAll('.mode-card').forEach(mc=>{
     mc.addEventListener('click', ()=>{ SFX.tap(); startGame(mc.dataset.mode); });
   });
@@ -2233,7 +2240,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 /* ════════════════════════════════════════════
    HOME: one big "Ayo Main!" (the level to play next) + the full list folded away for parents
    ════════════════════════════════════════════ */
-function suggestedMode(){ let m='easy'; try{ m=localStorage.getItem('bm_mm_next')||'easy'; }catch(e){} return MODES[m]?m:'easy'; }
+function suggestedMode(){ let m='easy'; try{ m=localStorage.getItem('bm_mm_next')||'easy'; }catch(e){} m=MODES[m]?m:'easy'; return mmFree(m)?m:'medium'; }
 function renderPlayButton(){
   const m=suggestedMode(), c=MODES[m]; if(!c) return;
   document.getElementById('mp-ic').innerHTML=MM_IC(m);

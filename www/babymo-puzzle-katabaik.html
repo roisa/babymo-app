@@ -2309,16 +2309,19 @@ function setMuted(m){
 }
 
 /* === SMART SHUFFLE (unseen first) === */
+/* free version (bm-unlock.js): the first good words (and the phrase of the day) are free */
+function kbFree(p){ return !window.BMUnlock || BMUnlock.levelFree('katabaik', PHRASES.indexOf(p)); }
 function pickPhrase(){
   // Avoid showing same phrase as last time when possible
   const last = localStorage.getItem(STORE.CURRENT);
-  const unseen = PHRASES.filter(p => !state.seen.has(p.id) && p.id !== last);
+  const POOL = PHRASES.filter(kbFree);
+  const unseen = POOL.filter(p => !state.seen.has(p.id) && p.id !== last);
   let pool;
   if (unseen.length > 0) pool = unseen;
   else {
     // All seen: pick from pool excluding last
-    const others = PHRASES.filter(p => p.id !== last);
-    pool = others.length ? others : PHRASES;
+    const others = POOL.filter(p => p.id !== last);
+    pool = others.length ? others : POOL;
   }
   const choice = pool[Math.floor(Math.random()*pool.length)];
   localStorage.setItem(STORE.CURRENT, choice.id);
@@ -2836,9 +2839,14 @@ function openToday(){
 function closeToday(){ document.getElementById('todayModal').classList.remove('show'); }
 
 /* === EVENT WIRING === */
+var kbAsked = false;
 function startNew(){
   hideCelebration();
   closeCollection();
+  // every free good word seen: invite a grown-up once, then keep playing the free ones
+  if (!kbAsked && window.BMUnlock && !BMUnlock.owned() && PHRASES.filter(kbFree).every(p => state.seen.has(p.id))) {
+    kbAsked = true; BMUnlock.allow('katabaik', PHRASES.length, { onDone: startNew }); return;
+  }
   // small delay so overlay fade-out is smooth
   setTimeout(() => {
     const p = pickPhrase();

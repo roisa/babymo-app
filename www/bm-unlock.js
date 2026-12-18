@@ -1,16 +1,14 @@
 /* Baby Mo — free version + "Unlock everything" (one in-app purchase).
 
-   Free for everyone, forever:
-     · Kenalan Baby Mo (Meet Baby Mo, with colouring)
-     · Wudhu Bareng Mo
-     · Memory Match
-     · Forehand Beat
-     · Doa Harian: the morning du'as (wake up, toilet in/out, leaving home),
-       before eating, coming home and before sleeping — the rest of the page shows them locked
-     · the Prayer tab (times, qibla, streak), Daily missions, Parents settings
-   Everything else opens with "Baby Mo Lengkap / The full Baby Mo": a one-time
+   v2 (Dec 2026) — "taste of everything": every game and every du'a opens for free.
+   The free version plays the first levels of each game (GAMES below: lessons,
+   rooms, drills, stops, word groups, animal friends, seeds, colouring pages);
+   the later levels open with "Baby Mo Lengkap / The full Baby Mo": a one-time
    StoreKit purchase (ios/App/App/BabyMoStore.swift), Family Sharing, no
-   subscription, no ads.
+   subscription, no ads. Every du'a stays free to read and listen to.
+   Fully free: Doa Harian, Pray with Mo, Wudhu, Forehand Beat, Dreamtime,
+   Meet Baby Mo puzzles, the Prayer tab, missions, Parents settings.
+   Games call BMUnlock.allow(game, index, { onDone }) before starting a unit.
 
    Grown-ups only: a child who taps a locked game sees Mo asking for a grown-up;
    the price and the purchase come only after the parental gate
@@ -44,21 +42,27 @@
   var D = document, W = window;
 
   /* ---------------- config ---------------- */
-  var FREE_PAGES = ["index.html", "babymo-puzzle.html", "babymo-wudhu.html", "babymo-memory-match.html",
-    "baby-mo-forehand-beat.html", "babymo-doa-harian.html"];
-  var FREE_DUAS = ["wakeup", "bathroom_in", "bathroom_out", "leave_home", "eating", "enter_home", "sleep"];
-  var LOCKED = {
-    "babymo-dua-game.html": ["Dua Journey", "Dua Journey", "dua-journey"],
-    "babymo-arabic-spelling.html": ["Kata Islam", "Islamic Words", "kata-islam"],
-    "babymo-dreamtime.html": ["Dreamtime", "Dreamtime", "dreamtime"],
-    "babymo-hijaiyah.html": ["Pulau Hijaiyah", "Hijaiyah Island", "hijaiyah"],
-    "babymo-hijaiyah-classic.html": ["Huruf Hijaiyah", "Hijaiyah Letters", "huruf-hijaiyah"],
-    "babymo-puzzle-katabaik.html": ["Kata Baik", "Good Words", "kata-baik"],
-    "babymo-look-and-find.html": ["Cari Baby Mo", "Find Baby Mo", "cari-baby-mo"],
-    "babymo-sahabat-hewan.html": ["Sahabat Hewan", "Animal Friends", "sahabat-hewan"],
-    "babymo-kebun-ais.html": ["Kebun Ais", "Ais's Garden", "kebun-ais"],
-    "babymo-tenis-adam.html": ["Tenis Adam", "Adam's Tennis", "tenis-adam"],
-    "babymo-pray-with-mo.html": ["Sholat Bareng Mo", "Pray with Mo", "pray-with-mo"]
+  // v2 (Dec 2026): every game and every du'a opens for free; the full version adds
+  // the later levels of each game (GAMES below) and the extras (FEATURES).
+  var FREE_PAGES = [];
+  var FREE_DUAS = null;           // null = every du'a is free
+  var LOCKED = {};                // no page is locked any more
+  // free: how many units (levels, lessons, rooms…) are open in the free version.
+  var GAMES = {
+    hijaiyah: { title: ["Huruf Hijaiyah", "Hijaiyah Letters"], unit: ["Pelajaran berikutnya", "The next lessons"], icon: "huruf-hijaiyah", free: 3 },
+    pulau:    { title: ["Pulau Hijaiyah", "Hijaiyah Island"], unit: ["Musim baru Pulau Hijaiyah", "The next Hijaiyah Island seasons"], icon: "hijaiyah", free: 1 },
+    kata:     { title: ["Kata Islam", "Islamic Words"], unit: ["Kategori kata berikutnya", "More word groups"], icon: "kata-islam", free: 2 },
+    katabaik: { title: ["Kata Baik", "Good Words"], unit: ["Kata baik lainnya", "More good words"], icon: "kata-baik", free: 10 },
+    find:     { title: ["Cari Baby Mo", "Find Baby Mo"], unit: ["Ruangan berikutnya", "The next rooms"], icon: "cari-baby-mo", free: 5 },
+    memory:   { title: ["Memory Match", "Memory Match"], unit: ["Level berikutnya", "The next levels"], icon: "memory-match", free: 3 },
+    hewan:    { title: ["Sahabat Hewan", "Animal Friends"], unit: ["Teman hewan berikutnya", "More animal friends"], icon: "sahabat-hewan", free: 3 },
+    kebun:    { title: ["Kebun Ais", "Ais's Garden"], unit: ["Tanaman lainnya", "More plants"], icon: "kebun-ais", free: 3 },
+    tenis:    { title: ["Tenis Adam", "Adam's Tennis"], unit: ["Latihan berikutnya", "The next drills"], icon: "tenis-adam", free: 3 },
+    dua:      { title: ["Dua Journey", "Dua Journey"], unit: ["Perjalanan berikutnya", "The next stops"], icon: "dua-journey", free: 3 },
+    colour:   { title: ["Mewarnai Baby Mo", "Colour Baby Mo"], unit: ["Halaman mewarnai berikutnya", "More colouring pages"], icon: "puzzle", free: 5 }
+  };
+  var FEATURES = {
+
   };
   var APP_STORE = "https://apps.apple.com/app/baby-mo-islamic-kids-games/id6831891898";
   var CONFIG_URL = "https://play.babymo.id/bm-unlock-config.json";
@@ -182,17 +186,27 @@
       if (u.host !== location.host || u.protocol !== location.protocol) return null;
       var f = fileOf(u);
       if (LOCKED[f]) return { file: f, title: [LOCKED[f][0], LOCKED[f][1]], icon: LOCKED[f][2] };
-      if (f === "babymo-doa-harian.html") {
-        var q = u.searchParams;
-        if (q.get("series")) return { file: f, title: ["Doa Ramadan", "Ramadan Du'as"], icon: "doa-harian" };
-        var d = q.get("doa");
-        if (d && FREE_DUAS.indexOf(d) < 0) return { file: f, title: [d === "bedtime_tasbih" ? "Dzikir & Tasbih" : "Doa ini", d === "bedtime_tasbih" ? "Dhikr & Tasbih" : "This du'a"], icon: "doa-harian" };
-      }
     } catch (e) {}
     return null;
   }
   function lockedUrl(href) { return !owned() && !!lockInfo(href); }
-  function duaFree(id) { return owned() || FREE_DUAS.indexOf(id) >= 0; }
+  function duaFree(id) { return owned() || !FREE_DUAS || FREE_DUAS.indexOf(id) >= 0; }
+  /* levels: unit i (0-based) of a game is free when i < GAMES[game].free */
+  function levelFree(game, i) { var g = GAMES[game]; return owned() || !g || +i < g.free; }
+  function allow(game, i, o) {
+    if (levelFree(game, i)) return true;
+    var g = GAMES[game]; o = o || {};
+    var t = o.title || g.unit;
+    ask({ title: t, heading: o.heading || [t[0] + " ada di Baby Mo Lengkap", t[1] + " are waiting in the full Baby Mo"], icon: g.icon, kind: "level", game: g.title, onDone: o.onDone });
+    return false;
+  }
+  function featureOpen(f) { return owned() || !FEATURES[f]; }
+  function feature(f, o) {
+    if (featureOpen(f)) return true;
+    var x = FEATURES[f]; o = o || {};
+    ask({ title: o.title || x.title, icon: x.icon, kind: "feature", onDone: o.onDone });
+    return false;
+  }
 
   /* ---------------- styles ---------------- */
   function css() {
@@ -353,20 +367,21 @@
     else if (W.confirm(L("Untuk orang tua: lanjutkan?", "For grown-ups: continue?"))) fn();
   }
 
-  var pendingHref = null, onCover = false;
+  var pendingHref = null, pendingDone = null, onCover = false;
   /* step 1 — the child: Mo asks for a grown-up (no price, no buy button) */
   function ask(o) {
     o = o || {};
     if (owned()) { if (o.href) location.href = o.href; return; }
-    pendingHref = o.href || null;
+    pendingHref = o.href || null; pendingDone = o.onDone || null;
     var t = o.title || ["Game ini", "This game"], icon = o.icon || "puzzle";
     sfx("tap");
     var h = '<div class="bmu-grab"></div>' +
       '<div class="bmu-hero"><img class="mo" src="' + img(MO_KID) + '" alt="" draggable="false">' +
       '<span class="gi"><img src="' + img("icons/games/" + icon + ".svg") + '" alt="" draggable="false"></span><span class="lk">' + LOCK_SVG + "</span></div>" +
       '<div class="bmu-k">' + L("Baby Mo Lengkap", "The full Baby Mo") + "</div>" +
-      '<h2 id="bmuT">' + esc(L(t[0], t[1])) + L(" ada di Baby Mo Lengkap", " is in the full Baby Mo") + "</h2>" +
-      '<p class="bmu-sub">' + L("Minta Ayah atau Bunda membukanya ya 💛", "Ask a grown-up to unlock it 💛") + "</p>" +
+      '<h2 id="bmuT">' + (o.heading ? esc(L(o.heading[0], o.heading[1])) : esc(L(t[0], t[1])) + L(" ada di Baby Mo Lengkap", " is in the full Baby Mo")) + "</h2>" +
+      '<p class="bmu-sub">' + (o.kind === "level" ? L("Hebat, bagian gratisnya sudah kamu mainkan! Minta Ayah atau Bunda membuka sisanya ya 💛", "Well done, you've played the free part! Ask a grown-up to unlock the rest 💛")
+        : L("Minta Ayah atau Bunda membukanya ya 💛", "Ask a grown-up to unlock it 💛")) + "</p>" +
       '<button type="button" class="bmu-btn sun" data-a="grown">' + L("Panggil Ayah / Bunda", "Get a grown-up") + "</button>" +
       '<button type="button" class="bmu-link" data-a="close">' + (onCover ? L("Kembali ke beranda", "Back to home") : L("Main yang lain", "Play something else")) + "</button>";
     var s = open(h, { sticky: onCover });
@@ -381,11 +396,11 @@
       '<div class="bmu-k">' + L("Untuk orang tua", "For grown-ups") + "</div>" +
       '<h2 id="bmuT">' + L("Buka semua Baby Mo", "Unlock all of Baby Mo") + "</h2>" +
       '<ul class="bmu-list">' +
-        "<li><i>✓</i>" + L("Semua game: Pulau Hijaiyah, Huruf Hijaiyah, Kata Islam, Kata Baik, Dua Journey dan lainnya",
-          "Every game: Hijaiyah Island, Hijaiyah Letters, Islamic Words, Good Words, Dua Journey and more") + "</li>" +
-        "<li><i>✓</i>" + L("Semua doa harian, Dzikir & Tasbih, Doa Ramadan", "Every daily du'a, Dhikr & Tasbih, Ramadan du'as") + "</li>" +
-        "<li><i>✓</i>" + L("Sholat Bareng Mo dan Dreamtime pengantar tidur", "Pray with Mo and the Dreamtime bedtime routine") + "</li>" +
-        "<li><i>✓</i>" + L("Semua game dan doa baru berikutnya", "Every new game and du'a we add") + "</li>" +
+        "<li><i>✓</i>" + L("Semua level di setiap game: 28 huruf hijaiyah, semua musim Pulau Hijaiyah, semua ruangan, latihan, dan kata",
+          "Every level of every game: all 28 hijaiyah letters, every Hijaiyah Island season, every room, drill and word group") + "</li>" +
+        "<li><i>✓</i>" + L("Semua 40 halaman Mewarnai Baby Mo", "All 40 Colour Baby Mo pages") + "</li>" +
+        "<li><i>✓</i>" + L("Semua level dan game baru berikutnya", "Every new level and game we add") + "</li>" +
+        "<li><i>♡</i>" + L("Semua doa tetap gratis untuk dibaca dan didengar", "Every du'a stays free to read and listen to") + "</li>" +
       "</ul>" +
       '<div class="bmu-pills"><span>' + L("Sekali bayar", "Pay once") + "</span><span>" + L("Tanpa langganan", "No subscription") + "</span><span>" +
         L("Tanpa iklan", "No ads") + "</span><span>" + L("Satu keluarga (Family Sharing)", "Whole family (Family Sharing)") + "</span></div>" +
@@ -472,8 +487,9 @@
       else if (a === "restore") restore(b);
       else if (a === "store") { var w = W.open(APP_STORE, "_blank", "noopener"); if (!w) location.href = APP_STORE; }
       else if (a === "go") {
-        var href = pendingHref; close();
+        var href = pendingHref, fn = pendingDone; close();
         if (onCover) { uncover(); return; }
+        if (fn) { try { fn(); } catch (er) {} return; }
         if (href) location.href = href;
       }
     };
@@ -533,7 +549,7 @@
       "<small>" + (own
         ? (via === "original" || via === "legacy" ? L("Semua terbuka. Terima kasih sudah membeli Baby Mo!", "Everything is open. Thank you for buying Baby Mo!")
           : L("Semua game dan doa sudah terbuka.", "Every game and du'a is open."))
-        : L("4 game, Wudhu dan 7 doa harian gratis. Buka semuanya dengan sekali bayar.", "4 games, Wudhu and 7 daily du'as are free. Unlock everything with one payment.")) + "</small>" +
+        : L("Semua game dan doa bisa dicoba gratis. Buka semua level dengan sekali bayar.", "Every game and du'a is free to try. Unlock every level with one payment.")) + "</small>" +
       '<div class="row">' +
         (own ? "" : '<button type="button" class="bmu-btn sun" data-c="unlock">' + L("Buka semua", "Unlock everything") + "</button>") +
         (app ? '<button type="button" class="bmu-link" data-c="restore">' + L("Pulihkan pembelian", "Restore purchase") + "</button>" : "") +
@@ -560,12 +576,14 @@
   /* ---------------- boot ---------------- */
   W.BMUnlock = {
     owned: owned, lockedUrl: lockedUrl, duaFree: duaFree, ask: ask,
+    levelFree: levelFree, allow: allow, featureOpen: featureOpen, feature: feature, GAMES: GAMES,
+    badge: function () { css(); return '<span class="bmu-badge" aria-hidden="true">' + LOCK_SVG + "</span>"; },
     grownUp: function () { gate(function () { grownUp(); }); },
     restore: function () { gate(function () { restore(null); }); },
     refresh: refresh,
     onChange: function (fn) { if (typeof fn === "function") listeners.push(fn); },
     card: card, decorate: decorate, active: active, isApp: isApp,
-    FREE_DUAS: FREE_DUAS.slice(), FREE_PAGES: FREE_PAGES.slice(), LOCKED: LOCKED
+    FREE_DUAS: FREE_DUAS ? FREE_DUAS.slice() : null, FREE_PAGES: FREE_PAGES.slice(), LOCKED: LOCKED
   };
   D.documentElement.classList.toggle("bm-full", owned());
   function boot() {

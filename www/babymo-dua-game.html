@@ -913,9 +913,10 @@ function renderMap(){
   let h='<svg class="land" id="land" aria-hidden="true"></svg><svg class="road" id="road" aria-hidden="true"></svg>';
   STOPS.forEach((s,i)=>{
     const lock=!unlocked(i), st=bestStars(s.id), y=TOP+GAP*i;
-    h+='<button class="node'+(lock?' locked':'')+(i===cur&&!lock&&!st?' cur':'')+'" data-i="'+i+'" style="left:'+XS[i]+'%;top:'+(y-38)+'px" aria-label="'+esc(T2(s.name))+'">'
+    const bmLk=window.BMUnlock&&!BMUnlock.levelFree('dua',i); /* free version (bm-unlock.js): the first stops are free */
+    h+='<button class="node'+(lock?' locked':'')+(bmLk?' bmu-lk':'')+(i===cur&&!lock&&!st?' cur':'')+'" data-i="'+i+'" style="left:'+XS[i]+'%;top:'+(y-38)+'px" aria-label="'+esc(T2(s.name))+'">'
       +'<span class="ic">'+stopIcon(s)+'<span class="num">'+(i+1)+'</span>'+(lock?'<span class="lock">'+LOCK_SVG+'</span>':'')+(hasToday(i)&&!lock?'<span class="tod">'+ui('star')+'</span>':'')+'</span>'
-      +'<span class="lab">'+esc(T2(s.name))+'</span>'+pips(st)+'</button>';
+      +'<span class="lab">'+esc(T2(s.name))+'</span>'+pips(st)+(bmLk?BMUnlock.badge():'')+'</button>';
   });
   // Baby Mo walks the road toward the stop to play next (placed in drawRoad, which knows the width)
   h+='<span class="mo-here" id="moHere" aria-hidden="true"><i class="mo-sh"></i><img src="baby-mo-poses/baby-mo-pose-42.webp" alt=""></span>';
@@ -1029,6 +1030,7 @@ addEventListener('resize',()=>{ drawRoad(); if($('gameScreen').classList.contain
 
 // ════════════ STOP SHEET ════════════
 function tapStop(i){
+  if(unlocked(i) && window.BMUnlock && !BMUnlock.allow('dua',i,{onDone:()=>{ renderMap(); tapStop(i); }})) return;
   if(!unlocked(i)){ try{ BabyMo.sfx&&BabyMo.sfx('wrong'); }catch(e){} toastLock(i); return; }
   const s=STOPS[i], pool=poolOf(i), n=Math.min(s.pairs,pool.length), rec=recOf(s.id,R.mode);
   const fresh=s.learn.filter(id=>DUA[id]).map(id=>DUA[id]);
@@ -1071,6 +1073,7 @@ $('gSound').addEventListener('click',()=>{ R.sound=R.sound===false; save(R); pai
 // ════════════ GAME ════════════
 let G=null, ticker=null;
 function startStop(i){
+  if(window.BMUnlock && !BMUnlock.allow('dua',i,{onDone:()=>{ renderMap(); startStop(i); }})) return;
   R=load();
   const s=STOPS[i], ids=setFor(i);
   G={i, s, mode:R.mode, ids, open:[], got:0, moves:0, misses:0, secs:0, lock:false, today:todayDua().id, bonus:false, rvOpen:false};
@@ -1246,5 +1249,6 @@ renderMap();
 requestAnimationFrame(()=>{ drawRoad(); scrollToCur(); });
 </script>
 <script src="/bm-kit.js" defer></script>
+<script>if(window.BMUnlock) BMUnlock.onChange(function(){ try{ renderMap(); }catch(e){} });</script>
 </body>
 </html>

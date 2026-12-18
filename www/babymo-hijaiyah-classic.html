@@ -1130,6 +1130,8 @@ function buildLessonPath(){
     const row=document.createElement('div');
     row.className='lesson-row'+(done?' done':locked?' locked':'');
     if(!locked) row.onclick=()=>startLesson(lesson);
+    /* free version (bm-unlock.js): lessons after the free ones carry the full-version lock */
+    if(window.BMUnlock && !BMUnlock.levelFree('hijaiyah',i)){ row.classList.add('bmu-lk'); row.style.position='relative'; row.insertAdjacentHTML('beforeend',BMUnlock.badge()); }
 
     const iconDiv=document.createElement('div');
     iconDiv.className='lesson-icon'+(locked?' locked-icon':done?' done-icon':lesson.isExam?' exam-icon':' open-icon');
@@ -1170,6 +1172,7 @@ function buildLessonPath(){
 // START LESSON
 // ═══════════════════════════════════════════════
 function startLesson(lesson){
+  if(window.BMUnlock && !BMUnlock.allow('hijaiyah', LESSONS.indexOf(lesson), {onDone:()=>{ updateHomeUI(); startLesson(lesson); }})) return;
   curLesson     = lesson;
   lessonLetters = lesson.letters.map(id=>LETTERS.find(l=>l.id===id));
   cardIdx       = 0;
@@ -3142,5 +3145,6 @@ html[data-bm-theme="classic"] #sHome #lessonPath>button,html[data-bm-theme="clas
     return r; };
 })();
 </script>
+<script>if(window.BMUnlock) BMUnlock.onChange(function(){ try{ updateHomeUI(); }catch(e){} });</script>
 </body>
 </html>
