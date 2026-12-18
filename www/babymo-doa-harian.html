@@ -10,8 +10,8 @@
 <script src="bm-i18n.js"></script>
 <script src="voice/manifest.js"></script>
 <script src="bm-voice.js"></script>
-<meta name="description" content="Belajar 14 doa sehari-hari dengan suara Arab asli, animasi, dan kuis seru bersama Baby Mo.">
-<title>Doa Harian Anak — 14 Doa Sehari-hari + Audio Arab | Baby Mo</title>
+<meta name="description" content="Belajar 23 doa sehari-hari dengan suara Arab asli, animasi, dan kuis seru bersama Baby Mo.">
+<title>Doa Harian Anak — 23 Doa Sehari-hari + Audio Arab | Baby Mo</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -303,15 +303,15 @@ body:has(#completeScreen.active) #bm-mo{display:none!important;}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Baby Mo">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="Doa Harian Anak — 14 Doa Sehari-hari + Audio Arab | Baby Mo">
-<meta property="og:description" content="Belajar 14 doa sehari-hari dengan suara Arab asli, animasi, dan kuis seru bersama Baby Mo.">
+<meta property="og:title" content="Doa Harian Anak — 23 Doa Sehari-hari + Audio Arab | Baby Mo">
+<meta property="og:description" content="Belajar 23 doa sehari-hari dengan suara Arab asli, animasi, dan kuis seru bersama Baby Mo.">
 <meta property="og:url" content="https://play.babymo.id/babymo-doa-harian.html">
 <meta property="og:image" content="https://play.babymo.id/og/babymo-doa-harian.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Doa Harian Anak — 14 Doa Sehari-hari + Audio Arab | Baby Mo">
-<meta name="twitter:description" content="Belajar 14 doa sehari-hari dengan suara Arab asli, animasi, dan kuis seru bersama Baby Mo.">
+<meta name="twitter:title" content="Doa Harian Anak — 23 Doa Sehari-hari + Audio Arab | Baby Mo">
+<meta name="twitter:description" content="Belajar 23 doa sehari-hari dengan suara Arab asli, animasi, dan kuis seru bersama Baby Mo.">
 <meta name="twitter:image" content="https://play.babymo.id/og/babymo-doa-harian.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Doa Harian Anak — Baby Mo","url":"https://play.babymo.id/babymo-doa-harian.html","description":"Belajar 14 doa sehari-hari dengan suara Arab asli, animasi, dan kuis seru bersama Baby Mo.","inLanguage":"id-ID","genre":"Educational","image":"https://play.babymo.id/og/babymo-doa-harian.jpg","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","isFamilyFriendly":true,"publisher":{"@type":"Organization","name":"Baby Mo","url":"https://babymo.id/","logo":"https://play.babymo.id/Logo_Baby_Mo_Transparant.png"},"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":7},"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR","availability":"https://schema.org/InStock"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Baby Mo Games","item":"https://play.babymo.id/"},{"@type":"ListItem","position":2,"name":"Doa Harian Anak","item":"https://play.babymo.id/babymo-doa-harian.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Doa Harian Anak — Baby Mo","url":"https://play.babymo.id/babymo-doa-harian.html","description":"Belajar 23 doa sehari-hari dengan suara Arab asli, animasi, dan kuis seru bersama Baby Mo.","inLanguage":"id-ID","genre":"Educational","image":"https://play.babymo.id/og/babymo-doa-harian.jpg","gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Any","isFamilyFriendly":true,"publisher":{"@type":"Organization","name":"Baby Mo","url":"https://babymo.id/","logo":"https://play.babymo.id/Logo_Baby_Mo_Transparant.png"},"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":7},"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR","availability":"https://schema.org/InStock"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Baby Mo Games","item":"https://play.babymo.id/"},{"@type":"ListItem","position":2,"name":"Doa Harian Anak","item":"https://play.babymo.id/babymo-doa-harian.html"}]}]}</script>
 <link rel="stylesheet" href="bm-bright.css">
 <style id="bm-bright">
 :root{
@@ -932,6 +932,7 @@ html[data-bm-theme="classic"] .l-grass{filter:brightness(.6) saturate(.85)}
 <script src="bm-icons.js" defer></script>
 <script src="act-icons.js"></script>
 <script src="doa-scenes.js"></script>
+<script src="doa-scenes-more.js"></script>
 <style id="bm-quiz-pics">
 /* ════ QUIZ — sky, big Baby Mo card, cloud question bar, picture answers ════ */
 #quizScreen{--qi:#2A1F6B;--qi2:#5B5F86;--qcard:#FFFFFF;--qrim:rgba(255,255,255,.95);--qsh:0 18px 34px -22px rgba(60,70,150,.55);
@@ -1334,7 +1335,7 @@ html[data-bm-theme="classic"] #learnScreen .rd-pin,html[data-bm-theme="dark"] #l
 <div class="screen active" id="welcomeScreen">
   <div class="day-sky" id="daySky"></div>
   <div class="pd-scene dh-scene" aria-hidden="true"><svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="pdSky" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".55"/><stop class="s3" offset="1"/></linearGradient><radialGradient id="pdGlow" cx=".5" cy=".5" r=".5"><stop class="g1" offset="0"/><stop class="g2" offset="1"/></radialGradient><radialGradient id="pdSun" cx=".4" cy=".38" r=".62"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".55" stop-color="#FFE47A"/><stop offset="1" stop-color="#FFC93D"/></radialGradient><linearGradient id="pdHillA" x1="0" y1="0" x2="0" y2="1"><stop class="ha1" offset="0"/><stop class="ha2" offset="1"/></linearGradient><linearGradient id="pdHillB" x1="0" y1="0" x2="0" y2="1"><stop class="hb1" offset="0"/><stop class="hb2" offset="1"/></linearGradient><linearGradient id="pdHillC" x1="0" y1="0" x2="0" y2="1"><stop class="hc1" offset="0"/><stop class="hc2" offset="1"/></linearGradient><linearGradient id="pdDome" x1="0" y1="0" x2="1" y2=".25"><stop class="d1" offset="0"/><stop class="d2" offset=".55"/><stop class="d3" offset="1"/></linearGradient><linearGradient id="pdWall" x1="0" y1="0" x2="0" y2="1"><stop class="w1" offset="0"/><stop class="w2" offset="1"/></linearGradient><linearGradient id="pdSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7A6A50" stop-opacity=".22"/></linearGradient><linearGradient id="pdTrim" x1="0" y1="0" x2="0" y2="1"><stop class="t1" offset="0"/><stop class="t2" offset="1"/></linearGradient><radialGradient id="pdTree" cx=".35" cy=".3" r=".75"><stop class="tr1" offset="0"/><stop class="tr2" offset="1"/></radialGradient><linearGradient id="pdCloud" x1="0" y1="0" x2="0" y2="1"><stop class="c1" offset="0"/><stop class="c2" offset="1"/></linearGradient><linearGradient id="pdLeaf" x1="0" y1="0" x2="1" y2="1"><stop class="l1" offset="0"/><stop class="l2" offset="1"/></linearGradient></defs><rect width="400" height="560" fill="url(#pdSky)"/><circle class="glow" cx="292" cy="76" r="150" fill="url(#pdGlow)"/><g class="stars-n"><circle cx="40" cy="60" r="1.6"/><circle cx="120" cy="34" r="1.2"/><circle cx="210" cy="78" r="1.4"/><circle cx="300" cy="40" r="1.2"/><circle cx="372" cy="96" r="1.6"/><circle cx="160" cy="130" r="1.1"/><circle cx="260" cy="150" r="1.3"/><circle cx="70" cy="170" r="1.2"/><circle cx="20" cy="110" r="1"/><circle cx="350" cy="160" r="1.1"/></g><g class="cl c-a" transform="translate(84 124) scale(1)"><ellipse cx="0" cy="8" rx="44" ry="12" fill="url(#pdCloud)"/><circle cx="-18" cy="0" r="15" fill="url(#pdCloud)"/><circle cx="4" cy="-8" r="20" fill="url(#pdCloud)"/><circle cx="24" cy="2" r="13" fill="url(#pdCloud)"/></g><g class="cl c-b" transform="translate(268 62) scale(0.6)"><ellipse cx="0" cy="8" rx="44" ry="12" fill="url(#pdCloud)"/><circle cx="-18" cy="0" r="15" fill="url(#pdCloud)"/><circle cx="4" cy="-8" r="20" fill="url(#pdCloud)"/><circle cx="24" cy="2" r="13" fill="url(#pdCloud)"/></g><g class="cl c-c" transform="translate(372 176) scale(0.55)"><ellipse cx="0" cy="8" rx="44" ry="12" fill="url(#pdCloud)"/><circle cx="-18" cy="0" r="15" fill="url(#pdCloud)"/><circle cx="4" cy="-8" r="20" fill="url(#pdCloud)"/><circle cx="24" cy="2" r="13" fill="url(#pdCloud)"/></g><g class="birds"><path d="M150 92q5-5 10 0q5-5 10 0"/><path d="M178 80q4-4 8 0q4-4 8 0"/><path d="M128 104q3.5-3.5 7 0q3.5-3.5 7 0"/></g><circle class="sun" cx="292" cy="76" r="24" fill="url(#pdSun)"/><path class="moon" d="M288 38a24 24 0 1 0 20 37 19 19 0 0 1-20-37z"/><path d="M-10 236 Q50 196 120 214 T250 206 T420 196 V560 H-10z" fill="url(#pdHillA)"/><g class="far"><circle cx="20" cy="214" r="10"/><circle cx="34" cy="218" r="8"/><circle cx="170" cy="214" r="7"/><circle cx="182" cy="216" r="6"/><circle cx="232" cy="210" r="7"/></g><g class="mosque" transform="translate(348 250) scale(.66)"><ellipse cx="0" cy="3" rx="78" ry="7" fill="rgba(30,70,40,.22)"/><rect x="-62" y="-112" width="12" height="112" rx="3" fill="url(#pdWall)"/><rect x="-62" y="-112" width="12" height="112" rx="3" fill="url(#pdSide)"/><rect x="-65" y="-80" width="18" height="5" rx="2.5" fill="url(#pdTrim)"/><rect x="-64" y="-40" width="16" height="4" rx="2" fill="url(#pdTrim)"/><rect x="-58.2" y="-70" width="4.4" height="8" rx="2.2" class="win"/><path d="M-64 -112 Q-64 -126 -56 -132 Q-48 -126 -48 -112z" fill="url(#pdDome)"/><path d="M-56 -132v-8" stroke="#D9951A" stroke-width="1.8" stroke-linecap="round"/><path d="M-54.4 -146a3.6 3.6 0 1 0 2.4 5.6 2.9 2.9 0 0 1-2.4-5.6z" fill="#F5B82E"/><rect x="50" y="-112" width="12" height="112" rx="3" fill="url(#pdWall)"/><rect x="50" y="-112" width="12" height="112" rx="3" fill="url(#pdSide)"/><rect x="47" y="-80" width="18" height="5" rx="2.5" fill="url(#pdTrim)"/><rect x="48" y="-40" width="16" height="4" rx="2" fill="url(#pdTrim)"/><rect x="53.8" y="-70" width="4.4" height="8" rx="2.2" class="win"/><path d="M48 -112 Q48 -126 56 -132 Q64 -126 64 -112z" fill="url(#pdDome)"/><path d="M56 -132v-8" stroke="#D9951A" stroke-width="1.8" stroke-linecap="round"/><path d="M57.6 -146a3.6 3.6 0 1 0 2.4 5.6 2.9 2.9 0 0 1-2.4-5.6z" fill="#F5B82E"/><rect x="-42" y="-48" width="84" height="48" rx="5" fill="url(#pdWall)"/><rect x="-42" y="-48" width="84" height="48" rx="5" fill="url(#pdSide)"/><rect x="-45" y="-53" width="90" height="7" rx="3" fill="url(#pdTrim)"/><path d="M-40 -53 Q-31 -70 -22 -53z" fill="url(#pdDome)"/><path d="M22 -53 Q31 -70 40 -53z" fill="url(#pdDome)"/><rect x="-22" y="-66" width="44" height="14" rx="4" fill="url(#pdWall)"/><rect x="-22" y="-66" width="44" height="14" rx="4" fill="url(#pdSide)"/><g class="win"><rect x="-15" y="-63" width="5" height="8" rx="2.5"/><rect x="-2.5" y="-63" width="5" height="8" rx="2.5"/><rect x="10" y="-63" width="5" height="8" rx="2.5"/></g><path d="M-28 -64 C-34 -88 -12 -100 0 -114 C12 -100 34 -88 28 -64 Z" fill="url(#pdDome)"/><path d="M-18 -70 C-22 -86 -10 -96 -3 -104" fill="none" stroke="#FFF3C2" stroke-width="3.2" stroke-linecap="round" opacity=".85"/><rect x="-29" y="-67" width="58" height="5" rx="2.5" fill="url(#pdTrim)"/><path d="M0 -114v-12" stroke="#D9951A" stroke-width="2.4" stroke-linecap="round"/><path d="M2.4 -136a5.6 5.6 0 1 0 3.8 8.6 4.5 4.5 0 0 1-3.8-8.6z" fill="#F5B82E"/><path d="M-11 0 V-22 a11 11 0 0 1 22 0 V0z" fill="#7FB89A"/><path d="M-11 0 V-22 a11 11 0 0 1 22 0 V0z" class="win door"/><g class="win"><path d="M-33 -18 V-30 a5 5 0 0 1 10 0 V-18z"/><path d="M23 -18 V-30 a5 5 0 0 1 10 0 V-18z"/></g></g><path d="M-10 266 Q90 226 200 254 T420 240 V560 H-10z" fill="url(#pdHillB)"/><g class="tree"><rect x="19.6" y="240" width="4.8" height="19.8" rx="2" fill="#8A6A45"/><circle cx="22" cy="235.6" r="22" fill="url(#pdTree)"/><circle cx="9.9" cy="243.3" r="15.4" fill="url(#pdTree)"/><circle cx="34.1" cy="244.0" r="15.0" fill="url(#pdTree)"/><circle cx="15.4" cy="227.9" r="6.2" fill="#fff" opacity=".18"/></g><g class="tree"><rect x="51.6" y="254" width="4.8" height="13.5" rx="2" fill="#8A6A45"/><circle cx="54" cy="251.0" r="15" fill="url(#pdTree)"/><circle cx="45.8" cy="256.2" r="10.5" fill="url(#pdTree)"/><circle cx="62.2" cy="256.7" r="10.2" fill="url(#pdTree)"/><circle cx="49.5" cy="245.8" r="4.2" fill="#fff" opacity=".18"/></g><g class="tree"><rect x="245.6" y="248" width="4.8" height="9.9" rx="2" fill="#8A6A45"/><circle cx="248" cy="245.8" r="11" fill="url(#pdTree)"/><circle cx="241.9" cy="249.7" r="7.7" fill="url(#pdTree)"/><circle cx="254.1" cy="250.0" r="7.5" fill="url(#pdTree)"/><circle cx="244.7" cy="241.9" r="3.1" fill="#fff" opacity=".18"/></g><g class="tree"><rect x="381.6" y="232" width="4.8" height="15.3" rx="2" fill="#8A6A45"/><circle cx="384" cy="228.6" r="17" fill="url(#pdTree)"/><circle cx="374.6" cy="234.6" r="11.9" fill="url(#pdTree)"/><circle cx="393.4" cy="235.1" r="11.6" fill="url(#pdTree)"/><circle cx="378.9" cy="222.7" r="4.8" fill="#fff" opacity=".18"/></g><path d="M-10 300 Q120 262 230 286 T420 276 V560 H-10z" fill="url(#pdHillC)"/><g class="flw"><circle cx="40" cy="300" r="2.4" fill="#FF8FB1"/><circle cx="52" cy="306" r="2" fill="#FFD45C"/><circle cx="300" cy="290" r="2.4" fill="#fff"/><circle cx="312" cy="296" r="2" fill="#FF8FB1"/><circle cx="160" cy="292" r="2" fill="#FFD45C"/></g><g class="leaf"><circle cx="-6" cy="-4" r="46" fill="url(#pdLeaf)"/><circle cx="36" cy="-18" r="34" fill="url(#pdLeaf)"/><circle cx="8" cy="40" r="26" fill="url(#pdLeaf)"/><circle cx="18" cy="2" r="9" fill="#fff" opacity=".14"/></g></svg></div>
-  <div class="dh-top"><a href="./index.html" class="dh-hub">← Game Hub</a><button class="dh-count" id="dhCount" type="button">🏅 0 / 14</button></div>
+  <div class="dh-top"><a href="./index.html" class="dh-hub">← Game Hub</a><button class="dh-count" id="dhCount" type="button">🏅 0 / 23</button></div>
   <div class="dh-hello"><img id="dhMo" src="baby-mo-poses/baby-mo-pose-41.webp" alt="Baby Mo"><div class="dh-bub"><b id="dhHello">Assalamu'alaikum!</b><span id="dhSub"></span></div></div>
   <div class="dh-hero" aria-hidden="true"><img id="dhHeroMo" src="baby-mo-poses/baby-mo-pose-12.webp" alt=""></div>
   <div class="w-title">Doa Harian 🌟</div>
@@ -1557,7 +1558,61 @@ const DUAS = (window.DOA_SERIES_DATA && DOA_SERIES_DATA.duas) || [
     title:'Doa Sebelum Tidur', desc:'Baby Mo mau tidur. Baca doa ini dulu ya!',
     arabic:'بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ', latin:"Bismika Allāhumma aḥyā wa bismika amūtu",
     meaningId:'Dengan nama-Mu ya Allah aku hidup dan dengan nama-Mu aku mati.', meaningEn:'With Your name, O Allah, I live and with Your name I die.',
-    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'🌙', quizLabel:'Mau Tidur', act:['Matikan lampunya! 💡','Turn off the light! 💡'], short:['Tidur','Sleep'] }
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'🌙', quizLabel:'Mau Tidur', act:['Matikan lampunya! 💡','Turn off the light! 💡'], short:['Tidur','Sleep'] },
+  { id:'dressing', waktu:'pagi', timeCode:'morning', time:'Pagi 🌅', icon:'👕', prop:'✨', bg:'linear-gradient(160deg,#FFD6A8 0%,#E0844A 100%)',
+    title:'Doa Memakai Baju', desc:'Mo memakai baju yang bersih dan rapi. Bersyukur kepada Allah!',
+    arabic:'الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ', latin:'Alḥamdulillāhil-ladhī kasānī hādhath-thauba wa razaqanīhi min ghairi ḥaulin minnī wa lā quwwah',
+    meaningId:'Segala puji bagi Allah yang memberiku pakaian ini dan memberikannya kepadaku tanpa daya dan kekuatan dariku.', meaningEn:'All praise is for Allah who clothed me with this and gave it to me, without any power or strength from me.',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'👕', quizLabel:'Memakai Baju', act:['Pakai bajunya, kepala dulu! 👕','Put on your shirt, head first! 👕'], short:['Berpakaian','Dressing'],
+    src:['HR. Abu Dawud no. 4023 & Tirmidzi no. 3458 (hasan)','Abu Dawud no. 4023 & at-Tirmidhi no. 3458 (hasan)'] },
+  { id:'mirror', waktu:'pagi', timeCode:'morning', time:'Pagi 🌅', icon:'🪞', prop:'😊', bg:'linear-gradient(160deg,#BFE6FF 0%,#4F94D8 100%)',
+    title:'Doa Bercermin', desc:'Mo bercermin sambil tersenyum. Minta kepada Allah supaya akhlak kita juga indah!',
+    arabic:'اللَّهُمَّ أَنْتَ حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي', latin:'Allāhumma anta ḥassanta khalqī fa ḥassin khuluqī',
+    meaningId:'Ya Allah, Engkau telah membaguskan rupaku, maka baguskanlah juga akhlakku.', meaningEn:'O Allah, You made my body beautiful, so make my manners beautiful too.',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'🪞', quizLabel:'Bercermin', act:['Senyum di depan cermin! 😊','Smile in the mirror! 😊'], short:['Cermin','Mirror'],
+    src:['HR. Ahmad · dinilai sahih oleh Al-Albani (Irwa\' al-Ghalil no. 74)','Musnad Ahmad · graded sahih by al-Albani (Irwa\' al-Ghalil no. 74)'] },
+  { id:'wudhu', waktu:'pagi', timeCode:'morning', time:'Pagi 🌅', icon:'💧', prop:'🚰', bg:'linear-gradient(160deg,#A8EBD0 0%,#2E9E78 100%)',
+    title:'Doa Sesudah Wudhu', desc:'Wudhu sudah selesai, segar dan bersih! Sekarang baca doanya.',
+    arabic:'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', latin:'Asyhadu an lā ilāha illallāhu waḥdahū lā syarīka lah, wa asyhadu anna Muḥammadan \'abduhū wa rasūluh',
+    meaningId:'Aku bersaksi bahwa tiada Tuhan selain Allah semata, tiada sekutu bagi-Nya, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya.', meaningEn:'I bear witness that there is no god but Allah alone, with no partner, and I bear witness that Muhammad is His servant and messenger.',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'💧', quizLabel:'Sesudah Wudhu', act:['Basuh tangan, wajah, dan kaki 💧','Wash your hands, face and feet 💧'], short:['Wudhu','Wudhu'],
+    src:['HR. Muslim no. 234','Sahih Muslim no. 234'] },
+  { id:'mosque_in', waktu:'siang', timeCode:'day', time:'Siang ☀️', icon:'🕌', prop:'🦶', bg:'linear-gradient(160deg,#9FE3C4 0%,#1F8A5C 100%)',
+    title:'Doa Masuk Masjid', desc:'Mo sampai di masjid. Masuk dengan kaki kanan, lalu baca doa!',
+    arabic:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ', latin:'Allāhummaftaḥ lī abwāba raḥmatik',
+    meaningId:'Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.', meaningEn:'O Allah, open for me the doors of Your mercy.',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'🕌', quizLabel:'Masuk Masjid', act:['Masuk dengan kaki kanan 🦶','In with the right foot 🦶'], short:['Ke masjid','Mosque'],
+    src:['HR. Muslim no. 713','Sahih Muslim no. 713'] },
+  { id:'mosque_out', waktu:'siang', timeCode:'day', time:'Siang ☀️', icon:'👋', prop:'🕌', bg:'linear-gradient(160deg,#FFE0A3 0%,#D9913A 100%)',
+    title:'Doa Keluar Masjid', desc:'Selesai shalat! Keluar dengan kaki kiri sambil berdoa.',
+    arabic:'اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ', latin:'Allāhumma innī as\'aluka min faḍlik',
+    meaningId:'Ya Allah, sesungguhnya aku memohon karunia-Mu.', meaningEn:'O Allah, I ask You for Your bounty.',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'👋', quizLabel:'Keluar Masjid', act:['Keluar dengan kaki kiri 🦶','Out with the left foot 🦶'], short:['Pulang masjid','After mosque'],
+    src:['HR. Muslim no. 713','Sahih Muslim no. 713'] },
+  { id:'sneeze', waktu:'siang', timeCode:'day', time:'Siang ☀️', icon:'🤧', prop:'🧻', bg:'linear-gradient(160deg,#D9D0FF 0%,#7A68E0 100%)',
+    title:'Doa Ketika Bersin', desc:'Hatchiii! Yang bersin, yang mendengar, lalu yang bersin lagi — semuanya punya doa.',
+    arabic:'الْحَمْدُ لِلَّهِ، يَرْحَمُكَ اللَّهُ، يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ', latin:'Alḥamdulillāh · Yarḥamukallāh · Yahdīkumullāhu wa yuṣliḥu bālakum',
+    meaningId:'Yang bersin: “Segala puji bagi Allah.” Yang mendengar: “Semoga Allah merahmatimu.” Yang bersin menjawab: “Semoga Allah memberimu petunjuk dan memperbaiki keadaanmu.”', meaningEn:'The one who sneezes: “All praise is for Allah.” The one who hears: “May Allah have mercy on you.” The sneezer replies: “May Allah guide you and set your affairs right.”',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'🤧', quizLabel:'Bersin', act:['Tutup mulut… hatchiii! 🤧','Cover your mouth… achoo! 🤧'], short:['Bersin','Sneeze'],
+    src:['HR. Bukhari no. 6224','Sahih al-Bukhari no. 6224'] },
+  { id:'angry', waktu:'sore', timeCode:'day', time:'Sore 🌇', icon:'😤', prop:'🌤️', bg:'linear-gradient(160deg,#FFC7A8 0%,#D9654A 100%)',
+    title:'Doa Ketika Marah', desc:'Menaranya jatuh, Mo kesal. Tarik napas, lalu ucapkan ini supaya hati tenang.',
+    arabic:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', latin:'A\'ūdhu billāhi minasy-syaiṭānir-rajīm',
+    meaningId:'Aku berlindung kepada Allah dari setan yang terkutuk.', meaningEn:'I seek refuge in Allah from the accursed Shaytan.',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'😤', quizLabel:'Sedang Marah', act:['Tarik napas pelan-pelan 🌬️','Breathe in slowly 🌬️'], short:['Marah','Angry'],
+    src:['HR. Bukhari no. 3282 & Muslim no. 2610','Sahih al-Bukhari no. 3282 & Muslim no. 2610'] },
+  { id:'visit_sick', waktu:'sore', timeCode:'day', time:'Sore 🌇', icon:'💐', prop:'🧸', bg:'linear-gradient(160deg,#FFD0E0 0%,#D96A9A 100%)',
+    title:'Doa Menjenguk Orang Sakit', desc:'Teddy sedang sakit. Mo datang membawa bunga dan mendoakannya.',
+    arabic:'لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ', latin:'Lā ba\'sa ṭahūrun in syā\' Allāh',
+    meaningId:'Tidak apa-apa, semoga sakit ini membersihkanmu (dari dosa), insya Allah.', meaningEn:'No harm, it is a cleansing for you, if Allah wills.',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'💐', quizLabel:'Menjenguk Teman Sakit', act:['Berikan bunganya 💐','Give the flowers 💐'], short:['Menjenguk','Visiting'],
+    src:['HR. Bukhari no. 3616','Sahih al-Bukhari no. 3616'] },
+  { id:'after_rain', waktu:'sore', timeCode:'day', time:'Sore 🌇', icon:'🌈', prop:'☀️', bg:'linear-gradient(160deg,#BFE6FF 0%,#5AA6E0 100%)',
+    title:'Doa Sesudah Hujan', desc:'Hujan berhenti, ada pelangi! Hujan datang karena karunia Allah.',
+    arabic:'مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ', latin:'Muṭirnā bifaḍlillāhi wa raḥmatih',
+    meaningId:'Kami diberi hujan karena karunia Allah dan rahmat-Nya.', meaningEn:'We have been given rain by the bounty and mercy of Allah.',
+    quizPrompt:'Doa ini dibaca saat...?', quizEmoji:'🌈', quizLabel:'Hujan Reda', act:['Lihat pelanginya! 🌈','Look at the rainbow! 🌈'], short:['Pelangi','Rainbow'],
+    src:['HR. Bukhari no. 846 & Muslim no. 71','Sahih al-Bukhari no. 846 & Muslim no. 71'] }
 ];
 let QUIZ_Q = [0, 6, 5, 11];
 
@@ -2059,7 +2114,16 @@ function showToast(e, t){
     /* a loop of prayer beads with a tassel (bedtime tasbih) */
     bedtime_tasbih:(function(){ var h='<circle class="ws" stroke-width="1.6" cx="24" cy="19" r="12.5" opacity=".55"/>';
       for(var i=1;i<12;i++){ var a=Math.PI/2+i*Math.PI*2/12; h+='<circle class="'+(i===6?'y':'w')+'" cx="'+(24+12.5*Math.cos(a)).toFixed(1)+'" cy="'+(19+12.5*Math.sin(a)).toFixed(1)+'" r="3.1"/>'; }
-      return h+'<circle class="w" cx="24" cy="34.2" r="3.9"/><path class="w" d="M24 37.4l-4.6 7.6h9.2z"/><path class="ks" stroke-width="1.6" d="M24 39.5v4.6" opacity=".45"/>'; })()
+      return h+'<circle class="w" cx="24" cy="34.2" r="3.9"/><path class="w" d="M24 37.4l-4.6 7.6h9.2z"/><path class="ks" stroke-width="1.6" d="M24 39.5v4.6" opacity=".45"/>'; })(),
+    dressing:'<path class="w" d="M17 9l-10 6 4 8 5-2.5V40h16V20.5l5 2.5 4-8-10-6c-1.5 3-4 4.5-7 4.5S18.5 12 17 9z"/>'+spark(39,9,4,'y'),
+    mirror:'<ellipse class="w" cx="24" cy="19" rx="11.5" ry="13.5"/><path class="ks" d="M18 13.5l5-4.5" opacity=".5"/><path class="ws" d="M24 33v6M16 41h16"/>'+spark(39,10,4,'y'),
+    wudhu:'<path class="w" d="M7 11h18a7 7 0 0 1 7 7v3h-6v-3a1 1 0 0 0-1-1H7z"/><rect class="w" x="13" y="6" width="6" height="6" rx="1.5"/>'+drop(29,31,1.25)+drop(29,42,.85),
+    mosque_in:'<path class="w" d="M12 40V24h26v16z"/><path class="w" d="M15 24c0-6.5 10-8.5 10-15 0 6.5 10 8.5 10 15z"/><path class="k" d="M21 40v-6a4 4 0 0 1 8 0v6z"/><path class="ws" d="M3 34h6M7 31l3 3-3 3"/>',
+    mosque_out:'<path class="w" d="M10 40V24h26v16z"/><path class="w" d="M13 24c0-6.5 10-8.5 10-15 0 6.5 10 8.5 10 15z"/><path class="k" d="M19 40v-6a4 4 0 0 1 8 0v6z"/><path class="ws" d="M38 34h7M42 31l3 3-3 3"/>',
+    sneeze:'<path class="w" d="M8 25h32v13a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/><path class="w" d="M18 25c0-8 4-14 11-16-2 5 2 9 2 16z"/><path class="ks" d="M14 31h20" opacity=".35"/>'+spark(40,10,3.6),
+    angry:heart(24,25,2.7,'w')+'<path class="ks" stroke-width="2" d="M18.5 22.5q2-2 4 0M25.5 22.5q2-2 4 0"/>'+spark(40,9,4,'y')+spark(9,12,2.6),
+    visit_sick:heart(24,25,2.7,'w')+'<path class="ks" stroke-width="2.8" d="M24 17.5v9M19.5 22h9"/>'+spark(40,10,3.6,'y'),
+    after_rain:'<path class="ws" d="M5 33a19 19 0 0 1 38 0"/><path class="ws" opacity=".7" d="M11 33a13 13 0 0 1 26 0"/><path class="w" d="M14 41a5 5 0 0 1-.4-10A7 7 0 0 1 27 30a5.4 5.4 0 0 1 .3 11z"/>'
   };
   var T={
     pagi:'<path class="y" d="M13 30a11 11 0 0 1 22 0z"/><path class="ws" d="M6 34h36M24 9v5M10.5 15.5l3.3 3.3M37.5 15.5l-3.3 3.3"/><path class="ws" stroke-width="2.6" d="M13 39.5h22" opacity=".8"/>',
