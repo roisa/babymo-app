@@ -1454,14 +1454,21 @@ html[data-bm-theme="classic"] .cat-more{background:rgba(255,255,255,.1);color:#7
 .lvl-hard .word-ghost,.lvl-hard #gameLatin{display:none}
 .lvl-hard .hard-ask{display:block}
 .lvl-hard.word-done .word-ghost{display:block;color:#14532D!important}
-.lvl-box{margin:16px auto 4px;max-width:460px;text-align:center}
-.lvl-k{font:800 11.5px var(--f-body,inherit);letter-spacing:.12em;text-transform:uppercase;color:var(--text-soft);margin-bottom:6px}
+.lvl-box{margin:14px auto 4px;max-width:460px;text-align:center}
 .lvl-seg{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(16,185,129,.18);box-shadow:inset 0 1px 0 #fff}
 .lvl-b{flex:1;min-height:46px;border:0;border-radius:999px;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--text);font:700 13px var(--f-body,inherit);transition:background .25s,color .25s,transform .2s}
 .lvl-b .lvl-st{display:flex;gap:1px}.lvl-b .lvl-st .wa{width:12px;height:12px}
 .lvl-b.on{background:linear-gradient(135deg,#34D399,#10B981);color:#fff;box-shadow:0 6px 14px -8px rgba(16,150,100,.7)}
 .lvl-b:active{transform:scale(.95)}
-.lvl-d{font-size:12.5px;color:var(--text-soft);margin-top:6px;font-weight:700}
+.lvl-box{position:relative}
+.lvl-tip{position:absolute;z-index:6;top:calc(100% + 8px);left:0;width:220px;box-sizing:border-box;padding:8px 12px;border-radius:14px;
+  background:#0F5132;color:#fff;font:800 12.5px/1.3 var(--f-body,inherit);text-align:center;white-space:nowrap;box-shadow:0 10px 22px -10px rgba(10,60,40,.6);
+  opacity:0;transform:translateY(-6px) scale(.96);pointer-events:none;transition:opacity .22s ease,transform .25s cubic-bezier(.3,1.4,.5,1)}
+.lvl-tip::before{content:"";position:absolute;top:-6px;left:var(--ar,103px);border:7px solid transparent;border-top:0;border-bottom:6px solid #0F5132}
+.lvl-tip.on{opacity:1;transform:none}
+html[data-bm-theme="classic"] .lvl-tip{background:#ECFDF5;color:#064E3B}
+html[data-bm-theme="classic"] .lvl-tip::before{border-bottom-color:#ECFDF5}
+@media (prefers-reduced-motion:reduce){.lvl-tip{transition:opacity .2s}}
 /* letters join into the word */
 #gameSlots{position:relative;transition:gap .45s ease}
 #gameSlots.joining{gap:0!important}
@@ -2873,10 +2880,27 @@ const LEVELS = [
 ];
 function renderLevels() {
   const cur = kLevel(), box = document.getElementById('lvlBox'); if (!box) return;
-  box.innerHTML = '<div class="lvl-k">' + L('Tingkat', 'Level') + '</div><div class="lvl-seg" role="radiogroup">' + LEVELS.map(function (x, i) {
-    return '<button type="button" role="radio" aria-checked="' + (x.id === cur) + '" class="lvl-b' + (x.id === cur ? ' on' : '') + '" data-lv="' + x.id + '"><span class="lvl-st">' + Array(i + 2).join(bwIcon('star5')) + '</span><b>' + L(x.t[0], x.t[1]) + '</b></button>';
-  }).join('') + '</div><div class="lvl-d">' + L(LEVELS.find(function (x) { return x.id === cur; }).d[0], LEVELS.find(function (x) { return x.id === cur; }).d[1]) + '</div>';
-  box.querySelectorAll('.lvl-b').forEach(function (b) { b.onclick = function () { setLevel(b.dataset.lv); spawnSparkles(b, 3); }; });
+  box.innerHTML = '<div class="lvl-seg" role="radiogroup" aria-label="' + L('Tingkat', 'Level') + '">' + LEVELS.map(function (x, i) {
+    return '<button type="button" role="radio" aria-checked="' + (x.id === cur) + '" class="lvl-b' + (x.id === cur ? ' on' : '') + '" data-lv="' + x.id + '" title="' + L(x.d[0], x.d[1]) + '"><span class="lvl-st">' + Array(i + 2).join(bwIcon('star5')) + '</span><b>' + L(x.t[0], x.t[1]) + '</b></button>';
+  }).join('') + '</div><div class="lvl-tip" id="lvlTip" role="status" aria-live="polite"></div>';
+  box.querySelectorAll('.lvl-b').forEach(function (b) {
+    b.onclick = function () { setLevel(b.dataset.lv); spawnSparkles(b, 3); lvlTip(b.dataset.lv); };
+    b.onmouseenter = function (e) { if (e.pointerType !== 'touch') lvlTip(b.dataset.lv); };
+  });
+}
+/* the level hint pops up as a little bubble under the chosen level, then fades — it takes no space on the page */
+let _lvlTipT = 0;
+function lvlTip(id) {
+  const tip = document.getElementById('lvlTip'), b = document.querySelector('.lvl-b[data-lv="' + id + '"]'), box = document.getElementById('lvlBox');
+  if (!tip || !b) return;
+  const x = LEVELS.find(function (v) { return v.id === id; });
+  tip.textContent = L(x.d[0], x.d[1]);
+  const bx = b.getBoundingClientRect(), px = box.getBoundingClientRect();
+  tip.style.left = '0px'; tip.style.width = 'max-content'; tip.style.maxWidth = Math.min(240, px.width) + 'px';
+  const cx = bx.left + bx.width / 2 - px.left, w = Math.min(tip.offsetWidth, px.width), left = Math.max(0, Math.min(px.width - w, cx - w / 2));
+  tip.style.width = w + 'px'; tip.style.left = left + 'px'; tip.style.setProperty('--ar', (cx - left - 7) + 'px');
+  tip.classList.remove('on'); void tip.offsetWidth; tip.classList.add('on');
+  clearTimeout(_lvlTipT); _lvlTipT = setTimeout(function () { tip.classList.remove('on'); }, 2600);
 }
 function firstOpenIdx() {
   const r = kLoad();
