@@ -804,6 +804,18 @@ html[data-bm-theme="classic"] #s-guide .mo-talk .mt-bub,html[data-bm-theme="dark
 html[data-bm-theme="classic"] #s-guide .mo-talk .mt-bub::before,html[data-bm-theme="dark"] #s-guide .mo-talk .mt-bub::before{box-shadow:inset 1.5px -1.5px 0 rgba(253,186,116,.3)}
 @media (prefers-reduced-motion:reduce){#s-guide .mo-talk .mt-w{animation:none;opacity:1;transform:none}#s-guide .mo-talk.talking .mt-mo{animation:none}}
 </style>
+<style id="declutter-wu">
+/* no info chips under the title; the two practice games sit side by side under the main button */
+.wu-chips{display:none!important}
+.home-actions.wu-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;align-items:stretch}
+.wu-actions .wu-learn{grid-column:1/-1}
+.wu-actions .wu-order,.wu-actions .wu-kilat{width:auto!important;max-width:none!important;margin:0!important;min-width:0;min-height:58px!important;padding:10px 10px!important;
+  display:flex!important;align-items:center;justify-content:center;gap:7px;border-radius:22px!important;font-size:15px!important;align-self:stretch}
+.wu-actions .wu-order .wu-go,.wu-actions .wu-kilat .wu-go{display:none!important}
+.wu-actions .wu-order .lbl,.wu-actions .wu-kilat .lbl{white-space:normal;text-align:left;line-height:1.15}
+.wu-actions .wu-kilat .lbl{display:flex;flex-direction:column}
+.wu-actions .wu-kilat .sub:empty{display:none}
+</style>
 </head>
 <body>
 <!-- shared art for the Wudhu home (kept rendered, never display:none, so gradients resolve) -->

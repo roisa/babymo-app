@@ -454,6 +454,7 @@ html[data-bm-theme="dark"] #s-map::after,html[data-bm-theme="classic"] #s-map::a
 @media (min-width:600px){.ac-scene{height:340px}.ac-adam img{height:290px}}
 @media (prefers-reduced-motion:reduce){.ac-birds,.ac-fly,.ac-fly path,.ac-cloud,.ac-flag,.ac-sway,.ac-bounce,.ac-adam img,.ac-shadow,.ac-pow,.ac-leaves,.ac-sign{animation:none!important}.ac-pow{opacity:1}}
 </style>
+<style id="declutter-kicker">.kicker[hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -596,7 +597,7 @@ html[data-bm-theme="dark"] #s-map::after,html[data-bm-theme="classic"] #s-map::a
         <svg class="ac-leaves" viewBox="0 0 120 110"><g fill="url(#acTree)"><ellipse cx="20" cy="20" rx="50" ry="34"/><ellipse cx="70" cy="8" rx="40" ry="24"/></g><path d="M0 40Q30 50 52 74" stroke="#8A6A4B" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#7CC85A"><ellipse cx="60" cy="66" rx="11" ry="6" transform="rotate(30 60 66)"/><ellipse cx="44" cy="78" rx="9" ry="5" transform="rotate(-20 44 78)"/></g></svg>
       </div>
       <div class="ac-title">
-        <span class="kicker"><span class="ti" data-ti="racket"></span>Baby Mo · Tenis</span>
+        <span class="kicker" hidden><span class="ti" data-ti="racket"></span>Baby Mo · Tenis</span>
         <div class="ac-sign"><svg class="ac-laurel l" viewBox="0 0 24 60"><g fill="#FFC21A"><path d="M14 58C4 44 4 22 14 4" stroke="#E0A400" stroke-width="2" fill="none"/><ellipse cx="9" cy="14" rx="4" ry="7" transform="rotate(-30 9 14)"/><ellipse cx="7" cy="27" rx="4" ry="7" transform="rotate(-20 7 27)"/><ellipse cx="7" cy="40" rx="4" ry="7" transform="rotate(-10 7 40)"/><ellipse cx="17" cy="20" rx="3.5" ry="6" transform="rotate(30 17 20)"/><ellipse cx="16" cy="34" rx="3.5" ry="6" transform="rotate(30 16 34)"/></g></svg>
           <h1>Akademi Tenis Kak Adam</h1>
           <svg class="ac-laurel r" viewBox="0 0 24 60"><g fill="#FFC21A"><path d="M14 58C4 44 4 22 14 4" stroke="#E0A400" stroke-width="2" fill="none"/><ellipse cx="9" cy="14" rx="4" ry="7" transform="rotate(-30 9 14)"/><ellipse cx="7" cy="27" rx="4" ry="7" transform="rotate(-20 7 27)"/><ellipse cx="7" cy="40" rx="4" ry="7" transform="rotate(-10 7 40)"/><ellipse cx="17" cy="20" rx="3.5" ry="6" transform="rotate(30 17 20)"/><ellipse cx="16" cy="34" rx="3.5" ry="6" transform="rotate(30 16 34)"/></g></svg></div>
@@ -1009,6 +1010,8 @@ function renderMap(){
 }
 function renderLoop(){
   var box=$("loopBox"); box.innerHTML="";
+  /* locked: show it after the lessons a child can play; unlocked: back on top */
+  var pth=$("path"); if(pth&&pth.parentNode){ if(!graduated()) pth.parentNode.insertBefore(box,pth.nextSibling); else pth.parentNode.insertBefore(box,pth); }
   if(!graduated()){
     box.innerHTML='<div class="lcard locked"><span class="li">'+tnIc("lock")+'</span><span class="lt"><small>'+L("Setelah sertifikat","After the certificate")+'</small><b>'+L("Latihan Harian & Rally Tanpa Henti","Daily Drill & Endless Rally")+'</b><span>'+L("Dapatkan bintang di semua latihan untuk membukanya!","Earn a star in every station to unlock them!")+'</span></span></div>';
     return;

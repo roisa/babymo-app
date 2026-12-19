@@ -823,6 +823,18 @@ html[data-bm-theme="classic"] .mm-more small{color:rgba(255,255,255,.65)}
 .mode-card:focus-visible,.mm-play:focus-visible,.mm-more:focus-visible{outline:3px solid #FFB020;outline-offset:3px}
 .th-chip .te svg{width:36px;height:36px;display:block}
 </style>
+<style id="declutter-mm">
+/* level choice lives on the play card; the separate "Pilih level lain" row is gone */
+#mm-more{display:none!important}
+.mp-wrap{position:relative}
+.mp-wrap #mp-s{visibility:hidden}
+.mp-lvl{position:absolute;transform:translateY(-50%);display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:3px 8px 3px 10px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.22);color:#fff;font:800 13px/1 var(--f-body,inherit);white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);-webkit-tap-highlight-color:transparent}
+.mp-lvl svg{width:15px;height:15px;transition:transform .3s}
+.mp-lvl.open svg{transform:rotate(180deg)}
+.mp-lvl:active{transform:translateY(-50%) scale(.95)}
+</style>
 </head>
 <body>
 <div id="app">
@@ -925,7 +937,7 @@ html[data-bm-theme="classic"] .mm-more small{color:rgba(255,255,255,.65)}
       <p>Ketuk kartu, temukan pasangannya!</p>
     </div>
 
-    <button class="mm-play" id="mm-play" type="button"><span class="mp-ic" id="mp-ic" aria-hidden="true"></span><span class="mp-t"><b id="mp-t">Ayo Main!</b><small id="mp-s">Mudah · 4 kartu</small></span><span class="mp-go" aria-hidden="true">▶</span></button>
+    <div class="mp-wrap"><button class="mm-play" id="mm-play" type="button"><span class="mp-ic" id="mp-ic" aria-hidden="true"></span><span class="mp-t"><b id="mp-t">Ayo Main!</b><small id="mp-s">Mudah · 4 kartu</small></span><span class="mp-go" aria-hidden="true">▶</span></button><button class="mp-lvl" id="mp-lvl" type="button" aria-expanded="false" aria-controls="mm-levels"><span id="mp-lvl-t">Mudah · 4 kartu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="mode-grid">
       <div class="mode-card daily" data-mode="daily" id="daily-card">
         <div class="mode-icon daily-ic" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -1414,7 +1426,7 @@ function renderThemes() {
     row.appendChild(b);
   });
   const next = THEMES.find(t => !themeUnlocked(t));
-  themeNote(next ? ML(`Tema baru: ${next.need} lencana atau ${next.need*3} ⭐ (kamu punya ${mmStars()} ⭐)`, `New theme: ${next.need} badges or ${next.need*3} ⭐ (you have ${mmStars()} ⭐)`) : ML('Semua tema terbuka! 🎉', 'All themes unlocked! 🎉'));
+  themeNote('');   // locked themes already show their price; tapping one explains how to unlock it
 }
 function themeNote(txt){ const n = document.getElementById('theme-note'); if (n) n.textContent = txt; }
 
@@ -2249,15 +2261,26 @@ function renderPlayButton(){
   document.getElementById('mp-ic').innerHTML=MM_IC(m);
   document.getElementById('mp-t').textContent=ML('Ayo Main!','Let\'s Play!');
   document.getElementById('mp-s').textContent=`${modeName(m)} · ${ML(c.pairs*2+' kartu',c.pairs*2+' cards')}`;
+  document.getElementById('mp-lvl-t').textContent=document.getElementById('mp-s').textContent; placeLvl();
   document.querySelectorAll('.mode-card[data-mode]').forEach(mc=>mc.classList.toggle('suggest', mc.dataset.mode===m));
 }
+/* the level name on the play card is its own small button: tap it to choose another level (no extra row) */
+function placeLvl(){
+  const w=document.querySelector('.mp-wrap'), sub=document.getElementById('mp-s'), b=document.getElementById('mp-lvl'); if(!w||!sub||!b) return;
+  const wr=w.getBoundingClientRect(), r=sub.getBoundingClientRect(); if(!r.width) return;
+  b.style.left=(r.left-wr.left-10)+'px'; b.style.top=(r.top-wr.top+r.height/2)+'px';
+}
+window.addEventListener('resize',placeLvl); window.addEventListener('load',placeLvl); if(document.fonts) document.fonts.ready.then(placeLvl);
 function setLevelsOpen(open){
   const l=document.getElementById('mm-levels'), b=document.getElementById('mm-more'); if(!l||!b) return;
   l.classList.toggle('open',open); b.setAttribute('aria-expanded',open?'true':'false');
+  const pl=document.getElementById('mp-lvl'); if(pl){ pl.setAttribute('aria-expanded',open?'true':'false'); pl.classList.toggle('open',open); pl.setAttribute('aria-label',open?ML('Tutup daftar level','Hide the levels'):ML('Pilih level lain','Choose another level')); }
   document.getElementById('mm-more-t').textContent=open?ML('Tutup daftar level','Hide the levels'):ML('Pilih level lain','Choose another level');
   try{ localStorage.setItem('bm_mm_levels_open',open?'1':'0'); }catch(e){}
 }
 document.getElementById('mm-play').addEventListener('click',()=>{ SFX.tap(); startGame(suggestedMode()); });
+document.getElementById('mp-lvl').addEventListener('click',e=>{ e.stopPropagation(); SFX.tap(); const open=!document.getElementById('mm-levels').classList.contains('open'); setLevelsOpen(open);
+  if(open) setTimeout(()=>{ const l=document.getElementById('mm-levels'); if(l) l.scrollIntoView({behavior:'smooth',block:'nearest'}); },120); });
 document.getElementById('mm-more').addEventListener('click',()=>{ SFX.tap(); setLevelsOpen(!document.getElementById('mm-levels').classList.contains('open')); });
 document.getElementById('mm-more-s').textContent=ML('untuk Ayah & Bunda','for parents');
 try{ setLevelsOpen(localStorage.getItem('bm_mm_levels_open')==='1'); }catch(e){ setLevelsOpen(false); }
