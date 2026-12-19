@@ -51,5 +51,43 @@
     timer = setTimeout(function () { if (!document.hidden) show(); }, reduce ? 600 : 350);
   }, false);
   addEventListener("pageshow", hide);
+
+  /* 3. Mo feels alive: big render-1 Mo pictures (baby-mo-poses, shown ≥ 140px wide) breathe gently, and
+        hop when tapped. Uses the separate CSS "translate"/"scale" properties, so a page's own transform
+        on Mo is kept; pictures that already run their own animation, or sit in [data-no-alive], are left alone. */
+  var MO = /baby-mo-poses\/(hd\/)?baby-mo-[a-z0-9-]+\.(webp|png)/i;
+  var st2 = document.createElement("style");
+  st2.textContent = "img.bm-alive{transform-origin:50% 100%;animation:bmBreath 3.6s ease-in-out infinite}" +
+    "@keyframes bmBreath{0%,100%{scale:1 1}50%{scale:1.012 1.022}}" +
+    "@media (prefers-reduced-motion:reduce){img.bm-alive{animation:none}}";
+  (document.head || document.documentElement).appendChild(st2);
+  function alive(img) {
+    if (reduce || !img || img.tagName !== "IMG" || img.classList.contains("bm-alive") || img.dataset.alive === "no") return;
+    if (!MO.test(img.getAttribute("src") || "")) return;
+    if (img.closest && img.closest("[data-no-alive],button,.card,.lang-btn")) return;
+    var r = img.getBoundingClientRect(); if (r.width < 140) return;
+    var cs = getComputedStyle(img); if (cs.animationName && cs.animationName !== "none") return;
+    img.style.animationDelay = (-Math.random() * 3).toFixed(2) + "s";
+    img.classList.add("bm-alive");
+  }
+  function scan() { var a = document.images; for (var i = 0; i < a.length; i++) if (a[i].complete) alive(a[i]); }
+  document.addEventListener("load", function (e) { alive(e.target); }, true);
+  addEventListener("load", function () { scan(); setTimeout(scan, 1500); });
+  /* hop: find a breathing Mo under the finger (Mo pictures often ignore pointer events) */
+  document.addEventListener("pointerdown", function (e) {
+    if (reduce || !document.elementsFromPoint) return;
+    var els = document.elementsFromPoint(e.clientX, e.clientY);
+    for (var i = 0; i < els.length && i < 8; i++) {
+      var m = els[i];
+      if (m.tagName === "IMG" && m.classList.contains("bm-alive")) {
+        if (!m.animate || m._hop) return;
+        m._hop = m.animate([{ translate: "0 0" }, { translate: "0 -18px", offset: .35 }, { translate: "0 0", offset: .7 }, { translate: "0 -5px", offset: .85 }, { translate: "0 0" }],
+          { duration: 620, easing: "ease-out" });
+        m._hop.onfinish = m._hop.oncancel = function () { m._hop = null; };
+        return;
+      }
+      if (m.tagName === "BUTTON" || m.tagName === "A" || m.tagName === "INPUT") return;
+    }
+  }, true);
   addEventListener("pagehide", function () { clearTimeout(timer); });
 })();
