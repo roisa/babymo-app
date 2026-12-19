@@ -2729,6 +2729,7 @@ document.querySelectorAll('.app-icon, .h-card, .hero-btn, .lrow').forEach(el=>{
 })();
 </script>
 <script src="/bm-kit.js" defer></script>
+<script src="bm-remember.js" defer></script>
 <script>
 /* App Store badge: shown on the website only (never inside the iOS app); a grown-up answers the gate first. */
 document.addEventListener('DOMContentLoaded',function(){
@@ -3149,6 +3150,8 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) render(); });
   window.addEventListener('pageshow',function(e){ if(e.persisted) render(); });
   window.pdRender=render;
+  window.BM_DOA_PICK={DOAS:DOAS,icon:doaIcon};
+  if(window.BMRemember) BMRemember.refresh();
 })();
 </script>
 <script>
