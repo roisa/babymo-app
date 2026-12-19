@@ -1,5 +1,6 @@
 /* Pulau Hijaiyah — English */
 (window.__bmI18nQ = window.__bmI18nQ || []).push([{
+  "Jelajahi pulau, temukan 28 huruf!": "Explore the island, find 28 letters!", "Sapa Abi, Umi & Ais di kampung — mereka punya petunjuk!": "Say hi to Abi, Umi & Ais in the village — they have clues!",
   "Pulau Hijaiyah — Petualangan Ibra bersama Baby Mo | Baby Mo": "Hijaiyah Island — Ibra's Adventure with Baby Mo | Baby Mo",
   "Pulau Hijaiyah": "Hijaiyah Island", "🌙 BABY MO": "🌙 BABY MO",
   "Ibra & Baby Mo menjelajahi pulau kotak-kotak. Jalan-jalan, gali, bangun, dan temukan 28 huruf hijaiyah yang tersembunyi!": "Ibra & Baby Mo explore a blocky island. Walk around, dig, build, and find the 28 hidden hijaiyah letters!",
