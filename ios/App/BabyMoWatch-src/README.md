@@ -121,3 +121,17 @@ If Xcode shows build errors, copy them to Claude and they will be fixed.
 
 When the watch app ships with the iPhone app (same archive), App Store Connect picks it up
 automatically; add a couple of watch screenshots there.
+
+### Update 19 Dec: Play button on the tasbih (auto dhikr)
+
+- **Tasbih → Putar / Play**: Mo reads each dhikr in his own voice and the beads count on by
+  themselves — 33 Subḥānallāh, 33 Alḥamdulillāh, 34 (or 33) Allāhu akbar — with a wrist tap on each
+  count, a stronger tap between sets and Mo's cheer at the end. A "21 to go" countdown shows next
+  to the button. Tap the screen (or the button) to pause; press Play again to carry on.
+- Counting by hand still works exactly as before (tap, Digital Crown, or moving the wrist) whenever
+  Play is off. While Play is on, taps/moves don't add extra counts.
+- ⚙︎ → **Play button speed**: Normal, or Slow for little ones (Mo reads a bit slower with a longer
+  pause between counts).
+- Keeps going when the screen dims if the **Mindfulness** background mode is on (see 13 Nov above).
+
+Only `TasbihView.swift` and `WristMotion.swift` changed — no new files, nothing new to drag in.
