@@ -151,7 +151,7 @@
     var fin = done(s), ready = !fin && playedToday(c);
     el.className = "st-card" + (fin ? " wait" : ready ? " end" : "");
     el.innerHTML = '<span class="st-face"><svg viewBox="80 40 240 190" preserveAspectRatio="xMidYMid slice">' + (fin ? c.z() : c.a()) + "</svg></span>" +
-      '<span class="st-b"><span class="st-k" style="display:block">' + L("Cerita Mo · Bab ", "Mo's Story · Chapter ") + (s.ch + 1) + "/7</span>" +
+      '<span class="st-b"><span class="st-k" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + L("Cerita Mo · ", "Mo's Story · ") + (s.ch + 1) + "/7</span>" +
       '<span class="st-t" style="display:block">' + L(c.t[0], c.t[1]) + "</span>" +
       '<span class="st-s" style="display:block">' + (fin ? L("Bab berikutnya besok ✨", "Next chapter tomorrow ✨") : ready ? L("Kamu sudah membantu! Lihat akhirnya", "You helped! See how it ends") : L("Ketuk untuk membaca", "Tap to read")) + "</span></span>" +
       '<span class="st-go">' + (fin ? "✓" : ready ? "⭐ +2" : "📖 " + L("Baca", "Read")) + "</span>";

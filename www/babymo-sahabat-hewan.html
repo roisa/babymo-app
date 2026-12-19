@@ -637,7 +637,7 @@ html[data-bm-theme="classic"] #goFarm.hm-play{box-shadow:inset 0 1.5px 0 rgba(25
   <div class="wrap hm-wrap">
     <div><span class="kicker hm-kick"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FFE7C4"/><g fill="#E8822E"><ellipse cx="20" cy="25" rx="7.5" ry="6.2"/><circle cx="11.5" cy="17" r="3.4"/><circle cx="17" cy="12.5" r="3.4"/><circle cx="23.5" cy="12.5" r="3.4"/><circle cx="29" cy="17" r="3.4"/></g></svg>Baby Mo · Hewan</span></div>
     <h1 class="hm-h1"><span>Sahabat Hewan Mo</span><svg class="hm-burst r" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#FFC21A" stroke-width="4.5" stroke-linecap="round"><path d="M8 26L4 12"/><path d="M18 22l2-14"/><path d="M27 24l10-9"/></g></svg></h1>
-    <p class="sub hm-sub">Beri makan dan sayangi hewan bersama Mo!</p>
+    <p class="sub hm-sub">Rawat dan sayangi hewan bersama Mo!</p>
     <div class="hm-mission">
       <span class="hm-sun"><svg viewBox="0 0 60 60" aria-hidden="true"><g class="hm-rays" fill="#FFC21A"><path d="M30 3l4 9h-8z" transform="rotate(0 30 30)"/><path d="M30 3l4 9h-8z" transform="rotate(45 30 30)"/><path d="M30 3l4 9h-8z" transform="rotate(90 30 30)"/><path d="M30 3l4 9h-8z" transform="rotate(135 30 30)"/><path d="M30 3l4 9h-8z" transform="rotate(180 30 30)"/><path d="M30 3l4 9h-8z" transform="rotate(225 30 30)"/><path d="M30 3l4 9h-8z" transform="rotate(270 30 30)"/><path d="M30 3l4 9h-8z" transform="rotate(315 30 30)"/></g><circle cx="30" cy="30" r="15" fill="#FFD23F"/><circle cx="30" cy="30" r="15" fill="url(#hmSunFace)"/><path d="M24 28q2-3 4 0M32 28q2-3 4 0" stroke="#8A5A10" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M25 33q5 5 10 0" stroke="#8A5A10" stroke-width="1.8" fill="#E8590C" stroke-linecap="round"/><circle cx="22.5" cy="33" r="2.2" fill="#FF8F6B" opacity=".6"/><circle cx="37.5" cy="33" r="2.2" fill="#FF8F6B" opacity=".6"/><defs><radialGradient id="hmSunFace" cx=".35" cy=".3"><stop offset="0" stop-color="#FFF6B8"/><stop offset="1" stop-color="#FFC21A" stop-opacity="0"/></radialGradient></defs></svg></span>
       <div class="hm-mt"><b id="hmMT"></b><div class="mnote" id="mnote" aria-live="polite"></div></div>
@@ -1477,7 +1477,7 @@ function renderHome(){
   var mn=$("mnote");
   if(D.morning){ var k=firstNeedy(); mn.className="mnote morn"; mn.innerHTML=L("Selamat pagi! "+pname(k)+" lapar, ayo beri makan.","Good morning! "+pname(k)+" is hungry — time for breakfast!")+(D.morning.gap>=2?"<small>"+L("Sahabat-sahabatmu kangen kamu 💗","Your animal friends missed you 💗")+"</small>":""); }
   else if(D.careDay===todayStr()){ mn.className="mnote"; mn.innerHTML=L("Semua sahabat sudah dirawat hari ini.","Every friend is cared for today.")+"<small>"+L("Datang lagi besok pagi, mereka akan lapar lagi 🌅","Come back tomorrow morning — they'll be hungry again 🌅")+"</small>"; }
-  else { mn.className="mnote"; mn.innerHTML=started?L("Sahabat-sahabatmu menunggu. Ayo rawat mereka hari ini!","Your animal friends are waiting. Let's look after them today!"):L("Kenalan dengan "+pname("kucing")+", lalu beri dia sarapan!","Meet "+pname("kucing")+" and give her breakfast!"); }
+  else { mn.className="mnote"; mn.innerHTML=started?L("Sahabat-sahabatmu menunggu. Ayo rawat mereka hari ini!","Your animal friends are waiting. Let's look after them today!"):L("Kenalan & beri "+pname("kucing")+" sarapan!","Meet "+pname("kucing")+" and give her breakfast!"); }
   renderStars();
 }
 $("hmRab").innerHTML=FarmKit.animal("kelinci",{state:"happy"});
