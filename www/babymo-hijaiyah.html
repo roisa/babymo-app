@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <script src="bm-theme.js"></script>
+<script src="bm-hd.js" defer></script>
 <script src="bm-unlock.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -313,6 +314,31 @@ html[data-bm-theme="classic"] .coach-ico{background:rgba(255,255,255,.10);box-sh
 html[data-bm-theme="classic"] .coach-ico svg,html[data-bm-theme="dark"] .coach-ico svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 .voice-set summary .vs-ico{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 1px rgba(20,60,40,.2))}
 </style>
+<style id="ps-start">
+/* ═════ Start screen (Dec 2026): an illustrated title card like the other games — a voxel island,
+   render-1 Mo pointing the way, letter balloons, one line of text, one big button. Both themes. ═════ */
+#vStart{background:linear-gradient(180deg,rgba(120,200,255,.35),rgba(20,60,40,.35))}
+.ps-panel{padding:0 0 16px!important;overflow:hidden!important;max-height:none!important;width:min(420px,100%)!important}
+.ps-hero{position:relative;height:clamp(200px,34vh,260px);margin-bottom:6px}
+.ps-scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ps-mo{position:absolute;left:50%;bottom:6%;height:86%;width:auto;transform:translateX(-62%);filter:drop-shadow(0 10px 10px rgba(0,40,70,.35));animation:psBob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes psBob{50%{transform:translateX(-62%) translateY(-4px)}}
+.ps-balloons span{position:absolute;display:grid;place-items:center;width:46px;height:54px;border-radius:50% 50% 46% 46%/55% 55% 45% 45%;color:#fff;
+  font:700 26px/1 'Scheherazade New','Amiri',serif;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.25);animation:psFloat 4s ease-in-out infinite}
+.ps-balloons span::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:26px;background:rgba(80,90,110,.5)}
+.ps-balloons .b1{left:9%;top:12%;background:#FF6B8A}.ps-balloons .b2{right:10%;top:24%;background:#7C6BFF;animation-delay:-1.3s}.ps-balloons .b3{left:24%;top:4%;width:38px;height:45px;font-size:21px;background:#22B573;animation-delay:-2.4s}
+@keyframes psFloat{50%{transform:translateY(-8px) rotate(3deg)}}
+.ps-title{font-family:'Fredoka','Nunito',sans-serif!important;font-weight:700!important;font-size:clamp(30px,8.4vw,38px)!important;line-height:1.05!important;margin:4px 16px 6px!important;
+  color:#1E9E5E!important;-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:0 4px 0 rgba(20,90,60,.25),0 8px 16px rgba(0,60,40,.18);letter-spacing:-.01em}
+.ps-sub{display:inline-block;margin:0 16px;padding:7px 16px;border-radius:999px;background:linear-gradient(180deg,#FFE97C,#FFCF33);color:#6A3D00;font:800 14.5px/1.2 'Nunito',sans-serif;box-shadow:0 6px 12px -8px rgba(180,120,0,.7)}
+.ps-go{display:flex!important;align-items:center;justify-content:center;gap:10px;width:calc(100% - 32px)!important;margin:14px 16px 0!important;min-height:58px;border-radius:29px!important;font:700 19px/1 'Fredoka','Nunito',sans-serif!important}
+.ps-go-i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.3);font-size:14px;padding-left:2px}
+.ps-tip{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 16px 0;font:700 13px/1.35 'Nunito',sans-serif;opacity:.85}
+.ps-panel .voice-set{margin:8px 16px 0}
+html[data-bm-theme="classic"] .ps-title{color:#3FD08C!important;-webkit-text-stroke:5px #0C2016}
+html[data-bm-theme="classic"] .ps-scene{filter:brightness(.82) saturate(.95)}
+@media (prefers-reduced-motion:reduce){.ps-mo,.ps-balloons span{animation:none}}
+</style>
 </head>
 <body>
 <div id="hud">
@@ -338,12 +364,47 @@ html[data-bm-theme="classic"] .coach-ico svg,html[data-bm-theme="dark"] .coach-i
 </div>
 
 <!-- START -->
-<div class="veil on" id="vStart"><div class="panel">
-  <div style="font-family:var(--ar);font-size:56px;line-height:1;color:var(--green-lt);padding-bottom:8px">ا ب ت</div>
-  <h1>Pulau Hijaiyah</h1>
-  <p>Ibra &amp; Baby Mo menjelajahi pulau kotak-kotak. Jalan-jalan, gali, bangun, dan temukan 28 huruf hijaiyah yang tersembunyi!</p>
-  <p>Mampir ke Kampung Hijaiyah: sapa Abi, Umi, Ais, warga kampung, dan hewan-hewannya. Mereka punya petunjuk!</p>
-  <button class="btn" id="btnPlay">Mulai Petualangan</button>
+<div class="veil on" id="vStart"><div class="panel ps-panel">
+  <div class="ps-hero" aria-hidden="true">
+    <svg class="ps-scene" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="psSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC8FF"/><stop offset=".7" stop-color="#CDEBFF"/><stop offset="1" stop-color="#EAF7FF"/></linearGradient>
+        <linearGradient id="psSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FB7E8"/><stop offset="1" stop-color="#1E86C8"/></linearGradient>
+        <linearGradient id="psTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DDB5E"/><stop offset="1" stop-color="#4CB847"/></linearGradient>
+        <linearGradient id="psSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C58A4E"/><stop offset="1" stop-color="#8E5A2E"/></linearGradient>
+        <linearGradient id="psSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#F1C66E"/></linearGradient>
+        <radialGradient id="psSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".55" stop-color="#FFD84D"/><stop offset="1" stop-color="#FFD84D" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="400" height="260" fill="url(#psSky)"/>
+      <circle cx="330" cy="54" r="46" fill="url(#psSun)"/>
+      <g fill="#fff" opacity=".95"><path d="M46 58a14 14 0 0 1 26-6 11 11 0 0 1 18 9H40a8 8 0 0 1 6-3z"/><path d="M236 34a11 11 0 0 1 21-5 9 9 0 0 1 14 7h-39a6 6 0 0 1 4-2z" opacity=".8"/></g>
+      <rect y="176" width="400" height="84" fill="url(#psSea)"/>
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M20 206q10-6 20 0t20 0"/><path d="M330 220q10-6 20 0t20 0"/><path d="M300 196q8-5 16 0t16 0"/></g>
+      <!-- voxel island: sand rim, grass blocks, dirt sides -->
+      <ellipse cx="200" cy="196" rx="168" ry="20" fill="#0F6FA8" opacity=".35"/>
+      <path d="M44 186h312l-14 14H58z" fill="url(#psSand)"/>
+      <g>
+        <rect x="70" y="150" width="34" height="36" fill="url(#psSide)"/><rect x="70" y="142" width="34" height="10" rx="2" fill="url(#psTop)"/>
+        <rect x="104" y="128" width="34" height="58" fill="url(#psSide)"/><rect x="104" y="120" width="34" height="10" rx="2" fill="url(#psTop)"/>
+        <rect x="138" y="138" width="124" height="48" fill="url(#psSide)"/><rect x="138" y="130" width="124" height="10" rx="2" fill="url(#psTop)"/>
+        <rect x="262" y="118" width="34" height="68" fill="url(#psSide)"/><rect x="262" y="110" width="34" height="10" rx="2" fill="url(#psTop)"/>
+        <rect x="296" y="146" width="34" height="40" fill="url(#psSide)"/><rect x="296" y="138" width="34" height="10" rx="2" fill="url(#psTop)"/>
+        <g stroke="rgba(0,0,0,.12)" stroke-width="1"><path d="M104 128v58M138 138v48M262 118v68M296 146v40M70 166h34M104 150h34M104 168h34M262 140h34M262 162h34M296 166h34M138 160h124"/></g>
+      </g>
+      <!-- palm -->
+      <path d="M287 110c2-22 0-40-6-58" stroke="#9A6534" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g fill="#3DAA4E"><path d="M281 52c-16-10-34-8-44 4 14-4 28-2 44-4z"/><path d="M281 52c14-14 32-14 42-4-14-2-28 0-42 4z"/><path d="M281 52c-6-16-20-24-32-22 12 6 22 12 32 22z"/><path d="M281 52c8-14 24-18 34-12-12 2-24 6-34 12z"/></g>
+      <!-- treasure block with a letter -->
+      <g transform="translate(150 98)"><rect width="32" height="32" rx="4" fill="#FFC93C"/><rect width="32" height="7" rx="3" fill="#FFE27A"/><rect x="0" y="0" width="32" height="32" rx="4" fill="none" stroke="#C88A12" stroke-width="2"/></g>
+      <text x="166" y="123" text-anchor="middle" font-family="'Scheherazade New','Amiri',serif" font-size="22" font-weight="700" fill="#7A4A00">ج</text>
+    </svg>
+    <div class="ps-balloons"><span class="b1">ا</span><span class="b2">ب</span><span class="b3">ت</span></div>
+    <img class="ps-mo" src="baby-mo-poses/baby-mo-pose-08.webp" alt="" draggable="false">
+  </div>
+  <h1 class="ps-title">Pulau Hijaiyah</h1>
+  <div class="ps-sub">Jelajahi pulau, temukan 28 huruf!</div>
+  <button class="btn ps-go" id="btnPlay"><span class="ps-go-i">▶</span>Mulai Petualangan</button>
+  <div class="ps-tip"><img src="icons/scene/house.svg" alt="" width="22" height="22">Sapa Abi, Umi &amp; Ais di kampung — mereka punya petunjuk!</div>
   <details class="voice-set" id="voiceSet">
     <summary><svg class="vs-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 9.2h3.4L12 5v14l-5.1-4.2H3.5a1 1 0 0 1-1-1V10.2a1 1 0 0 1 1-1z" fill="#1E8F5E"/><path d="M3.5 9.2h3.4L12 5v4.6H3a1 1 0 0 1 .5-.4z" fill="#5CC995"/><path d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="#2BAE74" stroke-width="2" stroke-linecap="round"/></svg>Pengaturan suara <span id="voiceFlag"></span></summary>
     <div class="set"><span>Suara huruf</span><select id="selVoice"></select></div>
