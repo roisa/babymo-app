@@ -61,7 +61,8 @@ html[data-bm-theme="classic"]{
   box-shadow:inset 0 1px .5px rgba(255,255,255,.7)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
 /* big start buttons: still solid colour, only a glossy top edge */
-#s-home #mm-play,#welcomeScreen #dhNow{box-shadow:var(--bmg-gloss),0 12px 24px -12px rgba(0,0,0,.35)!important}
+#s-home #mm-play{box-shadow:var(--bmg-gloss),0 6px 0 #0B6E4A,0 16px 28px -12px rgba(14,138,110,.6)!important}
+#welcomeScreen #dhNow{box-shadow:var(--bmg-gloss),0 12px 24px -12px rgba(0,0,0,.35)!important}
 
 /* no blur support: soft white instead of see-through */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
