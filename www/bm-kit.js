@@ -1317,10 +1317,85 @@
   }
   function addStars(n) {
     n = n || 1;
-    var total = getStars() + n;
+    var before = getStars(), total = before + n;
     try { localStorage.setItem(JAR_KEY, String(total)); } catch (e) {}
     playSfx("star");
+    try { flyStars(n, before, total); } catch (e) {}
     return total;
+  }
+
+  /* ---- One reward moment for every game: stars fly into Mo's star jar ----
+     Stars pop where the child last tapped (or mid-screen) and arc up into a little jar that slides in
+     at the top, its count ticking up; then it slides away. Purely visual (pointer-events: none),
+     no strings; reduced motion → the jar only. */
+  var _lastTap = null, _jarEl = null, _jarHide = 0, _jarShown = 0;
+  try {
+    document.addEventListener("pointerdown", function (e) { _lastTap = { x: e.clientX, y: e.clientY, t: Date.now() }; }, true);
+  } catch (e) {}
+  function kitBase() {
+    try { var ss = document.getElementsByTagName("script"); for (var i = 0; i < ss.length; i++) { var m = /^(.*\/)?bm-kit\.js(\?.*)?$/.exec(ss[i].getAttribute("src") || ""); if (m) return m[1] || ""; } } catch (e) {}
+    return "";
+  }
+  function jarCss() {
+    if (document.getElementById("bm-jar-css")) return;
+    var st = document.createElement("style"); st.id = "bm-jar-css";
+    st.textContent =
+      ".bm-jar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:2147483000;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-radius:999px;" +
+      "background:linear-gradient(180deg,#FFF8D6,#FFE48A);color:#6A3D00;font:800 18px/1 'Fredoka','Nunito',system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none;" +
+      "box-shadow:0 0 0 2px rgba(255,255,255,.9),0 12px 26px -10px rgba(170,110,0,.6);transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.34,1.5,.5,1)}" +
+      ".bm-jar.on{transform:translate(-50%,0)}.bm-jar svg{width:34px;height:38px;display:block}" +
+      ".bm-jar.bump svg{animation:bmJarBump .3s ease}@keyframes bmJarBump{50%{transform:scale(1.18) rotate(-4deg)}}" +
+      ".bm-jar b{min-width:1.4em;text-align:left}" +
+      ".bm-flystar{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:2147483001;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 4px 6px rgba(160,100,0,.35))}" +
+      "html[data-bm-theme=classic] .bm-jar,html[data-theme=dark] .bm-jar{background:linear-gradient(180deg,#3B3570,#2A2558);color:#FFE27A;box-shadow:0 0 0 2px rgba(255,255,255,.15),0 12px 26px -10px rgba(0,0,0,.7)}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function jar(total) {
+    jarCss();
+    if (!_jarEl) {
+      _jarEl = document.createElement("div"); _jarEl.className = "bm-jar"; _jarEl.setAttribute("aria-hidden", "true");
+      _jarEl.innerHTML = '<svg viewBox="0 0 34 38"><defs><linearGradient id="bmJarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#E7F4FF" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient></defs>' +
+        '<rect x="9" y="2" width="16" height="6" rx="2.5" fill="#F28C28"/><rect x="9" y="2" width="16" height="2.4" rx="1.2" fill="#FFB25B"/>' +
+        '<path d="M8 9h18c3 3 4 6 4 11v9a7 7 0 0 1-7 7H11a7 7 0 0 1-7-7v-9c0-5 1-8 4-11z" fill="url(#bmJarG)" stroke="#9CC9EA" stroke-width="1.4"/>' +
+        '<g fill="#FFC21A" stroke="#E59A00" stroke-width=".8" stroke-linejoin="round"><path d="M12 22l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4z"/><path d="M22.5 25l1.2 2.4 2.6.3-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.3z"/><path d="M18 15.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></g>' +
+        '<path d="M9 14c-1 3-1 8 0 13" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8" fill="none"/></svg><b></b>';
+      (document.body || document.documentElement).appendChild(_jarEl);
+    }
+    _jarEl.querySelector("b").textContent = total;
+    void _jarEl.offsetWidth; _jarEl.classList.add("on"); _jarShown = Date.now();
+    clearTimeout(_jarHide);
+    _jarHide = setTimeout(function () { if (_jarEl) _jarEl.classList.remove("on"); }, 1900);
+    return _jarEl;
+  }
+  function flyStars(n, before, total) {
+    if (!document.body) return;
+    var reduce = false; try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var el = jar(before), b = el.querySelector("b");
+    if (reduce || !el.animate) { b.textContent = total; return; }
+    var W = innerWidth, H = innerHeight, src = (_lastTap && Date.now() - _lastTap.t < 4000) ? _lastTap : { x: W / 2, y: H * 0.55 };
+    var count = Math.min(Math.max(n, 1), 6), url = kitBase() + "emoji/2b50.webp", got = 0;
+    for (var i = 0; i < count; i++) (function (i) {
+      setTimeout(function () {
+        var r = el.getBoundingClientRect(), tx = r.left + 25, ty = r.top + r.height / 2;
+        var s = document.createElement("img"); s.className = "bm-flystar"; s.src = url; s.alt = "";
+        s.onerror = function () { s.onerror = null; s.src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1.8l3 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.2 3.4 1.4-6.8L2.1 8.9 9 8.1z" fill="#FFC21A" stroke="#E59A00"/></svg>'); };
+        document.body.appendChild(s);
+        var sx = src.x + (i - (count - 1) / 2) * 18, sy = src.y, mx = (sx + tx) / 2 + (i % 2 ? 40 : -40), my = Math.min(sy, ty) - 60;
+        var a = s.animate([
+          { transform: "translate(" + sx + "px," + sy + "px) scale(.3)", opacity: 0 },
+          { transform: "translate(" + sx + "px," + (sy - 30) + "px) scale(1.25)", opacity: 1, offset: .22 },
+          { transform: "translate(" + mx + "px," + my + "px) scale(1)", opacity: 1, offset: .6 },
+          { transform: "translate(" + tx + "px," + ty + "px) scale(.45)", opacity: .9 }
+        ], { duration: 900, easing: "cubic-bezier(.45,.05,.4,1)", fill: "forwards" });
+        a.onfinish = function () {
+          if (s.parentNode) s.parentNode.removeChild(s);
+          got++; b.textContent = before + Math.round(n * got / count);
+          el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+          try { tones([{ f: 1175 + got * 60, d: 0.06 }], "sine"); } catch (e) {}
+          clearTimeout(_jarHide); _jarHide = setTimeout(function () { if (_jarEl) _jarEl.classList.remove("on"); }, 1400);
+        };
+      }, 120 + i * 110);
+    })(i);
   }
 
   /* ---- Daily system: missions, app-wide streak, seeded "of the day" -----
