@@ -1332,7 +1332,7 @@ function homeLabel(){ var started=D.day>1||D.beds.some(function(b){ return b.cro
   if(D.morning){ t.textContent=L("Selamat pagi!","Good morning!"); mn.className="mnote morn"; mn.innerHTML=morningLine(D.morning)+(D.morning.gap>=2?"<small>"+L("Kebunmu kangen kamu 💚","Your garden missed you 💚")+"</small>":""); }
   else if(D.careDay===todayStr()){ t.textContent=L("Hebat!","Well done!"); mn.className="mnote"; mn.innerHTML=L("Kebun sudah dirawat hari ini.","The garden is looked after today.")+"<small>"+L("Besok pagi lihat tanamanmu tumbuh 🌅","Come back tomorrow morning to see it grow 🌅")+"</small>"; }
   else if(started){ t.textContent=L("Hari ","Day ")+D.day; mn.className="mnote"; mn.innerHTML=L("Tanamanmu menunggu. Ayo siram hari ini!","Your plants are waiting. Let's water them today!"); }
-  else { t.textContent=L("Ayo mulai!","Let's begin!"); mn.className="mnote"; mn.innerHTML=L("Tanam benih pertamamu bersama Ais!","Plant your first seed with Ais!"); }
+  else { t.textContent=L("Ayo mulai!","Let's begin!"); mn.className="mnote"; mn.innerHTML=L("Ayo tanam benih bersama Ais!","Plant your first seed with Ais!"); }
 }
 $("goGarden").addEventListener("click",function(){ sfx("tap"); enterGarden(); });
 $("goBook").addEventListener("click",function(){ sfx("tap"); renderBook(); show("s-book"); });
