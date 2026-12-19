@@ -1989,10 +1989,13 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
 
       <!-- Quick stats -->
       <div class="quick-row" style="margin-top:14px">
-        <div class="qs"><div class="qs-icon has-art"><img src="./icons/ui/games.svg" alt="" draggable="false"></div><div class="qs-num">15</div><div class="qs-lbl" data-i18n="qs_game">Game</div></div>
-        <div class="qs"><div class="qs-icon has-art"><img src="./icons/ui/doa.svg" alt="" draggable="false"></div><div class="qs-num">14</div><div class="qs-lbl" data-i18n="qs_doa">Doa</div></div>
+        <div class="qs"><div class="qs-icon has-art"><img src="./icons/ui/games.svg" alt="" draggable="false"></div><div class="qs-num">16</div><div class="qs-lbl" data-i18n="qs_game">Game</div></div>
+        <div class="qs"><div class="qs-icon has-art"><img src="./icons/ui/doa.svg" alt="" draggable="false"></div><div class="qs-num">32</div><div class="qs-lbl" data-i18n="qs_doa">Doa</div></div>
         <div class="qs"><div class="qs-icon has-art"><img src="./icons/games/huruf-hijaiyah.svg" alt="" draggable="false"></div><div class="qs-num">28</div><div class="qs-lbl">Hijaiyah</div></div>
       </div>
+
+      <!-- This week (grown-up summary, filled by the script below) -->
+      <section class="wk-card" id="weekCard" aria-labelledby="wkTitle"></section>
 
       <!-- Parent-trust signals -->
       <div class="trust-row" aria-label="Kenapa orang tua tenang">
@@ -3267,6 +3270,82 @@ document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('moPic').addEventListener('click',function(){
     show(CHEER[Math.floor(Math.random()*CHEER.length)]);
     setTimeout(function(){ img.classList.remove('cheer'); void img.offsetWidth; img.classList.add('cheer'); },380);
+  });
+})();
+</script>
+<script>
+/* Grown-ups: "This week" summary (Parents tab), read only from this device's own saves; nothing is sent anywhere.
+   And Play-tab Mo: a tap gives a time-of-day line with one matching shortcut (wake-up du'a, eating du'a,
+   letters, Mo's Story, Dreamtime). */
+(function(){
+  var en=function(){ return (localStorage.getItem('bm_lang')||'id')==='en'; }, L=function(a,b){ return en()?b:a; };
+  function lj(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function ds(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function back(n){ var d=new Date(); d.setHours(12); d.setDate(d.getDate()-n); return d; }
+  var st=document.createElement('style'); st.textContent=[
+    '.wk-card{margin:0 16px 22px;padding:16px 16px 12px;border-radius:var(--r-card,22px);background:var(--bg-elev);box-shadow:var(--card-shadow);color:var(--cream)}',
+    '.wk-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.wk-h h3{margin:0;font-size:19px;font-weight:900}.wk-h small{font-weight:800;font-size:12.5px;opacity:.6}',
+    '.wk-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 10px}',
+    '.wk-d{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:800;opacity:.75}',
+    '.wk-d i{width:100%;max-width:34px;aspect-ratio:1;border-radius:11px;background:rgba(127,127,127,.15);display:grid;place-items:center;font-style:normal;font-size:15px}',
+    '.wk-d.on i{background:linear-gradient(135deg,#34D399,#0EA5E9);color:#fff}.wk-d.today{opacity:1}.wk-d.today i{outline:2px solid rgba(14,165,233,.5);outline-offset:2px}',
+    '.wk-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:.5px solid var(--hairline,rgba(127,127,127,.2))}',
+    '.wk-row .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:rgba(127,127,127,.12);flex:0 0 auto}',
+    '.wk-row b{display:block;font-size:15px;font-weight:900}.wk-row span{display:block;font-size:13px;font-weight:700;opacity:.7;line-height:1.35}',
+    '.wk-note{margin-top:8px;font-size:12px;font-weight:700;opacity:.55;text-align:center}',
+    '.mo-tip{text-decoration:none;color:inherit}'
+  ].join('\n'); document.head.appendChild(st);
+
+  var NAMES={'doa-harian':['Doa Harian',"Daily Du'as"],'kebun-ais':['Kebun Kecil Ais',"Ais's Garden"],'wudhu':['Wudhu','Wudu'],'forehand-beat':['Forehand Beat','Forehand Beat'],
+    'hijaiyah-classic':['Huruf Hijaiyah','Hijaiyah Letters'],'sahabat-hewan':['Sahabat Hewan','Animal Friends'],'dreamtime':['Dreamtime','Dreamtime'],'memory-match':['Memory Match','Memory Match'],
+    'look-and-find':['Cari Baby Mo','Find Baby Mo'],'puzzle':['Kenalan Baby Mo','Meet Baby Mo'],'puzzle-katabaik':['Kata Baik','Good Words'],'arabic-spelling':['Kata Islam','Islamic Words'],
+    'dua-game':['Dua Journey','Dua Journey'],'pray-with-mo':['Sholat Bareng Mo','Pray with Mo'],'hijaiyah':['Pulau Hijaiyah','Hijaiyah Island'],'tenis-adam':['Akademi Tenis','Tennis Academy']};
+  var SKIP={'mo-ingat':1,'story':1};
+  function week(){
+    var D=lj('bm_daily_v1')||{}, days=D.days||{}, out={played:[],reads:0,missions:0,games:{}};
+    for(var n=6;n>=0;n--){ var k=ds(back(n)), d=days[k]||{}, acts=d.acts||{}, any=false;
+      for(var a in acts){ var g=a.split(':')[0], c=parseInt(acts[a],10)||0; if(!c||SKIP[g]) continue; any=true; out.games[g]=(out.games[g]||0)+c; if(a==='doa-harian:read') out.reads+=c; }
+      out.missions+=(d.done||[]).length; out.played.push({d:back(n),on:any,today:n===0}); }
+    var S=lj('babymo_hijaiyah_srs_v1'), from=ds(back(6)), lt=0; if(S&&S.L) for(var id in S.L){ if((S.L[id].last||'')>=from) lt++; } out.letters=lt;
+    var H=lj('bm_doa_harian_v2'), dl=0; if(H&&H.learned) for(var x in H.learned) if(H.learned[x]) dl++; out.duas=dl;
+    var fav=null, best=0; for(var g2 in out.games) if(out.games[g2]>best){ best=out.games[g2]; fav=g2; } out.fav=fav;
+    var sy=lj('bm_story_v1')||{}; out.story=(sy.ch|0)+(sy.doneDay?1:0); out.weeks=sy.weeks|0;
+    var R=lj('bm_room_v1')||{}, own=R.own||{}; out.room=Object.keys(own).length;
+    return out; }
+  function render(){
+    var el=document.getElementById('weekCard'); if(!el) return; var w=week(), E=en();
+    var wd=E?['Su','Mo','Tu','We','Th','Fr','Sa']:['Min','Sen','Sel','Rab','Kam','Jum','Sab'], n=w.played.filter(function(x){return x.on;}).length;
+    var fav=w.fav?(NAMES[w.fav]?NAMES[w.fav][E?1:0]:w.fav):null;
+    function row(ic,b,sub){ return '<div class="wk-row"><span class="ic">'+ic+'</span><div><b>'+b+'</b><span>'+sub+'</span></div></div>'; }
+    el.innerHTML='<div class="wk-h"><h3 id="wkTitle">'+L('Minggu Ini','This Week')+'</h3><small>'+L('Bermain '+n+' dari 7 hari','Played '+n+' of 7 days')+'</small></div>'+
+      '<div class="wk-days">'+w.played.map(function(x){ return '<div class="wk-d'+(x.on?' on':'')+(x.today?' today':'')+'"><i>'+(x.on?'✓':'')+'</i>'+wd[x.d.getDay()]+'</div>'; }).join('')+'</div>'+
+      row('🤲',L(w.duas+' dari 32 doa dipelajari',w.duas+" of 32 du'as learned"),L('Dibaca '+w.reads+'× minggu ini',"Read "+w.reads+"× this week"))+
+      row('✍️',L(w.letters+' huruf hijaiyah dilatih',w.letters+' Hijaiyah letters practised'),L('Huruf yang sulit muncul lagi di "Mo Ingat!"','Tricky letters come back in "Mo Remembers!"'))+
+      row('🎯',L(w.missions+' misi harian selesai',w.missions+' daily missions done'),fav?L('Paling sering dimainkan: '+fav,'Played most: '+fav):L('Belum ada game minggu ini','No games yet this week'))+
+      row('📖',L('Cerita Mo: '+Math.min(7,w.story)+' dari 7 bab selesai',"Mo's Story: "+Math.min(7,w.story)+' of 7 chapters done'),(w.weeks?L('Sudah tamat '+w.weeks+'× · ','Finished '+w.weeks+'× · '):'')+L(w.room+' barang di Kamar Mo',w.room+" things in Mo's Room"))+
+      '<div class="wk-note">'+L('Hanya tersimpan di perangkat ini. Tidak ada data yang dikirim.','Saved on this device only. Nothing is sent anywhere.')+'</div>';
+  }
+  render();
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) render(); });
+  document.querySelectorAll('[data-tab="about"]').forEach(function(t){ t.addEventListener('click',function(){ setTimeout(render,30); }); });
+  document.querySelectorAll('#langToggle .lang-opt').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(render,60); }); });
+
+  /* Mo's time-of-day tip */
+  var pic=document.getElementById('moPic'), sub=document.getElementById('greetSub'); if(!pic||!sub) return;
+  var chip=document.createElement('a'); chip.className='name-chip mo-tip'; chip.id='moTip'; chip.hidden=true; sub.parentNode.appendChild(chip);
+  function tip(){ var h=new Date().getHours();
+    if(h>=4&&h<10) return {l:['Mo baru bangun! Sudah baca doa bangun tidur? 🌅','Mo just woke up! Did you say the waking-up du\'a? 🌅'],c:['🤲 Doa Bangun Tidur',"🤲 Waking-up du'a"],u:'babymo-doa-harian.html?doa=wakeup'};
+    if(h>=11&&h<14) return {l:['Mo lapar! Bismillah dulu sebelum makan 🍽️','Mo is hungry! Bismillah before we eat 🍽️'],c:['🤲 Doa Makan',"🤲 Eating du'a"],u:'babymo-doa-harian.html?doa=eating'};
+    if(h>=10&&h<15) return {l:['Yuk belajar huruf bareng Mo! ✍️','Let\'s learn letters with Mo! ✍️'],c:['✍️ Huruf Hijaiyah','✍️ Hijaiyah Letters'],u:'babymo-hijaiyah-classic.html'};
+    if(h>=15&&h<19) return {l:['Sore yang seru! Ceritaku menunggumu 📖','A fun afternoon! My story is waiting 📖'],c:['📖 Cerita Mo',"📖 Mo's Story"],u:'#story'};
+    return {l:['Mo mulai mengantuk… 🥱 Yuk siap-siap tidur','Mo is getting sleepy… 🥱 Let\'s get ready for bed'],c:['🌙 Dreamtime','🌙 Dreamtime'],u:'babymo-dreamtime.html'}; }
+  var t0=0, keep='';
+  pic.addEventListener('click',function(){
+    var t=tip(); if(!keep) keep=sub.textContent;
+    sub.textContent=L(t.l[0],t.l[1]); chip.textContent=L(t.c[0],t.c[1]); chip.href=t.u==='#story'?'#':t.u; chip.hidden=false;
+    chip.onclick=t.u==='#story'?function(e){ e.preventDefault(); if(window.BMStory) BMStory.open(); }:null;
+    clearTimeout(t0); t0=setTimeout(function(){ sub.textContent=keep; keep=''; chip.hidden=true; },12000);
   });
 })();
 </script>
