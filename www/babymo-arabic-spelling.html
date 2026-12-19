@@ -1530,6 +1530,92 @@ html[data-bm-theme="classic"] .alb-s.on{background:rgba(255,255,255,.12)}
 .alb-hd span{white-space:nowrap}
 .alb-hd .alb-x{flex:none;width:44px;height:44px}
 </style>
+<style id="ios26">
+/* Dec 2026 — "liquid glass" start screen, after current iOS: translucent glass capsules with a bright rim,
+   a gliding segmented control, calm grouped cards, SF-style chevrons and play glyphs. */
+:root{
+  --lg-bg:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.40));
+  --lg-rim:rgba(255,255,255,.75);
+  --lg-hl:inset 0 1px .5px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 14px rgba(255,255,255,.22);
+  --lg-sh:0 10px 30px -14px rgba(16,40,80,.32),0 2px 6px -2px rgba(16,40,80,.08);
+  --lg-ink:#14213A;--lg-ink2:rgba(20,33,58,.58);--lg-tint:#0E9F6E;
+}
+html[data-bm-theme="classic"]{
+  --lg-bg:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
+  --lg-rim:rgba(255,255,255,.20);
+  --lg-hl:inset 0 1px .5px rgba(255,255,255,.35),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 14px rgba(255,255,255,.05);
+  --lg-sh:0 12px 32px -14px rgba(0,0,0,.65);
+  --lg-ink:#F4F7FF;--lg-ink2:rgba(235,240,255,.62);--lg-tint:#5EE0AE;
+}
+.view-menu .btn-soft,.view-menu .topbar-info,#viewGame .btn-soft,#viewComplete .btn-soft,
+.view-menu .preview-chip,.cat-chips .cat-more,.lvl-seg,.view-menu .loop-card,.cta-hint{
+  background:var(--lg-bg)!important;border:1px solid var(--lg-rim)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+  box-shadow:var(--lg-hl),var(--lg-sh)!important;color:var(--lg-ink)}
+/* top bar */
+.btn-soft{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 16px 0 10px!important;border-radius:999px!important;font:700 15px/1 var(--f-body)!important;color:var(--lg-ink)!important}
+.btn-soft .ios-chev{width:20px;height:20px;color:var(--lg-tint)}
+.view-menu .topbar-info{min-height:44px;padding:0 14px!important;border-radius:999px!important;font:800 14px/1 var(--f-body)!important;letter-spacing:0!important;color:var(--lg-ink)!important}
+/* title on a glass plate instead of the cartoon cloud */
+.hero h1{color:var(--lg-ink)!important;text-shadow:none!important;letter-spacing:-.025em!important}
+.hero h1::before{inset:2px -18px 0!important;border-radius:24px;background:var(--lg-bg)!important;border:1px solid var(--lg-rim);
+  -webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:var(--lg-hl),var(--lg-sh);filter:none!important}
+/* category chips + more button */
+.view-menu .preview-chip{border-radius:999px!important}
+.view-menu .preview-chip b{color:var(--lg-ink)}
+.view-menu .preview-chip span:not(.chip-ico){color:var(--lg-ink2)}
+.cat-chips .cat-more{color:var(--lg-tint)!important}
+.cat-chips .cat-more::before{display:none}
+.cat-chips .cat-more svg{animation:none!important}
+.cat-bar{background:var(--lg-bg)!important;border-bottom:1px solid var(--lg-rim);-webkit-backdrop-filter:blur(24px) saturate(190%)!important;backdrop-filter:blur(24px) saturate(190%)!important}
+/* segmented control with a gliding thumb */
+.lvl-seg{position:relative;padding:4px!important;gap:0!important;border-radius:999px!important}
+.lvl-seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;
+  background:linear-gradient(180deg,#3DDC9E,#10B981);box-shadow:inset 0 1px .5px rgba(255,255,255,.7),inset 0 -2px 6px rgba(0,80,50,.18),0 6px 16px -6px rgba(16,150,100,.6);
+  transform:translateX(calc(var(--i,0) * 100%));transition:transform .42s cubic-bezier(.3,1.25,.45,1)}
+.lvl-b{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;color:var(--lg-ink)!important;min-height:48px!important;transition:color .3s,transform .2s!important}
+.lvl-b.on{color:#fff!important}
+.lvl-b .lvl-st .wa{filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.lvl-tip{background:rgba(20,33,58,.86)!important;color:#fff!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.lvl-tip::before{border-bottom-color:rgba(20,33,58,.86)!important}
+html[data-bm-theme="classic"] .lvl-tip{background:rgba(244,247,255,.9)!important;color:#14213A!important}
+html[data-bm-theme="classic"] .lvl-tip::before{border-bottom-color:rgba(244,247,255,.9)!important}
+/* grouped cards: calm glass, a small coloured label instead of a yellow sticker */
+.view-menu .loop-card{border-radius:28px!important;padding:14px 14px 15px!important;gap:6px!important}
+.view-menu .loop-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(251,191,36,.16),transparent 60%)}
+.view-menu .loop-card.album::after{background:radial-gradient(120% 80% at 0% 0%,rgba(244,114,182,.15),transparent 60%)}
+.view-menu .loop-card.speed::after{background:radial-gradient(120% 80% at 0% 0%,rgba(56,189,248,.16),transparent 60%)}
+.view-menu .loop-card .lc-k{background:none!important;padding:0 2px!important;font:800 12px/1.4 var(--f-body)!important;letter-spacing:.04em!important;color:#C2560C!important;display:inline-flex;align-items:center;gap:5px}
+.view-menu .loop-card.album .lc-k{color:#DB2777!important}
+.view-menu .loop-card.speed .lc-k{color:#0284C7!important}
+html[data-bm-theme="classic"] .view-menu .loop-card .lc-k{color:#FCD34D!important}
+html[data-bm-theme="classic"] .view-menu .loop-card.album .lc-k{color:#F9A8D4!important}
+html[data-bm-theme="classic"] .view-menu .loop-card.speed .lc-k{color:#7DD3FC!important}
+.view-menu .loop-card .lc-pic{background:var(--lg-bg)!important;border:1px solid var(--lg-rim);box-shadow:var(--lg-hl)!important}
+.view-menu .loop-card .lc-t{color:var(--lg-ink)}
+.view-menu .loop-card .lc-m,.view-menu .loop-card .lc-s{color:var(--lg-ink2)}
+.view-menu .loop-card>*{position:relative;z-index:1}
+/* capsule action buttons with an SF-style play glyph */
+.loop-card .lc-go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px!important;padding:0 16px 0 18px!important;border-radius:999px!important;
+  background:linear-gradient(180deg,#34D399,#0E9F6E)!important;color:#fff!important;font:800 15px/1 var(--f-body)!important;
+  box-shadow:inset 0 1px .5px rgba(255,255,255,.75),inset 0 -2px 6px rgba(0,70,45,.22),0 8px 18px -8px rgba(16,150,100,.7)!important}
+.loop-card .lc-go .ios-play{width:16px;height:16px}
+.loop-card.done .lc-go{background:linear-gradient(180deg,#FCD34D,#F59E0B)!important;color:#4A2800!important}
+.loop-card.locked .lc-go{background:var(--lg-bg)!important;color:var(--lg-ink2)!important;border:1px solid var(--lg-rim)!important;box-shadow:var(--lg-hl)!important}
+/* floating start button: tinted liquid glass */
+.cta{border-radius:999px!important;background:linear-gradient(180deg,rgba(52,211,153,.96),rgba(14,159,110,.96))!important;
+  border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,60,40,.25)!important;font:800 17px/1.1 var(--f-body)!important;
+  box-shadow:inset 0 1.5px .5px rgba(255,255,255,.7),inset 0 -3px 10px rgba(0,70,45,.25),0 14px 30px -12px rgba(16,150,100,.75)!important;animation:none!important;
+  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%)}
+.cta::before{opacity:.6}
+.cta-hint{display:inline-block;margin-top:8px!important;padding:4px 12px;border-radius:999px;font-size:11px!important;color:var(--lg-ink2)!important;letter-spacing:.06em!important}
+.cta-backdrop{background:linear-gradient(to top,rgba(242,246,252,.9),rgba(242,246,252,.55) 45%,transparent)!important}
+html[data-bm-theme="classic"] .cta-backdrop{background:linear-gradient(to top,rgba(8,12,40,.9),rgba(8,12,40,.5) 45%,transparent)!important}
+/* word cards: softer continuous corners */
+.view-menu .card{border-radius:26px!important}
+@media (prefers-reduced-motion:reduce){.lvl-seg::before{transition:none}}
+</style>
 </head>
 
 <body>
@@ -1572,7 +1658,7 @@ html[data-bm-theme="classic"] .alb-s.on{background:rgba(255,255,255,.12)}
   <!-- ===== MENU ===== -->
   <div class="view view-menu active" id="viewMenu">
     <div class="topbar">
-      <a class="btn-soft" href="index.html" aria-label="Kembali ke Hub">← Hub</a>
+      <a class="btn-soft" href="index.html" aria-label="Kembali ke Hub"><svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hub</span></a>
       <div class="topbar-info">
         <span class="info-icon" aria-hidden="true" data-bw-ico="star5"></span>
         <span>106 Kata</span>
@@ -1599,7 +1685,7 @@ html[data-bm-theme="classic"] .alb-s.on{background:rgba(255,255,255,.12)}
   <!-- ===== GAME ===== -->
   <div class="view view-game" id="viewGame">
     <div class="topbar">
-      <button class="btn-soft" type="button" id="btnExitGame" aria-label="Kembali ke Menu">← Menu</button>
+      <button class="btn-soft" type="button" id="btnExitGame" aria-label="Kembali ke Menu"><svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span></button>
       <div class="game-progress">
         <span class="sec-icon" id="gameSecIcon"></span>
         <span id="gameStep">1 / 8</span>
@@ -1634,7 +1720,7 @@ html[data-bm-theme="classic"] .alb-s.on{background:rgba(255,255,255,.12)}
   <!-- ===== COMPLETE ===== -->
   <div class="view view-complete" id="viewComplete">
     <div class="topbar">
-      <button class="btn-soft" type="button" id="btnExitComplete" aria-label="Kembali ke Menu">← Menu</button>
+      <button class="btn-soft" type="button" id="btnExitComplete" aria-label="Kembali ke Menu"><svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span></button>
       <div class="topbar-info" id="completeInfo">
         <span class="info-icon" aria-hidden="true" data-bw-ico="sparkle"></span>
         <span id="completeInfoText">Selesai!</span>
@@ -2228,7 +2314,7 @@ function decorateMenu() {
     + '<div class="lc-row"><div class="lc-pic">' + wordArt(w) + (done ? '<span class="kw-bonus">' + bwIcon('star5') + '</span>' : '') + '</div>'
     + '<div class="lc-tx"><div class="lc-ar" lang="ar">' + w.arabic + '</div>'
     + '<div class="lc-t">' + w.latin + '</div><div class="lc-m">' + w.meaning + '</div></div>'
-    + '<button class="lc-go" type="button" id="kotdGo">' + (done ? bwIcon('replay') : L('Susun ▶', 'Build ▶')) + '</button></div>'
+    + '<button class="lc-go" type="button" id="kotdGo">' + (done ? bwIcon('replay') : '<span>' + L('Susun', 'Build') + '</span>' + '<svg class="ios-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z" fill="currentColor"/></svg>') + '</button></div>'
     + '<div class="lc-foot"><div class="lc-s">' + (done ? L('Sudah! Bintang bonus didapat', 'Done! Bonus star earned') + ' ' + bwIcon('star5') : L('Susun kata ini untuk bonus', 'Build this word for a bonus') + ' ' + bwIcon('star5') + '!') + '</div></div>';
   kc.hidden = false;
   document.getElementById('kotdGo').onclick = function (e) { spawnSparkles(e.currentTarget, 3); setTimeout(function () { startDaily(); }, 160); };
@@ -2240,7 +2326,7 @@ function decorateMenu() {
     + '<div class="lc-t">' + (open ? L('Susun 5 kata sebelum waktunya habis!', 'Build 5 words before time runs out!') : L('Susun 5 kata secepat kilat! Buka setelah 21 kata', 'Build 5 words at lightning speed! Opens after 21 words')) + '</div>'
     + (open ? '<div class="lc-s">' + (r.speed.best ? bwIcon('trophy') + ' ' + L('Skor terbaik: ', 'Best score: ') + r.speed.best : L('Belum ada skor — ayo coba!', 'No score yet — give it a go!')) + '</div>'
             : '<div class="lc-bar"><i style="width:' + Math.min(100, Math.round(100 * n / SPEED_UNLOCK)) + '%"></i></div><div class="lc-s">' + Math.min(n, SPEED_UNLOCK) + ' / ' + SPEED_UNLOCK + ' ' + L('kata', 'words') + '</div>')
-    + '</div><button class="lc-go" type="button" id="speedGo"' + (open ? '' : ' aria-disabled="true"') + '>' + (open ? L('Main ▶', 'Play ▶') : bwIcon('lock')) + '</button></div>';
+    + '</div><button class="lc-go" type="button" id="speedGo"' + (open ? '' : ' aria-disabled="true"') + '>' + (open ? '<span>' + L('Main', 'Play') + '</span>' + '<svg class="ios-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z" fill="currentColor"/></svg>' : bwIcon('lock')) + '</button></div>';
   sc.hidden = false;
   document.getElementById('speedGo').onclick = function (e) {
     if (!open) { showToast(L('Selesaikan 21 kata dulu ya!', 'Finish the 21 words first!'), bwIcon('lock')); return; }
@@ -2872,7 +2958,12 @@ const ROUND_N = 5;
 const DISTRACT = ['ب','ت','س','م','ن','ل','ر','د','ك','ف','ق','ج','ه','و','ي','ع'];
 const LVKEY = 'bm_kata_level';
 function kLevel() { try { const v = localStorage.getItem(LVKEY); return v === 'medium' || v === 'hard' ? v : 'easy'; } catch (e) { return 'easy'; } }
-function setLevel(v) { try { localStorage.setItem(LVKEY, v); } catch (e) {} renderLevels(); }
+function setLevel(v) {
+  try { localStorage.setItem(LVKEY, v); } catch (e) {}
+  const seg = document.querySelector('#lvlBox .lvl-seg'); if (!seg) { renderLevels(); return; }
+  seg.style.setProperty('--i', LEVELS.findIndex(function (x) { return x.id === v; }));
+  seg.querySelectorAll('.lvl-b').forEach(function (b) { const on = b.dataset.lv === v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+}
 const LEVELS = [
   { id: 'easy',   ic: 'star5', t: ['Mudah', 'Easy'],     d: ['Huruf ada bayangannya', 'Letter shadows help you'] },
   { id: 'medium', ic: 'star5', t: ['Sedang', 'Medium'],  d: ['Baca katanya, tanpa bayangan', 'Read the word, no shadows'] },
@@ -2880,7 +2971,7 @@ const LEVELS = [
 ];
 function renderLevels() {
   const cur = kLevel(), box = document.getElementById('lvlBox'); if (!box) return;
-  box.innerHTML = '<div class="lvl-seg" role="radiogroup" aria-label="' + L('Tingkat', 'Level') + '">' + LEVELS.map(function (x, i) {
+  box.innerHTML = '<div class="lvl-seg" style="--i:' + LEVELS.findIndex(function (x) { return x.id === cur; }) + '" role="radiogroup" aria-label="' + L('Tingkat', 'Level') + '">' + LEVELS.map(function (x, i) {
     return '<button type="button" role="radio" aria-checked="' + (x.id === cur) + '" class="lvl-b' + (x.id === cur ? ' on' : '') + '" data-lv="' + x.id + '" title="' + L(x.d[0], x.d[1]) + '"><span class="lvl-st">' + Array(i + 2).join(bwIcon('star5')) + '</span><b>' + L(x.t[0], x.t[1]) + '</b></button>';
   }).join('') + '</div><div class="lvl-tip" id="lvlTip" role="status" aria-live="polite"></div>';
   box.querySelectorAll('.lvl-b').forEach(function (b) {
