@@ -3150,5 +3150,15 @@ html[data-bm-theme="classic"] #sHome #lessonPath>button,html[data-bm-theme="clas
 </script>
 <script>if(window.BMUnlock) BMUnlock.onChange(function(){ try{ updateHomeUI(); }catch(e){} });</script>
 <link rel="stylesheet" href="bm-glass.css">
+<style id="hf-cta-inflow">
+/* the start button sits right under the letter tiles instead of being pinned to the bottom edge
+   (on tall phones that left a big empty gap) */
+.hf>.hf-cta{position:relative!important;left:auto;right:auto;bottom:auto;transform:none!important;width:100%;max-width:420px;background:none!important;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom))!important}
+html[data-bm-theme="classic"] .hf>.hf-cta{background:none!important}
+/* spare height on tall phones goes into the sky above Mo, so Mo, the tiles and the button stay together */
+#sWelcome .hf{padding-bottom:0!important}
+#sWelcome .hf>.hf-stage{margin-top:auto!important}
+</style>
 </body>
 </html>
