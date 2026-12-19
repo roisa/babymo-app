@@ -1078,6 +1078,37 @@ html[data-theme="dark"] #pane-doa .pd-door .pd-dl{background:rgba(255,255,255,.1
 @media (max-width:380px){#pane-home .mo-greet .mo-pic{width:38vw;height:52vw;margin-right:-18px}#pane-home .mo-greet .mo-hello{font-size:19px}#pane-home .mo-greet .mo-sub{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){#pane-home .mo-greet .mo-pic img{animation:none}}
 </style>
+<style id="lp-welcome">
+/* ═════ First launch (Dec 2026): a welcome scene — the Baby Mo family waving on a sunny hill (heights as
+   in the story: Mo = Ais, Kak Adam a little taller, Umi and Abi adult) — then two big language cards. ═════ */
+.lang-pick{justify-content:flex-start!important;gap:0!important;padding:0!important;overflow-y:auto}
+.lp-scene{width:100%;flex:0 0 auto;display:flex;justify-content:center;position:relative;padding-top:env(safe-area-inset-top);background:linear-gradient(#8FD3FF,#B9E4FF);
+  -webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.lp-scene svg{width:100%;max-width:560px;height:auto;display:block}
+.lp-p{transform-box:fill-box;transform-origin:50% 100%;animation:lpIn .6s cubic-bezier(.34,1.6,.5,1) both}
+.lp-p.p1{animation-delay:.05s}.lp-p.p5{animation-delay:.15s}.lp-p.p2{animation-delay:.3s}.lp-p.p4{animation-delay:.42s}.lp-p.p3{animation-delay:.55s}
+@keyframes lpIn{from{opacity:0;transform:translateY(24px) scale(.9)}}
+.lp-body{flex:1 0 auto;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:420px;padding:0 22px calc(28px + env(safe-area-inset-bottom));margin-top:-26px;position:relative}
+.lp-body .lang-pick-logo{width:86px!important;height:86px!important;margin:0!important}
+.lp-body h2{font:700 26px/1.15 'Fredoka','Nunito',sans-serif!important;color:#2D2370!important;margin:0}
+.lp-body p{margin:-4px 0 4px!important;font-weight:800!important;color:#5B5487!important}
+.lp-body .lang-btn{width:100%!important;max-width:none!important;display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 16px;border-radius:24px;text-align:left;cursor:pointer;
+  background:#fff!important;border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 14px 28px -16px rgba(60,40,160,.55),inset 0 -3px 0 rgba(45,35,112,.06)!important;transition:transform .12s}
+.lp-body .lang-btn .flag{font-size:40px;line-height:1}
+.lp-body .lang-btn .ltxt{flex:1;min-width:0}
+.lp-body .lang-btn .lname{font:600 19px/1.2 'Fredoka','Nunito',sans-serif;color:#2D2370!important}
+.lp-body .lang-btn .lsub{display:block;font-size:13px;font-weight:700;color:#6B6890}
+.lp-body .lgo{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#2BBF74,#139067);color:#fff;font:700 24px/1 'Fredoka',sans-serif;padding-bottom:3px}
+html[data-theme="dark"] .lp-scene svg{filter:brightness(.78) saturate(.9)}
+html[data-theme="dark"] .lp-body h2{color:#F2EFFF!important}
+html[data-theme="dark"] .lp-body p{color:#C3BEE6!important}
+html[data-theme="dark"] .lp-body .lang-btn{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.12)!important}
+html[data-theme="dark"] .lp-body .lang-btn .lname{color:#F2EFFF!important}
+html[data-theme="dark"] .lp-body .lang-btn .lsub{color:#C3BEE6}
+@media (max-height:700px){.lp-body .lang-pick-logo{display:none}}
+html[data-theme="dark"] .lp-scene{background:linear-gradient(#6FA6CC,#93B6CC)}
+@media (prefers-reduced-motion:reduce){.lp-p{animation:none}}
+</style>
 </head>
 <body>
 
@@ -1680,17 +1711,34 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
 </script>
 
 <div class="lang-pick" id="langPick">
-  <img class="lang-pick-logo" src="Logo_Baby_Mo_Transparant.webp" alt="Baby Mo">
-  <h2>🌙 Baby Mo Games</h2>
-  <p>Pilih Bahasa / Choose Language</p>
-  <button class="lang-btn" onclick="pickLang('id')">
-    <span class="flag">🇮🇩</span>
-    <span class="ltxt"><span class="lname">Bahasa Indonesia</span><span class="lsub">Belajar Islam sambil bermain</span></span>
-  </button>
-  <button class="lang-btn" onclick="pickLang('en')">
-    <span class="flag">🇬🇧</span>
-    <span class="ltxt"><span class="lname">English</span><span class="lsub">Learn Islam through play</span></span>
-  </button>
+  <div class="lp-scene" aria-hidden="true"><svg viewBox="18 14 364 212" preserveAspectRatio="xMidYMax meet">
+    <defs><linearGradient id="lpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#E4F5FF"/></linearGradient>
+      <radialGradient id="lpSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF7CF"/><stop offset=".55" stop-color="#FFD84D"/><stop offset="1" stop-color="#FFD84D" stop-opacity="0"/></radialGradient>
+      <linearGradient id="lpHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EDB6E"/><stop offset="1" stop-color="#58B84E"/></linearGradient>
+      <linearGradient id="lpHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8EBA0"/><stop offset="1" stop-color="#86D27A"/></linearGradient></defs>
+    <rect class="lp-sky" width="400" height="230" fill="url(#lpSky)"/>
+    <circle class="lp-sun" cx="338" cy="44" r="40" fill="url(#lpSun)"/>
+    <g class="lp-cloud" fill="#fff" opacity=".95"><path d="M40 52a14 14 0 0 1 26-6 11 11 0 0 1 18 9H34a8 8 0 0 1 6-3z"/><path d="M218 30a11 11 0 0 1 21-5 9 9 0 0 1 14 7h-39a6 6 0 0 1 4-2z" opacity=".8"/></g>
+    <path d="M0 170q70-34 150-14t140-8q60-14 110 4v78H0z" fill="url(#lpHill2)"/>
+    <path d="M0 196q90-22 200-8t200-6v48H0z" fill="url(#lpHill)"/>
+    <ellipse cx="200" cy="215" rx="176" ry="9" fill="#2E7D32" opacity=".18"/>
+    <image class="lp-p p1" href="family/umi-welcome.webp" x="28.1" y="48.9" width="68.2" height="165.5"/><image class="lp-p p5" href="family/abi-wave.webp" x="298.6" y="48.9" width="78.8" height="165.5"/><image class="lp-p p2" href="adam-render2/adam2-feel-proud.webp" x="63.2" y="87.7" width="138.7" height="138.7"/><image class="lp-p p4" href="ais-garden/wave-hello.webp" x="188.8" y="79.0" width="149.4" height="149.4"/><image class="lp-p p3" href="baby-mo-poses/baby-mo-pose-41.webp" x="129.3" y="79.5" width="143.8" height="143.8"/>
+  </svg></div>
+  <div class="lp-body">
+    <img class="lang-pick-logo" src="Logo_Baby_Mo_Transparant.webp" alt="Baby Mo">
+    <h2>Assalamu'alaikum! 👋</h2>
+    <p>Pilih bahasa · Choose your language</p>
+    <button class="lang-btn" onclick="pickLang('id')">
+      <span class="flag">🇮🇩</span>
+      <span class="ltxt"><span class="lname">Bahasa Indonesia</span><span class="lsub">Belajar Islam sambil bermain</span></span>
+      <span class="lgo" aria-hidden="true">›</span>
+    </button>
+    <button class="lang-btn" onclick="pickLang('en')">
+      <span class="flag">🇬🇧</span>
+      <span class="ltxt"><span class="lname">English</span><span class="lsub">Learn Islam through play</span></span>
+      <span class="lgo" aria-hidden="true">›</span>
+    </button>
+  </div>
 </div>
 
 <div class="stars" id="starsBg"></div>
