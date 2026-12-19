@@ -69,7 +69,7 @@ body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-user-sel
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:800 14.5px 'Nunito',sans-serif;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--violet);color:#fff;border-color:transparent}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border-radius:20px;background:var(--bg);border:2px solid transparent;cursor:pointer;font-family:inherit;color:var(--ink);min-height:44px}
 .card .th{width:100%;aspect-ratio:1;border-radius:14px;background:linear-gradient(180deg,#FFF7EC,#FFE7CC);overflow:hidden}
 html[data-bm-theme="classic"] .card .th{background:linear-gradient(180deg,#3A3366,#2C2750)}
@@ -81,7 +81,7 @@ html[data-bm-theme="classic"] .card .th{background:linear-gradient(180deg,#3A336
 .card.own .pr{background:rgba(23,168,107,.14);color:var(--green)}
 .card.own.off .pr{background:var(--line);color:var(--soft)}
 .card.own:not(.off){border-color:rgba(23,168,107,.45)}
-.card.learn .pr{background:rgba(123,97,255,.14);color:var(--violet);font-size:12px;text-align:center}
+.card.learn .pr{background:rgba(123,97,255,.14);color:var(--violet);font-size:12px;text-align:center;white-space:normal;justify-content:center}
 .card.ready{animation:ready 2.4s ease-in-out infinite}
 @keyframes ready{50%{box-shadow:0 0 0 4px rgba(255,184,31,.35)}}
 .card:active{transform:scale(.96)}
@@ -229,6 +229,9 @@ html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A33
         var n = Math.min(14, duasLearned()), cols=["#FF6B6B","#FFB938","#6BD08A","#6CC6F2","#9B7BFF","#FF8FB0","#17A86B"], h='';
         for(var i=0;i<n;i++){ var w = 5.5, x = 300+i*6.4, ht = 22+(i*7%9); h+='<rect x="'+f(x)+'" y="'+(128-ht)+'" width="'+w+'" height="'+ht+'" rx="1.4" fill="'+cols[i%cols.length]+'"/><rect x="'+f(x+1.5)+'" y="'+(132-ht)+'" width="2.4" height="3" fill="#fff" opacity=".6"/>'; }
         return shadow(342,138,52,4)+h+'<rect x="294" y="128" width="96" height="7" rx="3" fill="url(#rWood)"/><path d="M302 135l6 10M382 135l-6 10" stroke="#A56B3A" stroke-width="3" stroke-linecap="round"/>'; } },
+    { id:"photo", learn:"story", n:["Foto keluarga","Family photo"], box:[300,18,84,68], d:function(){
+        return shadow(342,84,40,4)+'<rect x="306" y="26" width="72" height="54" rx="5" fill="url(#rWood)"/><image href="family/family-photo-v2.webp" x="311" y="31" width="62" height="44" preserveAspectRatio="xMidYMid slice"/>'+
+          '<path d="M342 26l-10-10h20z" fill="none" stroke="#A56B3A" stroke-width="1.4"/>'; } },
     { id:"mat", learn:"wudhu", n:["Sajadah","Prayer mat"], box:[24,226,120,52], d:function(){
         return '<g transform="translate(78 252) skewX(-28)"><rect x="-44" y="-14" width="84" height="30" rx="3" fill="url(#rMat)"/><rect x="-38" y="-9" width="72" height="20" rx="2" fill="none" stroke="#FFD34D" stroke-width="1.6"/>'+
           '<path d="M-30 1q4-9 8 0v9h-8z" fill="#FFD34D" opacity=".9"/><path d="M-12 -4h40M-12 6h40" stroke="#FFD34D" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>'+
@@ -236,10 +239,11 @@ html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A33
   ];
   var BYID = {}; ITEMS.forEach(function(it){ BYID[it.id] = it; });
   // draw order: the window things first, then the wall, the floor at the back, then the front
-  var ORDER = ["kite","rainbow","bunting","frame","clock","lantern","books","mat","rug","plant","fish","lamp","teddy","cat"];
+  var ORDER = ["kite","rainbow","bunting","frame","clock","lantern","photo","books","mat","rug","plant","fish","lamp","teddy","cat"];
 
   function owned(id){ var it = BYID[id]; if(!it) return false; if(it.learn) return unlocked(it); return !!S.own[id]; }
-  function unlocked(it){ return it.learn==="doa" ? duasLearned()>0 : it.learn==="wudhu" ? wudhuDone() : true; }
+  function storyDone(){ var s = lj("bm_story_v1"); return !!(s && s.weeks > 0); }
+  function unlocked(it){ return it.learn==="doa" ? duasLearned()>0 : it.learn==="wudhu" ? wudhuDone() : it.learn==="story" ? storyDone() : true; }
   function shown(id){ return owned(id) && !S.off[id]; }
 
   function windowSvg(){
@@ -303,6 +307,7 @@ html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A33
     teddy:[["Peluk beruang!","Teddy hug!"]],
     books:[["Ini doa-doa yang sudah kamu pelajari!","These are the du'as you've learned!"]],
     mat:[["Sajadah untuk sholat bareng Mo","A mat for praying with Mo"]],
+    photo:[["Abi, Umi, Kak Adam, Ais dan Mo!","Abi, Umi, Kak Adam, Ais and Mo!"],["Keluargaku, alhamdulillah","My family, alhamdulillah"]],
     frame:[["Bismillah sebelum mulai","Bismillah before we start"]],
     clock:[["Tik tok, jam berapa sekarang?","Tick tock, what time is it?"]],
     fish:[["Blub blub! Ikannya berenang","Blub blub! The fish is swimming"]],
@@ -361,7 +366,7 @@ html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A33
       var it = c.it, own = owned(it.id), cls2, pr2;
       if(it.learn){
         if(own){ cls2 = "own"+(S.off[it.id]?" off":""); pr2 = S.off[it.id] ? L("Pasang","Put out") : "✓ "+L("Dipasang","Placed"); }
-        else { cls2 = "learn"; pr2 = it.learn==="doa" ? "🤲 "+L("Pelajari 1 doa","Learn 1 du'a") : "💧 "+L("Selesaikan wudhu","Finish wudu"); }
+        else { cls2 = "learn"; pr2 = it.learn==="doa" ? "🤲 "+L("Pelajari 1 doa","Learn 1 du'a") : it.learn==="story" ? "📖 "+L("Tamatkan cerita","Finish the story") : "💧 "+L("Selesaikan wudhu","Finish wudu"); }
       } else if(own){ cls2 = "own"+(S.off[it.id]?" off":""); pr2 = S.off[it.id] ? L("Pasang","Put out") : "✓ "+L("Dipasang","Placed"); }
       else { cls2 = b>=it.cost ? "ready" : "cant"; pr2 = "⭐ "+it.cost; }
       var nm = L(it.n[0],it.n[1]) + (it.id==="books" && own ? " · "+duasLearned() : "");
@@ -389,11 +394,12 @@ html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A33
     var it = BYID[c.getAttribute("data-item")];
     if(owned(it.id)){ if(S.off[it.id]) delete S.off[it.id]; else S.off[it.id] = 1; save(); SFX.tap(); draw(S.off[it.id]?null:it.id); renderShop(); return; }
     if(it.learn){
-      var go = it.learn==="doa" ? "babymo-doa-harian.html" : "babymo-wudhu.html";
+      var go = it.learn==="doa" ? "babymo-doa-harian.html" : it.learn==="story" ? "index.html" : "babymo-wudhu.html";
       return openSheet('<div class="th">'+thumb(it)+'</div><h3>'+L(it.n[0],it.n[1])+'</h3><p>'+(it.learn==="doa"
         ? L("Rak ini tidak dibeli dengan bintang. Setiap doa yang kamu pelajari jadi satu buku di raknya!","This shelf isn't bought with stars. Every du'a you learn becomes a book on it!")
+        : it.learn==="story" ? L("Foto ini hadiah setelah menamatkan 7 bab Cerita Mo di halaman utama.","This photo is a gift for finishing all 7 chapters of Mo's Story on the home screen.")
         : L("Sajadah ini hadiah untuk yang sudah belajar wudhu bareng Mo.","This mat is a gift for finishing the wudu lesson with Mo."))+'</p>'+
-        '<div class="row"><button class="btn no">'+L("Nanti","Later")+'</button><a class="btn go" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+go+'">'+(it.learn==="doa"?"🤲 "+L("Belajar doa","Learn a du'a"):"💧 "+L("Belajar wudhu","Learn wudu"))+'</a></div>');
+        '<div class="row"><button class="btn no">'+L("Nanti","Later")+'</button><a class="btn go" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+go+'">'+(it.learn==="doa"?"🤲 "+L("Belajar doa","Learn a du'a"):it.learn==="story"?"📖 "+L("Baca cerita","Read the story"):"💧 "+L("Belajar wudhu","Learn wudu"))+'</a></div>');
     }
     ask({ id:it.id, cost:it.cost, name:L(it.n[0],it.n[1]), th:thumb(it), done:function(){ S.own[it.id] = 1; } });
   });
