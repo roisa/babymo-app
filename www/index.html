@@ -826,6 +826,15 @@ body::before{
 <meta name="twitter:image" content="https://play.babymo.id/og/index.jpg">
 <style id="bm-daily-hub">
 /* ═══════════ Misi Hari Ini (daily missions card) — light + dark ═══════════ */
+.room-card{display:flex;align-items:center;gap:12px;margin:12px 16px 2px;padding:10px 14px 10px 10px;border-radius:24px;text-decoration:none;color:#3B1F5C;
+  background:linear-gradient(120deg,#FFE7F1 0%,#F1E6FF 100%);box-shadow:0 10px 24px -16px rgba(120,60,200,.6);min-height:72px}
+.room-card img{width:56px;height:56px;border-radius:16px;flex:0 0 auto}
+.room-card .rc-body{flex:1;min-width:0}.room-card .rc-title{font-weight:900;font-size:17px}
+.room-card .rc-sub{font-weight:700;font-size:13px;opacity:.75;line-height:1.3}
+.room-card .rc-stars{flex:0 0 auto;font-weight:900;font-size:15px;color:#7A4A00;background:linear-gradient(135deg,#FFE58A,#FFC23D);padding:6px 12px;border-radius:999px}
+.room-card:active{transform:scale(.98)}
+html[data-theme="dark"] .room-card{color:#F4F0FF;background:linear-gradient(120deg,#3A2450 0%,#2A2A5A 100%)}
+.jar-room{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;min-height:50px;border-radius:18px;font:900 16px var(--font);color:#fff;text-decoration:none;background:linear-gradient(120deg,#B14DFF,#7B61FF)}
 .dm-card{position:relative;margin:14px 16px 2px;padding:14px 14px 12px;border-radius:26px;color:var(--cream);overflow:hidden;
   background:radial-gradient(120% 90% at 100% 0%,rgba(255,214,102,.55),transparent 55%),linear-gradient(150deg,#FFF4D6 0%,#FFE8F0 52%,#E6EEFF 100%);
   box-shadow:0 0 0 .5px rgba(21,34,48,.06),0 14px 30px -18px rgba(30,60,110,.5)}
@@ -1740,6 +1749,11 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
         <div class="dm-list" id="dmList"></div>
         <div class="dm-all" id="dmAll" hidden><span class="dm-trophy">🏆</span><div><b id="dmAllT"></b><small id="dmAllS"></small></div></div>
       </section>
+      <a class="room-card" id="roomCard" href="./babymo-room.html">
+        <img src="./icons/games/kamar-mo.svg" alt="" draggable="false">
+        <div class="rc-body"><div class="rc-title" data-i18n="room_t">Kamar Mo</div><div class="rc-sub" id="roomSub">Pakai bintangmu untuk menghias kamar Mo</div></div>
+        <div class="rc-stars" id="roomStars">⭐ 0</div>
+      </a>
       <div class="icon-grid home-grid">
         <a class="app-icon" href="./babymo-puzzle.html">
           <div class="ai-square has-art g-puzzle"><img class="ai-art" src="./icons/games/puzzle.svg" alt="" draggable="false"><div class="ai-badge start">▶</div></div>
@@ -2316,7 +2330,7 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
 /* ===== i18n TRANSLATION SYSTEM ===== */
 const I18N={
   g_hewan:{id:'Sahabat Hewan',en:'Animal Friends'},g_hewan_sub:{id:'Hewan',en:'Animals'},cat_hewan_t:{id:'Sahabat Hewan Mo',en:"Mo's Animal Friends"},cat_hewan_s:{id:'Rawat hewan & belajar adab terhadap hewan',en:'Care for animals & learn Islamic manners towards them'},
-  cont_kicker:{id:'Lanjut main',en:'Keep playing'},dm_title:{id:'Misi Hari Ini',en:"Today's Missions"},sec_allgames:{id:'Semua Game',en:'All Games'},
+  cont_kicker:{id:'Lanjut main',en:'Keep playing'},dm_title:{id:'Misi Hari Ini',en:"Today's Missions"},room_t:{id:'Kamar Mo',en:"Mo's Room"},sec_allgames:{id:'Semua Game',en:'All Games'},
   g_wudhu:{id:'Wudhu',en:'Wudu'},g_wudhu_sub:{id:'Baru ✨',en:'New ✨'},comp_wudhu_t:{id:'Wudhu Bareng Mo',en:'Wudu with Mo'},comp_wudhu_s:{id:'Langkah wudhu + game urutkan · Baru',en:'Wudu steps + ordering game · New'},
   name_chip:{id:'Siapa nama si kecil?',en:"What's your little one's name?"},name_group:{id:'Si Kecil',en:'Your Child'},name_row:{id:'Nama si kecil',en:"Child's name"},
   trust_noacct:{id:'✓ Tanpa Akun',en:'✓ No Account'},
@@ -2325,7 +2339,7 @@ const I18N={
   trust_safe:{id:'✓ Ramah Anak',en:'✓ Kid-Safe'},
   home_title:{id:'Halo, <em>Baby Mo</em><br>Sahabat Kecilmu! 🌙',en:'Hello, <em>Baby Mo</em><br>Your Little Friend! 🌙'},
   hero_eyebrow:{id:'Featured Hari Ini',en:'Featured Today'},
-  hero_msg:{id:'Ayo belajar 14 doa harian dengan suara Arab asli bersama Baby Mo.',en:'Learn 14 daily duas with authentic Arabic voice with Baby Mo.'},
+  hero_msg:{id:'Ayo belajar 32 doa harian dengan suara Arab asli bersama Baby Mo.',en:'Learn 32 daily duas with authentic Arabic voice with Baby Mo.'},
   hero_btn_doa:{id:'🔊 Mulai Doa Harian',en:'🔊 Start Daily Dua'},
   hero_btn_all:{id:'🎮 Lihat Semua',en:'🎮 See All'},
   qs_game:{id:'Game',en:'Games'},qs_doa:{id:'Doa',en:'Duas'},
@@ -2796,6 +2810,11 @@ document.addEventListener('DOMContentLoaded',function(){
       if(n>seen){ jar.classList.remove('bump'); void jar.offsetWidth; jar.classList.add('bump'); try{BabyMo.sfx('star');}catch(e){} }
       try{localStorage.setItem('bm_stars_seen',n);}catch(e){}
     }
+    function roomCard(){ try{ var r=JSON.parse(localStorage.getItem('bm_room_v1')||'{}')||{}, b=Math.max(0,BabyMo.getStars()-(+r.spent||0)), E=en();
+      document.getElementById('roomStars').textContent='⭐ '+b;
+      document.getElementById('roomSub').textContent=b>=3?(E?"Use your stars to decorate Mo's room":'Pakai bintangmu untuk menghias kamar Mo'):(E?"Play games to earn stars for Mo's room":'Main game, kumpulkan bintang untuk kamar Mo');
+      var t=document.querySelector('#roomCard .rc-title'); if(t) t.textContent=E?"Mo's Room":'Kamar Mo'; }catch(e){} }
+    var _r=render; render=function(){ _r(); roomCard(); };
     render(); window.addEventListener('pageshow',render); document.addEventListener('visibilitychange',function(){ if(!document.hidden) render(); });
     jar.addEventListener('click',function(ev){
       ev.stopImmediatePropagation();
@@ -2805,6 +2824,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var pct=nx?Math.round((n-lo)/(nx[0]-lo)*100):100;
       o.innerHTML='<div class="jar-card"><div class="jar-big">🫙⭐</div><h3>'+n+' '+(E?'stars':'bintang')+'</h3><p>'+(E?'You are a <b>':'Kamu <b>')+LEVELS[i][E?2:1]+'</b>!'+(E?' Play games to fill the jar.':' Main game untuk mengisi toples.')+'</p>'
         +'<div class="jar-bar"><i style="width:'+pct+'%"></i></div><div class="jar-lv"><span>'+LEVELS[i][E?2:1]+'</span><span>'+(nx?(nx[0]-n)+(E?' more → ':' lagi → ')+nx[E?2:1]:'🏆')+'</span></div>'
+        +'<a class="jar-room" href="./babymo-room.html">🏠 '+(E?"Decorate Mo's room":'Hias kamar Mo')+'</a>'
         +'<button class="jar-close">'+(E?'Yay! 🎉':'Asyik! 🎉')+'</button></div>';
       try{BabyMo.sfx('star');}catch(e){} requestAnimationFrame(function(){ o.classList.add('open'); });
     },true);

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<script src="bm-theme.js"></script>
+<script src="bm-i18n.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<script src="bm-fit.js"></script>
+<meta name="theme-color" content="#FFF4E6">
+<title>Kamar Mo — Hias Kamar dengan Bintang | Baby Mo</title>
+<meta name="description" content="Kumpulkan bintang dari game Baby Mo, lalu hias kamar Baby Mo: karpet, lampu, kucing, rak buku doa dan sajadah.">
+<link rel="canonical" href="https://play.babymo.id/babymo-room.html">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="icons/games/kamar-mo.svg">
+<style>
+/* ── Mo's Room: spend the stars from the shared jar (bm_star_jar) on things for Mo's room.
+   Bright look by default; the dark "classic" look is the html[data-bm-theme=classic] block. ── */
+:root{--bg:#FFF4E6;--bg2:#FFE9D2;--card:#FFFFFF;--ink:#2A2140;--soft:#7A6E8C;--line:rgba(60,40,90,.10);
+  --gold:#FFB81F;--gold2:#E88A00;--green:#17A86B;--pink:#FF6FA3;--violet:#7B61FF;--lock:#B9B1C6;--sheet:#FFFFFF}
+html[data-bm-theme="classic"]{--bg:#17142B;--bg2:#211C3D;--card:#26214A;--ink:#F4F0FF;--soft:#B4AACD;--line:rgba(255,255,255,.10);--lock:#6E6690;--sheet:#26214A}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg)}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:manipulation;
+  background:radial-gradient(ellipse 80% 40% at 50% 0%,var(--bg2),transparent 70%),var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font:800 15px 'Nunito',sans-serif;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px -8px rgba(60,30,90,.35)}
+.title{flex:1;font:700 22px 'Fredoka','Nunito',sans-serif;line-height:1.1}
+.bank{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;font:900 19px 'Nunito',sans-serif;color:#7A4A00;
+  background:linear-gradient(135deg,#FFE58A,#FFC23D);box-shadow:0 6px 16px -8px rgba(232,138,0,.8),inset 0 2px 0 rgba(255,255,255,.6)}
+.bank .s{font-size:22px}.bank.bump{animation:bump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{30%{transform:scale(1.18) rotate(-5deg)}60%{transform:scale(.96)}}
+.hint{font-weight:700;font-size:14.5px;color:var(--soft);margin:0 2px 10px;line-height:1.4}
+
+/* the room */
+.stage{position:relative;width:100%;aspect-ratio:400/320;border-radius:26px;overflow:hidden;box-shadow:0 22px 40px -24px rgba(60,30,90,.6);background:#FFE9C9}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bub{position:absolute;left:50%;top:31%;transform:translate(-50%,-8px) scale(.9);background:#fff;color:#2A2140;font:800 14.5px 'Nunito',sans-serif;padding:8px 14px;border-radius:18px;
+  box-shadow:0 8px 18px -10px rgba(0,0,0,.4);opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1);white-space:nowrap;pointer-events:none;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.bub.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#moImg{cursor:pointer}
+.it{cursor:pointer}
+.pop{animation:popIn .7s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes popIn{0%{opacity:0;transform:scale(.2) translateY(-30px)}100%{opacity:1;transform:none}}
+.wig{animation:wig .6s ease-in-out;transform-box:fill-box;transform-origin:center bottom}
+@keyframes wig{25%{transform:rotate(-7deg) scale(1.06)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+.sway{animation:sway 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center top}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.kite{animation:kite 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes kite{50%{transform:translate(4px,-5px) rotate(5deg)}}
+.swim{animation:swim 5s ease-in-out infinite}
+@keyframes swim{50%{transform:translateX(-12px)}}
+.tail{animation:tail 2s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}
+@keyframes tail{50%{transform:rotate(-16deg)}}
+.twk{animation:twk 2.2s ease-in-out infinite}
+@keyframes twk{50%{opacity:.35}}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.6}}
+.heartup{animation:heartup 1.3s ease-out forwards;transform-box:fill-box}
+@keyframes heartup{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-46px) scale(1.1)}}
+.mo-hop{animation:moHop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes moHop{40%{transform:translateY(-14px)}}
+#moImg{transform-box:fill-box;transform-origin:center bottom}
+@media (prefers-reduced-motion:reduce){.sway,.kite,.swim,.tail,.twk,.glow{animation:none}}
+
+/* the shop */
+.shop{margin-top:16px;background:var(--sheet);border-radius:26px;padding:14px 12px 16px;border:1px solid var(--line);box-shadow:0 16px 34px -26px rgba(60,30,90,.7)}
+.tabs{display:flex;gap:6px;margin:0 2px 12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:800 14.5px 'Nunito',sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--violet);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border-radius:20px;background:var(--bg);border:2px solid transparent;cursor:pointer;font-family:inherit;color:var(--ink);min-height:44px}
+.card .th{width:100%;aspect-ratio:1;border-radius:14px;background:linear-gradient(180deg,#FFF7EC,#FFE7CC);overflow:hidden}
+html[data-bm-theme="classic"] .card .th{background:linear-gradient(180deg,#3A3366,#2C2750)}
+.card .th svg{width:100%;height:100%;display:block}
+.card .nm{font-weight:900;font-size:13px;line-height:1.15;text-align:center;min-height:2.3em;display:flex;align-items:center}
+.card .pr{display:inline-flex;white-space:nowrap;align-items:center;gap:3px;padding:3px 10px;border-radius:999px;font-weight:900;font-size:13.5px;background:linear-gradient(135deg,#FFE58A,#FFC23D);color:#7A4A00}
+.card.cant .pr{background:var(--line);color:var(--soft)}
+.card.cant .th{opacity:.55}
+.card.own .pr{background:rgba(23,168,107,.14);color:var(--green)}
+.card.own.off .pr{background:var(--line);color:var(--soft)}
+.card.own:not(.off){border-color:rgba(23,168,107,.45)}
+.card.learn .pr{background:rgba(123,97,255,.14);color:var(--violet);font-size:12px;text-align:center}
+.card.ready{animation:ready 2.4s ease-in-out infinite}
+@keyframes ready{50%{box-shadow:0 0 0 4px rgba(255,184,31,.35)}}
+.card:active{transform:scale(.96)}
+
+/* confirm sheet */
+.sheetbg{position:fixed;inset:0;z-index:50;background:rgba(20,10,40,.4);display:flex;align-items:flex-end;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheetbg.open{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:380px;background:var(--sheet);color:var(--ink);border-radius:28px;padding:18px 18px 16px;text-align:center;transform:translateY(30px);transition:transform .3s cubic-bezier(.3,1.4,.5,1);margin-bottom:env(safe-area-inset-bottom)}
+.sheetbg.open .sheet{transform:none}
+.sheet .th{width:120px;height:120px;margin:0 auto 6px;border-radius:24px;background:linear-gradient(180deg,#FFF7EC,#FFE7CC);overflow:hidden}
+html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A3366,#2C2750)}
+.sheet .th svg{width:100%;height:100%}
+.sheet h3{font:700 22px 'Fredoka','Nunito',sans-serif}
+.sheet p{color:var(--soft);font-weight:700;font-size:14.5px;margin:4px 0 14px;line-height:1.4}
+.row{display:flex;gap:10px}
+.btn{flex:1;min-height:52px;border:none;border-radius:18px;font:900 17px 'Nunito',sans-serif;cursor:pointer}
+.btn.yes{color:#fff;background:linear-gradient(120deg,#17A86B,#0A7FB0)}
+.btn.no{color:var(--soft);background:var(--line)}
+.btn.go{color:#fff;background:linear-gradient(120deg,#7B61FF,#B14DFF)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./index.html" id="back">←</a>
+    <div class="title" id="ttl">Kamar Mo</div>
+    <div class="bank" id="bank" aria-live="polite"><span class="s">⭐</span><span id="bankN">0</span></div>
+  </div>
+  <p class="hint" id="hint"></p>
+  <div class="stage" id="stage">
+    <svg id="room" viewBox="0 0 400 320" aria-label="Kamar Mo"></svg>
+    <div class="bub" id="bub"></div>
+  </div>
+  <section class="shop" aria-labelledby="ttl">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</div>
+<div class="sheetbg" id="sheetbg"><div class="sheet" id="sheet"></div></div>
+
+<script>
+(function(){
+  "use strict";
+  var EN = function(){ return (window.BM_LANG || (function(){ try{ return localStorage.getItem("bm_lang"); }catch(e){ return ""; } })()) === "en"; };
+  function L(id,en){ return EN() ? en : id; }
+  function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lj(k){ try{ return JSON.parse(ls(k) || "null"); }catch(e){ return null; } }
+
+  /* ── state: what Mo owns and how many stars were spent (the jar keeps the total earned) ── */
+  var KEY = "bm_room_v1";
+  var S = lj(KEY); if(!S || typeof S !== "object") S = {};
+  S.spent = +S.spent || 0; S.own = S.own || {}; S.off = S.off || {}; S.paint = S.paint || "cream"; S.seen = S.seen || {};
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+  function earned(){ return parseInt(ls("bm_star_jar") || "0", 10) || 0; }
+  function bank(){ return Math.max(0, earned() - S.spent); }
+
+  /* learning links */
+  function duasLearned(){ var s = lj("bm_doa_harian_v2"); var n = 0; if(s && s.learned) for(var k in s.learned) if(s.learned[k]) n++; return n; }
+  function wudhuDone(){ if(ls("bm_wudhu_done") === "1") return true; var w = lj("bm_wudhu_v1"); return !!(w && w.order && Object.keys(w.order).length); }
+
+  /* ── tiny drawing kit (the same look as the du'a scenes) ── */
+  function f(n){ return Math.round(n*10)/10; }
+  function stops(a){ return a.map(function(s,i){ var o=s.split("~"), p=o[0].split("@"); return '<stop offset="'+(p[1]||(a.length>1?(i/(a.length-1)).toFixed(2):0))+'" stop-color="'+p[0]+'"'+(o[1]?' stop-opacity="'+o[1]+'"':"")+'/>'; }).join(""); }
+  function lg(id,a,d){ var c=d==="h"?'x1="0" y1="0" x2="1" y2="0"':d==="d"?'x1="0" y1="0" x2="1" y2="1"':'x1="0" y1="0" x2="0" y2="1"'; return '<linearGradient id="'+id+'" '+c+'>'+stops(a)+'</linearGradient>'; }
+  function rg(id,a,cx,cy,r){ return '<radialGradient id="'+id+'"'+(cx!=null?' cx="'+cx+'" cy="'+cy+'" r="'+(r||.6)+'"':"")+'>'+stops(a)+'</radialGradient>'; }
+  var DEFS = '<defs>'+rg("rSh",["#3A2450~.30","#3A2450~0"])+lg("rGl",["#fff~.85","#fff~0"])+rg("rHalo",["#FFF3B0~.9","#FFF3B0~0"])+
+    rg("rLeaf",["#A6E884","#4CAF50@.7","#2F8A3E"],.35,.3,.8)+lg("rPot",["#FF9A7A","#E2603F"])+lg("rWhite",["#FFFFFF","#E6ECF5"])+
+    rg("rGold",["#FFF5C2","#FFD34D@.5","#F2A516"],.4,.35,.8)+lg("rWood",["#C98B55","#A56B3A"])+lg("rFloor",["#E9B983","#D69A62"])+
+    lg("rTed",["#E0A36A","#B9773F"])+lg("rCat",["#FFB561","#F08A2C"])+lg("rWater",["#BDEBFF~.9","#6CC6F2~.9"])+
+    lg("rMat",["#2FA36B","#1C7A4F"])+rg("rClk",["#FF8A7A","#E5484D@.7","#B4322E"],.35,.3,.8)+lg("rLan",["#FFE89A","#FFB938"])+
+    lg("rDay",["#9FDBFF","#E6F6FF"])+lg("rNight",["#24306E","#4C4A9E"])+lg("rDusk",["#FFB38A","#FFE3C2"])+'</defs>';
+  function shadow(cx,cy,rx,ry){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+(ry||rx*.18)+'" fill="url(#rSh)"/>'; }
+  function star(x,y,r,fill,cls){ var p=[]; for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.48:r; p.push(f(x+rr*Math.cos(a))+","+f(y+rr*Math.sin(a))); }
+    return '<polygon class="'+(cls||"")+'" points="'+p.join(" ")+'" fill="'+(fill||"#FFE27A")+'" stroke="'+(fill||"#FFE27A")+'" stroke-width="'+f(r*.25)+'" stroke-linejoin="round"/>'; }
+  function heart(x,y,s,fill){ return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 9C-3-1-15-3-15 5c0 6 9 11 15 16 6-5 15-10 15-16 0-8-12-6-15 4z" transform="translate(0 -10)" fill="'+(fill||"#FF8FB0")+'"/></g>'; }
+  function cloud(x,y,s){ return '<g transform="translate('+x+' '+y+') scale('+s+')" fill="#fff"><ellipse cx="0" cy="10" rx="34" ry="12"/><circle cx="-16" cy="2" r="13"/><circle cx="4" cy="-6" r="18"/><circle cx="22" cy="3" r="11"/></g>'; }
+
+  var PAINTS = {
+    cream:   { c:["#FFF1DC","#FFE3BF"], trim:"#F3C98F", n:["Krem","Cream"], cost:0 },
+    mint:    { c:["#DDF7EA","#BDEBD5"], trim:"#8FD3B2", n:["Hijau mint","Mint green"], cost:10 },
+    sky:     { c:["#DDF0FF","#BCDDFA"], trim:"#8EBFEA", n:["Biru langit","Sky blue"], cost:10 },
+    lavender:{ c:["#EDE4FF","#D7C8FB"], trim:"#B7A1F0", n:["Lavender","Lavender"], cost:10 },
+    peach:   { c:["#FFE4DA","#FFC9B6"], trim:"#F2A48A", n:["Persik","Peach"], cost:10 }
+  };
+  function hourPart(){ var h = new Date().getHours(); return h>=18||h<5 ? "night" : h>=16 ? "dusk" : "day"; }
+
+  /* ── the things Mo can own. box = the thumbnail's view of the room ── */
+  var ITEMS = [
+    { id:"rug", cost:3, n:["Karpet bulat","Round rug"], box:[110,262,180,56], d:function(){
+        return '<ellipse cx="200" cy="294" rx="88" ry="20" fill="#000" opacity=".07"/><ellipse cx="200" cy="291" rx="88" ry="20" fill="#FF8FB0"/>'+
+          '<ellipse cx="200" cy="291" rx="70" ry="14" fill="none" stroke="#FFE3EC" stroke-width="3" stroke-dasharray="7 5"/><ellipse cx="200" cy="291" rx="40" ry="7" fill="#FFB4CA"/>'; } },
+    { id:"plant", cost:5, n:["Tanaman hijau","Green plant"], box:[2,214,64,92], d:function(){
+        return '<g transform="translate(30 300) scale(1.5)">'+shadow(0,0,16,3.5)+'<path d="M-11-18h22l-3 18h-16z" fill="url(#rPot)"/><rect x="-13" y="-21" width="26" height="6" rx="3" fill="#FFB49A"/>'+
+          '<g class="sway" style="transform-origin:center bottom"><path d="M0-21c-10-14-4-26 0-30 4 4 10 16 0 30M0-21c-16-6-18-16-16-21 5 0 13 5 16 21M0-21c16-6 18-16 16-21-5 0-13 5-16 21" fill="url(#rLeaf)"/></g></g>'; } },
+    { id:"frame", cost:6, n:["Kaligrafi Bismillah","Bismillah calligraphy"], box:[170,22,80,62], d:function(){
+        return shadow(210,80,34,4)+'<rect x="176" y="30" width="68" height="44" rx="6" fill="url(#rWood)"/><rect x="182" y="36" width="56" height="32" rx="3" fill="#FFFBF0"/>'+
+          '<text x="210" y="59" text-anchor="middle" font-family="Scheherazade New, Amiri, serif" font-size="17" font-weight="700" fill="#1C7A4F" direction="rtl">بِسْمِ اللَّهِ</text>'+
+          '<path d="M188 39h44" stroke="#F2A516" stroke-width="1.4" opacity=".6"/><path d="M188 65h44" stroke="#F2A516" stroke-width="1.4" opacity=".6"/>'; } },
+    { id:"clock", cost:8, n:["Jam dinding","Wall clock"], box:[244,28,56,56], d:function(){
+        var t = new Date(), hA = ((t.getHours()%12)+t.getMinutes()/60)*30, mA = t.getMinutes()*6;
+        return '<g transform="translate(272 56)">'+shadow(0,22,16,3)+'<circle r="20" fill="url(#rClk)"/><circle r="15" fill="#fff"/>'+
+          [0,90,180,270].map(function(a){ return '<rect x="-1" y="-13" width="2" height="3" fill="#B4322E" transform="rotate('+a+')"/>'; }).join("")+
+          '<path d="M0 0V-8" stroke="#2B2F3A" stroke-width="2.4" stroke-linecap="round" transform="rotate('+f(hA)+')"/><path d="M0 0V-11.5" stroke="#2B2F3A" stroke-width="1.6" stroke-linecap="round" transform="rotate('+f(mA)+')"/>'+
+          '<circle r="1.8" fill="#B4322E"/><ellipse cx="-7" cy="-11" rx="5" ry="2.6" fill="#fff" opacity=".7"/></g>'; } },
+    { id:"bunting", cost:10, n:["Bendera hias","Bunting"], box:[110,2,180,44], d:function(){
+        var h='<path d="M8 8Q200 40 392 8" fill="none" stroke="#C9A27A" stroke-width="1.6"/>', cols=["#FF8FB0","#FFD34D","#6CC6F2","#8FD3B2","#B7A1F0"], n=13;
+        for(var i=0;i<n;i++){ var t=(i+.5)/n, x=8+384*t, y=8+64*t*(1-t); h+='<path d="M'+f(x-8)+' '+f(y)+'h16l-8 15z" fill="'+cols[i%cols.length]+'"/>'; }
+        return '<g class="sway" style="animation-duration:4.2s">'+h+'</g>'; } },
+    { id:"lamp", cost:12, n:["Lampu tidur","Bedside lamp"], box:[336,212,64,94], d:function(){
+        var on = !S.lampOff;
+        return '<g transform="translate(372 302) scale(1.5)">'+(on?'<circle class="glow" cx="0" cy="-34" r="40" fill="url(#rHalo)"/>':"")+shadow(0,0,18,3.6)+
+          '<rect x="-3" y="-30" width="6" height="28" rx="3" fill="#C9B6F2"/><ellipse cx="0" cy="-2" rx="13" ry="4" fill="#A98FE6"/>'+
+          '<path d="M-16-30h32l-7-24h-18z" fill="'+(on?"#FFE08A":"#D9CDEE")+'"/><path d="M-12-33l4-18h5l-3 18z" fill="#fff" opacity=".45"/></g>'; } },
+    { id:"teddy", cost:15, n:["Boneka beruang","Teddy bear"], box:[262,236,62,70], d:function(){
+        return '<g transform="translate(292 302) scale(1.25)">'+shadow(0,0,18,3.4)+
+          '<ellipse cx="0" cy="-14" rx="15" ry="16" fill="url(#rTed)"/><ellipse cx="0" cy="-10" rx="8" ry="9" fill="#F6D2A8"/>'+
+          '<ellipse cx="-14" cy="-4" rx="6" ry="5" fill="url(#rTed)"/><ellipse cx="14" cy="-4" rx="6" ry="5" fill="url(#rTed)"/>'+
+          '<circle cx="-11" cy="-44" r="6" fill="url(#rTed)"/><circle cx="11" cy="-44" r="6" fill="url(#rTed)"/><circle cx="-11" cy="-44" r="3" fill="#F6D2A8"/><circle cx="11" cy="-44" r="3" fill="#F6D2A8"/>'+
+          '<circle cx="0" cy="-34" r="14" fill="url(#rTed)"/><ellipse cx="0" cy="-29" rx="6.5" ry="5" fill="#F6D2A8"/>'+
+          '<circle cx="-5" cy="-37" r="1.8" fill="#3A2418"/><circle cx="5" cy="-37" r="1.8" fill="#3A2418"/><ellipse cx="0" cy="-31" rx="2.2" ry="1.6" fill="#3A2418"/>'+
+          '<path d="M-2.4-27.5q2.4 2 4.8 0" fill="none" stroke="#3A2418" stroke-width="1.1" stroke-linecap="round"/><path d="M-6-20l6 3 6-3-1 5-5-1-5 1z" fill="#FF6B8A"/></g>'; } },
+    { id:"kite", cost:18, n:["Layang-layang","Kite"], box:[30,34,112,104], win:true, d:function(){
+        return '<path d="M96 104q-8 14-2 30" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/><g class="kite"><path d="M96 58l16 22-16 24-14-24z" fill="#FF6FA3"/><path d="M96 58v46M82 80h30" stroke="#fff" stroke-width="1.4" opacity=".8"/>'+
+          '<path d="M96 104q-4 6 2 10q-6 4 0 9" fill="none" stroke="#FFD34D" stroke-width="2"/></g>'; } },
+    { id:"cat", cost:22, n:["Kucing","Kitten"], box:[78,240,80,66], d:function(){
+        return '<g transform="translate(116 300)">'+shadow(0,0,26,4)+'<path class="tail" d="M18-10q20-4 18-26" fill="none" stroke="#F08A2C" stroke-width="7" stroke-linecap="round"/>'+
+          '<ellipse cx="2" cy="-13" rx="24" ry="14" fill="url(#rCat)"/><path d="M-10-24q10 6 24 0" fill="none" stroke="#E07A1C" stroke-width="3" opacity=".6"/>'+
+          '<circle cx="-16" cy="-28" r="14" fill="url(#rCat)"/><path d="M-28-36l2-14 9 9zM-4-36l-2-14-9 9z" fill="#F08A2C"/><path d="M-26-38l1-7 4 4zM-6-38l-1-7-4 4z" fill="#FFC9B6"/>'+
+          '<ellipse cx="-16" cy="-22" rx="7" ry="5" fill="#FFF1DC"/><circle cx="-21" cy="-30" r="2" fill="#2A2140"/><circle cx="-11" cy="-30" r="2" fill="#2A2140"/><path d="M-17.5-25h3l-1.5 2z" fill="#FF6B8A"/>'+
+          '<path d="M-18-21q2 2 4 0" fill="none" stroke="#2A2140" stroke-width="1" stroke-linecap="round"/><ellipse cx="-12" cy="-2" rx="6" ry="3.4" fill="#FFF1DC"/><ellipse cx="10" cy="-2" rx="6" ry="3.4" fill="#FFF1DC"/></g>'; } },
+    { id:"lantern", cost:26, n:["Lentera","Lantern"], box:[130,0,56,96], d:function(){
+        return '<path d="M158 0v18" stroke="#B07A4A" stroke-width="1.6"/><g class="sway"><path d="M158 18v4" stroke="#B07A4A" stroke-width="1.6"/>'+
+          '<circle class="glow" cx="158" cy="52" r="30" fill="url(#rHalo)"/><path d="M148 22h20l-4 6h-12z" fill="#C9862E"/>'+
+          '<path d="M146 28h24q4 22-4 44h-16q-8-22-4-44z" fill="url(#rLan)"/><path d="M152 32q-3 18 2 36M164 32q3 18-2 36M158 30v40" stroke="#C9862E" stroke-width="1.4" fill="none" opacity=".7"/>'+
+          '<path d="M149 72h18l-3 6h-12z" fill="#C9862E"/><path d="M158 78v8" stroke="#C9862E" stroke-width="2"/></g>'; } },
+    { id:"fish", cost:30, n:["Akuarium ikan","Fish bowl"], box:[306,196,52,72], d:function(){
+        return '<rect x="318" y="246" width="28" height="54" rx="4" fill="url(#rWood)"/>'+shadow(332,300,18,3)+
+          '<ellipse cx="332" cy="230" rx="22" ry="20" fill="url(#rWater)" stroke="#fff" stroke-width="2"/><ellipse cx="332" cy="212" rx="14" ry="3" fill="#E6F6FF"/>'+
+          '<g class="swim"><path d="M338 230q6-6 12 0q-6 6-12 0zM350 230l5-4v8z" fill="#FF8A3D"/><circle cx="341" cy="229" r="1" fill="#2A2140"/></g>'+
+          '<path d="M322 246q2-8 0-12M326 246q-2-6 0-10" stroke="#3FA36B" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="324" cy="222" rx="5" ry="3" fill="#fff" opacity=".6"/>'; } },
+    { id:"rainbow", cost:35, n:["Pelangi","Rainbow"], box:[30,34,112,104], win:true, d:function(){
+        return ["#FF6B6B","#FFB938","#FFE066","#6BD08A","#6CC6F2","#9B7BFF"].map(function(c,i){ return '<path d="M'+(40+i*5)+' 136a'+(46-i*5)+' '+(46-i*5)+' 0 0 1 '+(92-i*10)+' 0" fill="none" stroke="'+c+'" stroke-width="5"/>'; }).join(""); } },
+    /* learned, not bought */
+    { id:"books", learn:"doa", n:["Rak buku doa","Du'a bookshelf"], box:[290,86,104,64], d:function(){
+        var n = Math.min(14, duasLearned()), cols=["#FF6B6B","#FFB938","#6BD08A","#6CC6F2","#9B7BFF","#FF8FB0","#17A86B"], h='';
+        for(var i=0;i<n;i++){ var w = 5.5, x = 300+i*6.4, ht = 22+(i*7%9); h+='<rect x="'+f(x)+'" y="'+(128-ht)+'" width="'+w+'" height="'+ht+'" rx="1.4" fill="'+cols[i%cols.length]+'"/><rect x="'+f(x+1.5)+'" y="'+(132-ht)+'" width="2.4" height="3" fill="#fff" opacity=".6"/>'; }
+        return shadow(342,138,52,4)+h+'<rect x="294" y="128" width="96" height="7" rx="3" fill="url(#rWood)"/><path d="M302 135l6 10M382 135l-6 10" stroke="#A56B3A" stroke-width="3" stroke-linecap="round"/>'; } },
+    { id:"mat", learn:"wudhu", n:["Sajadah","Prayer mat"], box:[24,226,120,52], d:function(){
+        return '<g transform="translate(78 252) skewX(-28)"><rect x="-44" y="-14" width="84" height="30" rx="3" fill="url(#rMat)"/><rect x="-38" y="-9" width="72" height="20" rx="2" fill="none" stroke="#FFD34D" stroke-width="1.6"/>'+
+          '<path d="M-30 1q4-9 8 0v9h-8z" fill="#FFD34D" opacity=".9"/><path d="M-12 -4h40M-12 6h40" stroke="#FFD34D" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>'+
+          '<path d="M40-12v26M-44-12v26" stroke="#fff" stroke-width="2" stroke-dasharray="1.5 2.5" opacity=".8"/></g>'; } }
+  ];
+  var BYID = {}; ITEMS.forEach(function(it){ BYID[it.id] = it; });
+  // draw order: the window things first, then the wall, the floor at the back, then the front
+  var ORDER = ["kite","rainbow","bunting","frame","clock","lantern","books","mat","rug","plant","fish","lamp","teddy","cat"];
+
+  function owned(id){ var it = BYID[id]; if(!it) return false; if(it.learn) return unlocked(it); return !!S.own[id]; }
+  function unlocked(it){ return it.learn==="doa" ? duasLearned()>0 : it.learn==="wudhu" ? wudhuDone() : true; }
+  function shown(id){ return owned(id) && !S.off[id]; }
+
+  function windowSvg(){
+    var part = hourPart(), sky = part==="night" ? "url(#rNight)" : part==="dusk" ? "url(#rDusk)" : "url(#rDay)", inner = '<rect x="40" y="40" width="96" height="96" fill="'+sky+'"/>';
+    if(part==="night") inner += '<circle cx="114" cy="62" r="10" fill="url(#rGold)"/><circle cx="118" cy="59" r="9" fill="#2E3A84"/>'+star(56,58,3,"#FFF3B0","twk")+star(76,86,2.2,"#FFF3B0","twk")+star(104,100,2.6,"#FFF3B0");
+    else inner += '<circle cx="116" cy="60" r="11" fill="url(#rGold)" opacity="'+(part==="dusk"?.9:1)+'"/>'+cloud(66,70,.5)+cloud(108,108,.35);
+    inner += '<path d="M40 136q30-16 60-6t36-6v12H40z" fill="#8ED08A"/>';
+    ["kite","rainbow"].forEach(function(id){ if(shown(id)) inner += '<g class="it" data-id="'+id+'">'+BYID[id].d()+'</g>'; });
+    return '<clipPath id="win"><rect x="40" y="40" width="96" height="96" rx="8"/></clipPath><g clip-path="url(#win)">'+inner+
+      '<path d="M54 40l20 0-26 96-20 0z" fill="#fff" opacity=".16"/></g><rect x="40" y="40" width="96" height="96" rx="8" fill="none" stroke="#fff" stroke-width="8"/>'+
+      '<path d="M88 40v96M40 88h96" stroke="#fff" stroke-width="5"/><rect x="30" y="136" width="116" height="9" rx="4.5" fill="url(#rWhite)"/>';
+  }
+  var MO_POSE = "baby-mo-pose-01";
+  function roomSvg(){
+    var p = PAINTS[S.paint] || PAINTS.cream, night = hourPart()==="night";
+    var h = DEFS+'<defs>'+lg("rWall",p.c)+'</defs>'+
+      '<rect width="400" height="320" fill="url(#rWall)"/>'+
+      '<g opacity=".18" fill="'+p.trim+'">'+[0,1,2,3,4,5,6,7,8,9].map(function(i){ return '<circle cx="'+(20+i*40)+'" cy="'+(i%2?150:170)+'" r="3"/>'; }).join("")+'</g>'+
+      '<rect y="200" width="400" height="12" fill="'+p.trim+'"/><rect y="212" width="400" height="108" fill="url(#rFloor)"/>'+
+      [0,1,2,3,4,5].map(function(i){ return '<path d="M0 '+(228+i*18)+'H400" stroke="#C4895A" stroke-width="1" opacity=".35"/>'; }).join("")+
+      '<rect y="212" width="400" height="4" fill="#fff" opacity=".3"/>'+windowSvg();
+    ORDER.forEach(function(id){ if(id==="kite"||id==="rainbow") return; if(shown(id)) h += '<g class="it" data-id="'+id+'">'+BYID[id].d()+'</g>';
+      if(id==="rug") h += moSvg(); });
+    if(night) h += '<rect width="400" height="320" fill="#1A1440" opacity="'+(shown("lamp")&&!S.lampOff?.08:.14)+'" pointer-events="none"/>';
+    return h;
+  }
+  // Mo stands on the rug: 480px pose, feet at 438 → floor y 298; Mo about 150 tall
+  function moSvg(){ var s = .41, x = 200-240*s, y = 298-438*s;
+    return '<image id="moImg" href="baby-mo-poses/'+MO_POSE+'.webp" x="'+f(x)+'" y="'+f(y)+'" width="'+f(480*s)+'" height="'+f(480*s)+'"/>'; }
+
+  var room = document.getElementById("room");
+  function draw(newId){
+    room.innerHTML = roomSvg();
+    if(newId){ var g = room.querySelector('[data-id="'+newId+'"]'); if(g) g.classList.add("pop"); }
+  }
+
+  /* ── Mo's little lines (shown, not spoken) ── */
+  var bub = document.getElementById("bub"), bubT = 0;
+  function say(t){ bub.textContent = t; bub.classList.add("show"); clearTimeout(bubT); bubT = setTimeout(function(){ bub.classList.remove("show"); }, 2600); }
+  function moCheer(pose){
+    MO_POSE = pose || ["baby-mo-yeyy","baby-mo-wow","baby-mo-yes","baby-mo-ok"][Math.floor(Math.random()*4)];
+    var im = document.getElementById("moImg"); if(im){ im.setAttribute("href","baby-mo-poses/"+MO_POSE+".webp"); im.classList.remove("mo-hop"); void im.getBBox; im.getBoundingClientRect(); im.classList.add("mo-hop"); }
+    clearTimeout(moCheer.t); moCheer.t = setTimeout(function(){ MO_POSE = "baby-mo-pose-01"; var i2 = document.getElementById("moImg"); if(i2) i2.setAttribute("href","baby-mo-poses/baby-mo-pose-01.webp"); }, 2200);
+  }
+
+  /* ── sounds (Web Audio, quiet; respects the hub's mute) ── */
+  var AC = null;
+  function muted(){ return ls("bm_muted") === "1"; }
+  function tones(list, type){ if(muted()) return; try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); var t0 = AC.currentTime;
+    list.forEach(function(n){ var o = AC.createOscillator(), g = AC.createGain(), s = t0+(n.t||0), e = s+(n.d||.12); o.type = type||"sine"; o.frequency.value = n.f;
+      g.gain.setValueAtTime(.0001,s); g.gain.exponentialRampToValueAtTime(.16,s+.02); g.gain.exponentialRampToValueAtTime(.0001,e); o.connect(g); g.connect(AC.destination); o.start(s); o.stop(e+.02); }); }catch(e){} }
+  var SFX = { tap:function(){ tones([{f:660,d:.08}],"triangle"); }, buy:function(){ tones([{f:523},{f:659,t:.1},{f:784,t:.2},{f:1047,t:.3,d:.3}]); },
+    meow:function(){ tones([{f:700,d:.12},{f:900,t:.1,d:.2}],"triangle"); }, ding:function(){ tones([{f:988,d:.1},{f:1319,t:.08,d:.2}]); },
+    no:function(){ tones([{f:330,d:.15}],"sine"); }, click:function(){ tones([{f:420,d:.05}],"square"); } };
+
+  /* tapping things in the room */
+  var LINES = {
+    mo:[["Kamarku makin cantik!","My room looks lovely!"],["Terima kasih sudah menghias!","Thank you for decorating!"],["Alhamdulillah!","Alhamdulillah!"],["Yuk main lagi, kumpulkan bintang!","Let's play and collect more stars!"]],
+    cat:[["Meong! Sayangi hewan ya","Meow! Be kind to animals"],["Kucingnya senang dielus","The kitten loves a pat"]],
+    lamp:[["Klik! Lampunya…","Click! The lamp…"]],
+    teddy:[["Peluk beruang!","Teddy hug!"]],
+    books:[["Ini doa-doa yang sudah kamu pelajari!","These are the du'as you've learned!"]],
+    mat:[["Sajadah untuk sholat bareng Mo","A mat for praying with Mo"]],
+    frame:[["Bismillah sebelum mulai","Bismillah before we start"]],
+    clock:[["Tik tok, jam berapa sekarang?","Tick tock, what time is it?"]],
+    fish:[["Blub blub! Ikannya berenang","Blub blub! The fish is swimming"]],
+    plant:[["Tanamannya tumbuh, MasyaAllah","The plant is growing, MashaAllah"]],
+    lantern:[["Lenteranya bercahaya","The lantern is glowing"]],
+    kite:[["Layang-layang terbang tinggi!","The kite flies high!"]],
+    rainbow:[["Pelangi setelah hujan, indah ya!","A rainbow after the rain, beautiful!"]],
+    rug:[["Karpetnya empuk","The rug is so soft"]],
+    bunting:[["Hore, ada bendera hias!","Hooray, bunting!"]]
+  };
+  function line(k){ var a = LINES[k] || LINES.mo, x = a[Math.floor(Math.random()*a.length)]; return L(x[0], x[1]); }
+  room.addEventListener("click", function(e){
+    var t = e.target;
+    if(t.id === "moImg"){ SFX.ding(); moCheer(); say(line("mo")); return; }
+    var g = t.closest && t.closest(".it"); if(!g) return;
+    var id = g.getAttribute("data-id");
+    if(id === "lamp"){ S.lampOff = !S.lampOff; save(); SFX.click(); draw(); say(S.lampOff ? L("Lampunya mati","Lamp off") : L("Lampunya nyala!","Lamp on!")); return; }
+    g.classList.remove("wig"); void g.getBoundingClientRect(); g.classList.add("wig");
+    if(id === "cat"){ SFX.meow(); var hx = 100+Math.random()*20; room.insertAdjacentHTML("beforeend", '<g class="heartup">'+heart(hx,262,.7)+'</g>'); setTimeout(function(){ var hs = room.querySelectorAll(".heartup"); if(hs[0]) hs[0].remove(); }, 1400); }
+    else SFX.tap();
+    say(line(id));
+  });
+
+  /* ── the shop ── */
+  var TABS = [["all",["Semua","All"]],["things",["Barang","Things"]],["paint",["Cat dinding","Wall paint"]],["learn",["Hadiah belajar","Learning gifts"]]];
+  var tab = "all";
+  function thumb(it){
+    var b = it.box, pad = 6, x = b[0]-pad, y = b[1]-pad, w = b[2]+pad*2, h = b[3]+pad*2, m = Math.max(w,h);
+    x -= (m-w)/2; y -= (m-h)/2;
+    var inner = it.win ? '<clipPath id="tw'+it.id+'"><rect x="40" y="40" width="96" height="96" rx="8"/></clipPath><rect x="40" y="40" width="96" height="96" rx="8" fill="url(#rDay)"/><g clip-path="url(#tw'+it.id+')">'+it.d()+'</g>'
+      : it.id==="books" && duasLearned()===0 ? it.d()+[0,1,2,3,4].map(function(i){ return '<rect x="'+(300+i*7)+'" y="'+(104+i%2*3)+'" width="5.5" height="'+(24-i%2*3)+'" rx="1.4" fill="#B9B1C6"/>'; }).join("")
+      : it.d();
+    return '<svg viewBox="'+f(x)+' '+f(y)+' '+f(m)+' '+f(m)+'" aria-hidden="true">'+DEFS+inner+'</svg>';
+  }
+  function paintThumb(k){ var p = PAINTS[k]; return '<svg viewBox="0 0 60 60" aria-hidden="true"><defs>'+lg("pt"+k,p.c)+'</defs><rect width="60" height="60" fill="url(#pt'+k+')"/><rect y="40" width="60" height="4" fill="'+p.trim+'"/><rect y="44" width="60" height="16" fill="#E2AA70"/>'+
+    '<rect x="10" y="8" width="22" height="22" rx="3" fill="#BFE6FF" stroke="#fff" stroke-width="3"/><path d="M21 8v22M10 19h22" stroke="#fff" stroke-width="2"/>'+
+    '<g transform="translate(46 30)"><circle r="9" fill="'+p.trim+'"/><circle r="5.5" fill="'+p.c[0]+'"/><path d="M0 9v6" stroke="#A56B3A" stroke-width="3" stroke-linecap="round"/></g></svg>'; }
+
+  function cards(){
+    var list = [];
+    if(tab==="all"||tab==="things") ITEMS.forEach(function(it){ if(!it.learn) list.push({k:"item",it:it}); });
+    if(tab==="all"||tab==="learn") ITEMS.forEach(function(it){ if(it.learn) list.push({k:"item",it:it}); });
+    if(tab==="all"||tab==="paint") Object.keys(PAINTS).forEach(function(k){ list.push({k:"paint",p:k}); });
+    return list;
+  }
+  var grid = document.getElementById("grid");
+  function renderShop(){
+    var b = bank();
+    grid.innerHTML = cards().map(function(c){
+      if(c.k==="paint"){
+        var p = PAINTS[c.p], have = c.p==="cream" || S.own["paint-"+c.p], on = S.paint===c.p;
+        var cls = have ? "own"+(on?"":" off") : (b>=p.cost ? "ready" : "cant");
+        var pr = have ? (on ? "✓ "+L("Dipakai","In use") : L("Pakai","Use")) : "⭐ "+p.cost;
+        return '<button class="card '+cls+'" data-paint="'+c.p+'"><span class="th">'+paintThumb(c.p)+'</span><span class="nm">'+L(p.n[0],p.n[1])+'</span><span class="pr">'+pr+'</span></button>';
+      }
+      var it = c.it, own = owned(it.id), cls2, pr2;
+      if(it.learn){
+        if(own){ cls2 = "own"+(S.off[it.id]?" off":""); pr2 = S.off[it.id] ? L("Pasang","Put out") : "✓ "+L("Dipasang","Placed"); }
+        else { cls2 = "learn"; pr2 = it.learn==="doa" ? "🤲 "+L("Pelajari 1 doa","Learn 1 du'a") : "💧 "+L("Selesaikan wudhu","Finish wudu"); }
+      } else if(own){ cls2 = "own"+(S.off[it.id]?" off":""); pr2 = S.off[it.id] ? L("Pasang","Put out") : "✓ "+L("Dipasang","Placed"); }
+      else { cls2 = b>=it.cost ? "ready" : "cant"; pr2 = "⭐ "+it.cost; }
+      var nm = L(it.n[0],it.n[1]) + (it.id==="books" && own ? " · "+duasLearned() : "");
+      return '<button class="card '+cls2+'" data-item="'+it.id+'"><span class="th">'+thumb(it)+'</span><span class="nm">'+nm+'</span><span class="pr">'+pr2+'</span></button>';
+    }).join("");
+    document.getElementById("bankN").textContent = b;
+  }
+  document.getElementById("tabs").addEventListener("click", function(e){ var t = e.target.closest(".tab"); if(!t) return; tab = t.getAttribute("data-t"); SFX.tap(); renderTabs(); renderShop(); });
+  function renderTabs(){ document.getElementById("tabs").innerHTML = TABS.map(function(t){ return '<button class="tab" role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0]===tab)+'">'+L(t[1][0],t[1][1])+'</button>'; }).join(""); }
+
+  /* the sheet: buy / not enough stars / how to unlock */
+  var bg = document.getElementById("sheetbg"), sh = document.getElementById("sheet");
+  function openSheet(html){ sh.innerHTML = html; bg.classList.add("open"); }
+  function closeSheet(){ bg.classList.remove("open"); }
+  bg.addEventListener("click", function(e){ if(e.target === bg || e.target.closest(".no")) closeSheet(); });
+
+  grid.addEventListener("click", function(e){
+    var c = e.target.closest(".card"); if(!c) return;
+    var pk = c.getAttribute("data-paint");
+    if(pk){
+      var p = PAINTS[pk], have = pk==="cream" || S.own["paint-"+pk];
+      if(have){ S.paint = pk; save(); SFX.tap(); draw(); renderShop(); return; }
+      return ask({ id:"paint-"+pk, cost:p.cost, name:L(p.n[0],p.n[1]), th:paintThumb(pk), done:function(){ S.own["paint-"+pk] = 1; S.paint = pk; } });
+    }
+    var it = BYID[c.getAttribute("data-item")];
+    if(owned(it.id)){ if(S.off[it.id]) delete S.off[it.id]; else S.off[it.id] = 1; save(); SFX.tap(); draw(S.off[it.id]?null:it.id); renderShop(); return; }
+    if(it.learn){
+      var go = it.learn==="doa" ? "babymo-doa-harian.html" : "babymo-wudhu.html";
+      return openSheet('<div class="th">'+thumb(it)+'</div><h3>'+L(it.n[0],it.n[1])+'</h3><p>'+(it.learn==="doa"
+        ? L("Rak ini tidak dibeli dengan bintang. Setiap doa yang kamu pelajari jadi satu buku di raknya!","This shelf isn't bought with stars. Every du'a you learn becomes a book on it!")
+        : L("Sajadah ini hadiah untuk yang sudah belajar wudhu bareng Mo.","This mat is a gift for finishing the wudu lesson with Mo."))+'</p>'+
+        '<div class="row"><button class="btn no">'+L("Nanti","Later")+'</button><a class="btn go" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+go+'">'+(it.learn==="doa"?"🤲 "+L("Belajar doa","Learn a du'a"):"💧 "+L("Belajar wudhu","Learn wudu"))+'</a></div>');
+    }
+    ask({ id:it.id, cost:it.cost, name:L(it.n[0],it.n[1]), th:thumb(it), done:function(){ S.own[it.id] = 1; } });
+  });
+  function ask(o){
+    var b = bank();
+    if(b < o.cost){
+      SFX.no();
+      return openSheet('<div class="th">'+o.th+'</div><h3>'+o.name+'</h3><p>'+L("Butuh "+o.cost+" ⭐. Bintangmu "+b+", kurang "+(o.cost-b)+" lagi. Main game untuk mengumpulkan bintang!","Needs "+o.cost+" ⭐. You have "+b+", just "+(o.cost-b)+" more. Play a game to collect stars!")+'</p>'+
+        '<div class="row"><button class="btn no">'+L("Oke","OK")+'</button><a class="btn go" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="./index.html">🎮 '+L("Main game","Play a game")+'</a></div>');
+    }
+    SFX.tap();
+    openSheet('<div class="th">'+o.th+'</div><h3>'+o.name+'</h3><p>'+L("Pakai "+o.cost+" ⭐ untuk kamar Mo?","Use "+o.cost+" ⭐ for Mo's room?")+'</p>'+
+      '<div class="row"><button class="btn no">'+L("Nanti","Later")+'</button><button class="btn yes" id="buy">'+L("Ya! ⭐ "+o.cost,"Yes! ⭐ "+o.cost)+'</button></div>');
+    document.getElementById("buy").onclick = function(){
+      if(bank() < o.cost) return closeSheet();
+      S.spent += o.cost; o.done(); save(); closeSheet(); SFX.buy();
+      draw(o.id.indexOf("paint-")===0 ? null : o.id); renderShop(); moCheer("baby-mo-yeyy"); say(L("Hore, terima kasih!","Yay, thank you!"));
+      var bk = document.getElementById("bank"); bk.classList.remove("bump"); void bk.offsetWidth; bk.classList.add("bump");
+      try{ window.scrollTo({ top: 0, behavior: "smooth" }); }catch(e){}
+    };
+  }
+
+  /* first visit / new learning gifts */
+  function welcome(){
+    var news = [];
+    ITEMS.forEach(function(it){ if(it.learn && owned(it.id) && !S.seen[it.id]){ S.seen[it.id] = 1; news.push(it); } });
+    if(news.length){ save(); draw(news[0].id); moCheer("baby-mo-wow"); say(L("Hadiah dari belajar: ","A gift for learning: ")+L(news[0].n[0],news[0].n[1])+"!"); SFX.buy(); return; }
+    say(bank() ? L("Ayo hias kamarku!","Let's decorate my room!") : L("Main game untuk dapat bintang!","Play games to earn stars!"));
+  }
+
+  function texts(){
+    document.title = L("Kamar Mo — Hias Kamar dengan Bintang | Baby Mo","Mo's Room — Decorate with Stars | Baby Mo");
+    document.getElementById("ttl").textContent = L("Kamar Mo","Mo's Room");
+    document.getElementById("back").textContent = "← "+L("Kembali","Back");
+    document.getElementById("room").setAttribute("aria-label", L("Kamar Baby Mo","Baby Mo's room"));
+    document.getElementById("bank").setAttribute("aria-label", L("Bintang yang bisa dipakai","Stars to spend"));
+    document.getElementById("hint").textContent = L("Bintang dari setiap game bisa dipakai untuk menghias kamar Mo. Ketuk barang di kamar untuk bermain!","Stars from every game can decorate Mo's room. Tap things in the room to play!");
+    document.documentElement.lang = EN() ? "en" : "id";
+  }
+  texts(); renderTabs(); draw(); renderShop(); setTimeout(welcome, 500);
+  // stars earned in another tab, or the language changed on the hub
+  window.addEventListener("storage", function(){ renderShop(); });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ texts(); renderTabs(); draw(); renderShop(); } });
+  window.BMRoom = { state:function(){ return JSON.parse(JSON.stringify(S)); }, bank:bank };
+})();
+</script>
+<script src="/bm-kit.js" defer></script>
+</body>
+</html>
