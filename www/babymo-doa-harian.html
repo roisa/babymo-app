@@ -1325,6 +1325,43 @@ html[data-bm-theme="dark"] #completeScreen .c-card::after,html[data-bm-theme="cl
 #learnScreen .rd-pin .sound-btn{pointer-events:auto;margin:0}
 html[data-bm-theme="classic"] #learnScreen .rd-pin,html[data-bm-theme="dark"] #learnScreen .rd-pin{background:linear-gradient(180deg,rgba(16,24,58,0),rgba(16,24,58,.92) 34%)}
 </style>
+<style id="dh-tasbih-fit">
+/* ═════ Tasbih mode, phone-first (Dec 2026): the counter, its controls and Menu / Selesai fit one screen
+   (down to iPhone SE 375×667). The scene shrinks to a strip, the "get ready" button hides, the
+   counter follows the screen height. Both themes. ═════ */
+#learnScreen.tsm-count #sceneCard.scene-card{height:calc(clamp(160px,24dvh,260px) + env(safe-area-inset-top));transition:height .3s ease}
+#learnScreen.tsm-count .act-btn{display:none!important}
+#learnScreen.tsm-count .l-grass{display:none}
+#learnScreen.tsm-count .tsm{bottom:calc(var(--ov) + 8px)}
+#learnScreen.tsm-count .tsb{padding-top:clamp(8px,1.4dvh,14px);margin-bottom:8px}
+#learnScreen.tsm-count .tsb-h{display:none}
+#learnScreen.tsm-count .tsb-seg{margin-bottom:8px;padding:4px}
+#learnScreen.tsm-count .tsb-seg button{min-height:38px;font-size:15px}
+#learnScreen.tsm-count .tsb-steps{margin-bottom:8px}
+#learnScreen.tsm-count .tsb-st{padding:3px 4px 5px}
+#learnScreen.tsm-count .tsb-st .a{font-size:17px;line-height:1.3}
+#learnScreen.tsm-count .tsb-st .n{font-size:13.5px}
+#learnScreen.tsm-count .tsb-btn{width:clamp(170px,calc(100dvh - 470px),min(300px,78vw))}
+#learnScreen.tsm-count .tsb-ar{font-size:clamp(26px,4.6dvh,42px)}
+#learnScreen.tsm-count .tsb-lt{font-size:clamp(14px,2.1dvh,17px)}
+#learnScreen.tsm-count .tsb-num{font-size:clamp(38px,7dvh,66px);margin-top:0}
+#learnScreen.tsm-count .tsb-of{margin-top:3px;padding:3px 12px;font-size:14px}
+#learnScreen.tsm-count .tsb-foot{margin:8px 2px 0;padding:6px 12px 6px 62px;min-height:0;border-radius:18px}
+#learnScreen.tsm-count .tsb-mo{width:54px;height:62px;border-radius:0 0 0 16px}
+#learnScreen.tsm-count .tsb-mo img{left:-33px;top:-14px;width:120px;height:120px}
+#learnScreen.tsm-count .tsb-mean{font-size:15px}
+#learnScreen.tsm-count .tsb-tot{display:none}
+.tsb-row{align-items:center;gap:10px;margin-top:10px}
+.tsb-row .tsb-ic{width:46px;min-height:46px;padding:0;border-radius:50%;font-size:19px;display:grid;place-items:center}
+.tsb-row .tsb-sp{font-size:22px;filter:grayscale(1);opacity:.6}
+.tsb-row .tsb-sp.on{filter:none;opacity:1;background:#FFE58A;box-shadow:0 0 0 3px rgba(255,190,40,.45)}
+.tsb-row .tsb-play{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 22px 0 12px;border-radius:27px;color:#fff;font:600 18px/1 'Fredoka','Nunito',sans-serif;
+  background:linear-gradient(180deg,#FF9A3C 0%,#F2601E 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 #C2410C,0 12px 20px -10px rgba(220,80,20,.6)}
+.tsb-row .tsb-play .pi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);font-size:13px}
+.tsb-row .tsb-play.on{background:linear-gradient(180deg,#8B7CF6 0%,#5B45D6 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #3F2FA8,0 12px 20px -10px rgba(80,60,200,.6)}
+.tsb-hint{margin-top:6px;min-height:16px;font:800 12.5px/1.3 'Nunito',sans-serif;color:var(--ink2)}
+#learnScreen.tsm-count .tsb-grass{height:22px;margin-top:4px}
+</style>
 </head>
 <body>
 
@@ -2681,7 +2718,7 @@ function showToast(e, t){
     setTsMode(m); try{ if(!muted()) playTone(m==='count'?880:660,.06,'triangle',.12); }catch(_){}
     if(m==='count'){ try{ if(typeof stopSpeech==='function') stopSpeech(); }catch(_){} } });
   function renderTasbih(d){
-    var box=document.getElementById('tsb'); TS.tok++;
+    var box=document.getElementById('tsb'); tsStop(true); TS.tok++;
     setTsMode(d.tasbih?'read':null);
     if(!d.tasbih){ box.hidden=true; box.innerHTML=''; TS.d=null; return; }
     TS.d=d; TS.ph=0; TS.c=0; TS.busy=false; TS.done=false;
@@ -2690,13 +2727,19 @@ function showToast(e, t){
       +'<div class="tsb-steps" id="tsbSteps"></div>'
       +'<button class="tsb-btn" id="tsbBtn" type="button"><svg id="tsbRing" viewBox="0 0 200 200" aria-hidden="true"></svg><span class="tsb-in"><span class="tsb-ar" id="tsbAr"></span><span class="tsb-lt" id="tsbLt"></span><span class="tsb-num" id="tsbNum">0</span><span class="tsb-of" id="tsbOf"></span></span><img class="tsb-hand" src="icons/scene/tap-hand.svg" alt="" aria-hidden="true" draggable="false"></button>'
       +'<div class="tsb-foot"><span class="tsb-mo"><img src="baby-mo-render2/mo2-hand-chest.webp" alt="" draggable="false"></span><div class="tsb-ft"><div class="tsb-mean" id="tsbMean"></div><div class="tsb-tot" id="tsbTot"></div></div></div>'
-      +'<div class="tsb-row"><button type="button" id="tsbHear">🔊 '+T('Dengar')+'</button><button type="button" id="tsbReset">↺ '+T('Ulang dari awal')+'</button></div>'
+      +'<div class="tsb-row"><button type="button" class="tsb-ic" id="tsbReset" aria-label="'+L('Ulang dari awal','Start again')+'" title="'+L('Ulang dari awal','Start again')+'">↺</button><button type="button" class="tsb-ic" id="tsbHear" aria-label="'+L('Dengar','Listen')+'" title="'+L('Dengar','Listen')+'">🔊</button>'
+      +'<button type="button" class="tsb-play" id="tsbPlay"><span class="pi">▶</span><span class="pl" id="tsbPlayL">'+L('Putar','Play')+'</span></button>'
+      +'<button type="button" class="tsb-ic tsb-sp" id="tsbSpeed">🐢</button></div>'
+      +'<div class="tsb-hint" id="tsbHint"></div>'
       +'<svg class="tsb-grass" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 Q60 12 120 20 Q200 30 280 16 Q340 8 400 20 V44 H0z" fill="#9FDC7A"/><path d="M0 34 Q90 22 200 30 Q300 38 400 28 V44 H0z" fill="#5CB84E"/></svg>';
     box.hidden=false;
     box.querySelectorAll('.tsb-seg button').forEach(function(b){ b.onclick=function(){ if(tsMode()===b.dataset.m) return; ST.tsbMode=b.dataset.m; save(); sfx('tap'); renderTasbih(d); }; });
     var btn=document.getElementById('tsbBtn'); btn.onclick=tsTap; btn.setAttribute('aria-label',T('Ketuk untuk menghitung'));
-    document.getElementById('tsbHear').onclick=function(){ readSeq++; speakWord(d.tasbih[TS.ph].ar); };
+    document.getElementById('tsbHear').onclick=function(){ tsStop(); readSeq++; speakWord(d.tasbih[TS.ph].ar); };
     document.getElementById('tsbReset').onclick=function(){ sfx('tap'); renderTasbih(d); };
+    document.getElementById('tsbPlay').onclick=function(){ TS.play?tsStop():tsPlay(); };
+    document.getElementById('tsbSpeed').onclick=function(){ var n=tsSpeed()==='slow'?'gentle':'slow'; try{localStorage.setItem('bm_dz_speed',n);}catch(e){} sfx('tap'); tsDraw();
+      var h=document.getElementById('tsbHint'); if(h){ h.textContent=n==='slow'?L('🐢 Mo baca pelan-pelan','🐢 Mo reads slowly'):L('Mo baca biasa','Mo reads at normal pace'); clearTimeout(h._t); h._t=setTimeout(function(){ if(TS.d) tsDraw(); },1600); } };
     tsDraw();
   }
   function tsDraw(fresh){
@@ -2710,14 +2753,19 @@ function showToast(e, t){
     document.getElementById('tsbRing').innerHTML='<defs><radialGradient id="tsbOn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7EE6A4"/><stop offset=".6" stop-color="#1FA85C"/><stop offset="1" stop-color="#0E7A45"/></radialGradient><radialGradient id="tsbOff" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F1ECFF"/><stop offset=".7" stop-color="#CDBFF5"/><stop offset="1" stop-color="#AE9CEB"/></radialGradient></defs>'+s;
     document.getElementById('tsbBtn').classList.toggle('hint',!TS.done&&tsCount()===0);
     document.getElementById('tsbAr').textContent=p.ar; document.getElementById('tsbLt').textContent=p.lt;
-    document.getElementById('tsbNum').textContent=short?lit:TS.c;
-    document.getElementById('tsbOf').textContent='/ '+n;
+    var cd=TS.play&&!short&&!TS.done;   /* while Mo plays: count down what's left of this phrase */
+    document.getElementById('tsbNum').textContent=cd?Math.max(0,tgt-TS.c):short?lit:TS.c;
+    document.getElementById('tsbOf').textContent=cd?L('lagi','to go'):'/ '+n;
+    var pb=document.getElementById('tsbPlay'); if(pb){ pb.classList.toggle('on',!!TS.play); pb.firstChild.textContent=TS.play?'❚❚':'▶'; document.getElementById('tsbPlayL').textContent=TS.play?L('Jeda','Pause'):L('Putar','Play'); }
+    var sp=document.getElementById('tsbSpeed'); if(sp){ var sl=tsSpeed()==='slow'; sp.classList.toggle('on',sl); sp.setAttribute('aria-pressed',String(sl)); sp.setAttribute('aria-label',L('Baca pelan-pelan','Read slowly')); sp.title=sp.getAttribute('aria-label'); }
+    var hn=document.getElementById('tsbHint'); if(hn){ var m=Math.max(1,Math.round(tsSecsLeft()/60)); hn.textContent=TS.done?'':TS.play?L('Ketuk bulatan untuk jeda · ±'+m+' menit lagi','Tap the circle to pause · ~'+m+' min left'):L('▶ Putar: Mo bertasbih sampai selesai · ±'+m+' menit','▶ Play: Mo says the whole tasbih · ~'+m+' min'); }
     document.getElementById('tsbMean').textContent=L(p.id,p.en);
     document.getElementById('tsbTot').textContent=TS.done?L('Masya Allah, selesai! Ketuk bulatan untuk mulai lagi.','Masha Allah, all done! Tap the circle to start again.')
       :short?L('Ketuk sekali untuk tiap kalimat — Mo ikut membaca.','Tap once for each phrase — Mo reads along.')
       :L('Ketuk bulatan untuk menghitung · ','Tap the circle to count · ')+tsCount()+' / 100';
   }
   function tsTap(){
+    if(TS.play){ tsStop(); return; }   /* tapping while Mo plays = pause */
     var d=TS.d; if(!d||TS.busy) return;
     if(TS.done){ renderTasbih(d); return; }
     var btn=document.getElementById('tsbBtn'), ph=TS.ph, tgt=tsTarget(ph), first=TS.c===0, tok=TS.tok;
@@ -2733,6 +2781,50 @@ function showToast(e, t){
     if(first){ readSeq++; speakWord(d.tasbih[ph].ar); }
     if(TS.c>=tgt) tsNext();
   }
+  /* ─── ▶ Play: Mo says the tasbih by himself with the recorded voice, one bead per phrase, counting
+         down, and moves on 33 → 33 → 34 to the end (the short version: each phrase once) ─── */
+  var TS_RATE={gentle:.85,slow:.65}, tsWakeL=null;
+  function tsSpeed(){ try{ return localStorage.getItem('bm_dz_speed')==='slow'?'slow':'gentle'; }catch(e){ return 'gentle'; } }
+  function tsSecsLeft(){ if(!TS.d) return 0; var r=TS_RATE[tsSpeed()], t=0;
+    TS.d.tasbih.forEach(function(q,i){ var left=i<TS.ph?0:i===TS.ph?Math.max(0,tsTarget(i)-TS.c):tsTarget(i); t+=left*((0.5+q.ar.length*0.075)/r+0.3)+(i>TS.ph?1.2:0); });
+    return t; }
+  function tsWake(on){ try{ if(on&&navigator.wakeLock&&!tsWakeL){ navigator.wakeLock.request('screen').then(function(w){ if(TS.play) tsWakeL=w; else w.release(); }).catch(function(){}); }
+    if(!on&&tsWakeL){ tsWakeL.release().catch(function(){}); tsWakeL=null; } }catch(e){} }
+  function tsLive(tok){ return TS.play&&tok===TS.tok&&TS.d&&document.getElementById('learnScreen').classList.contains('active')&&document.getElementById('learnScreen').classList.contains('tsm-count'); }
+  function tsSay(text,done){
+    var r=TS_RATE[tsSpeed()], fin=false, f=function(){ if(fin) return; fin=true; clearTimeout(t); done(); };
+    var t=setTimeout(f,((0.5+text.length*0.075)/r)*1000+2500);
+    try{ if(!window.speechSynthesis){ clearTimeout(t); t=setTimeout(f,((0.5+text.length*0.075)/r)*1000); return; }
+      var u=new SpeechSynthesisUtterance(text); u.lang='ar-SA'; u.rate=r*0.6; u.bmRate=r; if(wsArabicVoice) u.voice=wsArabicVoice;
+      u.onend=u.onerror=f; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }catch(e){ f(); } }
+  function tsPlay(){
+    var d=TS.d; if(!d) return;
+    if(TS.done){ renderTasbih(d); d=TS.d; }
+    try{ if(typeof stopSpeech==='function') stopSpeech(); }catch(_){}
+    TS.busy=false; TS.play=true; var tok=++TS.tok; tsWake(true); tsDraw();
+    (function step(){
+      if(!tsLive(tok)){ if(tok===TS.tok) tsStop(); return; }
+      var ph=TS.ph, tgt=tsTarget(ph);
+      tsSay(d.tasbih[ph].ar,function(){
+        if(!tsLive(tok)){ if(tok===TS.tok) tsStop(); return; }
+        TS.c++; bead(TS.c,tgt); buzz(6);
+        var btn=document.getElementById('tsbBtn'); btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse');
+        if(TS.c>=tgt){
+          if(TS.ph>=2){ TS.play=false; tsWake(false); tsNext(); return; }
+          tsNext(); TS.tok=tok; setTimeout(step,1200); return;
+        }
+        tsDraw(true); setTimeout(step,260);
+      });
+    })();
+  }
+  function tsStop(quiet){
+    var was=TS.play; TS.play=false; TS.tok++; tsWake(false);
+    if(was){ try{ speechSynthesis.cancel(); }catch(e){} if(!quiet&&TS.d) tsDraw(); }
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden&&TS.play) tsStop(); });
+  document.addEventListener('click',function(e){ if(TS.play&&e.target.closest&&e.target.closest('#tsMode button[data-m="read"],.l-back,.nav-row button')) tsStop(); },true);
+
   function tsNext(){
     var d=TS.d, btn=document.getElementById('tsbBtn');
     if(TS.ph>=2){ TS.done=true; tsDraw(); buzz([20,40,20]); spawnParticles(14); setTimeout(function(){ earn(d); },300); return; }

@@ -815,6 +815,63 @@ body.pw-ground-in .pw-skyline{opacity:0}
 :is(html[data-bm-theme="classic"],html[data-bm-theme="dark"]) .psk-win{fill:#FFD27A;opacity:.45}
 @media (prefers-reduced-motion:reduce){.pw-skyline{transition:none}}
 </style>
+<style id="dz-compact">
+/* ═════ Dzikir view, phone-first (Dec 2026): the whole dhikr fits one screen (down to iPhone SE 375×667):
+   prev / next sit beside the title, the count is a pill on the bead ring, the "done" card lays over the
+   ring, and the mosque courtyard sits fixed behind the card instead of below it. Sizes follow the
+   screen height (dvh) so nothing needs scrolling. ═════ */
+body[data-view="dzikir"] .pw-ground{position:fixed;left:0;right:0;bottom:0;z-index:0;margin:0}
+body[data-view="dzikir"] .main{padding-bottom:calc(10px + var(--safe-bottom))}
+#viewDzikir .dzikir-nav{padding-top:2px;padding-bottom:8px;margin-bottom:4px}
+#viewDzikir .dzikir-dot{min-height:42px;padding:0 17px;font-size:15px}
+#viewDzikir .dzikir-card{padding:clamp(10px,1.8dvh,20px) 14px clamp(10px,1.6dvh,18px);margin-bottom:0}
+.dz-lantern{width:44px;left:10px;top:-22px}
+@media (max-height:760px){.dz-lantern{display:none}}
+.dz-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.dz-head-t{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;flex-wrap:wrap}
+#viewDzikir .dzikir-title{margin:0;font-size:clamp(21px,3.2dvh,28px)}
+#viewDzikir .dzikir-badge{margin:0;padding:5px 11px;font-size:13.5px}
+.dz-arrow{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;
+  font:700 28px/1 var(--fd);color:var(--dz-ink);background:var(--dz-pill);box-shadow:0 8px 16px -10px rgba(60,40,160,.5),inset 0 1px 0 rgba(255,255,255,.8);
+  padding-bottom:3px;transition:transform .15s,opacity .2s}
+.dz-arrow:active{transform:scale(.9)}.dz-arrow:disabled{opacity:.3;pointer-events:none}
+html[data-bm-theme="classic"] .dz-arrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#viewDzikir .dzikir-arabic{font-size:clamp(34px,5.4dvh,46px);line-height:1.6;min-height:0;margin-bottom:0}
+#viewDzikir .dzikir-arabic.long-text{font-size:clamp(20px,2.9dvh,25px);line-height:1.9}
+.dz-text.long{position:relative;max-height:calc(100dvh - 470px);min-height:150px;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 8px;margin:0 -4px;
+  -webkit-mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent)}
+#viewDzikir .dzikir-arabic::before,#viewDzikir .dzikir-arabic::after{width:26px;height:26px}
+#viewDzikir .dzikir-arabic .rec-word{transition:color .2s,background .2s;border-radius:8px;padding:0 2px}
+#viewDzikir .dzikir-arabic .rec-word.highlight{background:rgba(255,207,51,.45);color:#0B6B3B}
+html[data-bm-theme="classic"] #viewDzikir .dzikir-arabic .rec-word.highlight{background:rgba(255,207,51,.25);color:#B6FFD2}
+#viewDzikir .dzikir-latin{font-size:clamp(16px,2.4dvh,20px);margin-bottom:4px}
+#viewDzikir .dzikir-meaning{font-size:clamp(13.5px,1.9dvh,16px);padding:6px 16px;margin-bottom:4px}
+#viewDzikir .tasbih-wrap{margin:clamp(4px,1dvh,10px) -6px 0;padding-bottom:20px}
+#viewDzikir .tasbih-circle{width:clamp(120px,calc(100dvh - 505px),min(262px,66vw))}
+#viewDzikir .dz-text.long ~ .tasbih-wrap .tasbih-circle{width:112px}
+#viewDzikir .dz-text.long ~ .tasbih-wrap .dz-deco{display:none}
+#viewDzikir .dz-count{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);margin:0;z-index:3;white-space:nowrap;padding:6px 16px 7px}
+#viewDzikir .dz-count .tasbih-count{font-size:clamp(22px,3.2dvh,28px)}
+#viewDzikir .dz-count .tasbih-total{font-size:14px}
+.dz-deco{bottom:14px;width:24%}
+.dz-done{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:min(270px,82%);padding:12px 14px 14px;border-radius:26px;text-align:center;
+  background:var(--dz-card);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -18px rgba(60,40,160,.6);animation:rise .35s ease-out backwards}
+html[data-bm-theme="classic"] .dz-done{border-color:rgba(255,255,255,.12);background:rgba(36,40,92,.92)}
+.dz-done .dc-mo{width:clamp(64px,10dvh,96px);height:auto;aspect-ratio:1;margin:0 auto 2px}
+.dz-done .dc-title{font:600 18px/1.2 var(--fd);color:var(--dz-ink)}
+.dz-done .btn-primary{margin-top:10px;width:100%;min-height:50px}
+#viewDzikir .dzikir-controls{gap:18px;margin-top:clamp(6px,1.4dvh,14px)}
+#viewDzikir .dz-btn{width:52px;height:52px}
+#viewDzikir #dzPlayBtn{width:auto;min-width:148px;height:60px;border-radius:30px;padding:0 22px 0 16px;gap:8px;display:flex;align-items:center;justify-content:center;font:600 19px/1 var(--fd)}
+#viewDzikir #dzPlayBtn .dz-pi{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);font-size:14px;padding-left:2px}
+#viewDzikir #dzPlayBtn.playing{background:linear-gradient(180deg,#8B7CF6 0%,#5B45D6 100%)!important;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 5px 0 #3F2FA8,0 14px 24px -10px rgba(80,60,200,.6)}
+#viewDzikir #dzPlayBtn.playing .dz-pi{padding-left:0}
+.dz-speed{font-size:24px!important;filter:grayscale(1);opacity:.55}
+#viewDzikir .dz-speed.on{filter:none;opacity:1;background:#FFE58A!important;box-shadow:0 0 0 3px rgba(255,190,40,.45),0 10px 18px -10px rgba(180,120,0,.6)!important}
+#viewDzikir .dzikir-progress{height:10px;margin:clamp(8px,1.4dvh,14px) 6px 0}
+.dz-hint{margin-top:6px;font:800 13px/1.3 'Nunito',sans-serif;color:var(--dz-ink2);min-height:17px}
+@media (min-width:700px){#viewDzikir .tasbih-circle{width:clamp(150px,calc(100dvh - 505px),300px)}}
+</style>
 </head>
 <body>
 
@@ -1130,11 +1187,16 @@ body.pw-ground-in .pw-skyline{opacity:0}
     <div class="dzikir-nav" id="dzikirNav"></div>
     <div class="dzikir-card">
       <img class="dz-lantern" src="icons/scene/lantern.svg" alt="" aria-hidden="true" draggable="false">
-      <div class="dzikir-title" id="dzTitle"></div>
-      <div class="dzikir-badge" id="dzBadge"></div>
-      <div class="dzikir-arabic" id="dzArabic"></div>
-      <div class="dzikir-latin" id="dzLatin"></div>
-      <div class="dzikir-meaning" id="dzMeaning"></div>
+      <div class="dz-head">
+        <button type="button" class="dz-arrow" id="dzPrevBtn" onclick="prevDzikir()" aria-label="Sebelumnya">‹</button>
+        <div class="dz-head-t"><span class="dzikir-title" id="dzTitle"></span><span class="dzikir-badge" id="dzBadge"></span></div>
+        <button type="button" class="dz-arrow" id="dzNextBtn" onclick="nextDzikir()" aria-label="Selanjutnya">›</button>
+      </div>
+      <div class="dz-text" id="dzText">
+        <div class="dzikir-arabic" id="dzArabic"></div>
+        <div class="dzikir-latin" id="dzLatin"></div>
+        <div class="dzikir-meaning" id="dzMeaning"></div>
+      </div>
       <div class="tasbih-wrap">
         <img class="dz-deco dz-deco-l" src="icons/scene/book-cushion.svg" alt="" aria-hidden="true" draggable="false">
         <img class="dz-deco dz-deco-r" src="icons/scene/star-tower.svg" alt="" aria-hidden="true" draggable="false">
@@ -1149,31 +1211,24 @@ body.pw-ground-in .pw-skyline{opacity:0}
             <circle class="rg-glow" id="dzRingGlow" cx="100" cy="100" r="90" transform="rotate(-90 100 100)" stroke-dasharray="565.49" stroke-dashoffset="565.49"/>
             <circle class="rg-fill" id="dzRingFill" cx="100" cy="100" r="90" transform="rotate(-90 100 100)" stroke-dasharray="565.49" stroke-dashoffset="565.49"/>
           </svg>
+          <div class="dz-count" aria-live="polite">
+            <span class="tasbih-count" id="tasbihCount">0</span>
+            <span class="tasbih-total" id="tasbihTotal">/ 33</span>
+          </div>
         </div>
-        <div class="dz-count" onclick="tasbihTap()" aria-live="polite">
-          <span class="tasbih-count" id="tasbihCount">0</span>
-          <span class="tasbih-total" id="tasbihTotal">/ 33</span>
+        <div id="dzikirComplete" class="dz-done" style="display:none">
+          <img class="dc-mo" src="mo-pray-assets/mo-doa.webp" alt="">
+          <div class="dc-title">Masya Allah! Dzikir selesai</div>
+          <button class="btn-primary" id="dzCompleteNext" onclick="nextDzikir()">Selanjutnya →</button>
         </div>
-        <div class="tasbih-label">Tap untuk menghitung</div>
       </div>
       <div class="dzikir-controls">
-        <button class="dz-btn" onclick="resetTasbih()" aria-label="Ulang hitungan">↺</button>
-        <button class="dz-btn dz-btn-play" id="dzPlayBtn" onclick="toggleDzikirPlay()" aria-label="Dengarkan dzikir">▶</button>
-        <button class="dz-btn" onclick="tasbihTap()" aria-label="Tambah satu hitungan">+1</button>
+        <button type="button" class="dz-btn" onclick="resetTasbih()" aria-label="Ulang hitungan">↺</button>
+        <button type="button" class="dz-btn dz-btn-play" id="dzPlayBtn" onclick="toggleDzikirPlay()" aria-label="Putar dzikir"><span class="dz-pi">▶</span><span class="dz-pl" id="dzPlayLbl">Putar</span></button>
+        <button type="button" class="dz-btn dz-speed" id="dzSpeedBtn" onclick="toggleDzSpeed()" aria-label="Kecepatan">🐢</button>
       </div>
       <div class="dzikir-progress"><div class="dzikir-progress-fill" id="dzProgress" style="width:0%"></div></div>
-    </div>
-    <div id="dzikirComplete" style="display:none">
-      <div class="dzikir-complete">
-        <img class="dc-mo" src="mo-pray-assets/mo-doa.webp" alt="Baby Mo berdoa setelah sholat">
-        <div class="dc-title">Masya Allah! Dzikir selesai</div>
-        <div class="dc-sub">Semoga Allah menerima ibadah kamu</div>
-        <button class="btn-primary" style="margin-top:14px" id="dzCompleteNext" onclick="nextDzikir()">Selanjutnya →</button>
-      </div>
-    </div>
-    <div class="dzikir-nav-btns">
-      <button class="dzikir-nav-btn prev" id="dzPrevBtn" onclick="prevDzikir()">← Sebelumnya</button>
-      <button class="dzikir-nav-btn next" id="dzNextBtn" onclick="nextDzikir()">Selanjutnya →</button>
+      <div class="dz-hint" id="dzHint"></div>
     </div>
   </div>
 
@@ -1718,6 +1773,7 @@ var DZIKIR=[
 ];
 var currentDzikir=0,tasbihCurrent=0,dzikirPlaying=false,dzikirTimer=null,dzikirDone={},_dzikirHighlightTimers=[];
 
+function dzL(id,en){return window.BM_LANG==='en'?en:id}
 function renderDzikir(){
   var d=DZIKIR[currentDzikir];
   var navHtml='';
@@ -1729,16 +1785,19 @@ function renderDzikir(){
   });
   var dzNav=document.getElementById('dzikirNav');dzNav.innerHTML=navHtml;
   var dzAct=dzNav.querySelector('.active');
-  if(dzAct&&dzNav.scrollWidth>dzNav.clientWidth){var dzL=dzAct.offsetLeft-(dzNav.clientWidth-dzAct.offsetWidth)/2;try{dzNav.scrollTo({left:dzL,behavior:'smooth'})}catch(e){dzNav.scrollLeft=dzL}}
+  if(dzAct&&dzNav.scrollWidth>dzNav.clientWidth){var dzL0=dzAct.offsetLeft-(dzNav.clientWidth-dzAct.offsetWidth)/2;try{dzNav.scrollTo({left:dzL0,behavior:'smooth'})}catch(e){dzNav.scrollLeft=dzL0}}
   document.getElementById('dzTitle').textContent=d.title;
   document.getElementById('dzBadge').textContent='× '+d.count;
   var dzArabicEl=document.getElementById('dzArabic');
-  dzArabicEl.textContent=d.arabic;
-  if(d.arabic.length>80)dzArabicEl.classList.add('long-text');else dzArabicEl.classList.remove('long-text');
+  /* while Mo reads, the Arabic is split into word spans for the highlight: leave it alone */
+  if(!dzikirPlaying||dzArabicEl.dataset.dz!==String(currentDzikir)){dzArabicEl.textContent=d.arabic;dzArabicEl.dataset.dz=String(currentDzikir)}
+  var lg=d.arabic.length>80;dzArabicEl.classList.toggle('long-text',lg);var tx=document.getElementById('dzText');if(tx.classList.contains('long')!==lg||!dzikirPlaying)tx.scrollTop=0;tx.classList.toggle('long',lg);
   document.getElementById('dzLatin').textContent=d.latin;
   document.getElementById('dzMeaning').textContent=d.meaning;
-  document.getElementById('tasbihCount').textContent=tasbihCurrent;
-  document.getElementById('tasbihTotal').textContent='/ '+d.count;
+  /* countdown while playing ("21 lagi"), the plain count otherwise ("12 / 33") */
+  var left=Math.max(0,d.count-tasbihCurrent);
+  if(dzikirPlaying&&d.count>1){document.getElementById('tasbihCount').textContent=left;document.getElementById('tasbihTotal').textContent=dzL('lagi','to go')}
+  else{document.getElementById('tasbihCount').textContent=tasbihCurrent;document.getElementById('tasbihTotal').textContent='/ '+d.count}
   var pct=Math.min(100,Math.round(tasbihCurrent/d.count*100));
   document.getElementById('dzProgress').style.width=pct+'%';
   document.getElementById('tasbihRing').style.transform='rotate('+(tasbihCurrent/d.count*360)+'deg)';
@@ -1746,19 +1805,36 @@ function renderDzikir(){
   var done=tasbihCurrent>=d.count;
   if(done){try{localStorage.setItem('mo_dzikir_done_'+currentDzikir,'1');}catch(e){}}
   var completeEl=document.getElementById('dzikirComplete');
-  var navBtns=document.querySelector('.dzikir-nav-btns');
-  completeEl.style.display=done?'block':'none';
-  navBtns.style.display=done?'none':'flex';
-  if(done){
-    var cBtn=document.getElementById('dzCompleteNext');
-    var isLast=currentDzikir===DZIKIR.length-1;
-    cBtn.textContent=isLast?'Alhamdulillah! 🤲':'Selanjutnya →';
-    setTimeout(function(){completeEl.scrollIntoView({behavior:'smooth',block:'center'})},100);
-  }
+  /* while playing through the whole set Mo moves on by himself: no "done" card */
+  completeEl.style.display=done&&!dzikirPlaying&&!_dzAdvancing?'block':'none';
+  var isLast=currentDzikir===DZIKIR.length-1;
+  if(done) document.getElementById('dzCompleteNext').textContent=isLast?dzL('Alhamdulillah! 🤲','Alhamdulillah! 🤲'):dzL('Selanjutnya →','Next →');
   document.getElementById('dzPrevBtn').disabled=currentDzikir===0;
-  document.getElementById('dzNextBtn').textContent=currentDzikir===DZIKIR.length-1?'Selesai ✓':'Selanjutnya →';
+  dzHint();
+  dzSpeedUI();
 }
-
+/* ── play the whole set: Mo reads each dhikr with the recorded voice, one bead per recitation,
+      counting down, then moves on by himself to the next one until the end ── */
+var DZ_RATE={gentle:.85,slow:.65},_dzAdvancing=false,_dzWake=null,_dzTok=0;
+function dzSpeed(){try{return localStorage.getItem('bm_dz_speed')==='slow'?'slow':'gentle'}catch(e){return 'gentle'}}
+function toggleDzSpeed(){var n=dzSpeed()==='slow'?'gentle':'slow';try{localStorage.setItem('bm_dz_speed',n)}catch(e){}dzSpeedUI();dzHint();
+  var h=document.getElementById('dzHint');if(h){h.textContent=n==='slow'?dzL('🐢 Mo baca pelan-pelan','🐢 Mo reads slowly'):dzL('Mo baca biasa','Mo reads at normal pace');clearTimeout(h._t);h._t=setTimeout(dzHint,1600)}}
+function dzSpeedUI(){var b=document.getElementById('dzSpeedBtn');if(!b)return;var sl=dzSpeed()==='slow';b.textContent='🐢';b.classList.toggle('on',sl);b.setAttribute('aria-pressed',String(sl));
+  b.setAttribute('aria-label',dzL('Baca pelan-pelan','Read slowly'));b.title=b.getAttribute('aria-label')}
+/* rough time left for the set from here (recorded clips run ~0.075s a letter) */
+function dzSecondsLeft(){var r=DZ_RATE[dzSpeed()],t=0;
+  for(var i=currentDzikir;i<DZIKIR.length;i++){var d=DZIKIR[i],ps=d.phrases||[d.arabic],one=0;
+    ps.forEach(function(p){one+=(0.5+p.length*0.075)/r+0.45});
+    t+=one*(i===currentDzikir?Math.max(0,d.count-tasbihCurrent):d.count)+(i>currentDzikir?1.4:0)}
+  return t}
+function dzHint(){var h=document.getElementById('dzHint');if(!h)return;
+  var m=Math.max(1,Math.round(dzSecondsLeft()/60)),n=DZIKIR.length-currentDzikir;
+  h.textContent=dzikirPlaying?dzL('Ketuk Mo untuk jeda · ±'+m+' menit lagi','Tap Mo to pause · ~'+m+' min left')
+    :dzL('▶ Mo baca '+n+' dzikir sampai selesai · ±'+m+' menit','▶ Mo reads '+n+' dhikr to the end · ~'+m+' min')}
+function dzWake(on){try{
+  if(on&&navigator.wakeLock&&!_dzWake){navigator.wakeLock.request('screen').then(function(w){if(dzikirPlaying)_dzWake=w;else w.release()}).catch(function(){})}
+  if(!on&&_dzWake){_dzWake.release().catch(function(){});_dzWake=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.hidden&&dzikirPlaying)stopDzikirPlay()});
 /* ring of 33 beads round Mo; they turn green as the count grows */
 var _dzLit=-1;
 function drawDzBeads(cur,count){
@@ -1783,13 +1859,15 @@ function goToDzikir(idx){
 }
 function nextDzikir(){
   stopDzikirPlay();
-  if(currentDzikir<DZIKIR.length-1){dzikirDone[currentDzikir]=true;currentDzikir++;tasbihCurrent=0;renderDzikir()}
-  else{
-    dzikirDone[currentDzikir]=true;
-    var stats=loadStats();stats.duas+=DZIKIR.length;stats.stars+=3;saveStats(stats);updateTopStars();
-    spawnConfetti();
-    setTimeout(function(){showView('progress')},1800);
-  }
+  if(currentDzikir<DZIKIR.length-1){if(tasbihCurrent>=DZIKIR[currentDzikir].count)dzikirDone[currentDzikir]=true;currentDzikir++;tasbihCurrent=0;renderDzikir()}
+  else dzFinishAll();
+}
+function dzFinishAll(){
+  dzikirDone[currentDzikir]=true;
+  var stats=loadStats();stats.duas+=DZIKIR.length;stats.stars+=3;saveStats(stats);updateTopStars();
+  try{ window.BabyMo&&BabyMo.daily&&BabyMo.daily.mark('pray-with-mo','dzikir'); }catch(e){}
+  spawnConfetti();
+  setTimeout(function(){showView('progress')},1800);
 }
 function prevDzikir(){if(currentDzikir>0){stopDzikirPlay();currentDzikir--;tasbihCurrent=0;renderDzikir()}}
 function resetTasbih(){stopDzikirPlay();tasbihCurrent=0;renderDzikir()}
@@ -1810,6 +1888,8 @@ function tasbihBead(c,t){
   }catch(e){}
 }
 function tasbihTap(){
+  /* tapping Mo while he reads = pause */
+  if(dzikirPlaying){stopDzikirPlay();return}
   var d=DZIKIR[currentDzikir];
   if(tasbihCurrent>=d.count) return;
   tasbihCurrent++;
@@ -1825,65 +1905,85 @@ function tasbihTap(){
 function toggleDzikirPlay(){
   if(dzikirPlaying){stopDzikirPlay();return}
   if(!('speechSynthesis' in window)) return;
-  dzikirPlaying=true;
-  document.getElementById('dzPlayBtn').textContent='⏸';
-  document.getElementById('dzPlayBtn').classList.add('playing');
+  /* this dhikr is already done: start from the next one (or from the top after the last) */
+  if(tasbihCurrent>=DZIKIR[currentDzikir].count){dzikirDone[currentDzikir]=true;currentDzikir=currentDzikir<DZIKIR.length-1?currentDzikir+1:0;tasbihCurrent=0}
+  dzikirPlaying=true;_dzTok++;
+  var btn=document.getElementById('dzPlayBtn');btn.classList.add('playing');
+  btn.querySelector('.dz-pi').textContent='❚❚';document.getElementById('dzPlayLbl').textContent=dzL('Jeda','Pause');btn.setAttribute('aria-label',dzL('Jeda','Pause'));
+  dzWake(true);
+  renderDzikir();
   playNextDzikirUtterance();
 }
 
 function playNextDzikirUtterance(){
   if(!dzikirPlaying) return;
-  var d=DZIKIR[currentDzikir];
-  if(tasbihCurrent>=d.count){stopDzikirPlay();return}
-  speechSynthesis.cancel();
-  var phrases=d.phrases||[d.arabic];
+  var tok=_dzTok,d=DZIKIR[currentDzikir];
+  if(tasbihCurrent>=d.count){dzAdvance();return}
+  try{speechSynthesis.cancel()}catch(e){}
+  var phrases=d.phrases||[d.arabic],rate=DZ_RATE[dzSpeed()];
   var allWords=[],phraseRanges=[];
-  phrases.forEach(function(p){var ws=p.split(/\s+/),s=allWords.length;allWords=allWords.concat(ws);phraseRanges.push({s:s,e:allWords.length})});
+  phrases.forEach(function(p){var ws=p.split(/\s+/),s0=allWords.length;allWords=allWords.concat(ws);phraseRanges.push({s:s0,e:allWords.length})});
   var arabicEl=document.getElementById('dzArabic');
   arabicEl.innerHTML=allWords.map(function(w,i){return '<span class="rec-word" data-idx="'+i+'">'+w+'</span>'}).join(' ');
+  arabicEl.dataset.dz=String(currentDzikir);
   var wordEls=arabicEl.querySelectorAll('.rec-word');
+  function mark(idx){wordEls.forEach(function(e){e.classList.remove('highlight')});var w=wordEls[idx];if(!w)return;w.classList.add('highlight');
+    /* long text (Ayat Kursi) scrolls inside its box to keep the word in view */
+    var bx=document.getElementById('dzText');if(bx.scrollHeight>bx.clientHeight+4){var top=w.getBoundingClientRect().top-bx.getBoundingClientRect().top+bx.scrollTop-bx.clientHeight/3;try{bx.scrollTo({top:top,behavior:'smooth'})}catch(e){bx.scrollTop=top}}}
   function speakPhrase(pIdx){
-    if(!dzikirPlaying)return;
+    if(!dzikirPlaying||tok!==_dzTok)return;
     if(pIdx>=phrases.length){
       _dzikirHighlightTimers.forEach(clearTimeout);_dzikirHighlightTimers=[];
       wordEls.forEach(function(e){e.classList.remove('highlight')});
       tasbihCurrent++;tasbihBead(tasbihCurrent,d.count);renderDzikir();
-      if(tasbihCurrent>=d.count){dzikirDone[currentDzikir]=true;stopDzikirPlay();renderDzikir();if(navigator.vibrate)navigator.vibrate(100);return}
-      dzikirTimer=setTimeout(playNextDzikirUtterance,800);
+      if(tasbihCurrent>=d.count){dzikirDone[currentDzikir]=true;if(navigator.vibrate)navigator.vibrate(80);dzAdvance();return}
+      dzikirTimer=setTimeout(playNextDzikirUtterance,phrases.length>1?700:260);
       return;
     }
-    var range=phraseRanges[pIdx];
-    var u=new SpeechSynthesisUtterance(phrases[pIdx]);u.lang='ar-SA';u.rate=0.75;u.pitch=1.0;
-    var perWord=Math.max(380,560/u.rate);
+    var range=phraseRanges[pIdx],txt=phrases[pIdx];
+    var u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=rate*0.85;u.pitch=1.0;u.bmRate=rate;
+    /* word highlight on the estimated reading time (the clip's own length isn't known up front) */
+    var est=(0.5+txt.length*0.075)/rate*1000,letters=0,acc=0;
+    for(var i=range.s;i<range.e;i++)letters+=allWords[i].length;
     _dzikirHighlightTimers.forEach(clearTimeout);_dzikirHighlightTimers=[];
-    for(var i=range.s;i<range.e;i++){(function(idx,localI){
-      var t=setTimeout(function(){
-        wordEls.forEach(function(e){e.classList.remove('highlight')});
-        wordEls[idx].classList.add('highlight');
-      },localI*perWord+80);
-      _dzikirHighlightTimers.push(t);
-    })(i,i-range.s)}
-    u.onend=function(){
-      if(!dzikirPlaying)return;
+    if(range.e-range.s>1)for(var j=range.s;j<range.e;j++){(function(idx,at){_dzikirHighlightTimers.push(setTimeout(function(){mark(idx)},at))})(j,180+acc/letters*(est-300));acc+=allWords[j].length}
+    else mark(range.s);
+    var ended=false,next=function(){if(ended)return;ended=true;if(!dzikirPlaying||tok!==_dzTok)return;
       _dzikirHighlightTimers.forEach(clearTimeout);_dzikirHighlightTimers=[];
-      for(var j=range.s;j<range.e;j++)wordEls[j].classList.remove('highlight');
-      dzikirTimer=setTimeout(function(){speakPhrase(pIdx+1)},550);
-    };
-    u.onerror=function(){stopDzikirPlay()};
+      dzikirTimer=setTimeout(function(){speakPhrase(pIdx+1)},phrases.length>1?380:0)};
+    u.onend=next;
+    u.onerror=function(){if(!dzikirPlaying||tok!==_dzTok)return;/* no voice at all: keep the rhythm silently */dzikirTimer=setTimeout(next,Math.max(900,est))};
     speechSynthesis.speak(u);
   }
   speakPhrase(0);
 }
+/* one dhikr finished while playing: a short pause, then the next one (or the celebration after the last) */
+function dzAdvance(){
+  var tok=_dzTok;
+  if(currentDzikir>=DZIKIR.length-1){stopDzikirPlay();dzFinishAll();return}
+  _dzAdvancing=true;
+  var h=document.getElementById('dzHint');if(h)h.textContent='✓ '+DZIKIR[currentDzikir].title+' · '+dzL('lanjut ','next: ')+DZIKIR[currentDzikir+1].title;
+  if(typeof sfx==='function'){try{sfx('success')}catch(e){}}
+  dzikirTimer=setTimeout(function(){
+    _dzAdvancing=false;
+    if(!dzikirPlaying||tok!==_dzTok)return;
+    currentDzikir++;tasbihCurrent=0;_dzLit=-1;renderDzikir();
+    dzikirTimer=setTimeout(playNextDzikirUtterance,500);
+  },1300);
+}
 
 function stopDzikirPlay(){
-  dzikirPlaying=false;
+  var was=dzikirPlaying;
+  dzikirPlaying=false;_dzAdvancing=false;_dzTok++;
   if(dzikirTimer){clearTimeout(dzikirTimer);dzikirTimer=null}
   _dzikirHighlightTimers.forEach(clearTimeout);_dzikirHighlightTimers=[];
-  if('speechSynthesis' in window) speechSynthesis.cancel();
+  if('speechSynthesis' in window) try{speechSynthesis.cancel()}catch(e){}
+  dzWake(false);
   var btn=document.getElementById('dzPlayBtn');
-  if(btn){btn.textContent='▶';btn.classList.remove('playing')}
+  if(btn){btn.classList.remove('playing');btn.querySelector('.dz-pi').textContent='▶';document.getElementById('dzPlayLbl').textContent=dzL('Putar','Play');btn.setAttribute('aria-label',dzL('Putar dzikir','Play dhikr'))}
   var el=document.getElementById('dzArabic');
   if(el)el.querySelectorAll('.rec-word.highlight').forEach(function(e){e.classList.remove('highlight')});
+  if(was&&document.getElementById('viewDzikir'))renderDzikir();
 }
 
 

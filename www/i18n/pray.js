@@ -1,5 +1,6 @@
 /* Pray with Mo (Sholat Bareng Mo) — English */
 (window.__bmI18nQ = window.__bmI18nQ || []).push([{
+  "Putar": "Play", "Jeda": "Pause", "Putar dzikir": "Play dhikr", "Kecepatan": "Speed", "Sebelumnya": "Previous", "Selanjutnya": "Next",
   "Pray with Mo — Panduan Sholat Interaktif untuk Anak | Baby Mo": "Pray with Mo — Interactive Prayer Guide for Kids | Baby Mo",
   "BERIKUT": "NEXT", "Wudhu dulu, yuk! 💧": "Wudu first! 💧", "Sebelum sholat, bersihkan diri bareng Mo": "Before praying, get clean with Mo",
   "Selamat pagi": "Good morning", "Selamat siang": "Good afternoon", "Selamat sore": "Good afternoon", "Selamat malam": "Good evening", "Selamat pagi!": "Good morning!", "Selamat siang!": "Good afternoon!", "Selamat sore!": "Good afternoon!", "Selamat malam!": "Good evening!",
