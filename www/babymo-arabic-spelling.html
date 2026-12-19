@@ -1427,6 +1427,14 @@ html[data-bm-theme="classic"] .cat-row .preview-chip{background:rgba(255,255,255
 .cat-more:hover{transform:translateY(-1px)}.cat-more:active{transform:scale(.9)}
 html[data-bm-theme="classic"] .cat-more{background:rgba(255,255,255,.1);color:#7FE0B7;border-color:rgba(127,224,183,.35);box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){.cat-more::before,.cat-more svg{animation:none}.cat-extra,.cat-extra .preview-chip{transition:none}}
+/* the "more" arrow sits at the end of the first chip row instead of on a line of its own */
+.cat-chips{gap:5px!important}
+.cat-chips>.preview-chip{padding:5px 8px 5px 5px!important;font-size:12.5px!important;gap:3px}
+.cat-chips>.preview-chip .chip-ico .wa{width:20px;height:20px}
+.cat-chips .cat-more{width:34px;height:34px;margin-top:2px}
+.cat-chips .cat-more svg{width:20px;height:20px}
+.cat-chips .cat-more::before{inset:-3px}
+@media (max-width:379px){.cat-chips>.preview-chip{font-size:11.5px!important;padding:5px 7px 5px 4px!important}}
 </style>
 <style id="bw-play">
 /* speaker + again buttons on the word card */
@@ -2817,7 +2825,7 @@ function buildCatChips() {
   const more = '<button class="cat-more" type="button" id="catMore" aria-expanded="' + catOpen + '" aria-label="' + (catOpen ? L('Tutup kategori', 'Fewer categories') : L('Lihat semua kategori', 'See all categories')) + '">'
     + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   const box = document.getElementById('sectionChips');
-  box.innerHTML = pick.map(chip).join('') + '<div class="cat-extra" id="catExtra"><div class="cat-extra-in">' + rest.map(chip).join('') + '</div></div>' + more;
+  box.innerHTML = pick.map(chip).join('') + more + '<div class="cat-extra" id="catExtra"><div class="cat-extra-in">' + rest.map(chip).join('') + '</div></div>';
   box.classList.toggle('open', catOpen);
   document.getElementById('catRow').innerHTML = SECTIONS.map(chip).join('');
   document.getElementById('catMore').onclick = function (e) {
