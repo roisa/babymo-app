@@ -64,10 +64,10 @@
 
   /* ── sound ── */
   var au = null;
-  function play(src) { if (muted()) return; try { if (au) au.pause(); au = new Audio(src); au.play().catch(function () {}); } catch (e) {} }
+  function play(src, rate) { if (muted()) return; try { if (au) au.pause(); au = new Audio(src); if (rate) { au.preservesPitch = au.webkitPreservesPitch = true; au.playbackRate = rate; } au.play().catch(function () {}); } catch (e) {} }
   function loadHij(cb) { if (W.HIJ_VOICE) return cb(); var s = D.createElement("script"); s.src = "hijaiyah-voice/voice.js"; s.onload = s.onerror = function () { cb(); }; D.head.appendChild(s); }
   function sayQ(q) {
-    if (q.k === "doa") return play("doa-voice/d-" + q.id + ".mp3?v=algenib");
+    if (q.k === "doa") return play("doa-voice/d-" + q.id + ".mp3?v=algenib", 0.8); /* same gentle pace as Doa Harian */
     var f = W.HIJ_VOICE && W.HIJ_VOICE[LBY[q.id][2]];
     if (f) return play("hijaiyah-voice/" + f);
     try { if (!muted() && W.speechSynthesis) { var u = new SpeechSynthesisUtterance(LBY[q.id][2]); u.lang = "ar-SA"; speechSynthesis.cancel(); speechSynthesis.speak(u); } } catch (e) {}
