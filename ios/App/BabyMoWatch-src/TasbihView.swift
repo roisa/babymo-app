@@ -8,11 +8,14 @@ enum TasbihPrefs {
     static let sound = "bm_tasbih_sound"        // 0 off · 1 bead click · 2 Mo says the phrase
     static let haptic = "bm_tasbih_haptic"      // wrist tap on every count
     static let mode = "bm_tasbih_mode"          // 0 bedtime 33·33·34 · 1 after prayer 33·33·33
+    static let autoSpeed = "bm_tasbih_auto_speed" // Play button: 0 normal · 1 slow (for little ones)
 }
 
 /// Bedtime tasbih, same as the Doa Harian game: 33 Subḥānallāh, 33 Alḥamdulillāh, 34 Allāhu akbar
 /// (or 33·33·33 after prayer). Count by moving the wrist, tapping the screen or turning the
 /// Digital Crown; each count lights the next bead around Mo, with the chosen sound and a wrist tap.
+/// Or press Play: Mo reads each dhikr in his voice and the beads count on by themselves to the end
+/// (tap the screen to pause). Moving, tapping and the crown don't count while it plays.
 struct TasbihView: View {
     private let phrases = ["سُبْحَانَ اللَّهِ", "الْحَمْدُ لِلَّهِ", "اللَّهُ أَكْبَرُ"]
     private let latin = ["Subḥānallāh", "Alḥamdulillāh", "Allāhu akbar"]
@@ -28,8 +31,11 @@ struct TasbihView: View {
     @AppStorage(TasbihPrefs.sound) private var sound = 2
     @AppStorage(TasbihPrefs.haptic) private var haptic = true
     @AppStorage(TasbihPrefs.mode) private var mode = 0
+    @AppStorage(TasbihPrefs.autoSpeed) private var autoSpeed = 0
 
     @StateObject private var shake = WristShake()
+    @State private var autoPlay = false
+    @State private var autoTask: Task<Void, Never>? = nil
     @State private var set = 0
     @State private var count = 0
     @State private var done = false
@@ -41,7 +47,7 @@ struct TasbihView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let side = min(geo.size.width * 0.8, geo.size.height * 0.62)
+            let side = min(geo.size.width * 0.8, geo.size.height * 0.56)
             ZStack {
                 VStack(spacing: 1) {
                     BMTitle(text: "Tasbih", icon: "icon-tasbih", trailing: AnyView(
@@ -87,10 +93,32 @@ struct TasbihView: View {
                         .font(BM.display(12))
                         .foregroundStyle(.white)
                         .opacity(done ? 0 : 1)
-                    if useMotion && !done {
-                        Label(L("Gerakkan tanganmu", "Move your hand"), systemImage: "hand.wave.fill")
-                            .font(BM.body(10))
-                            .foregroundStyle(.white.opacity(0.7))
+                    if !done {
+                        HStack(spacing: 6) {
+                            // Play: Mo reads the dhikr and the count moves on by itself
+                            Button(action: toggleAuto) {
+                                Label(autoPlay ? L("Jeda", "Pause") : L("Putar", "Play"),
+                                      systemImage: autoPlay ? "pause.fill" : "play.fill")
+                                    .font(BM.display(12))
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 11)
+                                    .frame(height: 26)
+                                    .background(Capsule().fill(autoPlay ? AnyShapeStyle(Color.white.opacity(0.22))
+                                                                         : AnyShapeStyle(LinearGradient(colors: [BM.greenHi, BM.green], startPoint: .top, endPoint: .bottom))))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(autoPlay ? L("Jeda dzikir", "Pause the dhikr") : L("Putar dzikir otomatis", "Play the dhikr for me"))
+                            if autoPlay {
+                                Text(L("\(goals[set] - count) lagi", "\(goals[set] - count) to go"))
+                                    .font(BM.body(10))
+                                    .foregroundStyle(.white.opacity(0.75))
+                            } else if useMotion {
+                                Image(systemName: "hand.wave.fill")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(.white.opacity(0.7))
+                                    .accessibilityLabel(L("Atau gerakkan tanganmu", "Or move your hand"))
+                            }
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -100,19 +128,19 @@ struct TasbihView: View {
         }
         .background(BM.sky(Color(red: 0.36, green: 0.37, blue: 0.84), Color(red: 0.15, green: 0.16, blue: 0.43)))
         .contentShape(Rectangle())
-        .onTapGesture { step() }
+        .onTapGesture { if autoPlay { stopAuto() } else { step() } }
         .focusable(true)
         .digitalCrownRotation($crown, from: 0, through: 10_000, by: 1, sensitivity: .low, isContinuous: false, isHapticFeedbackEnabled: false)
         .onChange(of: crown) { _, value in
             let s = Int(value)
-            if s > lastCrownStep { step() }
+            if s > lastCrownStep && !autoPlay { step() }
             lastCrownStep = s
         }
         .onAppear(perform: startMotion)
-        .onDisappear(perform: stopMotion)
+        .onDisappear { stopAuto(); stopMotion() }
         .onChange(of: useMotion) { _, _ in stopMotion(); startMotion() }
         .onChange(of: sens) { _, v in shake.sensitivity = WristShake.Sensitivity(rawValue: v) ?? .normal }
-        .onChange(of: mode) { _, _ in withAnimation { done = false; set = 0; count = 0 } }
+        .onChange(of: mode) { _, _ in stopAuto(); withAnimation { done = false; set = 0; count = 0 } }
         .bmScreen()
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(latin[set]) \(count) / \(goals[set])")
@@ -122,7 +150,7 @@ struct TasbihView: View {
     private func startMotion() {
         guard useMotion else { return }
         shake.sensitivity = WristShake.Sensitivity(rawValue: sens) ?? .normal
-        shake.start { step() }
+        shake.start { if !autoPlay { step() } }
         DhikrSession.shared.begin()
     }
 
@@ -176,20 +204,59 @@ struct TasbihView: View {
         .ignoresSafeArea(edges: .bottom)
     }
 
-    private func step() {
+    // MARK: Play — Mo reads each dhikr, the beads count on by themselves
+
+    private func toggleAuto() { if autoPlay { stopAuto() } else { startAuto() } }
+
+    private func startAuto() {
+        if done { withAnimation { done = false; set = 0; count = 0 } }
+        autoTask?.cancel()
+        autoPlay = true
+        DhikrSession.shared.begin()          // keeps going when the screen dims (Mindfulness mode)
+        bmHaptic(.start, enabled: haptic)
+        autoTask = Task { @MainActor in
+            let rate: Float = autoSpeed == 1 ? 0.8 : 1.0
+            let pause = autoSpeed == 1 ? 0.45 : 0.2
+            while !Task.isCancelled && autoPlay && !done {
+                let secs = QuickSounds.shared.play(voices[set], rate: rate)
+                let wait = max(0.7, secs / Double(rate)) + pause
+                try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000))
+                if Task.isCancelled || !autoPlay { break }
+                step(voiced: false)
+            }
+            autoPlay = false
+            autoTask = nil
+            if !useMotion { DhikrSession.shared.end() }
+        }
+    }
+
+    private func stopAuto() {
+        autoTask?.cancel()
+        autoTask = nil
+        guard autoPlay else { return }
+        autoPlay = false
+        QuickSounds.shared.stopAll()
+        bmHaptic(.stop, enabled: haptic)
+        if !useMotion { DhikrSession.shared.end() }
+    }
+
+    /// One count. `voiced: false` when Play already read the phrase.
+    private func step(voiced: Bool = true) {
         if done {
             withAnimation { done = false; set = 0; count = 0 }
             return
         }
         let phrase = set
+        if voiced {
+            switch sound {
+            case 1: QuickSounds.shared.play("t-bead")
+            case 2: QuickSounds.shared.play(voices[phrase])
+            default: break
+            }
+        }
         withAnimation(.spring(response: 0.25, dampingFraction: 0.5)) {
             count += 1
             bob.toggle()
-        }
-        switch sound {
-        case 1: QuickSounds.shared.play("t-bead")
-        case 2: QuickSounds.shared.play(voices[phrase])
-        default: break
         }
         if count >= goals[set] {
             if set == 2 {
@@ -212,6 +279,7 @@ struct TasbihSettingsView: View {
     @AppStorage(TasbihPrefs.sound) private var sound = 2
     @AppStorage(TasbihPrefs.haptic) private var haptic = true
     @AppStorage(TasbihPrefs.mode) private var mode = 0
+    @AppStorage(TasbihPrefs.autoSpeed) private var autoSpeed = 0
 
     var body: some View {
         ScrollView {
@@ -239,6 +307,13 @@ struct TasbihSettingsView: View {
                     Text(L("Suara Mo (dzikir)", "Mo says the dhikr")).tag(2)
                     Text(L("Bunyi tasbih", "Bead click")).tag(1)
                     Text(L("Tanpa suara", "No sound")).tag(0)
+                }
+                .pickerStyle(.navigationLink)
+
+                Text(L("Kecepatan tombol Putar", "Play button speed")).font(BM.display(12)).opacity(0.85)
+                Picker(L("Kecepatan", "Speed"), selection: $autoSpeed) {
+                    Text(L("Biasa", "Normal")).tag(0)
+                    Text(L("Pelan (untuk si kecil)", "Slow (for little ones)")).tag(1)
                 }
                 .pickerStyle(.navigationLink)
 

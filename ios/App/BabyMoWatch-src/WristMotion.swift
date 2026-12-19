@@ -86,19 +86,29 @@ final class QuickSounds {
     static let shared = QuickSounds()
     private var players: [String: AVAudioPlayer] = [:]
 
-    func play(_ name: String) {
+    /// Plays a sound from the start and returns its length in seconds (0 if it is missing).
+    /// `rate` below 1 reads slower (the tasbih Play button's "slow" speed).
+    @discardableResult
+    func play(_ name: String, rate: Float = 1) -> TimeInterval {
         if players[name] == nil {
             let url = Bundle.main.url(forResource: name, withExtension: "mp3")
                 ?? Bundle.main.url(forResource: name, withExtension: "wav")
-            guard let url, let p = try? AVAudioPlayer(contentsOf: url) else { return }
+            guard let url, let p = try? AVAudioPlayer(contentsOf: url) else { return 0 }
+            p.enableRate = true
             p.prepareToPlay()
             players[name] = p
         }
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.mixWithOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
-        guard let p = players[name] else { return }
+        guard let p = players[name] else { return 0 }
+        p.rate = rate
         p.currentTime = 0
         p.play()
+        return p.duration
+    }
+
+    func stopAll() {
+        for p in players.values where p.isPlaying { p.stop() }
     }
 }
 
