@@ -254,7 +254,7 @@
     '.ph-card.night .ph-loc{background:rgba(255,255,255,.14)}' +
     '.ph-hijri{font-size:12.5px;font-weight:800;opacity:.75;text-align:right}' +
     '.ph-next{display:flex;align-items:center;gap:12px;margin-top:12px}' +
-    '.ph-next img{width:76px;height:76px;object-fit:contain;flex:0 0 76px;filter:drop-shadow(0 6px 10px rgba(20,40,70,.25))}' +
+    '.ph-next img:not(.bm-emo){width:76px;height:76px;object-fit:contain;flex:0 0 76px;filter:drop-shadow(0 6px 10px rgba(20,40,70,.25))}' +
     '.ph-next .lbl{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.7}' +
     '.ph-next .nm{font-family:Fredoka,Nunito,sans-serif;font-size:30px;font-weight:700;line-height:1.05}' +
     '.ph-next .cd{font-size:14px;font-weight:800;opacity:.85;margin-top:2px}' +
@@ -281,7 +281,7 @@
     '.ph-streak div{border-radius:16px;padding:9px 4px;text-align:center;background:rgba(255,255,255,.55)}' +
     '.ph-card.night .ph-streak div{background:rgba(255,255,255,.1)}' +
     '.ph-streak b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:21px;line-height:1.1}.ph-streak span{font-size:11.5px;font-weight:800;opacity:.75}' +
-    '.ph-empty{text-align:center;padding:6px 4px 2px}.ph-empty img{width:96px;height:96px;object-fit:contain}' +
+    '.ph-empty{text-align:center;padding:6px 4px 2px}.ph-empty img:not(.bm-emo){width:96px;height:96px;object-fit:contain}' +
     '.ph-empty h3{font-size:18px;margin:4px 0}.ph-empty p{font-size:13.5px;font-weight:700;opacity:.8;margin:0 0 12px}' +
     '.ph-empty .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
     '.ph-empty button{min-height:48px;border:none;border-radius:18px;cursor:pointer;font:900 14.5px/1 inherit;font-family:inherit}' +
@@ -289,7 +289,7 @@
     '.ph-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 16px 4px}' +
     '.ph-tool{border:none;cursor:pointer;border-radius:22px;padding:14px 6px 12px;text-align:center;font-family:inherit;color:var(--cream);background:var(--bg-elev);box-shadow:var(--card-shadow)}' +
     '.ph-tool .ic{width:46px;height:46px;margin:0 auto 6px;border-radius:23%;display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 12px -7px rgba(30,60,110,.55)}' +
-    '.ph-tool .ic img{width:100%;height:100%;display:block}' +
+    '.ph-tool .ic img:not(.bm-emo){width:100%;height:100%;display:block}' +
     '.ph-tool b{display:block;font-size:14px;font-weight:900}.ph-tool span{display:block;font-size:11.5px;font-weight:700;color:var(--cream-dim);margin-top:2px}' +
     '.ph-tool:active{transform:scale(.95)}' +
     /* bottom sheet */
