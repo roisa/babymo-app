@@ -1,7 +1,12 @@
 # Baby Mo for Apple Watch — version 1 sources
 
-Ready-to-use code and art for the watch app, written from the mockup. It is **not part of
-the Xcode project yet**, so the iPhone app builds exactly as before.
+Code and art for the watch app. **Since 20 Dec it is part of `App.xcodeproj`**: the
+**BabyMoWatch** target (watchOS 10+, bundle id `id.babymo.app.watchkitapp`) is embedded in the
+iPhone app, and **BabyMoWatchWidget** (the complications, `id.babymo.app.watchkitapp.widget`) is
+embedded in the watch app. Archiving the **BabyMo** scheme (Xcode Cloud) ships all three. The
+"drag these files in" steps further down are history — new files only need adding to the project.
+Version and build numbers are set once at the project level, so the watch always matches the phone.
+Every push that touches `ios/` is compiled on GitHub's Mac runners (`.github/workflows/ios-build.yml`).
 
 What's inside
 - **Home**: Mo (upper body) says Assalamu'alaikum; tiles for *Du'a now* (picked by time
