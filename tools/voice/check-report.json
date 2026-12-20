@@ -17423,5 +17423,889 @@
   ],
   "ok": false,
   "file": "www/voice/lines-b3e5714b.mp3"
+ },
+ {
+  "text": "Win or lose, we're thankful!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · hal. 6 (versi pendek / short)",
+  "heard": [
+   "when or lose we're thankful",
+   "wwhen or lose we're thankful",
+   "win or lose we're thankful"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d0a9d571.mp3"
+ },
+ {
+  "text": "Your turn! Say it with Kak Adam: Alhamdulillah!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · giliranmu / your turn",
+  "heard": [
+   "your turn say it with cock atom alhamdulillah",
+   "your turn say it with Coq atom alhamdulillah",
+   "your turn say it with cock atem alhamdulillah"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-9f645f22.mp3"
+ },
+ {
+  "text": "They laugh together. \"Thank you! Let's play again tomorrow!\" says Mo.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · hal. 7",
+  "heard": [
+   "they laugh together thank you let's play again tomorrow says MO",
+   "they laughed together thank you let's play again tomorrow says MO",
+   "they laugh together thank you let's play again tomorrow says Moe"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-fcecfb4c.mp3"
+ },
+ {
+  "text": "\"Let's play again tomorrow!\" says Mo.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · hal. 7 (versi pendek / short)",
+  "heard": [
+   "let's play again tomorrow says MO",
+   "let's play again tomorrow says Moe",
+   "let's play again tomorrow says mow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-855929f5.mp3"
+ },
+ {
+  "text": "The Scattered Letters",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · judul / title",
+  "heard": [
+   "the scattered letters",
+   "Tha scattered letters",
+   "the scattered letterz"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1510dff4.mp3"
+ },
+ {
+  "text": "Mo has beautiful Hijaiyah letter cards. Every morning, Mo lines them up neatly on the floor.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 1",
+  "heard": [
+   "Mo has beautiful hija letter cards every morning mole lines them up neatly on the floor",
+   "Moe has beautiful hija letter cards every morning mole lines them up neatly on the floor",
+   "Mo has beautiful hijjah letter cards every morning mole lines them up neatly on the floor"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-6f06ac32.mp3"
+ },
+ {
+  "text": "These are Mo's letter cards!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 1 (versi pendek / short)",
+  "heard": [
+   "these are Moe's letter cards",
+   "these are Mo's letter cards",
+   "these are Mose letter cards"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1fd643e9.mp3"
+ },
+ {
+  "text": "Whoosh! The wind blows in through the window. The cards fly up and get all mixed up!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 2",
+  "heard": [
+   "whoosh the wind blows in through the window the cards fly up and get all mixed up",
+   "woosh the wind blows in through the window the cards fly up and get all mixed up",
+   "woooosh the wind blows in through the window the cards fly up and get all mixed up"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-686e03ff.mp3"
+ },
+ {
+  "text": "Whoosh! The cards fly away!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 2 (versi pendek / short)",
+  "heard": [
+   "whoosh the cards Fly Away",
+   "woosh the cards Fly Away",
+   "woooosh the cards Fly Away"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9fd43c7b.mp3"
+ },
+ {
+  "text": "Ais comes to help. She picks up a card. \"This is the first letter. It's called Alif!\"",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 3",
+  "heard": [
+   "is comes to help she picks up a card",
+   "Ace comes to help she picks up a card",
+   "as comes to help she picks up a card",
+   " this is the first letter it's called Al if",
+   " this is the first letter it's called Alf",
+   " this is the first letter it's called awl if"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1407130d.mp3"
+ },
+ {
+  "text": "\"This is Alif!\" says Ais.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 3 (versi pendek / short)",
+  "heard": [
+   "this is Alf says ice",
+   "this is Alf says iced",
+   "this is Alf says is"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-69878efa.mp3"
+ },
+ {
+  "text": "Your turn! Say it with Ais: Alif, Ba, Ta!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · giliranmu / your turn",
+  "heard": [
+   "your turn say it with s Alf ba t",
+   "your turn say it with s Al if ba t",
+   "your turn say it with s Al if B T"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-7dd4ed9a.mp3"
+ },
+ {
+  "text": "Mo holds the Alif card. Which card comes next?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 4",
+  "heard": [
+   "Mo holds the ALF card which card comes next",
+   "Moe holds the ALF card which card comes next",
+   "mow holds the ALF card which card comes next"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-84659594.mp3"
+ },
+ {
+  "text": "What comes after Alif?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 4 (versi pendek / short)",
+  "heard": [
+   "what comes after Olive",
+   "what comes after allof",
+   "what comes after oliwier"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-60061152.mp3"
+ },
+ {
+  "text": "Which letter comes after Alif?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · pilihan / choice",
+  "heard": [
+   "which letter comes after alif",
+   "which letter comes after ayliffe",
+   "which letter comes after ayliff"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f13c69d1.mp3"
+ },
+ {
+  "text": "Hmm, Jim comes later. Try again!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · jawaban / reply",
+  "heard": [
+   "hmm Jim comes later try again",
+   "hm Jim comes later try again",
+   "hmmm Jim comes later try again"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-112f5bf0.mp3"
+ },
+ {
+  "text": "That's right! Alif, then Ba.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · jawaban / reply",
+  "heard": [
+   "that's right Olive then ba",
+   "that's alright Olive then ba",
+   "that's right allof then ba"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-d5f2ac1e.mp3"
+ },
+ {
+  "text": "Lots of cards are still mixed up! Will you help Mo learn the letters one by one?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 5",
+  "heard": [
+   "lots of cards are still mixed up will you help mow learn the letters 1 by 1",
+   "lots of cards are still mixed up will you help Mo learn the letters 1 by 1",
+   "lots of cards are still mixed up will you help Moe learn the letters 1 by 1"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-0c2e26d5.mp3"
+ },
+ {
+  "text": "Help Mo learn the letters!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 5 (versi pendek / short)",
+  "heard": [
+   "help mow learn the letters",
+   "help Mo learn the letters",
+   "help Moe learn the letters"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-992a62dc.mp3"
+ },
+ {
+  "text": "Alif, Ba, Ta, Tha, Jim. Every card is back in its place. Hooray!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 6",
+  "heard": [
+   "a leaf",
+   "alif B",
+   "alif",
+   " ba ta ta Jim every card is back in its place hooray",
+   " ba ta ta Jim every card is back in its place hurray",
+   " ba ta te Jim every card is back in its place hooray"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-597c6bd7.mp3"
+ },
+ {
+  "text": "All the cards are tidy. Hooray!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 6 (versi pendek / short)",
+  "heard": [
+   "all the cards are tidy hooray",
+   "all the cards are tidy hurray",
+   "all the cards are Tiede hooray"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-5b6701fd.mp3"
+ },
+ {
+  "text": "Umi smiles. \"These letters are in the Qur'an. When you know them, one day you can read the Qur'an!\"",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 7",
+  "heard": [
+   "whom he smiles",
+   "I smiled",
+   "I smiles",
+   " these letters are in the Quran when you know them 1 day you can read the Quran",
+   " these letters are in the Quran when you know them 1 de you can read the Quran",
+   " these letters are in the Quran when you know them 1 Des you can read the Quran"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-64c54a68.mp3"
+ },
+ {
+  "text": "\"These letters are in the Qur'an,\" says Umi.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · hal. 7 (versi pendek / short)",
+  "heard": [
+   "these letters are in the Quran says Omi",
+   "these letters are in the Quran says ohmy",
+   "these letters are in the Quran says Omie"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-3f81fbf2.mp3"
+ },
+ {
+  "text": "The Hungry Kitten",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · judul / title",
+  "heard": [
+   "the hungry kitten",
+   "the hungry kittin",
+   "Tha hungry kitten"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-36431a15.mp3"
+ },
+ {
+  "text": "Meow. Meow. There's a tiny sound by the front door. Mo and Ais take a careful peek.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 1",
+  "heard": [
+   "meow meow there's a tiny Sound by the front door Mo and Ice take a careful Peak",
+   "meow meow there's a tiny Sound by the front door Moe and Ice take a careful Peak",
+   "meow meow there's a tiny Sound by the front door mow and Ice take a careful Peak"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-9560eb0e.mp3"
+ },
+ {
+  "text": "Meow! What's that sound?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 1 (versi pendek / short)",
+  "heard": [
+   "meow what's that sound",
+   "miaou what's that sound",
+   "miao what's that sound"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-648c6566.mp3"
+ },
+ {
+  "text": "It's a tiny kitten! It's very thin and looks so hungry. Ais holds it gently.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 2",
+  "heard": [
+   "it's a tiny kitten it's very thin and looks so hungry",
+   "it's a tiny kitten its very thin and looks so hungry",
+   "its a tiny kitten it's very thin and looks so hungry",
+   " eights holds it gently",
+   " eighths holds it gently",
+   " Ates holds it gently"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-be3cc7c1.mp3"
+ },
+ {
+  "text": "A hungry little kitten!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 2 (versi pendek / short)",
+  "heard": [
+   "a hungry little kitten",
+   "a hungry little kittin",
+   "a hungry little kytn"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e746c9bc.mp3"
+ },
+ {
+  "text": "The little kitten meows again, very softly. Mo wants to help.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 3",
+  "heard": [
+   "the little kitten meows again very Softly",
+   "the little kitten meows againt very Softly",
+   "the Lytle kitten meows again very Softly",
+   " Mo wants to help",
+   " Moe wants to help",
+   " mow wants to help"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7d07ebb2.mp3"
+ },
+ {
+  "text": "Poor kitten, it's hungry! Try again.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · jawaban / reply",
+  "heard": [
+   "poor kitten it's hungry try again",
+   "poor kitten its hungry try again",
+   "poor kittin it's hungry try again"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-648a71fd.mp3"
+ },
+ {
+  "text": "That's right! We are kind to animals.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · jawaban / reply",
+  "heard": [
+   "that's right",
+   "that's alright",
+   "that's write",
+   " we are kind to animals",
+   " we are kind to animalz",
+   " we are kind Tio animals"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-fb078dde.mp3"
+ },
+ {
+  "text": "Kak Adam brings a bowl of food. \"Before we feed it, we say Bismillah,\" he says.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 4",
+  "heard": [
+   "cook Adam brings a bowl of food",
+   "cook atom brings a bowl of food",
+   "Cooke Adam brings a bowl of food",
+   " before we feed it we say Bismillah he says",
+   " before we feed aiti we say Bismillah he says",
+   " before we feed it we say Bismillah heh says"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-83ae4a4a.mp3"
+ },
+ {
+  "text": "Kak Adam brings some food.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 4 (versi pendek / short)",
+  "heard": [
+   "cacom brings some food",
+   "CAC Adam brings some food",
+   "CAC atom brings some food"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-37295274.mp3"
+ },
+ {
+  "text": "At the farm nearby, lots of animals are hungry and thirsty too. Will you help Mo look after them?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 5",
+  "heard": [
+   "at the farm nearby lots of animals are hungry and thirsty too",
+   "at the farm nearby Lotz of animals are hungry and thirsty too",
+   "at the farm nearby Lotts of animals are hungry and thirsty too",
+   " will you help mow look after them",
+   " will you help Mo look after them",
+   " will you help Moe look after them"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d2741cf8.mp3"
+ },
+ {
+  "text": "The animals are hungry! Help Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 5 (versi pendek / short)",
+  "heard": [
+   "the animals are hungry help MO",
+   "the animals are hungry helped MO",
+   "the animals are hungry help mow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ebabfa00.mp3"
+ },
+ {
+  "text": "All the animals are full! The kitten purrs happily now. Purrr. Purrr.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 6",
+  "heard": [
+   "all the animals are full the kitten purrs happily now purr purr",
+   "all the animals are full the kitten purrs happily know purr purr",
+   "all the animals are ful the kitten purrs happily now purr purr"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-a684add2.mp3"
+ },
+ {
+  "text": "The kitten is full. Purrr.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 6 (versi pendek / short)",
+  "heard": [
+   "the kitten is full purr",
+   "the kitten is ful purr",
+   "the kitten is fulll purr"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d98b779d.mp3"
+ },
+ {
+  "text": "Kak Adam says, \"Allah loves those who are kind. Let's be kind to every creature!\"",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 7",
+  "heard": [
+   "cock Adam says Allah loves those who are kind let's be kind to every creature",
+   "cock Adams says Allah loves those who are kind let's be kind to every creature",
+   "Coq Adam says Allah loves those who are kind let's be kind to every creature"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-7ce2c384.mp3"
+ },
+ {
+  "text": "Allah loves those who are kind.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 7 (versi pendek / short)",
+  "heard": [
+   "Allah loves those who are kind",
+   "Allah loves those who are khind",
+   "Allah loves those who are kin'd"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-58f06700.mp3"
+ },
+ {
+  "text": "Your turn! Say it with Mo: I love animals!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · giliranmu / your turn",
+  "heard": [
+   "your turn say it with Mo I love animals",
+   "your turn say it with Moe I love animals",
+   "your turn say it with Mo I loved animals"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-614755a1.mp3"
+ },
+ {
+  "text": "Ais names the kitten Mimi. \"From now on, let's look after Mimi together!\"",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 8",
+  "heard": [
+   "ease names the kitten Mimi",
+   "ease names the kitten mimie",
+   "EZE names the kitten Mimi",
+   " from now on let's look after Mimi together",
+   " from now on let's look after mimie together",
+   " from now on let's look after Meemee together"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d6db42c1.mp3"
+ },
+ {
+  "text": "Her name is Mimi!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · hal. 8 (versi pendek / short)",
+  "heard": [
+   "her name is Mimi",
+   "her name is mimie",
+   "her name is Meemee"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-218065bf.mp3"
+ },
+ {
+  "text": "A Night with the Family",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · judul / title",
+  "heard": [
+   "a night with the family",
+   "a knight with the family",
+   "ah night with the family"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e699f0ee.mp3"
+ },
+ {
+  "text": "The sky is dark. The moon and stars are shining. What a wonderful week it has been!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 1",
+  "heard": [
+   "the sky is dark the moon and stars are shining what a wonderful week it has been",
+   "the sky is dark the moon and stars are shining wWhat a wonderful week it has been",
+   "the Skye is dark the moon and stars are shining what a wonderful week it has been"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-45676245.mp3"
+ },
+ {
+  "text": "It's night. The moon is shining.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 1 (versi pendek / short)",
+  "heard": [
+   "it's night the Moon is shining",
+   "it's Knight the Moon is shining",
+   "its night the Moon is shining"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b1aeb8d6.mp3"
+ },
+ {
+  "text": "Mo remembers it all: morning du'as, Ais's garden, wudu with Abi, tennis with Kak Adam, the letter cards and Mimi the kitten.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 2",
+  "heard": [
+   "MOA remembers it all morning to OS is Garden woo with Abby tennis with kakad the letter cards and Mimi the kitten",
+   "MOA remembers it all morning to OS is garden woodoo with Abby tennis with kakad the letter cards and Mimi the kitten",
+   "MOA remembers it all morning to OS is Garden woo with Abby tennis with kakkad the letter cards and Mimi the kitten"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-09ed13f6.mp3"
+ },
+ {
+  "text": "Mo remembers the fun days.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 2 (versi pendek / short)",
+  "heard": [
+   "Mo remembers the fundays",
+   "Moe remembers the fundays",
+   "Mo remembers the fun days"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-de11999b.mp3"
+ },
+ {
+  "text": "Umi says, \"It's time for bed, sweetheart.\"",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 3",
+  "heard": [
+   "Umi says it's time for bed sweetheart",
+   "Yumi says it's time for bed sweetheart",
+   "ume says it's time for bed sweetheart"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-aeaad2e0.mp3"
+ },
+ {
+  "text": "Before bed, what should Mo do?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · pilihan / choice",
+  "heard": [
+   "before bed what should mow do",
+   "before bed what should Mo do",
+   "before bed what should Moe do"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-26b89399.mp3"
+ },
+ {
+  "text": "Hehe, sweets at night can hurt our teeth. Try again!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · jawaban / reply",
+  "heard": [
+   "hehe Suites at night can hurt our teeth",
+   "hehe sweets at night can hurt our teeth",
+   "hehe Suites at Nite can hurt our teeth",
+   " try again",
+   " try againt"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1a6f3ea8.mp3"
+ },
+ {
+  "text": "That's right! Clean teeth, sweet sleep.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · jawaban / reply",
+  "heard": [
+   "that's right clean teeth sweet sleep",
+   "that's alright clean teeth sweet sleep",
+   "that's right clean teeth Suite sleep"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c8cfc1b7.mp3"
+ },
+ {
+  "text": "There's lots to get ready: brush teeth, put on pyjamas and say a du'a. Will you help Mo get ready for bed?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 4",
+  "heard": [
+   "there's lots to get ready brush teeth put on pajamas and say a Dua will you help mow get ready for bed",
+   "there's lots to get ready brush teeth put on pajamas and say a Dua will you help Moe get ready for bed",
+   "there's lots to get ready brush teeth put on pajamas and say a Dua will you help Mo get ready for bed"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-bea5c8b5.mp3"
+ },
+ {
+  "text": "Help Mo get ready for bed!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 4 (versi pendek / short)",
+  "heard": [
+   "help mow get ready for bed",
+   "help Mo get ready for bed",
+   "help Moe get ready for bed"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-56c1e126.mp3"
+ },
+ {
+  "text": "Hooray! Mo's teeth are clean and the pyjamas are on. Mo climbs into a cosy bed.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 5",
+  "heard": [
+   "hooray Mo's teeth are clean and the pajamas are on Mo climbs into a cozy bed",
+   "hooray Mo's teeth are clean and the pajamas are on Moe climbs into a cozy bed",
+   "hurray Mo's teeth are clean and the pajamas are on Mo climbs into a cozy bed"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-74534800.mp3"
+ },
+ {
+  "text": "Hooray! Mo is ready for bed.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 5 (versi pendek / short)",
+  "heard": [
+   "hooray MO is ready for bed",
+   "hooray Moe is ready for bed",
+   "hurray MO is ready for bed"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8efefb07.mp3"
+ },
+ {
+  "text": "Umi sits beside Mo. They say the du'a together:",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 6",
+  "heard": [
+   "Omi sits beside Mo they say the Dua together",
+   "Omi sits beside Moe they say the Dua together",
+   "Omie sits beside Mo they say the Dua together"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-8311f2c7.mp3"
+ },
+ {
+  "text": "With Your name, O Allah, I live and with Your name I die.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · arti doa / du'a meaning",
+  "heard": [
+   "with your name oh Allah I live and with your name I die",
+   "with your name Allah I live and with your name I die",
+   "with your name oh Allah I live and with your named I die"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-60b939d9.mp3"
+ },
+ {
+  "text": "Your turn! Say it with Mo: Ameen!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · giliranmu / your turn",
+  "heard": [
+   "your turn say it with Mo a mean",
+   "your turn say it with Moe a mean",
+   "your turn say it with mow a mean"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-dc4c68a6.mp3"
+ },
+ {
+  "text": "\"We're so proud of you, Mo. You did so many good things this week!\" Mo smiles shyly.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 7",
+  "heard": [
+   "we're so proud of you mow you did so many good things this week most smiles shyly",
+   "we're so proud of you mow you did so many good things this week most smiles shalie",
+   "we're so proud of you Mo you did so many good things this week most smiles shyly"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-3c7423ca.mp3"
+ },
+ {
+  "text": "\"We're so proud of you!\"",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 7 (versi pendek / short)",
+  "heard": [
+   "we're so proud of you"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-48087b5d.mp3"
+ },
+ {
+  "text": "The light goes off. Stars twinkle at the window. Good night, Mo. Good night, you!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 8",
+  "heard": [
+   "the light goes off stars twinkle at the window good night Mo good night you",
+   "the light goes off stars twinkle at the window good night Moe good night you",
+   "the light goes off stars twinkle at the window good night mow good night you"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-bdf412a8.mp3"
+ },
+ {
+  "text": "Good night, Mo. Good night, you!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · hal. 8 (versi pendek / short)",
+  "heard": [
+   "good night Mo good night you",
+   "good night Moe good night you",
+   "good night mow good night you"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3f563b0a.mp3"
+ },
+ {
+  "text": "Hi, I'm Ais!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · ais",
+  "heard": [
+   "hi I'm Ace",
+   "hi I'm ayce",
+   "hi I'm aice"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-a0899a7a.mp3"
+ },
+ {
+  "text": "Let's go!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · adam",
+  "heard": [
+   "let's go",
+   "let's goooooo",
+   "let's gooooo"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b8ea0ead.mp3"
+ },
+ {
+  "text": "Assalamu'alaikum, my dear!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · abi",
+  "heard": [
+   "assalamu alaykum my dear",
+   "assalamu alikum my dear"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-33880d1a.mp3"
+ },
+ {
+  "text": "Pick a book! Mo will read the story to you.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · rak / shelf",
+  "heard": [
+   "pick a book Mo will read the story to you",
+   "pick a book mou will read the story to you",
+   "pick a book Moe will read the story to you"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-773b0be7.mp3"
  }
 ]
