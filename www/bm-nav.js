@@ -117,3 +117,82 @@
   }, 2000);
   window.BMRest = { on: on, wake: wake };
 })();
+
+/* Still scenes (20 Dec 2026, iPad still warm while playing): Safari cannot move an animation of a shape INSIDE an
+   <svg> to the GPU, so a twinkling star or drifting cloud in a big scene picture repaints the whole picture about
+   60 times a second (Look & Find's map: 91 of them in a picture 21 screens tall). Looping animations inside the biggest
+   pictures are paused where they are (still a pretty frame) until what still moves covers less than 12% of the
+   screen; small pictures (animal friends, Mo's Room toys) keep moving. Animate the whole <svg> or an HTML element instead
+   when a scene really needs motion. One-off animations (pop-ins, fades) still play. */
+(function () {
+  "use strict";
+  if (window.BMStill) return;
+  var BIG = 0.12, t = 0;
+  function topSvg(el) { var s = el.ownerSVGElement; while (s && s.ownerSVGElement) s = s.ownerSVGElement; return s; }
+  function scan() {
+    t = 0;
+    if (!document.getAnimations) return;
+    var vp = Math.max(1, innerWidth * innerHeight), by = new Map();
+    document.getAnimations().forEach(function (a) {
+      try {
+        var el = a.effect && a.effect.target;
+        if (!el || !(el instanceof SVGElement) || el.tagName.toLowerCase() === "svg" || a.playState !== "running") return;
+        if (a.effect.getTiming().iterations !== Infinity) return;
+        var s = topSvg(el); if (!s || s.hasAttribute("data-bm-move")) return;
+        var e = by.get(s); if (!e) { var r = s.getBoundingClientRect(); by.set(s, e = { area: r.width * r.height / vp, list: [] }); }
+        e.list.push(a);
+      } catch (e) {}
+    });
+    // biggest pictures first, until what still moves covers less than 12% of the screen in total
+    var all = Array.from(by.values()).sort(function (a, b) { return b.area - a.area; }), tot = 0;
+    all.forEach(function (e) { tot += e.area; });
+    all.forEach(function (e) { if (tot < BIG) return; e.list.forEach(function (a) { try { a.pause(); } catch (x) {} }); tot -= e.area; });
+  }
+  function soon(ms) { if (!t) t = setTimeout(scan, ms || 700); }
+  if (document.readyState === "complete") soon(300); else addEventListener("load", function () { soon(300); });
+  setTimeout(function () { soon(1); }, 3000);
+  ["click", "touchend", "bm:wake"].forEach(function (e) { addEventListener(e, function () { soon(900); }, { passive: true, capture: true }); });
+  window.BMStill = { scan: scan };
+})();
+
+/* Quiet sound engine (20 Dec 2026): every game made its own Web Audio context for its little sounds and left it
+   running for good, which keeps the iPad's audio hardware working even in silence. A context is now suspended
+   4 s after its last sound ends and resumed by the next sound (any source's start()). Sources that never end
+   (music loops, endless oscillators) keep their context running, as before. */
+(function () {
+  "use strict";
+  var P = window.AudioScheduledSourceNode && AudioScheduledSourceNode.prototype;
+  if (!P || !P.start || P.start.__bm) return;
+  var start = P.start, IDLE = 4000;
+  function later(c) {
+    clearTimeout(c.__bmT);
+    c.__bmT = setTimeout(function () {
+      if (c.__bmN > 0 || c.state !== "running") return;
+      try { c.suspend(); } catch (e) {}
+    }, IDLE);
+  }
+  P.start = function () {
+    var c = this.context, me = this;
+    try {
+      if (c && c.suspend && !(window.OfflineAudioContext && c instanceof OfflineAudioContext)) {
+        c.__bmN = (c.__bmN || 0) + 1; clearTimeout(c.__bmT);
+        if (c.state === "suspended") { try { c.resume(); } catch (e) {} }
+        var done = false;
+        me.addEventListener("ended", function () { if (done) return; done = true; c.__bmN = Math.max(0, c.__bmN - 1); if (!c.__bmN) later(c); });
+      }
+    } catch (e) {}
+    return start.apply(this, arguments);
+  };
+  P.start.__bm = 1;
+  // a context a page resumed (first tap) but never plays anything on also goes quiet after 4 s
+  var AC = window.AudioContext || window.webkitAudioContext;
+  // …and so does a context that is made (often during a tap, so already running) but never plays a sound
+  if (AC) { try {
+    var Q = class extends AC { constructor(o) { super(o); later(this); } };
+    window.AudioContext = Q; if (window.webkitAudioContext) window.webkitAudioContext = Q;
+  } catch (e) {} }
+  if (AC && AC.prototype.resume) {
+    var resume = AC.prototype.resume;
+    AC.prototype.resume = function () { var p = resume.apply(this, arguments); if (!(this.__bmN > 0)) later(this); return p; };
+  }
+})();
