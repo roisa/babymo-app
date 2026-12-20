@@ -240,12 +240,12 @@ html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A33
         return '<g transform="translate(284 46)"><g filter="url(#rDrop)"><circle r="18" fill="url(#rClkRim)"/></g><circle r="14.6" fill="#8E2222" opacity=".5"/><circle r="14" fill="url(#rDial)"/>'+ticks+
           '<path d="M0 0V-7.5" stroke="#2B2F3A" stroke-width="2.2" stroke-linecap="round" transform="rotate('+f(hA)+')"/><path d="M0 0V-11" stroke="#2B2F3A" stroke-width="1.4" stroke-linecap="round" transform="rotate('+f(mA)+')"/>'+
           '<circle r="1.8" fill="#E5484D"/><path d="M-11-6a12 12 0 0 1 9-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/><ellipse cx="-6" cy="-13" rx="5" ry="2" fill="#fff" opacity=".5" transform="rotate(-30 -6 -13)"/></g>'; } },
-    { id:"bunting", cost:10, n:["Bendera hias","Bunting"], box:[108,0,184,46], d:function(){
+    { id:"bunting", cost:10, n:["Bendera hias","Bunting"], box:[108,0,184,46], tb:[34,0,332,44], d:function(){
         var h='<path d="M40 6Q200 34 360 6" fill="none" stroke="#B98A5A" stroke-width="1.4"/>', cols=[["#FF9DBD","#E85D8E"],["#FFE07A","#F0A81C"],["#8FD8FF","#3A9EE0"],["#9EE8B8","#2FA36B"],["#CDB8FF","#8B6BE8"]], n=11;
         for(var i=0;i<n;i++){ var t=(i+.5)/n, x=40+320*t, y=6+56*t*(1-t), c=cols[i%cols.length];
           h+='<path d="M'+f(x-8.5)+' '+f(y)+'h17l-8.5 16z" fill="'+c[1]+'"/><path d="M'+f(x-8.5)+' '+f(y)+'h9l-.5 15z" fill="'+c[0]+'"/><circle cx="'+f(x)+'" cy="'+f(y+1)+'" r="1.2" fill="#fff" opacity=".8"/>'; }
         return '<g class="sway" style="animation-duration:4.2s" filter="url(#rDrop)">'+h+'</g>'; } },
-    { id:"lamp", cost:12, n:["Lampu berdiri","Floor lamp"], box:[340,122,60,186], d:function(){
+    { id:"lamp", cost:12, n:["Lampu berdiri","Floor lamp"], box:[340,122,60,186], tb:[330,104,80,204], d:function(){
         var on = !S.lampOff;
         return '<g transform="translate(374 304)">'+
           (on ? '<path d="M-16-142L-60 2H62L16-142z" fill="url(#rCone)" opacity=".9"/><ellipse cx="0" cy="-2" rx="54" ry="10" fill="#FFE8A6" opacity=".28" filter="url(#rBlur)"/><circle class="glow" cx="0" cy="-152" r="44" fill="url(#rHalo)"/>' : "")+
@@ -316,8 +316,8 @@ html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A33
         return cshadow(88,262,50,8,.18)+'<path d="M'+P(62,234)+'L'+P(130,234)+'L'+P(134,268)+'L'+P(40,268)+'z" fill="url(#rMat)"/>'+
           '<path d="M'+P(66,237)+'L'+P(126,237)+'L'+P(129,265)+'L'+P(45,265)+'z" fill="none" stroke="#FFD866" stroke-width="1.4"/>'+
           '<path d="M'+P(77,262)+'L'+P(83,244)+'Q'+P(90,236)+' '+P(97,244)+'L'+P(103,262)+'z" fill="#FFD866" opacity=".85"/><path d="M'+P(82,261)+'L'+P(86,248)+'Q'+P(90,243)+' '+P(94,248)+'L'+P(98,261)+'z" fill="#178052" opacity=".8"/>'+
-          '<path d="M'+P(108,244)+'H'+P(124,244)+'M'+P(108,252)+'H'+P(126,252)+'M'+P(108,260)+'H'+P(128,260)+'" stroke="#FFD866" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>'+
-          '<path d="M'+P(41,269)+'H'+P(133,269)+'" stroke="#FFF3C4" stroke-width="3" stroke-dasharray="1 2.4"/><path d="M'+P(62,234)+'L'+P(130,234)+'" stroke="#fff" stroke-width="1" opacity=".35"/>'; } }
+          '<path d="M'+P(108,244)+'H'+f(124)+'M'+P(108,252)+'H'+f(126)+'M'+P(108,260)+'H'+f(128)+'" stroke="#FFD866" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>'+
+          '<path d="M'+P(41,269)+'H'+f(133)+'" stroke="#FFF3C4" stroke-width="3" stroke-dasharray="1 2.4"/><path d="M'+P(62,234)+'L'+P(130,234)+'" stroke="#fff" stroke-width="1" opacity=".35"/>'; } }
   ];
   var BYID = {}; ITEMS.forEach(function(it){ BYID[it.id] = it; });
   // draw order: the window things first, then the wall, the floor at the back, then the front
@@ -457,7 +457,8 @@ html[data-bm-theme="classic"] .sheet .th{background:linear-gradient(180deg,#3A33
   var TABS = [["all",["Semua","All"]],["things",["Barang","Things"]],["paint",["Cat dinding","Wall paint"]],["learn",["Hadiah belajar","Learning gifts"]]];
   var tab = "all";
   function thumb(it){
-    var b = it.box, pad = 6, x = b[0]-pad, y = b[1]-pad, w = b[2]+pad*2, h = b[3]+pad*2, m = Math.max(w,h);
+    var b = it.tb || it.box, pad = 6,   // tb: a thumbnail box when the drawing is bigger than its room box
+    x = b[0]-pad, y = b[1]-pad, w = b[2]+pad*2, h = b[3]+pad*2, m = Math.max(w,h);
     x -= (m-w)/2; y -= (m-h)/2;
     var inner = it.win ? '<clipPath id="tw'+it.id+'"><rect x="'+WIN.x+'" y="'+WIN.y+'" width="'+WIN.w+'" height="'+WIN.h+'" rx="3"/></clipPath><g clip-path="url(#tw'+it.id+')">'+skyInner("day")+it.d()+'</g>'
       : it.id==="books" && duasLearned()===0 ? it.d()+[0,1,2,3,4].map(function(i){ return '<rect x="'+(292+i*8)+'" y="'+(100+i%2*4)+'" width="6.4" height="'+(24-i%2*4)+'" rx="1.4" fill="#B9B1C6"/>'; }).join("")

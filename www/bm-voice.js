@@ -208,6 +208,7 @@
       if (done || my !== gen) return;
       if (i >= it.urls.length) { finish(); return; }
       var url = it.urls[i++];
+      it.k = i;
       clearTimeout(wd);
       wd = setTimeout(started ? finish : fallback, started ? 6000 : 4000);       // blocked / never loads: don't hang the page
       a.onplaying = function () { begin(); };
@@ -246,6 +247,13 @@
       if (was && was.urls) fire(was.u, "error", "interrupted");
       rest.forEach(function (it) { fire(it.u, "error", "canceled"); });   // never reached the engine
     }, 0);
+  };
+  // how far the recorded clip(s) of the utterance now playing are, 0..1 (-1: not a recorded clip, e.g. the phone's voice)
+  ss.bmProgress = function () {
+    if (!cur || !cur.urls || !A) return -1;
+    var d = A.duration, n = cur.urls.length || 1;
+    if (!(d > 0) || !isFinite(d)) return Math.max(0, ((cur.k || 1) - 1) / n);
+    return Math.min(1, ((cur.k || 1) - 1 + Math.min(1, (A.currentTime || 0) / d)) / n);
   };
   ss.pause = function () { if (cur && cur.urls && A) { try { A.pause(); } catch (e) {} } if (origPause) origPause(); };
   ss.resume = function () { if (cur && cur.urls && A) { try { A.play(); } catch (e) {} } if (origResume) origResume(); };
