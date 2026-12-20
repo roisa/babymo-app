@@ -20,6 +20,45 @@ struct DhikrStep {
     func latinLine(_ count: Int) -> String { at(latin, count) }
     func meaning(_ count: Int) -> String { L(at(meaningId, count), at(meaningEn, count)) }
     func clip(_ count: Int) -> String { at(clips, count) }
+    func with(goal g: Int) -> DhikrStep {
+        DhikrStep(titleId: titleId, titleEn: titleEn, lines: lines, latin: latin,
+                  meaningId: meaningId, meaningEn: meaningEn, goal: g, clips: clips)
+    }
+}
+
+/// A dhikr routine on the watch: the after-prayer dhikr, or bedtime with Mo.
+struct DhikrRoutine {
+    let id: String
+    let titleId: String
+    let titleEn: String
+    let skyTop: Color
+    let skyMid: Color
+    let steps: [DhikrStep]
+    let stars: Int
+    let starsPerDay: Int
+    var title: String { L(titleId, titleEn) }
+    var isBedtime: Bool { id == "bedtime" }
+
+    static let afterPrayer = DhikrRoutine(
+        id: "dzikir", titleId: "Dzikir", titleEn: "Dhikr",
+        skyTop: Color(red: 0.20, green: 0.52, blue: 0.60), skyMid: Color(red: 0.08, green: 0.20, blue: 0.36),
+        steps: AfterPrayerDzikir.steps, stars: 5, starsPerDay: 5)
+
+    /// Bedtime with Mo: the du'a before sleeping (as in the Doa Harian game: du'a first, then
+    /// tasbih), then 33 Subḥānallāh · 33 Alḥamdulillāh · 34 Allāhu akbar, then good night.
+    static let bedtime: DhikrRoutine = {
+        var steps: [DhikrStep] = []
+        if let d = WatchDuas.byId("sleep") {
+            steps.append(DhikrStep(titleId: "Doa tidur", titleEn: "Sleep du'a", lines: [d.arabic], latin: [""],
+                                   meaningId: [d.meaningId], meaningEn: [d.meaningEn], goal: 1, clips: [d.audio]))
+        }
+        let a = AfterPrayerDzikir.steps
+        steps += [a[1].with(goal: 33), a[2].with(goal: 33), a[3].with(goal: 34)]
+        return DhikrRoutine(
+            id: "bedtime", titleId: "Tidur bareng Mo", titleEn: "Bedtime with Mo",
+            skyTop: Color(red: 0.36, green: 0.37, blue: 0.84), skyMid: Color(red: 0.12, green: 0.12, blue: 0.36),
+            steps: steps, stars: 3, starsPerDay: 1)
+    }()
 }
 
 /// The dhikr after the obligatory prayer, the same order as "Pray with Mo" on the phone:
@@ -86,11 +125,11 @@ enum AfterPrayerDzikir {
     ]
 }
 
-/// After-prayer dhikr with Mo. Count it yourself (tap the screen, turn the Digital Crown or move
-/// the wrist, using the tasbih settings) or press Play: Mo reads every phrase in his voice and the
-/// count moves on by itself, through all seven parts to the end. Tap the screen to pause.
+/// After-prayer dhikr (or bedtime) with Mo. Count it yourself (tap the screen, turn the Digital
+/// Crown or move the wrist, using the tasbih settings) or press Play: Mo reads every phrase in his
+/// voice and the count moves on by itself, through every part to the end. Tap the screen to pause.
 struct DzikirView: View {
-    var steps: [DhikrStep] = AfterPrayerDzikir.steps
+    var routine: DhikrRoutine = .afterPrayer
     /// Start reading straight away (from the reminder, a widget or Siri).
     var autoplay: Bool = false
 
@@ -109,7 +148,9 @@ struct DzikirView: View {
     @State private var crown = 0.0
     @State private var lastCrownStep = 0
     @State private var started = false
+    @State private var earned = 0
 
+    private var steps: [DhikrStep] { routine.steps }
     private var st: DhikrStep { steps[idx] }
     private var isLong: Bool { st.lines.count > 1 || st.arabic(count).count > 22 }
 
@@ -118,7 +159,8 @@ struct DzikirView: View {
             if done { finished } else { counter }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(BM.sky(Color(red: 0.20, green: 0.52, blue: 0.60), Color(red: 0.08, green: 0.20, blue: 0.36)))
+        .background(BM.sky(done && routine.isBedtime ? Color(red: 0.16, green: 0.16, blue: 0.40) : routine.skyTop,
+                           done && routine.isBedtime ? BM.night : routine.skyMid))
         .contentShape(Rectangle())
         .onTapGesture { if autoPlay { stopAuto() } else { step() } }
         .focusable(true)
@@ -141,7 +183,7 @@ struct DzikirView: View {
 
     private var counter: some View {
         VStack(spacing: 3) {
-            BMTitle(text: L("Dzikir", "Dhikr"), icon: "icon-tasbih", trailing: AnyView(
+            BMTitle(text: routine.title, icon: routine.isBedtime ? "icon-doa" : "icon-tasbih", trailing: AnyView(
                 NavigationLink { TasbihSettingsView() } label: {
                     Image(systemName: "gearshape.fill")
                         .font(.system(size: 13, weight: .bold))
@@ -260,21 +302,33 @@ struct DzikirView: View {
 
     private var finished: some View {
         VStack(spacing: 4) {
-            Text(L("Masya Allah!", "Masha Allah!"))
-                .font(BM.display(19))
-                .foregroundStyle(.white)
-            Text(L("Dzikir selesai", "Dhikr complete"))
-                .font(BM.display(12))
-                .foregroundStyle(Color(red: 0.23, green: 0.16, blue: 0))
-                .padding(.horizontal, 10).padding(.vertical, 2)
-                .background(Capsule().fill(BM.gold))
-            Text(L("Ketuk untuk mengulang", "Tap to start again"))
-                .font(BM.body(10))
-                .foregroundStyle(.white.opacity(0.7))
+            if routine.isBedtime {
+                Image(systemName: "moon.stars.fill")
+                    .font(.system(size: 20))
+                    .foregroundStyle(BM.gold)
+                Text(L("Selamat tidur!", "Good night!"))
+                    .font(BM.display(19))
+                    .foregroundStyle(.white)
+                Text(L("Mo juga mau tidur. Sampai besok!", "Mo is off to sleep too. See you tomorrow!"))
+                    .font(BM.body(10.5))
+                    .foregroundStyle(.white.opacity(0.8))
+                    .multilineTextAlignment(.center)
+            } else {
+                Text(L("Masya Allah!", "Masha Allah!"))
+                    .font(BM.display(19))
+                    .foregroundStyle(.white)
+                Text(L("Dzikir selesai", "Dhikr complete"))
+                    .font(BM.display(12))
+                    .foregroundStyle(Color(red: 0.23, green: 0.16, blue: 0))
+                    .padding(.horizontal, 10).padding(.vertical, 2)
+                    .background(Capsule().fill(BM.gold))
+            }
+            if earned > 0 { StarsEarned(stars: earned) }
             Spacer(minLength: 0)
-            Image("mo-happy-up")
+            Image(routine.isBedtime ? "mo-wave-up" : "mo-happy-up")
                 .resizable().scaledToFit()
-                .frame(height: 104)
+                .frame(height: routine.isBedtime ? 84 : 98)
+                .opacity(routine.isBedtime ? 0.9 : 1)
                 .transition(.move(edge: .bottom))
         }
         .padding(.top, 6)
@@ -296,7 +350,8 @@ struct DzikirView: View {
     }
 
     private func restart() {
-        withAnimation { done = false; idx = 0; count = 0 }
+        if routine.isBedtime && done { return }       // good night stays on screen
+        withAnimation { done = false; idx = 0; count = 0; earned = 0 }
     }
 
     private func skip() {
@@ -307,7 +362,11 @@ struct DzikirView: View {
 
     private func finish() {
         bmHaptic(.success, enabled: haptic)
+        if routine.isBedtime { DhikrLog.finishedBedtime() } else { DhikrLog.finishedPrayerDhikr() }
+        earned = StarSync.shared.award(routine.stars, for: routine.id, perDay: routine.starsPerDay)
         withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) { done = true }
+        // bedtime: stop listening to the wrist so the watch can rest
+        if routine.isBedtime { stopMotion() }
     }
 
     /// One count. `voiced: false` when Play already read the phrase.
@@ -424,5 +483,21 @@ enum DzikirReminders {
                 }
             }
         }
+    }
+}
+
+/// "+5 ⭐ on the phone" under a finish screen: the stars go to the star jar in the iPhone app.
+struct StarsEarned: View {
+    let stars: Int
+    var body: some View {
+        HStack(spacing: 3) {
+            Image(systemName: "star.fill").foregroundStyle(BM.gold)
+            Text(L("+\(stars) ke toples bintang", "+\(stars) to the star jar"))
+                .font(BM.display(11))
+                .foregroundStyle(.white)
+        }
+        .padding(.horizontal, 9).padding(.vertical, 3)
+        .background(Capsule().fill(.white.opacity(0.16)))
+        .accessibilityElement(children: .combine)
     }
 }

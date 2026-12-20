@@ -93,6 +93,7 @@ struct DuaPlayerView: View {
     /// Start reading straight away (when opened from the wake-up alert).
     var autoplay: Bool = false
     @StateObject private var audio = WatchClipPlayer()
+    @State private var earned = 0
 
     private var litIndex: Int {
         guard audio.isPlaying || audio.progress > 0 else { return -1 }
@@ -162,6 +163,8 @@ struct DuaPlayerView: View {
                     .foregroundStyle(.white.opacity(0.8))
                     .multilineTextAlignment(.center)
                     .padding(.top, 2)
+
+                if earned > 0 { StarsEarned(stars: earned) }
             }
             .padding(.horizontal, 4)
         }
@@ -169,5 +172,9 @@ struct DuaPlayerView: View {
         .bmScreen()
         .onAppear { if autoplay && !audio.isPlaying { audio.play(dua.audio) } }
         .onDisappear { audio.stop() }
+        .onChange(of: audio.progress) { _, p in
+            // listened to the end: one star (up to 5 du'as a day)
+            if p >= 1 && earned == 0 { earned = StarSync.shared.award(1, for: "dua", perDay: 5) }
+        }
     }
 }

@@ -13,11 +13,12 @@ enum Route: Hashable {
     case qibla
     case ramadan
     case dzikir(autoplay: Bool)
+    case bedtime(autoplay: Bool)
     case tasbih
 }
 
 /// Shared navigation state: widgets open babymo://dua/<id>, babymo://qibla, babymo://ramadan,
-/// babymo://dzikir (add /play to start reading) and babymo://tasbih; the wake-up notification
+/// babymo://dzikir and babymo://bedtime (add /play to start reading) and babymo://tasbih; the wake-up notification
 /// opens the waking-up du'a and plays it; the dhikr reminder opens the after-prayer dhikr.
 final class AppRouter: ObservableObject {
     static let shared = AppRouter()
@@ -32,6 +33,7 @@ final class AppRouter: ObservableObject {
         case "qibla": path = [.qibla]
         case "ramadan": path = [.ramadan]
         case "dzikir": path = [.dzikir(autoplay: url.lastPathComponent == "play")]
+        case "bedtime": path = [.bedtime(autoplay: url.lastPathComponent == "play")]
         case "tasbih": path = [.tasbih]
         default: break
         }
@@ -42,6 +44,7 @@ final class AppDelegate: NSObject, WKApplicationDelegate, UNUserNotificationCent
     func applicationDidFinishLaunching() {
         UNUserNotificationCenter.current().delegate = self
         WakeUp.refresh()
+        StarSync.shared.activate()
         // top up the prayer alerts (they are scheduled a few days ahead)
         if PrayerSettings.remindersOn { PrayerReminders.schedule(city: PrayerSettings.city) }
         DzikirReminders.refresh()
@@ -82,6 +85,7 @@ struct BabyMoWatchApp: App {
                         case .qibla: QiblaView()
                         case .ramadan: RamadanView()
                         case let .dzikir(autoplay): DzikirView(autoplay: autoplay)
+                        case let .bedtime(autoplay): DzikirView(routine: .bedtime, autoplay: autoplay)
                         case .tasbih: TasbihView()
                         }
                     }

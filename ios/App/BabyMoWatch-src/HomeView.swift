@@ -93,6 +93,15 @@ struct HomeView: View {
                 .buttonStyle(.plain)
 
                 NavigationLink {
+                    DzikirView(routine: .bedtime)
+                } label: {
+                    HomeTile(icon: "icon-doa",
+                             title: L("Tidur bareng Mo", "Bedtime with Mo"),
+                             sub: L("Doa tidur · tasbih · selamat tidur", "Sleep du'a · tasbih · good night"))
+                }
+                .buttonStyle(.plain)
+
+                NavigationLink {
                     PetView()
                 } label: {
                     HomeTile(icon: "icon-pet",

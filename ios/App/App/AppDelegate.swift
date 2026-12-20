@@ -1,5 +1,7 @@
 import UIKit
 import Capacitor
+import WatchConnectivity
+import WebKit
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -11,6 +13,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         DispatchQueue.main.async {
             self.presentSplashOverlay(retries: 12)
         }
+        WatchStars.shared.activate()
         return true
     }
 
@@ -141,6 +144,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ application: UIApplication) {
+        WatchStars.shared.deliver()
     }
 
     func applicationWillTerminate(_ application: UIApplication) {
@@ -154,4 +158,72 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+/// Stars earned on Baby Mo for Apple Watch (dhikr, bedtime, tasbih, du'as, Mo's pet) arrive here
+/// through WatchConnectivity and go into the same star jar as the games (localStorage
+/// `bm_star_jar`, via BabyMo.addStars so the stars fly into the jar). Phone ↔ watch only, nothing
+/// leaves the device. Until the web view is ready the stars wait in UserDefaults.
+final class WatchStars: NSObject, WCSessionDelegate {
+    static let shared = WatchStars()
+    private let key = "bm_watch_pending_stars"
+    private var retries = 0
+    private var sending = false
+
+    func activate() {
+        guard WCSession.isSupported() else { return }
+        WCSession.default.delegate = self
+        WCSession.default.activate()
+    }
+
+    func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {}
+    func sessionDidBecomeInactive(_ session: WCSession) {}
+    func sessionDidDeactivate(_ session: WCSession) { WCSession.default.activate() }
+
+    func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
+        guard let n = userInfo["bmStars"] as? Int, n > 0, n <= 100 else { return }
+        DispatchQueue.main.async {
+            let d = UserDefaults.standard
+            d.set(d.integer(forKey: self.key) + n, forKey: self.key)
+            self.deliver()
+        }
+    }
+
+    /// Adds the waiting stars to the star jar in the web view (main thread).
+    func deliver() {
+        let n = UserDefaults.standard.integer(forKey: key)
+        guard n > 0, !sending else { return }
+        guard let web = WatchStars.webView(), web.url != nil, !web.isLoading else {
+            if retries < 10 {
+                retries += 1
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self.deliver() }
+            }
+            return
+        }
+        retries = 0
+        sending = true
+        let js = "(function(n){try{if(window.BabyMo&&typeof BabyMo.addStars==='function'){BabyMo.addStars(n);}"
+            + "else{var k='bm_star_jar';localStorage.setItem(k,String((parseInt(localStorage.getItem(k)||'0',10)||0)+n));}"
+            + "return true;}catch(e){return false;}})(\(n))"
+        web.evaluateJavaScript(js) { result, _ in
+            self.sending = false
+            guard (result as? Bool) == true else { return }
+            let d = UserDefaults.standard
+            d.set(max(0, d.integer(forKey: self.key) - n), forKey: self.key)
+        }
+    }
+
+    private static func webView() -> WKWebView? {
+        var stack: [UIViewController] = []
+        for scene in UIApplication.shared.connectedScenes {
+            guard let ws = scene as? UIWindowScene else { continue }
+            for w in ws.windows { if let r = w.rootViewController { stack.append(r) } }
+        }
+        while let vc = stack.popLast() {
+            if let b = vc as? CAPBridgeViewController, let web = b.bridge?.webView { return web }
+            stack.append(contentsOf: vc.children)
+            if let p = vc.presentedViewController { stack.append(p) }
+        }
+        return nil
+    }
 }
