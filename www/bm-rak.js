@@ -18,6 +18,21 @@
   function sfx(n) { try { W.BabyMo && BabyMo.sfx && BabyMo.sfx(n); } catch (e) {} }
   function age() { try { return (W.BMProfiles && BMProfiles.age && BMProfiles.age()) || ""; } catch (e) { return ""; } }
   var GREET = ["Pilih buku, yuk! Mo bacakan ceritanya untukmu.", "Pick a book! Mo will read the story to you."];
+  /* calm night-time books: Dreamtime's "Cerita malam ini" and the evening row on the shelf */
+  var BEDTIME = ["selamat-tidur-sayang", "siapa-yang-tidur-duluan", "kasur-baru-baby-mo", "ke-mana-kita-saat-tidur", "ais-dan-kamar-yang-gelap",
+    "saat-lampu-padam-bintang-menyala", "satu-selimut-untuk-berdua", "bintang-bintang-rasa-syukur", "lagu-paus-untuk-bayinya", "permintaan-pada-bintang-jatuh",
+    "gigi-mo-dan-kuman-nakal", "jingga-ikan-badut-mencari-rumah", "kemah-di-halaman-belakang", "apakah-allah-melihatku", "monster-gigi-takut-sikat"];
+  var BED = { key: "_bed", title: { id: "Cerita Sebelum Tidur", en: "Bedtime Stories" }, age: "" };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function evening() { var h = new Date().getHours(); return h >= 17 || h < 5; }
+  /* tonight's bedtime book: a new one each night (before 05:00 counts as last night), every book once per round */
+  function tonight() {
+    var d = new Date(); if (d.getHours() < 5) d.setDate(d.getDate() - 1);
+    var day = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), n = BEDTIME.length, round = Math.floor(day / n);
+    var o = BEDTIME.map(function (_, i) { return i; }), h = (round * 2654435761) >>> 0;
+    for (var i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = (h >>> 8) % (i + 1), t = o[i]; o[i] = o[j]; o[j] = t; }
+    return BEDTIME[o[day % n]];
+  }
   var OTHER = { key: "", title: { id: "Cerita Lainnya", en: "More Stories" }, age: "" };
   var COL = ["#FF8A3D", "#10A765", "#7B61FF", "#16A3E0", "#FF6FA3", "#E8A200"];
   var shelf = null, root = null, io = null, busy = false;
@@ -76,6 +91,11 @@
     sh.books.forEach(function (b) { (by[b.series] = by[b.series] || []).push(b); });
     var out = sh.series.filter(function (s) { return by[s.key]; }).map(function (s, i) { return { s: s, books: by[s.key], c: COL[i % COL.length], i: i }; });
     if (a) out.sort(function (x, y) { return (fits(y.s.age, a) - fits(x.s.age, a)) || x.i - y.i; });
+    if (evening()) {
+      var bs = {}; sh.books.forEach(function (b) { bs[b.slug] = b; });
+      var t = tonight(), bed = BEDTIME.filter(function (s) { return bs[s]; }).sort(function (x, y) { return (y === t) - (x === t); }).map(function (s) { return bs[s]; });
+      if (bed.length) out.unshift({ s: BED, books: bed, c: "#7B61FF" });
+    }
     if (by[""]) out.push({ s: OTHER, books: by[""], c: "#8A5A3A" });
     return out;
   }
@@ -117,7 +137,7 @@
     var s = null; shelf.series.forEach(function (x) { if (b && x.key === b.series) s = x; });
     return { b: b, kick: s ? T(s.title) : L("Buku Cerita", "Storybooks") };
   }
-  function openBook(slug, el) {
+  function openBook(slug, el, opt) {
     if (busy || !W.BMBook || !BMBook.openWeb) return; busy = true; sfx("tap");
     var cv = el && el.querySelector(".rk-cv"), ld = null;
     if (cv) { ld = D.createElement("span"); ld.className = "ld"; ld.innerHTML = "<i></i>"; cv.appendChild(ld); }
@@ -125,16 +145,19 @@
       busy = false; if (ld) ld.remove();
       var k = kickOf(slug), st = load();
       st.recent = [slug].concat(st.recent.filter(function (s) { return s !== slug; })).slice(0, 12); save(st);
-      w.kick = k.kick; w.thumb = k.b && k.b.thumb;
+      w.kick = (opt && opt.kick) || k.kick; w.thumb = k.b && k.b.thumb;
+      if (opt) { w.dark = opt.dark; w.doneLabel = opt.doneLabel; }
       w.onDone = function () {
         var s = load(); s.read[slug] = 1; save(s);
         try { W.BabyMo && BabyMo.sfx && BabyMo.sfx("win"); } catch (e) {}
         try { return !!(W.BabyMo && BabyMo.daily && BabyMo.daily.reward("rak", "read", 1)); } catch (e) { return false; }
       };
-      w.onClose = function () { paint(); };
+      w.onClose = function () { paint(); if (opt && opt.onClose) opt.onClose(); };
       BMBook.openWeb(w);
     }, function () {
       busy = false; if (ld) ld.remove();
+      if (opt && opt.onFail) return opt.onFail();
+      if (!root) return;
       var off = D.createElement("div"); off.className = "rk-off"; off.textContent = L("Buku ini belum bisa dibuka. Coba lagi, ya.", "This book couldn't open. Please try again.");
       root.querySelector(".rk-body").prepend(off); setTimeout(function () { off.remove(); }, 3000);
     });
@@ -172,5 +195,13 @@
   D.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-rak]"); if (a) { e.preventDefault(); open(); } });
   if (location.hash === "#rak") { if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", open); else setTimeout(open, 0); }
 
-  W.BMRak = { open: open, close: close, lines: function (lang) { return [[GREET[lang === "en" ? 1 : 0], "Buku Cerita · rak / shelf"]]; } };
+  /* open one book without the shelf (Dreamtime). opt: {kick, dark, doneLabel, onClose, onFail} */
+  function openSlug(slug, opt) {
+    getShelf(function (sh) {
+      if (!sh) { if (opt && opt.onFail) opt.onFail(); return; }
+      shelf = sh; openBook(slug, null, opt);
+    });
+  }
+  function titleOf(slug, cb) { getShelf(function (sh) { var t = null; (sh ? sh.books : []).forEach(function (b) { if (b.slug === slug) t = T(b.title); }); cb(t); }); }
+  W.BMRak = { open: open, close: close, openSlug: openSlug, tonight: tonight, titleOf: titleOf, bedtime: BEDTIME, lines: function (lang) { return [[GREET[lang === "en" ? 1 : 0], "Buku Cerita · rak / shelf"]]; } };
 })();
