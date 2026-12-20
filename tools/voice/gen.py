@@ -83,6 +83,14 @@ def call(url, body):
             msg = e.read().decode(errors="replace")[:400]
             if e.code in (429, 500, 503) and attempt < 3:
                 time.sleep(2 ** attempt); continue
+            # the gcloud access token lasts about an hour: on a long run, get a fresh one and try again
+            if e.code == 401 and TOKEN and not KEY and not os.environ.get("GOOGLE_ACCESS_TOKEN") and attempt < 3:
+                fresh = _gcloud("auth", "print-access-token")
+                if fresh:
+                    globals()["TOKEN"] = fresh
+                    req.add_header("Authorization", "Bearer " + fresh)
+                    print("   …signed-in token expired, using a fresh one", flush=True)
+                    continue
             # an API that was *just* enabled answers 403 for a few minutes while it switches on — wait and retry
             if e.code == 403 and ("has not been used" in msg or "disabled" in msg or "SERVICE_DISABLED" in msg) and attempt < 3:
                 for w in range(12):
