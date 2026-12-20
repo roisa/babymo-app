@@ -1051,6 +1051,7 @@ function tapStop(i){
     h+='<div class="sh-l">'+ui('replay')+(fresh.length?L('Plus doa yang sudah dipelajari:','Plus du\'as you already know:'):L('Semua doa sepanjang hari, campur!','Every du\'a of the day, all mixed up!'))+'</div><div class="sh-rev">'+rev.map(duaIcon).join('')+'</div>';
   }
   h+='<div class="sh-rec">'+(rec?pips(rec.stars,3,20)+(rec.bestMoves!=null?'<span>'+ui('steps')+rec.bestMoves+' · '+ui('timer')+fmtT(rec.bestTime)+'</span>':'')+(rec.perfect?'<span>'+ui('medal')+L('Tanpa Salah','No Misses')+'</span>':''):'<span>'+L('Belum dimainkan — ayo coba!','Not played yet — give it a go!')+'</span>')+'</div>'
+    +'<span hidden data-say="Ketuk tombol hijau untuk main!|Tap the green button to play!"></span>'
     +'<button class="sh-go" type="button">'+ui('play')+L('Ayo Main! Bismillah','Let\'s Play! Bismillah')+'</button>'
     +'<button class="sh-x" type="button">'+L('Nanti saja','Maybe later')+'</button>';
   $('sheet').innerHTML=h;

@@ -4,7 +4,7 @@
   "Susun Huruf": "Build the Word", "21 Kata": "21 Words", "21 Kata · 3 Kelompok": "21 Words · 3 Groups", "8 Keluarga": "8 Family", "7 Islam": "7 Islam", "6 Alam": "6 Nature",
   "Keluarga": "Family", "Islam": "Islam", "Alam": "Nature", "Mulai Belajar — Bismillah": "Start Learning — Bismillah",
   "Kembali ke Hub": "Back to Hub", "Kembali ke Menu": "Back to Menu", "← Menu": "← Menu", "Menu": "Menu",
-  "Huruf": "Letters", "Susun huruf di sini": "Put the letters here", "Tap huruf untuk menyusun": "Tap the letters to build the word",
+  "Huruf": "Letters", "Susun huruf di sini": "Put the letters here", "Tap huruf untuk menyusun": "Tap the letters to build the word", "Ketuk huruf untuk menyusun": "Tap the letters to build the word",
   "Selesai!": "Done!", "Masya Allah!": "Masha Allah!", "Masya Allah! ✨": "Masha Allah! ✨", "Masya Allah! Semua 21 kata selesai ✨": "Masha Allah! All 21 words done ✨",
   "Bismillah!": "Bismillah!", "Kata": "Words", "Salah": "Mistakes", "Bintang": "Stars", "Tiga bintang": "Three stars", "🌙 Lanjut": "🌙 Next", "🔄 Main Lagi": "🔄 Play Again",
   "ibu": "mother", "ayah": "father", "kakak laki-laki": "brother", "kakak perempuan": "sister", "rumah": "house", "makanan": "food", "air": "water", "tidur": "sleep",

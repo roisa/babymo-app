@@ -1846,11 +1846,12 @@
     }).join("");
     o.innerHTML = '<div class="c-card"><img class="c-mo" alt="" src="' + POSE + (opts.pose || "baby-mo-idea") + '.webp">' +
       "<h3>" + esc(opts.title || "Cara main") + "</h3>" + (opts.sub ? '<p class="c-sub">' + esc(opts.sub) + "</p>" : "") +
-      '<div class="c-steps">' + steps + '</div><button type="button" class="c-go">' + esc(opts.button || "Ayo mulai! ▶") + "</button></div>";
+      '<div class="c-steps" data-say>' + steps + '</div><button type="button" class="c-go">' + esc(opts.button || "Ayo mulai! ▶") + "</button></div>";
     document.body.appendChild(o);
     o.querySelector(".c-go").addEventListener("click", function (e) {
       e.stopPropagation();
       try { localStorage.setItem(k, "1"); } catch (er) {}
+      try { window.speechSynthesis && speechSynthesis.cancel(); } catch (er) {}
       o.remove(); done();
     });
     return true;
@@ -2138,5 +2139,12 @@
 (function () {
   if (window.BMGuard || document.getElementById("bm-guard-js")) return;
   var s = document.createElement("script"); s.id = "bm-guard-js"; s.src = "/bm-guard.js"; s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
+
+/* Mo says what to do on every game's start screen and reads hints marked data-say (bm-guide.js) */
+(function () {
+  if (window.BMGuide || document.getElementById("bm-guide-js") || window.BM_KIT_QUIET && !window.BM_GUIDE_ON) return;
+  var s = document.createElement("script"); s.id = "bm-guide-js"; s.src = "/bm-guide.js"; s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
