@@ -1,0 +1,495 @@
+/* Baby Mo — "Buku Cerita Mo": the story chapters as real picture books.
+   Full-screen pages (3D scene backgrounds + render-1 family), Mo reads every page aloud in his recorded
+   voice while the words light up (BMVoice clips, phone voice as fallback), swipe or tap the arrows to
+   turn pages. Each book has: the child's own name, one choice ("Apa yang Mo lakukan?"), one line to say
+   out loud ("Giliranmu!"), a little star hidden on every page, tappable characters, and a "help Mo"
+   moment that opens a game — when the child comes back to the hub the book continues on the next page.
+   The ending gives a sticker + 2 stars (BMStory.finish) and a card for the grown-ups.
+   Storage (per child): localStorage "bm_book_v1" {c<ch>: {page, day, found:[pages]}, stickers:[ids], resume}.
+   Opened by bm-story.js (BMStory.open → BMBook.open) for chapters that have a book. */
+(function () {
+  "use strict";
+  var W = window, D = document, KEY = "bm_book_v1";
+  function en() { try { return (localStorage.getItem("bm_lang") || "id") === "en"; } catch (e) { return false; } }
+  function L(a, b) { return en() ? b : a; }
+  function T(p) { return p ? (en() ? p[1] : p[0]) : ""; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function load() { var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {} return s && typeof s === "object" ? s : {}; }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function muted() { try { return localStorage.getItem("bm_muted") === "1" || localStorage.getItem("babymo_muted") === "1"; } catch (e) { return false; } }
+  function did(g, t) { try { return !!(W.BabyMo && BabyMo.daily && BabyMo.daily.did(g, t)); } catch (e) { return false; } }
+  function sfx(n) { try { W.BabyMo && BabyMo.sfx && BabyMo.sfx(n); } catch (e) {} }
+  function age() { try { return (W.BMProfiles && BMProfiles.age && BMProfiles.age()) || ""; } catch (e) { return ""; } }
+  function kidName() {
+    var n = "";
+    try { var c = W.BMProfiles && BMProfiles.current && BMProfiles.current(); n = (c && c.name) || ""; } catch (e) {}
+    if (!n) try { n = localStorage.getItem("mo_child_name") || ""; } catch (e) {}
+    return String(n).trim().slice(0, 18);
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* ── the books ────────────────────────────────────────────────────────────────────────────────
+     page: {bg, fx (background focus %), floor (feet line %), cast:[[fig, x%, height%, who, flip]],
+            t:[id,en], s:[short id, short en] (ages 2–3), ar:{a, m:[id,en]}, star:[x%, y%],
+            k: "cover" | "story" | "choice" | "chant" | "help" | "parent" | "end", ...}
+     Heights keep the family's sizes: Mo 27% of the page, Umi 45% (adult). {n} = the child's name. */
+  var FIG = "book/fig/", BGP = "book/bg/";
+  var BOOKS = {
+    0: {
+      id: "pagi", title: ["Selamat Pagi, Mo!", "Good Morning, Mo!"], game: "doa-harian", task: "read", url: "babymo-doa-harian.html",
+      gameName: ["Doa Harian", "Daily Du'as"], icon: "icons/games/doa-harian.svg",
+      sticker: { id: "pagi-ceria", name: ["Pagi Ceria", "Happy Morning"], c1: "#FFD34D", c2: "#FF8A3D" },
+      pages: [
+        { k: "cover", bg: "bedroom", fx: 56, floor: 76, cast: [["mo-pj", 50, 30, "mo"]] },
+        { k: "story", bg: "bedroom", fx: 40, floor: 92, cast: [["mo-pj", 58, 24, "mo"]], star: [16, 52],
+          t: ["Kukuruyuk! Matahari mengintip dari jendela kamar. Baby Mo membuka mata pelan-pelan.", "Cock-a-doodle-doo! The sun peeks in through the window. Baby Mo slowly opens his eyes."],
+          s: ["Kukuruyuk! Mo bangun.", "Cock-a-doodle-doo! Mo wakes up."] },
+        { k: "chant", bg: "bedroom", fx: 62, floor: 90, cast: [["mo-pj", 24, 24, "mo"]], star: [86, 86],
+          t: ["Sebelum turun dari kasur, Mo ingat pesan Umi: bangun tidur, baca doa dulu!", "Before getting out of bed, Mo remembers what Umi says: when you wake up, say a du'a first!"],
+          s: ["Bangun tidur, baca doa dulu!", "Wake up, say a du'a first!"],
+          ar: { a: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", m: ["Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami.", "All praise to Allah who revived us after death."] },
+          chant: ["Giliranmu! Ucapkan bersama Mo: Alhamdulillah!", "Your turn! Say it with Mo: Alhamdulillah!"] },
+        { k: "story", bg: "living", fx: 46, floor: 93, cast: [["umi-wave", 30, 45, "umi"], ["mo-wave", 68, 27, "mo"]], star: [88, 46],
+          t: ["Mo berganti baju dan berlari ke ruang tengah. “Selamat pagi, Sayang!” sapa Umi.", "Mo gets dressed and runs to the living room. “Good morning, sweetheart!” says Umi."],
+          s: ["“Selamat pagi, Sayang!” kata Umi.", "“Good morning, sweetheart!” says Umi."] },
+        { k: "choice", bg: "living", fx: 62, floor: 76, cast: [["umi-explain", 28, 38, "umi"], ["mo-idea", 70, 23, "mo"]], star: [12, 40],
+          t: ["Mainan Mo ada di lantai. Mo ingin langsung main! Tapi pagi ini Umi mau mengajak Mo belajar doa pagi.", "Mo's toys are on the floor. Mo wants to play right away! But this morning Umi wants to learn the morning du'as with Mo."],
+          s: ["Mo mau main. Tapi Umi mengajak belajar doa.", "Mo wants to play. But Umi says: let's learn du'as."],
+          choice: { q: ["Apa yang Mo lakukan?", "What should Mo do?"], o: [
+            { l: ["Main dulu, doanya nanti", "Play first, du'a later"], ok: false, r: ["Hmm, kalau main dulu, nanti Mo bisa lupa. Coba lagi!", "Hmm, if Mo plays first, Mo might forget. Try again!"] },
+            { l: ["Belajar doa bersama Umi", "Learn du'as with Umi"], ok: true, r: ["Betul! Doa dulu, main kemudian.", "That's right! Du'a first, then play."] }] } },
+        { k: "help", bg: "living", fx: 50, floor: 76, cast: [["umi-think", 26, 38, "umi"], ["mo-pose03", 68, 23, "mo"]], star: [90, 50],
+          t: ["Ada banyak doa pagi. Tapi Mo masih sering lupa! {n}, maukah kamu membantu Mo membaca doa?", "There are lots of morning du'as, but Mo still forgets! {n}, will you help Mo read the du'as?"],
+          s: ["Mo lupa doanya! {n}, bantu Mo, yuk!", "Mo forgot the du'as! {n}, help Mo!"] },
+        { k: "story", bg: "living", fx: 40, floor: 93, cast: [["umi-hug-mo", 50, 32, "umi"]], star: [14, 62], cheer: 1,
+          t: ["Hore! Berkat bantuanmu, Mo membaca doa dengan suara yang indah. Umi memeluk Mo erat-erat.", "Hooray! Thanks to you, Mo read the du'as so beautifully. Umi gives Mo a big hug."],
+          s: ["Hore! Mo bisa! Umi memeluk Mo.", "Hooray! Mo did it! Umi hugs Mo."] },
+        { k: "story", bg: "kitchen", fx: 52, floor: 94, cast: [["umi-offer", 30, 45, "umi"], ["mo-yes", 70, 27, "mo"]], star: [86, 40],
+          t: ["Sarapan sudah siap! Sebelum makan, Mo membaca doa:", "Breakfast is ready! Before eating, Mo says:"],
+          s: ["Sarapan! Mo membaca doa:", "Breakfast! Mo says:"],
+          ar: { a: "بِسْمِ اللَّهِ", m: ["Dengan nama Allah.", "In the name of Allah."] } },
+        { k: "story", bg: "kitchen", fx: 36, floor: 94, cast: [["mo-pose24", 54, 27, "mo"]], star: [12, 56],
+          t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
+          s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
+        { k: "story", bg: "house", fx: 50, floor: 95, cast: [["umi-cheer", 32, 45, "umi"], ["mo-yeyy", 68, 30, "mo"]], star: [84, 34],
+          t: ["“Setiap pagi adalah hadiah dari Allah,” kata Umi. “Terima kasih, ya Allah, untuk pagi yang indah!” seru Mo.", "“Every morning is a gift from Allah,” says Umi. “Thank you, Allah, for this beautiful morning!” Mo cheers."],
+          s: ["“Terima kasih, ya Allah!” seru Mo.", "“Thank you, Allah!” Mo cheers."] },
+        { k: "parent", title: ["Pagi Bersama Doa", "Mornings with Du'a"],
+          tips: [["Baca doa bangun tidur bersama anak sebelum turun dari kasur, pelan-pelan dan sambil tersenyum.", "Say the waking-up du'a together before getting out of bed, slowly and with a smile."],
+            ["Tempel satu doa di dekat meja makan. Biarkan anak yang mengingatkan semua orang: “Bismillah dulu!”", "Stick one du'a near the table. Let your child remind everyone: “Bismillah first!”"],
+            ["Puji usahanya, bukan hafalannya: “Kamu ingat berdoa, MasyaAllah!”", "Praise the effort, not the memorising: “You remembered to make du'a, MashaAllah!”"]],
+          talk: [["Doa apa yang Mo baca waktu bangun tidur?", "Which du'a did Mo say on waking up?"],
+            ["Kenapa Mo belajar doa dulu sebelum main?", "Why did Mo learn the du'as before playing?"],
+            ["Apa hadiah dari Allah pagi ini untukmu?", "What gift did Allah give you this morning?"]] },
+        { k: "end" }
+      ]
+    }
+  };
+
+  /* lines Mo says that aren't in a page */
+  var UI = {
+    find: ["Cari bintang kecil di setiap halaman!", "Find the little star on every page!"],
+    found: ["Ketemu!", "Found it!"],
+    great: ["Hebat!", "Great job!"],
+    back: ["Kamu berhasil membantu Mo! Ayo lanjut.", "You helped Mo! Let's keep reading."],
+    end: ["Tamat! Kamu dapat stiker baru.", "The end! You got a new sticker."],
+    mo: ["Halo!", "Hello!"], umi: ["Assalamu'alaikum, Sayang!", "Assalamu'alaikum, sweetheart!"]
+  };
+
+  /* ── narration: Mo's recorded clip if there is one, else the phone voice; the words light up ── */
+  var ss = W.speechSynthesis, tick = 0, cur = null;
+  function stop() { clearInterval(tick); tick = 0; cur = null; try { ss && ss.cancel(); } catch (e) {} D.querySelectorAll(".bk-w.on").forEach(function (w) { w.classList.remove("on"); }); }
+  function spokenOf(t) {
+    var n = kidName();
+    return String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); }) || "";
+  }
+  function speakSeq(items, done) {
+    stop();
+    if (muted() || !ss || !W.SpeechSynthesisUtterance || !items.length) { if (done) done(); return; }
+    var i = 0, me = {}; cur = me;
+    function next() {
+      if (cur !== me) return;
+      if (i >= items.length) { clearInterval(tick); tick = 0; if (done) done(); return; }
+      var it = items[i++], u = new SpeechSynthesisUtterance(it.t), words = it.el ? it.el.querySelectorAll(".bk-w") : [], t0 = 0;
+      u.lang = it.lang || (en() ? "en-US" : "id-ID"); u.rate = it.lang === "ar-SA" ? 0.8 : 0.92;
+      var total = 0, ends = []; for (var w = 0; w < words.length; w++) { total += words[w].textContent.length + 1; ends.push(total); }
+      u.onstart = function () {
+        t0 = Date.now(); clearInterval(tick);
+        if (words.length) tick = setInterval(function () {
+          var a = W.BMVoice && BMVoice.clipOf && BMVoice.clipOf(u), p;
+          if (a && a.duration && isFinite(a.duration)) p = a.currentTime / a.duration;
+          else p = (Date.now() - t0) / (Math.max(1.2, total * (u.lang === "ar-SA" ? 0.11 : 0.068)) * 1000);
+          var k = 0, c = Math.min(0.999, p) * total; while (k < ends.length - 1 && ends[k] < c) k++;
+          for (var j = 0; j < words.length; j++) words[j].classList.toggle("on", j === k);
+        }, 60);
+      };
+      var fin = function () { clearInterval(tick); tick = 0; for (var j = 0; j < words.length; j++) words[j].classList.remove("on"); setTimeout(next, 260); };
+      u.onend = fin; u.onerror = fin;
+      try { ss.speak(u); } catch (e) { fin(); }
+    }
+    next();
+  }
+  function sayOne(t, cb) { speakSeq([{ t: t }], cb); }
+
+  /* words as spans (sound words big), {n} = the child's name */
+  function words(t) {
+    var n = kidName();
+    if (!n) t = String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); });
+    return String(t).split(/\s+/).filter(function (w) { return w; }).map(function (w) {
+      if (w.indexOf("{n}") >= 0) return '<b class="bk-name">' + esc(n) + "</b>" + esc(w.replace("{n}", ""));
+      var core = w.replace(/[^\p{L}-]/gu, ""), shout = /^(kukuruyuk|cock-a-doodle-doo|hap|yum|hore|hooray)$/i.test(core);
+      return '<span class="bk-w' + (shout ? " sfx" : "") + '">' + esc(w) + "</span>";
+    }).join(" ");
+  }
+
+  /* ── drawn bits (no emoji in the pictures) ── */
+  function starSvg(c) { return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.9 10.6 11.6 1.3-8.6 7.9 2.4 11.4L20 28.4 9.7 34.2l2.4-11.4-8.6-7.9 11.6-1.3z" fill="' + (c || "#FFD34D") + '" stroke="#E8A200" stroke-width="2" stroke-linejoin="round"/><circle cx="15" cy="17" r="2.4" fill="#fff" opacity=".8"/></svg>'; }
+  var IC = {
+    x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+    prev: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sound: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    mute: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    ear: '<svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0v4a3 3 0 0 1-3 3h-1v-7h4M4 13v4a3 3 0 0 0 3 3h1v-7H4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+    book: '<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    again: '<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  function stickerSvg(b) {
+    var st = b.sticker, rays = "";
+    for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; rays += '<path d="M' + (60 + Math.cos(a) * 34).toFixed(1) + " " + (56 + Math.sin(a) * 34).toFixed(1) + "L" + (60 + Math.cos(a + .13) * 48).toFixed(1) + " " + (56 + Math.sin(a + .13) * 48).toFixed(1) + "L" + (60 + Math.cos(a + .26) * 34).toFixed(1) + " " + (56 + Math.sin(a + .26) * 34).toFixed(1) + 'Z" fill="' + st.c2 + '"/>'; }
+    return '<svg viewBox="0 0 120 124" aria-hidden="true"><circle cx="60" cy="56" r="52" fill="#fff"/>' + rays + '<circle cx="60" cy="56" r="32" fill="' + st.c1 + '"/>' +
+      '<circle cx="50" cy="51" r="3.6" fill="#7A3E00"/><circle cx="70" cy="51" r="3.6" fill="#7A3E00"/><path d="M48 62q12 11 24 0" fill="none" stroke="#7A3E00" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<circle cx="43" cy="60" r="4" fill="#FF8A8A" opacity=".55"/><circle cx="77" cy="60" r="4" fill="#FF8A8A" opacity=".55"/>' +
+      '<path d="M14 96h92l-6 9 6 9H14l6-9z" fill="#E8590C"/><text x="60" y="109" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff" font-family="Nunito,system-ui,sans-serif">' + esc(T(st.name)) + "</text></svg>";
+  }
+
+  /* ── styles ── */
+  function css() {
+    if (D.getElementById("bm-book-css")) return;
+    var st = D.createElement("style"); st.id = "bm-book-css";
+    st.textContent = [
+      ".bk{position:fixed;inset:0;z-index:100000;background:#1B1430;display:flex;justify-content:center;opacity:0;transition:opacity .28s;font-family:'Nunito',system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-y}",
+      ".bk.open{opacity:1}.bk-blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.55);transform:scale(1.1)}",
+      ".bk-stage{position:relative;height:100%;width:min(100vw,66vh);overflow:hidden;perspective:1400px;background:#2A2040}",
+      ".bk-pg{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden}",
+      ".bk-pg.in{animation:bkIn .55s cubic-bezier(.2,.9,.3,1) both}.bk-pg.in.back{animation-name:bkInB}",
+      ".bk-pg.out{animation:bkOut .5s cubic-bezier(.5,0,.7,.4) both;z-index:3}.bk-pg.out.back{animation-name:bkOutB}",
+      "@keyframes bkIn{from{transform:translateX(18%);opacity:.2}to{transform:none;opacity:1}}@keyframes bkInB{from{transform:translateX(-18%);opacity:.2}to{transform:none;opacity:1}}",
+      "@keyframes bkOut{to{transform:rotateY(-88deg);opacity:.6;filter:brightness(.6)}}@keyframes bkOutB{to{transform:translateX(30%);opacity:0}}",
+      ".bk-bg{position:absolute;inset:0;background-size:cover;animation:bkKen 16s ease-in-out infinite alternate}",
+      "@keyframes bkKen{from{transform:scale(1.02)}to{transform:scale(1.08)}}",
+      ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}",
+      ".bk-fig img{display:block;width:100%;height:100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
+      ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
+      ".bk-pg.in .bk-fig{animation:bkPop .7s cubic-bezier(.3,1.5,.5,1) both}.bk-pg.in .bk-fig:nth-of-type(2){animation-delay:.12s}",
+      "@keyframes bkPop{from{opacity:0;transform:translateX(-50%) translateY(14%) scale(.9)}to{opacity:1;transform:translateX(-50%)}}",
+      "@keyframes bkBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}@keyframes bkBreathF{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) scaleY(1.018)}}",
+      ".bk-fig.hop{animation:bkHop .6s cubic-bezier(.3,1.6,.5,1)!important}@keyframes bkHop{0%{transform:translateX(-50%)}40%{transform:translateX(-50%) translateY(-9%) scale(1.04)}100%{transform:translateX(-50%)}}",
+      ".bk-shadow{position:absolute;transform:translateX(-50%);height:2.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,0,.32),transparent)}",
+      ".bk-card{position:absolute;left:4%;right:4%;top:calc(env(safe-area-inset-top) + 66px);padding:14px 16px 15px;border-radius:24px;background:rgba(255,251,242,.94);color:#3A2410;box-shadow:0 12px 30px -14px rgba(60,30,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}",
+      ".bk-txt{font-weight:800;font-size:calc(19px * var(--bkz,1));line-height:1.5;text-align:center;margin:0}",
+      ".bk-w{border-radius:7px;padding:0 1px;transition:background .15s,color .15s}.bk-w.on{background:#FFD34D;color:#5A2A00;box-shadow:0 0 0 2px #FFD34D}",
+      ".bk-w.sfx{display:inline-block;font-weight:900;color:#E8590C;font-size:1.12em;transform:rotate(-3deg)}",
+      ".bk-name{color:#0E8A4A;font-weight:900;background:rgba(16,167,101,.12);padding:0 4px;border-radius:8px;margin-right:1px}",
+      ".bk-ar{margin:10px 0 0;padding:10px 10px 6px;border-radius:18px;background:rgba(16,167,101,.09);text-align:center}",
+      ".bk-ar .a{font-family:'Scheherazade New','Amiri',serif;font-size:calc(27px * var(--bkz,1));line-height:1.9;color:#0B6B44;direction:rtl}.bk-ar .a.on{color:#E8590C}",
+      ".bk-ar .m{font-weight:700;font-size:calc(14.5px * var(--bkz,1));color:#5A4A3A;margin-top:2px}",
+      ".bk-top{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0}",
+      ".bk-ib{width:46px;height:46px;border-radius:50%;border:none;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#3A2410;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}.bk-ib svg{width:22px;height:22px}",
+      ".bk-ib.off{color:#A89A8A}.bk-sp{flex:1}",
+      ".bk-chip{display:flex;align-items:center;gap:5px;height:46px;padding:0 14px 0 9px;border-radius:999px;background:rgba(255,255,255,.92);font-weight:900;font-size:17px;color:#7A3E00;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}.bk-chip svg{width:26px;height:26px}",
+      ".bk-chip.bump{animation:bkBump .6s cubic-bezier(.3,1.6,.5,1)}@keyframes bkBump{40%{transform:scale(1.25)}}",
+      ".bk-nav{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:0 14px calc(env(safe-area-inset-bottom) + 14px)}",
+      ".bk-arrow{width:64px;height:64px;border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(135deg,#FFB938,#E8590C);box-shadow:0 10px 22px -10px rgba(160,60,0,.9),inset 0 2px 0 rgba(255,255,255,.4)}",
+      ".bk-arrow svg{width:30px;height:30px}.bk-arrow.prev{background:rgba(255,255,255,.9);color:#C2410C}.bk-arrow[hidden]{visibility:hidden;display:grid}",
+      ".bk-arrow.pulse{animation:bkPulse 1.2s ease-in-out infinite}@keyframes bkPulse{50%{transform:scale(1.1);box-shadow:0 0 0 10px rgba(255,185,56,.35)}}",
+      ".bk-dots{display:flex;gap:5px;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.25)}.bk-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}.bk-dots i.c{background:#FFD34D;width:20px;border-radius:4px}",
+      ".bk-star{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border:none;padding:0;background:none;cursor:pointer;z-index:4;animation:bkTw 2.4s ease-in-out infinite}",
+      ".bk-star svg{width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(120,60,0,.4))}@keyframes bkTw{0%,100%{transform:scale(.86) rotate(-8deg);opacity:.82}50%{transform:scale(1.02) rotate(6deg);opacity:1}}",
+      ".bk-star.got{animation:bkGot .8s ease-out forwards;pointer-events:none}@keyframes bkGot{40%{transform:scale(1.9) rotate(30deg)}100%{transform:scale(.2) translateY(-200px);opacity:0}}",
+      ".bk-act{position:absolute;left:5%;right:5%;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:5;display:flex;flex-direction:column;gap:10px}",
+      ".bk-act.row{flex-direction:row;flex-wrap:wrap}.bk-act.row .bk-q{flex:0 0 100%;text-align:center}.bk-act.row .bk-btn{flex:1 1 0;min-height:66px;font-size:16px;padding:8px 10px}",
+      ".bk-act.side{left:46%;align-items:center}.bk-act.side .bk-q{text-align:center;font-size:14.5px;border-radius:18px}",
+      ".bk-act.cov{bottom:calc(env(safe-area-inset-bottom) + 18px)}",
+      ".bk.oncover .bk-nav{visibility:hidden}",
+      ".bk-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:8px 18px;border:none;border-radius:22px;font:900 18px 'Nunito',system-ui,sans-serif;color:#fff;cursor:pointer;text-decoration:none;text-align:center;line-height:1.2;",
+      "  background:linear-gradient(120deg,#FF8A3D,#E8590C);box-shadow:0 12px 24px -12px rgba(160,60,0,.9),inset 0 2px 0 rgba(255,255,255,.35)}.bk-btn svg{width:24px;height:24px;flex:0 0 auto}",
+      ".bk-btn.g{background:linear-gradient(120deg,#10A765,#0A7FB0)}.bk-btn.w{background:rgba(255,251,242,.96);color:#3A2410}.bk-btn img{width:40px;height:40px;border-radius:12px}",
+      ".bk-btn.shake{animation:bkShake .45s}@keyframes bkShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}",
+      ".bk-btn.right{background:linear-gradient(120deg,#10A765,#0A7FB0);color:#fff}",
+      ".bk-q{align-self:center;padding:7px 16px;border-radius:999px;background:#E8590C;color:#fff;font-weight:900;font-size:16px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}",
+      ".bk-reply{align-self:center;max-width:100%;padding:10px 14px;border-radius:18px;background:#fff;color:#3A2410;font-weight:800;font-size:15.5px;text-align:center;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}",
+      ".bk-mic{align-self:center;width:96px;height:96px;border-radius:50%;border:none;color:#fff;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,#FF6FA3,#C0356E);box-shadow:0 0 0 0 rgba(255,111,163,.6);animation:bkMic 1.4s ease-out infinite}",
+      ".bk-mic svg{width:44px;height:44px}@keyframes bkMic{0%{box-shadow:0 0 0 0 rgba(255,111,163,.6)}100%{box-shadow:0 0 0 26px rgba(255,111,163,0)}}",
+      ".bk-cover{position:absolute;left:6%;right:6%;top:calc(env(safe-area-inset-top) + 70px);text-align:center;padding:18px 14px 16px;border-radius:28px;background:rgba(255,251,242,.95);color:#3A2410;box-shadow:0 16px 34px -14px rgba(60,30,0,.6)}",
+      ".bk-kick{font-weight:900;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#C2410C}",
+      ".bk-title{font:700 32px/1.1 'Fredoka','Nunito',sans-serif;margin:6px 0 8px;color:#3A2410}",
+      ".bk-for{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px;color:#7A5A3A}.bk-for b{color:#0E8A4A}",
+      ".bk-sheet{position:absolute;inset:0;overflow:auto;padding:calc(env(safe-area-inset-top) + 70px) 6% calc(env(safe-area-inset-bottom) + 100px);background:linear-gradient(180deg,#FFF6E6,#FFE8D2)}",
+      ".bk-pcard{border:2.5px dashed #F2B07A;border-radius:24px;background:#fff;padding:18px 16px;color:#3A2410}",
+      ".bk-pcard h3{margin:6px 0 10px;font:700 23px 'Fredoka','Nunito',sans-serif}.bk-pcard .tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#FFE3D2;color:#C2410C;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase}",
+      ".bk-pcard ol{margin:0;padding:0;list-style:none;counter-reset:k}.bk-pcard ol li{position:relative;padding:0 0 12px 40px;font-weight:700;font-size:15.5px;line-height:1.45;counter-increment:k}",
+      ".bk-pcard ol li::before{content:counter(k);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:#10A765;color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}",
+      ".bk-pcard h4{margin:6px 0 8px;font-size:16px;font-weight:900;color:#C2410C}.bk-pcard ul{margin:0;padding-left:20px;font-weight:700;font-size:15px;line-height:1.5}",
+      ".bk-end{text-align:center;color:#3A2410}.bk-end .stk{width:170px;height:176px;margin:4px auto 0;animation:bkStk 1s cubic-bezier(.3,1.5,.5,1) both}.bk-end .stk svg{width:100%;height:100%}",
+      "@keyframes bkStk{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}",
+      ".bk-end h3{font:700 30px 'Fredoka','Nunito',sans-serif;margin:6px 0 4px;color:#E8590C}.bk-end p{margin:0 0 6px;font-weight:800;font-size:16.5px;line-height:1.45}",
+      ".bk-stars{display:inline-flex;align-items:center;gap:6px;margin:8px 0 16px;padding:8px 16px;border-radius:999px;background:#FFF0C2;font-weight:900;font-size:18px;color:#7A3E00}.bk-stars svg{width:26px;height:26px}",
+      ".bk-end .bk-btn{margin-top:10px;width:100%}",
+      ".bk-conf{position:absolute;inset:0;pointer-events:none;z-index:7;overflow:hidden}.bk-conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:bkFall 1.8s linear forwards}",
+      "@keyframes bkFall{to{transform:translateY(110vh) rotate(720deg)}}",
+      "html[data-theme='dark'] .bk-card,html[data-theme='dark'] .bk-cover{background:rgba(36,28,52,.94);color:#FFF1E2}html[data-theme='dark'] .bk-title{color:#FFF1E2}",
+      "html[data-theme='dark'] .bk-ar{background:rgba(16,167,101,.16)}html[data-theme='dark'] .bk-ar .a{color:#6EE7B7}html[data-theme='dark'] .bk-ar .m,html[data-theme='dark'] .bk-for{color:#D8C8B8}",
+      "html[data-theme='dark'] .bk-w.on{color:#3A2410}html[data-theme='dark'] .bk-name{color:#6EE7B7}",
+      "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
+      "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}",
+      "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
+    ].join("\n");
+    D.head.appendChild(st);
+  }
+
+  /* ── the reader ── */
+  var R = null;   // {ch, b, i, root, auto, sound, z}
+  function has(ch) { return !!BOOKS[ch]; }
+  function stState() { var s = load(), k = "c" + R.ch; s[k] = s[k] || {}; return s; }
+  function found() { var s = load(), c = s["c" + R.ch] || {}; return (c.day === today() && c.found) || []; }
+  function storyPages() { return R.b.pages.filter(function (p) { return p.star; }).length; }
+  function savePos() { var s = stState(), c = s["c" + R.ch]; if (c.day !== today()) { c.found = []; } c.day = today(); c.page = R.i; save(s); }
+
+  function open(ch, page, opt) {
+    ch = ch | 0; if (!has(ch)) return false;
+    css(); stop();
+    markGuide();
+    var b = BOOKS[ch], s = load(), c = s["c" + ch] || {}, start = 0;
+    if (typeof page === "number") start = page;
+    else if (c.day === today() && c.page > 0 && c.page < b.pages.length - 1) start = c.page;
+    var hi = helpIndex(b);
+    if (start === hi && did(b.game, b.task)) { start = hi + 1; opt = opt || { back: 1 }; }
+    R = { ch: ch, b: b, i: -1, auto: false, sound: !muted(), z: 1 };
+    var root = D.createElement("div"); root.className = "bk"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", T(b.title));
+    root.innerHTML = '<div class="bk-blur"></div><div class="bk-stage"><div class="bk-top">' +
+      '<button class="bk-ib bk-close" aria-label="' + L("Tutup buku", "Close the book") + '">' + IC.x + "</button>" +
+      '<div class="bk-chip" aria-label="' + L("Bintang ditemukan", "Stars found") + '">' + starSvg() + '<span class="bk-fn">0/0</span></div><span class="bk-sp"></span>' +
+      '<button class="bk-ib bk-sz" aria-label="' + L("Ukuran huruf", "Text size") + '" style="font:900 17px Nunito,sans-serif">Aa</button>' +
+      '<button class="bk-ib bk-snd" aria-label="' + L("Bacakan", "Read aloud") + '"></button></div>' +
+      '<div class="bk-nav"><button class="bk-arrow prev" aria-label="' + L("Halaman sebelumnya", "Previous page") + '">' + IC.prev + '</button><div class="bk-dots"></div>' +
+      '<button class="bk-arrow next" aria-label="' + L("Halaman berikutnya", "Next page") + '">' + IC.next + "</button></div></div>";
+    D.body.appendChild(root); R.root = root;
+    root.querySelector(".bk-close").onclick = close;
+    root.querySelector(".bk-arrow.prev").onclick = function () { go(R.i - 1); };
+    root.querySelector(".bk-arrow.next").onclick = function () { go(R.i + 1); };
+    root.querySelector(".bk-snd").onclick = function () { R.sound = !R.sound; if (!R.sound) { R.auto = false; stop(); } else narrate(); paintTop(); };
+    root.querySelector(".bk-sz").onclick = function () { R.z = R.z >= 1.3 ? 1 : +(R.z + 0.15).toFixed(2); root.style.setProperty("--bkz", R.z); };
+    var x0 = null, y0 = 0;
+    root.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
+    root.addEventListener("pointerup", function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) go(R.i + (dx < 0 ? 1 : -1));
+    });
+    D.addEventListener("keydown", onKey);
+    D.documentElement.style.overflow = "hidden";
+    requestAnimationFrame(function () { root.classList.add("open"); });
+    go(start, opt);
+    return true;
+  }
+  function onKey(e) { if (!R) return; if (e.key === "ArrowRight") go(R.i + 1); else if (e.key === "ArrowLeft") go(R.i - 1); else if (e.key === "Escape") close(); }
+  function close() {
+    if (!R) return; stop(); savePos();
+    var root = R.root; R = null; root.classList.remove("open");
+    D.removeEventListener("keydown", onKey); D.documentElement.style.overflow = "";
+    setTimeout(function () { root.remove(); }, 300);
+    try { W.BMStory && BMStory.refresh && BMStory.refresh(); } catch (e) {}
+  }
+  function markGuide() {
+    try { var m = /([^\/]+?)(?:\.html)?$/.exec(location.pathname); sessionStorage.setItem("bm_guide_" + (m ? m[1] : ""), String(Date.now())); } catch (e) {}
+  }
+  function helpIndex(b) { for (var i = 0; i < b.pages.length; i++) if (b.pages[i].k === "help") return i; return -1; }
+  function helped() { return did(R.b.game, R.b.task); }
+  function blocked(i) { var p = R.b.pages[R.i]; return p && p.k === "help" && !helped() && i > R.i; }
+
+  function paintTop() {
+    var f = found().length, n = storyPages(), root = R.root;
+    root.querySelector(".bk-fn").textContent = f + "/" + n;
+    var snd = root.querySelector(".bk-snd"); snd.innerHTML = R.sound ? IC.sound : IC.mute; snd.classList.toggle("off", !R.sound);
+    var d = "", P = R.b.pages; for (var i = 0; i < P.length; i++) d += '<i class="' + (i === R.i ? "c" : "") + '"></i>';
+    root.querySelector(".bk-dots").innerHTML = d;
+    var p = P[R.i];
+    root.querySelector(".bk-arrow.prev").hidden = R.i <= 0;
+    var nx = root.querySelector(".bk-arrow.next"); nx.hidden = R.i >= P.length - 1 || p.k === "cover" || (p.k === "help" && !helped());
+    nx.classList.remove("pulse");
+  }
+
+  function go(i, opt) {
+    if (!R) return; var P = R.b.pages;
+    if (i < 0 || i >= P.length || i === R.i) return;
+    if (blocked(i)) { var hb = R.root.querySelector(".bk-help"); if (hb) { hb.classList.remove("shake"); void hb.offsetWidth; hb.classList.add("shake"); } return; }
+    var back = i < R.i, stage = R.root.querySelector(".bk-stage"), old = stage.querySelector(".bk-pg:not(.out)");
+    stop(); R.i = i; savePos(); sfx("tap");
+    var pg = build(P[i], i); pg.classList.add("in"); if (back) pg.classList.add("back");
+    stage.insertBefore(pg, R.root.querySelector(".bk-top"));
+    if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
+    var p = P[i];
+    R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v1.webp)" : "none";
+    paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
+    if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
+    if (p.cheer) confetti();
+    setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
+  }
+
+  function text(p) { return age() === "2-3" && p.s ? T(p.s) : T(p.t); }
+  function build(p, i) {
+    var pg = D.createElement("div"); pg.className = "bk-pg";
+    var h = "";
+    if (p.bg) h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v1.webp);background-position:' + (p.fx || 50) + '% 50%"></div>';
+    (p.cast || []).forEach(function (c, j) {
+      var floor = p.floor || 92;
+      h += '<div class="bk-shadow" style="left:' + c[1] + '%;top:' + (floor - 1.2) + '%;width:' + (c[2] * 0.62) + '%"></div>' +
+        '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor) + "%;height:" + c[2] + '%"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"></div>';
+    });
+    if (p.k === "cover") h += cover();
+    else if (p.k === "parent") h += parentCard(p);
+    else if (p.k === "end") h += endPage();
+    else {
+      h += '<div class="bk-card"><p class="bk-txt" data-say="main">' + words(text(p)) + "</p>" +
+        (p.ar ? '<div class="bk-ar"><div class="a" lang="ar" dir="rtl">' + p.ar.a + '</div><div class="m">' + esc(T(p.ar.m)) + "</div></div>" : "") + "</div>";
+      if (p.k === "choice") h += '<div class="bk-act row"><div class="bk-q">' + esc(T(p.choice.q)) + "</div>" + p.choice.o.map(function (o, k) { return '<button class="bk-btn w bk-opt" data-k="' + k + '">' + esc(T(o.l)) + "</button>"; }).join("") + "</div>";
+      if (p.k === "chant") h += '<div class="bk-act side"><div class="bk-q">' + esc(T(p.chant)) + '</div><button class="bk-mic" aria-label="' + L("Aku sudah bilang!", "I said it!") + '">' + IC.mic + "</button></div>";
+      if (p.k === "help") h += helpBox();
+    }
+    if (p.star && found().indexOf(i) < 0) h += '<button class="bk-star" style="left:' + p.star[0] + "%;top:" + p.star[1] + '%" aria-label="' + L("Bintang tersembunyi", "Hidden star") + '">' + starSvg() + "</button>";
+    pg.innerHTML = h;
+    wire(pg, p, i);
+    return pg;
+  }
+  function cover() {
+    var n = kidName();
+    return '<div class="bk-cover"><div class="bk-kick">' + L("Buku Cerita Mo · Bab ", "Mo's Storybook · Chapter ") + (R.ch + 1) + "</div>" +
+      '<div class="bk-title">' + esc(T(R.b.title)) + "</div>" +
+      '<div class="bk-for">' + starSvg("#FF8A8A").replace("<svg", '<svg style="width:18px;height:18px"') + L("Dibacakan untuk ", "Read for ") + "<b>" + esc(n || L("kamu", "you")) + "</b></div></div>" +
+      '<div class="bk-act cov"><button class="bk-btn g bk-listen">' + IC.ear + L("Dengarkan cerita", "Listen to the story") + "</button>" +
+      '<button class="bk-btn w bk-read">' + IC.book + L("Baca bersama", "Read together") + "</button></div>";
+  }
+  function helpBox() {
+    var b = R.b;
+    if (helped()) return '<div class="bk-act"><div class="bk-reply">' + IC.check.replace("<svg", '<svg style="width:20px;height:20px;vertical-align:-4px;color:#10A765"') + " " + L("Kamu sudah membantu Mo hari ini!", "You already helped Mo today!") + "</div></div>";
+    return '<div class="bk-act"><a class="bk-btn bk-help" href="' + b.url + '"><img src="' + b.icon + '" alt="">' + L("Bantu Mo: ", "Help Mo: ") + esc(T(b.gameName)) + "</a>" +
+      '<button class="bk-btn w bk-later" style="min-height:46px;font-size:15px">' + L("Nanti saja", "Maybe later") + "</button></div>";
+  }
+  function parentCard(p) {
+    return '<div class="bk-sheet"><div class="bk-pcard"><span class="tag">' + L("Kartu untuk Ayah & Bunda", "A card for grown-ups") + "</span><h3>" + esc(T(p.title)) + "</h3><ol>" +
+      p.tips.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ol><h4>" + L("Ngobrol, yuk!", "Let's talk!") + "</h4><ul>" +
+      p.talk.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ul></div></div>";
+  }
+  function endPage() {
+    var b = R.b, res = null, st = load();
+    if (helped()) { try { res = W.BMStory && BMStory.finish ? BMStory.finish(R.ch) : null; } catch (e) {} }
+    if (helped()) { st.stickers = st.stickers || []; if (st.stickers.indexOf(b.sticker.id) < 0) st.stickers.push(b.sticker.id); save(st); }
+    var f = found().length, n = storyPages();
+    return '<div class="bk-sheet"><div class="bk-end"><div class="stk">' + stickerSvg(b) + "</div><h3>" + L("Tamat!", "The End!") + "</h3>" +
+      "<p>" + (helped() ? L("Kamu dapat stiker <b>" + esc(T(b.sticker.name)) + "</b>!", "You got the <b>" + esc(T(b.sticker.name)) + "</b> sticker!") : L("Terima kasih sudah membaca bersama Mo!", "Thanks for reading with Mo!")) + "</p>" +
+      '<div class="bk-stars">' + starSvg() + f + "/" + n + L(" bintang ditemukan", " stars found") + (res && res.got ? " · +2" : "") + "</div>" +
+      "<p style=\"opacity:.75;font-size:15px\">" + (res && res.last ? L("Pekan Ceria selesai! Ada foto keluarga di Kamar Mo.", "Happy Week complete! There's a family photo in Mo's Room.") : L("Bab berikutnya besok, insyaAllah.", "Next chapter tomorrow, insyaAllah.")) + "</p>" +
+      '<button class="bk-btn g bk-done">' + IC.check + L("Selesai", "Done") + "</button>" +
+      '<button class="bk-btn w bk-again">' + IC.again + L("Baca lagi", "Read again") + "</button></div></div>";
+  }
+
+  function wire(pg, p, i) {
+    pg.querySelectorAll(".bk-fig").forEach(function (f) {
+      f.addEventListener("click", function () {
+        f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); sfx("correct");
+        if (!R.sound || (ss && ss.speaking)) return;
+        sayOne(T(UI[f.getAttribute("data-who")] || UI.mo));
+      });
+    });
+    var star = pg.querySelector(".bk-star");
+    if (star) star.addEventListener("click", function (e) {
+      e.stopPropagation(); star.classList.add("got"); sfx("star");
+      var s = stState(), c = s["c" + R.ch]; if (c.day !== today()) c.found = []; c.day = today(); c.found = (c.found || []); if (c.found.indexOf(i) < 0) c.found.push(i); save(s);
+      var chip = R.root.querySelector(".bk-chip"); chip.classList.remove("bump"); void chip.offsetWidth; chip.classList.add("bump"); paintTop();
+      if (R.sound && !(ss && ss.speaking)) sayOne(T(UI.found));
+    });
+    var a;
+    if ((a = pg.querySelector(".bk-listen"))) a.onclick = function () { R.auto = true; R.sound = true; paintTop(); sayOne(T(UI.find), function () { go(1); }); };
+    if ((a = pg.querySelector(".bk-read"))) a.onclick = function () { R.auto = false; go(1); };
+    pg.querySelectorAll(".bk-opt").forEach(function (btn) {
+      btn.onclick = function () {
+        var o = p.choice.o[+btn.getAttribute("data-k")], act = pg.querySelector(".bk-act"), r = act.querySelector(".bk-reply");
+        if (!r) { r = D.createElement("div"); r.className = "bk-reply"; act.appendChild(r); }
+        r.textContent = T(o.r);
+        if (o.ok) { btn.classList.add("right"); sfx("win"); confetti(); act.querySelectorAll(".bk-opt").forEach(function (x) { x.disabled = true; });
+          sayOne(T(o.r), function () { autoNext(i, 1); }); }
+        else { btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake"); sfx("wrong"); sayOne(T(o.r)); }
+      };
+    });
+    if ((a = pg.querySelector(".bk-mic"))) a.onclick = function () { a.style.animation = "none"; sfx("win"); confetti(); sayOne(T(UI.great), function () { autoNext(i, 1); }); };
+    if ((a = pg.querySelector(".bk-help"))) a.addEventListener("click", function () {
+      var s = load(); s.resume = { ch: R.ch, page: i, day: today() }; save(s); stop();
+    });
+    if ((a = pg.querySelector(".bk-later"))) a.onclick = close;
+    if ((a = pg.querySelector(".bk-done"))) a.onclick = close;
+    if ((a = pg.querySelector(".bk-again"))) a.onclick = function () { go(0); };
+  }
+
+  function narrate() {
+    if (!R || !R.sound) return;
+    var p = R.b.pages[R.i], pg = R.root.querySelector(".bk-pg:not(.out)"); if (!pg) return;
+    var items = [];
+    if (p.k === "cover") items.push({ t: T(R.b.title) });
+    else if (p.k === "end") items.push({ t: T(UI.end) });
+    else if (p.t) {
+      items.push({ t: spokenOf(text(p)), el: pg.querySelector(".bk-txt") });
+      if (p.ar) { items.push({ t: p.ar.a, lang: "ar-SA", ar: 1 }); items.push({ t: T(p.ar.m) }); }
+      if (p.k === "choice") items.push({ t: T(p.choice.q) });
+      if (p.k === "chant") items.push({ t: T(p.chant) });
+    }
+    var arEl = pg.querySelector(".bk-ar .a"), arWrap = { querySelectorAll: function () { return arEl ? [arEl] : []; } };
+    speakSeq(items.map(function (it) { return it.ar ? { t: it.t, lang: it.lang, el: arWrap } : it; }), function () { autoNext(R && R.i); });
+  }
+  function autoNext(i, answered) {
+    if (!R || R.i !== i) return;
+    var p = R.b.pages[i], nx = R.root.querySelector(".bk-arrow.next");
+    if (p.k === "story" && R.auto) { setTimeout(function () { if (R && R.i === i) go(i + 1); }, 1300); return; }
+    if ((p.k === "story" || p.k === "parent") && nx && !nx.hidden) nx.classList.add("pulse");
+    if (answered && (p.k === "choice" || p.k === "chant")) { if (R.auto) setTimeout(function () { if (R && R.i === i) go(i + 1); }, 900); else if (nx) nx.classList.add("pulse"); }
+  }
+  function confetti() {
+    if (!R) return; var c = D.createElement("div"), cols = ["#FFD34D", "#FF8A3D", "#10A765", "#7B61FF", "#FF6FA3", "#16A3E0"], h = "";
+    for (var k = 0; k < 36; k++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;background:" + cols[k % 6] + ";animation-delay:" + (Math.random() * .5).toFixed(2) + "s;animation-duration:" + (1.4 + Math.random()).toFixed(2) + 's"></i>';
+    c.className = "bk-conf"; c.innerHTML = h; R.root.querySelector(".bk-stage").appendChild(c); setTimeout(function () { c.remove(); }, 2600);
+  }
+
+  /* back from the "help Mo" game: carry on reading on the next page */
+  function resume() {
+    var s = load(), r = s.resume; if (!r || R) return;
+    if (r.day !== today()) { delete s.resume; save(s); return; }
+    var b = BOOKS[r.ch]; if (!b || !did(b.game, b.task)) return;
+    delete s.resume; save(s);
+    setTimeout(function () { open(r.ch, r.page + 1, { back: 1 }); }, 350);
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { setTimeout(resume, 200); }); else setTimeout(resume, 200);
+  W.addEventListener("pageshow", function (e) { if (e.persisted) setTimeout(resume, 200); });
+
+  /* every spoken line, for the voice builder (tools/voice/build-lines-clips.js) */
+  function lines(lang) {
+    var k = lang === "en" ? 1 : 0, out = [], add = function (p, why) { if (p) out.push([spokenOfLang(p[k], k), why]); };
+    function spokenOfLang(t, kk) { return String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, kk ? "you" : "kamu").replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); }); }
+    Object.keys(BOOKS).forEach(function (ch) {
+      var b = BOOKS[ch], tag = "Buku Cerita Mo bab " + (+ch + 1);
+      add(b.title, tag + " · judul / title");
+      b.pages.forEach(function (p, i) {
+        add(p.t, tag + " · hal. " + i); add(p.s, tag + " · hal. " + i + " (versi pendek / short)");
+        if (p.ar) add(p.ar.m, tag + " · arti doa / du'a meaning");
+        if (p.choice) { add(p.choice.q, tag + " · pilihan / choice"); p.choice.o.forEach(function (o) { add(o.r, tag + " · jawaban / reply"); }); }
+        add(p.chant, tag + " · giliranmu / your turn");
+      });
+    });
+    Object.keys(UI).forEach(function (u) { add(UI[u], "Buku Cerita Mo · " + u); });
+    return out;
+  }
+
+  W.BMBook = { open: open, close: close, has: has, lines: lines, books: BOOKS };
+})();

@@ -168,6 +168,7 @@
   /* ── the story sheet ── */
   var bg = null;
   function open() {
+    try { var s0 = advance(load()); if (W.BMBook && BMBook.has(s0.ch) && BMBook.open(s0.ch)) return; } catch (e) {}
     css();
     if (!bg) { bg = D.createElement("div"); bg.className = "st-bg"; bg.innerHTML = '<div class="st-sh" role="dialog" aria-modal="true"></div>'; D.body.appendChild(bg);
       bg.addEventListener("click", function (e) { if (e.target === bg || e.target.closest(".st-x")) close(); }); }
@@ -207,5 +208,15 @@
       sub: fin ? L("Bab berikutnya besok ✨", "Next chapter tomorrow ✨") : ready ? L("Kamu sudah membantu! Lihat akhirnya", "You helped! See how it ends") : L("Bab baru hari ini · ketuk untuk membaca", "Today's chapter · tap to read"),
       thumb: '<svg viewBox="80 40 240 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (fin ? c.z() : c.a()) + "</svg>" };
   }
-  W.BMStory = { open: open, refresh: card, status: status, chapters: CH.length };
+  /* the picture book (bm-book.js) reached its last page after the child helped: finish today's chapter */
+  function finish(ch) {
+    var s = advance(load()); if (ch !== undefined && (ch | 0) !== s.ch) return null;
+    var c = cur(s); if (!playedToday(c)) return null;
+    if (done(s)) return { got: false, last: s.ch === 6, again: true };
+    s.doneDay = today(); s.pend = 1; var last = s.ch === 6; if (last) s.weeks++; save(s);
+    var got = false; try { got = !!(W.BabyMo && BabyMo.daily && BabyMo.daily.reward("story", "ch" + (s.ch + 1) + "-w" + s.weeks, 2)); } catch (e) {}
+    try { W.BabyMo && BabyMo.sfx && BabyMo.sfx("win"); } catch (e) {}
+    card(); return { got: got, last: last };
+  }
+  W.BMStory = { open: open, refresh: card, status: status, finish: finish, chapters: CH.length };
 })();
