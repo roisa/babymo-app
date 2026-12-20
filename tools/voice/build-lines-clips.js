@@ -176,6 +176,8 @@ const PAGES = {
       Object.keys(X.GREETINGS).forEach(k => a.push([c(X.GREETINGS[k][M]), M, 'sapaan / greeting']));
       // bm-guide.js (every page): the start-screen line of each game and the hints it reads aloud
       if (window.BMGuide) BMGuide.lines(M).forEach(l => a.push([l[0], M, 'Mo menyapa di layar mulai / start-screen line: ' + l[1]]));
+      // bm-book.js: Buku Cerita Mo — every page, the short versions, choices, replies and the book's own lines
+      if (window.BMBook) BMBook.lines(M).forEach(l => a.push([l[0], M, l[1]]));
       const H = M === 'en'
         ? ['Tap the green button to play!', "Here's how to play.", 'Tap the letters to build the word', 'Listen, then build it!', 'Tap a letter to hear it', 'Tap the letter!',
            'Move the left joystick, to walk', 'Swipe the right side, to look around', 'DIG and BUILD buttons, take or place blocks', 'Go near the gold boxes, hear the letter and collect all 28!', 'Say hi to the villagers, they give you letter clues', 'Who wants to play?', 'Great job! You are ready to try Big Kids.', 'No mistakes! Want to try something harder?']

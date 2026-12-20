@@ -10,7 +10,7 @@
      - same-origin static → cache-first (fast), refreshed in background.
      - cross-origin (fonts) → opportunistic cache.
    ============================================================ */
-const CACHE = "babymo-games-v448";
+const CACHE = "babymo-games-v449";
 
 const SHELL = [
   "/mo-jingle/babymo-v1.mp3", "/mo-jingle/bismillah-v1.mp3",
@@ -23,6 +23,30 @@ const SHELL = [
   "/babymo-room.html",
   "/bm-remember.js",
   "/bm-story.js",
+  "/bm-book.js",
+  "/book/bg/bedroom-v1.webp",
+  "/book/bg/house-v1.webp",
+  "/book/bg/kitchen-v1.webp",
+  "/book/bg/living-v1.webp",
+  "/book/fig/mo-idea.webp",
+  "/book/fig/mo-ok.webp",
+  "/book/fig/mo-pj.webp",
+  "/book/fig/mo-pose03.webp",
+  "/book/fig/mo-pose12.webp",
+  "/book/fig/mo-pose24.webp",
+  "/book/fig/mo-thanks.webp",
+  "/book/fig/mo-wave.webp",
+  "/book/fig/mo-wow.webp",
+  "/book/fig/mo-yes.webp",
+  "/book/fig/mo-yeyy.webp",
+  "/book/fig/umi-cheer.webp",
+  "/book/fig/umi-dua.webp",
+  "/book/fig/umi-explain.webp",
+  "/book/fig/umi-hug-mo.webp",
+  "/book/fig/umi-offer.webp",
+  "/book/fig/umi-think.webp",
+  "/book/fig/umi-wave.webp",
+  "/book/fig/umi-welcome.webp",
   "/bm-hd.js",
   "/bm-emoji.js",
   "/bm-nav.js",
