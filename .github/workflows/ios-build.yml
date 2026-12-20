@@ -1,0 +1,49 @@
+# Compiles the iPhone app with the embedded Apple Watch app and complication, on GitHub's Mac
+# runners, without signing — a check before Xcode Cloud archives it. Nothing is uploaded anywhere.
+name: iOS + watch build check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Capacitor sync (makes ios/App/App/public)
+        run: |
+          npm ci --no-audit --no-fund
+          npx cap sync ios
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Build the watch app + complication (watchOS Simulator)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme BabyMoWatch \
+            -destination 'generic/platform=watchOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Build the iPhone app with the watch app inside (iOS Simulator)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme BabyMo \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Check the watch app and complication are inside the iPhone app
+        run: |
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -path "*iphonesimulator/App.app" -maxdepth 6 | head -1)
+          W="$APP/Watch/BabyMoWatch.app"
+          ls "$W" | head -50
+          test -f "$W/PlugIns/BabyMoWatchWidget.appex/BabyMoWatchWidget"
+          test -f "$W/z-kursi-9.mp3" && test -f "$W/d-sleep.mp3" && test -f "$W/Assets.car"
+          plutil -p "$W/Info.plist" | grep -E "WKCompanion|WKApplication|WKBackground|mindfulness|CFBundleDisplayName|CFBundleIdentifier"
+          plutil -p "$W/PlugIns/BabyMoWatchWidget.appex/Info.plist" | grep -E "NSExtensionPointIdentifier|CFBundleIdentifier"
