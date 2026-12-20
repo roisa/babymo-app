@@ -192,6 +192,10 @@ const PAGES = {
         if (w.title && w.title[k]) a.push([sp(w.title[k]), M, g + ' · judul / title']);
         w.pages.forEach((pg, i) => { if (pg.t && pg.t[k]) push(sp(pg.t[k]), g + ' · hal. ' + (i + 1)); if (pg.q && pg.q[k]) a.push([sp(pg.q[k]), M, g + ' · tanya / question']); });
       });
+      // bm-book.js artTap(): the name said when a child taps a thing in a shelf-book picture (shelf.json "tap")
+      { const x = new XMLHttpRequest(); x.open('GET', 'rak/shelf.json', false); x.send();
+        if (x.status === 200) { const tp = JSON.parse(x.responseText).tap || {}, k = M === 'en' ? 'en' : 'id';
+          Object.keys(tp).forEach(n => { if (tp[n] && tp[n][k]) a.push([tp[n][k], M, 'Buku Cerita · nama benda yang diketuk / tapped thing: ' + n]); }); } }
       const H = M === 'en'
         ? ['Tap the green button to play!', "Here's how to play.", 'Tap the letters to build the word', 'Listen, then build it!', 'Tap a letter to hear it', 'Tap the letter!',
            'Move the left joystick, to walk', 'Swipe the right side, to look around', 'DIG and BUILD buttons, take or place blocks', 'Go near the gold boxes, hear the letter and collect all 28!', 'Say hi to the villagers, they give you letter clues', 'Who wants to play?', 'Great job! You are ready to try Big Kids.', 'No mistakes! Want to try something harder?']
