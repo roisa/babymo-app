@@ -367,6 +367,7 @@ body::before{
   pointer-events:none;
 }
 .ai-square.g-puzzle    {background:linear-gradient(160deg,#FF8A65,#E54F3D);}
+.ai-square.g-sholat    {background:linear-gradient(160deg,#4FC0A5,#1F7A60);}
 .ai-square.g-doa       {background:linear-gradient(160deg,#5E8BD0,#2D4F8A);}
 .ai-square.g-dua       {background:linear-gradient(160deg,#9B6DCA,#5A2D8F);}
 .ai-square.g-kata      {background:linear-gradient(160deg,#4FC0A5,#1F7A60);}
@@ -1828,6 +1829,10 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
       <div id="homeCardsEnd" hidden></div>
       <h3 class="hg-title hg-ibadah"><span class="hg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-3 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-3-6-6-10Z"/></svg></span><span data-i18n="grp_ibadah">Ibadah &amp; Doa</span></h3>
       <div class="icon-grid home-grid">
+        <a class="app-icon" href="./babymo-pray-with-mo.html">
+          <div class="ai-square has-art g-sholat"><img class="ai-art" src="./icons/games/pray-with-mo.svg" alt="" draggable="false"></div>
+          <div class="ai-label" data-i18n="g_sholat">Sholat Bareng Mo</div>
+        </a>
         <a class="app-icon" href="./babymo-doa-harian.html">
           <div class="ai-square has-art g-doa"><img class="ai-art" src="./icons/games/doa-harian.svg" alt="" draggable="false"><div class="ai-badge">🔊</div></div>
           <div class="ai-label" data-i18n="g_doa">Doa Harian</div>
@@ -2460,7 +2465,7 @@ const I18N={
   feat_start:{id:'✨ Mulai di sini',en:'✨ Start here'},feat_kenalan:{id:'Kenalan Baby Mo',en:'Meet Baby Mo'},
   feat_kenalan_sub:{id:'Puzzle interaktif · Perkenalan',en:'Interactive puzzle · Introduction'},
   sec_semua:{id:'Semua Game',en:'All Games'},sec_count:{id:'15 game',en:'15 games'},
-  grp_ibadah:{id:'Ibadah & Doa',en:'Worship & Du\'a'},grp_huruf:{id:'Huruf & Kata',en:'Letters & Words'},grp_otak:{id:'Asah Otak',en:'Brain Games'},grp_gerak:{id:'Gerak & Sayang',en:'Move & Care'},g_doa:{id:'Doa Harian',en:'Daily Dua'},g_dua_sub:{id:'Memori',en:'Memory'},
+  grp_ibadah:{id:'Ibadah & Doa',en:'Worship & Du\'a'},grp_huruf:{id:'Huruf & Kata',en:'Letters & Words'},grp_otak:{id:'Asah Otak',en:'Brain Games'},grp_gerak:{id:'Gerak & Sayang',en:'Move & Care'},g_sholat:{id:'Sholat Bareng Mo',en:'Pray with Mo'},g_doa:{id:'Doa Harian',en:'Daily Dua'},g_dua_sub:{id:'Memori',en:'Memory'},
   g_kata:{id:'Kata Islam',en:'Islamic Words'},g_kata_sub:{id:'Susun',en:'Spelling'},
   g_dream_sub:{id:'Tidur',en:'Sleep'},g_hij_sub:{id:'Jelajah',en:'Explore'},
   g_kbaik:{id:'Kata Baik',en:'Good Words'},g_kbaik_sub:{id:'Akhlak',en:'Character'},
