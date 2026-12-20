@@ -592,6 +592,11 @@ html.bm-web .as-badge:active{transform:scale(.96)}
 
 /* ===== PARENT-TRUST PILLS ===== */
 .trust-row{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px;margin:-6px 0 22px;}
+.safe-card{margin:14px 16px 4px;padding:16px 16px 10px;border-radius:var(--r-card,22px);background:var(--bg-elev,#fff);box-shadow:var(--card-shadow);color:var(--cream,#1D2540)}
+.safe-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}.safe-h b{display:block;font-size:17px;font-weight:900}.safe-h small{display:block;font-size:12.5px;font-weight:700;opacity:.7;margin-top:2px}
+.safe-ic{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(34,166,90,.12)}.safe-ic svg{width:28px;height:28px}
+.safe-list{list-style:none;margin:0;padding:0}.safe-list li{position:relative;padding:8px 0 8px 28px;font-size:14px;font-weight:700;line-height:1.35;border-top:1px solid rgba(120,130,160,.16)}
+.safe-list li::before{content:'';position:absolute;left:4px;top:11px;width:16px;height:16px;border-radius:50%;background:#22A65A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.4 8.2 2.3 2.3 4.9-5' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
 .trust-pill{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--green-lt,#6DB882);
   background:rgba(109,184,130,.10);border:.5px solid rgba(109,184,130,.22);padding:6px 11px;border-radius:999px;}
 .trust-row{flex-wrap:nowrap;gap:6px;}
@@ -1783,6 +1788,7 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
           <div class="mo-hello" id="moHello">Assalamu'alaikum! 👋</div>
           <div class="mo-sub" id="greetSub">Bismillah, yuk mulai belajar!</div>
           <button class="name-chip" id="nameChip" type="button" onclick="openNameSheet()" hidden>✏️ <span data-i18n="name_chip">Siapa nama si kecil?</span></button>
+          <button class="name-chip kid-chip" id="kidChip" type="button" hidden></button>
         </div>
       </div>
       <a class="hm-now" id="hmNow" href="./babymo-doa-harian.html">
@@ -2043,6 +2049,19 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
         <div class="profile-arabic">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
       </div>
 
+      <!-- Safety card: what keeps the child safe, in one place (owner, 20 Dec 2026) -->
+      <section class="safe-card" aria-labelledby="safeT">
+        <div class="safe-h"><span class="safe-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 4 5.6v6.1c0 4.9 3.4 8.9 8 9.8 4.6-.9 8-4.9 8-9.8V5.6z" fill="#22A65A"/><path d="M12 2.5v19c4.6-.9 8-4.9 8-9.8V5.6z" fill="#14894A"/><path d="m8.2 12 2.6 2.6 5-5.2" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><b id="safeT" data-i18n="safe_t">Aman untuk si kecil</b><small data-i18n="safe_s">Yang Baby Mo jaga untuk Ayah Bunda</small></div></div>
+        <ul class="safe-list">
+          <li data-i18n="safe_1">Tanpa iklan, tanpa chat, tanpa akun</li>
+          <li data-i18n="safe_2">Tidak ada data anak yang dikirim. Semua progres tersimpan di HP ini.</li>
+          <li data-i18n="safe_3">Link keluar dan berbagi selalu diawali pertanyaan untuk orang dewasa</li>
+          <li data-i18n="safe_4">Batas waktu main dan jeda waktu sholat bisa diatur di bawah</li>
+          <li data-i18n="safe_5">Bisa dimainkan tanpa internet</li>
+        </ul>
+      </section>
+
       <!-- Quick stats -->
       <div class="quick-row" style="margin-top:14px">
         <div class="qs"><div class="qs-icon has-art"><img src="./icons/ui/games.svg" alt="" draggable="false"></div><div class="qs-num">16</div><div class="qs-lbl" data-i18n="qs_game">Game</div></div>
@@ -2053,12 +2072,6 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
       <!-- This week (grown-up summary, filled by the script below) -->
       <section class="wk-card" id="weekCard" aria-labelledby="wkTitle"></section>
 
-      <!-- Parent-trust signals -->
-      <div class="trust-row" aria-label="Kenapa orang tua tenang">
-        <span class="trust-pill" data-i18n="trust_noads">✓ Tanpa Iklan</span>
-        <span class="trust-pill" data-i18n="trust_offline">✓ Bisa Offline</span>
-        <span class="trust-pill" data-i18n="trust_safe">✓ Ramah Anak</span>
-      </div>
 
       <!-- Categories list -->
       <div class="section">
@@ -2298,7 +2311,7 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
       </div>
 
       <div class="list-group-title" data-i18n="name_group">Si Kecil</div>
-      <div class="list-group">
+      <div class="list-group" id="kidsGroup">
         <a class="lrow" href="#" onclick="event.preventDefault();openNameSheet()">
           <div class="lrow-icon has-art"><img class="lrow-art" src="./icons/ui/child.svg" alt="" draggable="false"></div>
           <div class="lrow-text"><div class="lrow-title" data-i18n="name_row">Nama si kecil</div><div class="lrow-sub" id="nameRowSub">—</div></div>
@@ -2394,6 +2407,12 @@ const I18N={
   name_chip:{id:'Siapa nama si kecil?',en:"What's your little one's name?"},name_group:{id:'Si Kecil',en:'Your Child'},name_row:{id:'Nama si kecil',en:"Child's name"},
   trust_noacct:{id:'✓ Tanpa Akun',en:'✓ No Account'},
   trust_noads:{id:'✓ Tanpa Iklan',en:'✓ No Ads'},
+  safe_t:{id:'Aman untuk si kecil',en:'Safe for your child'},safe_s:{id:'Yang Baby Mo jaga untuk Ayah Bunda',en:'What Baby Mo looks after for you'},
+  safe_1:{id:'Tanpa iklan, tanpa chat, tanpa akun',en:'No ads, no chat, no accounts'},
+  safe_2:{id:'Tidak ada data anak yang dikirim. Semua progres tersimpan di HP ini.',en:'No child data is sent anywhere. All progress stays on this device.'},
+  safe_3:{id:'Link keluar dan berbagi selalu diawali pertanyaan untuk orang dewasa',en:'Outside links and sharing always ask a grown-up question first'},
+  safe_4:{id:'Batas waktu main dan jeda waktu sholat bisa diatur di bawah',en:'Set a play-time limit and a pause at prayer times below'},
+  safe_5:{id:'Bisa dimainkan tanpa internet',en:'Works without internet'},
   trust_offline:{id:'✓ Bisa Offline',en:'✓ Works Offline'},
   trust_safe:{id:'✓ Ramah Anak',en:'✓ Kid-Safe'},
   home_title:{id:'Halo, <em>Baby Mo</em><br>Sahabat Kecilmu! 🌙',en:'Hello, <em>Baby Mo</em><br>Your Little Friend! 🌙'},
@@ -2510,7 +2529,7 @@ function openNameSheet(){
     o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')});
     o.querySelector('#nmCancel').onclick=()=>o.classList.remove('open');
     const save=()=>{const v=o.querySelector('#nmInput').value.trim();if(!v){o.querySelector('#nmInput').focus();return}
-      try{localStorage.setItem('mo_child_name',v)}catch(e){} o.classList.remove('open'); renderName(); showToast((curLang==='en'?'Nice to meet you, ':'Senang kenalan, ')+v+'! 💚');};
+      try{localStorage.setItem('mo_child_name',v)}catch(e){} o.classList.remove('open'); renderName(); try{window.BMProfiles&&BMProfiles.refresh()}catch(e){} showToast((curLang==='en'?'Nice to meet you, ':'Senang kenalan, ')+v+'! 💚');};
     o.querySelector('#nmSave').onclick=save;
     o.querySelector('#nmInput').addEventListener('keydown',e=>{if(e.key==='Enter')save()});
   }
@@ -2788,6 +2807,7 @@ document.querySelectorAll('.app-icon, .h-card, .hero-btn, .lrow').forEach(el=>{
 })();
 </script>
 <script src="/bm-kit.js" defer></script>
+<script src="bm-profiles.js" defer></script>
 <script src="bm-remember.js" defer></script>
 <script src="bm-story.js" defer></script>
 <script>
