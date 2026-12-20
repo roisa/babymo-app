@@ -82,10 +82,13 @@
     }
     return IDX;
   }
+  // extra clips a page adds at run time (bm-bookvoice.js: a downloaded story-voice pack, as blob: URLs)
+  var EXTRA = Object.create(null);
   function urlFor(text, ulang, noAlias) {
     if (!text || !String(text).trim()) return null;
     var ix = index(), k = key(text, ulang);
     if (ix[k]) return ix[k];
+    if (EXTRA[k]) return EXTRA[k];
     if (!noAlias && k.slice(0, 3) !== "ar|") { var t = trKey(text); if (t.length > 3 && ix[t]) return ix[t]; }
     return null;
   }
@@ -111,6 +114,9 @@
     has: function (text, lang) { return !!urlFor(text, lang); },
     urlFor: function (text, lang) { return urlFor(text, lang); },
     stop: function () { try { ss && ss.cancel(); } catch (e) {} },
+    // {text: url} in one language (en / id); clearClips() forgets them all
+    addClips: function (map, lang) { for (var t in map) if (map[t]) EXTRA[lang + "|" + norm(t, lang)] = map[t]; },
+    clearClips: function () { EXTRA = Object.create(null); },
     // the <audio> playing a recorded clip for this utterance right now (null otherwise): for read-along timing
     clipOf: function (u) { return cur && cur.urls && cur.u === u && A ? A : null; }
   };

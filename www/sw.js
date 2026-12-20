@@ -10,7 +10,7 @@
      - same-origin static → cache-first (fast), refreshed in background.
      - cross-origin (fonts) → opportunistic cache.
    ============================================================ */
-const CACHE = "babymo-games-v477";
+const CACHE = "babymo-games-v478";
 
 const SHELL = [
   "/mo-jingle/babymo-v1.mp3", "/mo-jingle/bismillah-v1.mp3",
@@ -26,6 +26,7 @@ const SHELL = [
   "/bm-book-data.js",
   "/bm-book.js",
   "/bm-rak.js",
+  "/bm-bookvoice.js",
   "/rak/shelf.json",
   "/rak/story-art.css",
   "/icons/games/buku-cerita.svg",
@@ -540,6 +541,9 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
+
+  // Story voices (bm-bookvoice.js keeps its own copy in IndexedDB): straight to the network, never cached here
+  if (url.origin === location.origin && url.pathname.indexOf("/bookvoice/") === 0) return;
 
   // Same-origin assets: serve the cached copy at once, and refresh it in the background
   // (stale-while-revalidate), so fixes reach phones on the next open without a cache bump.
