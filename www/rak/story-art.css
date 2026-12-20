@@ -1,0 +1,231 @@
+.story-art { display: block; width: 100%; height: 100%; }
+.story-art [class^="sa-"], .story-art [class*=" sa-"] { transform-box: fill-box; }
+@keyframes sa-spin { to { rotate: 360deg; } }
+.sa-spin { transform-origin: center; animation: sa-spin 30s linear infinite; }
+.sa-spin-fast { transform-origin: center; animation: sa-spin 1.4s linear infinite; }
+@keyframes sa-drift { 0%,100% { translate: -14px 0; } 50% { translate: 14px 0; } }
+.sa-drift { animation: sa-drift 9s ease-in-out infinite; }
+@keyframes sa-twinkle { 0%,100% { opacity: .25; scale: .7; } 50% { opacity: 1; scale: 1.15; } }
+.sa-twinkle { transform-origin: center; animation: sa-twinkle 2.2s ease-in-out infinite; }
+@keyframes sa-pulse { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
+.sa-pulse { animation: sa-pulse 2.4s ease-in-out infinite; }
+@keyframes sa-sway { 0%,100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+.sa-sway { transform-origin: 50% 100%; animation: sa-sway 3s ease-in-out infinite; }
+.sa-hang { transform-origin: 50% 0%; animation: sa-sway 3s ease-in-out infinite; }
+@keyframes sa-sway-slow { 0%,100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+.sa-sway-slow { transform-origin: 50% 100%; animation: sa-sway-slow 5s ease-in-out infinite; }
+@keyframes sa-curtain { 0%,100% { skew: 0deg 0deg; } 50% { skew: 3deg 0deg; } }
+.sa-curtain { transform-origin: 50% 0%; animation: sa-curtain 4s ease-in-out infinite; }
+@keyframes sa-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+.sa-bob { animation: sa-bob 2.6s ease-in-out infinite; }
+@keyframes sa-steam { 0% { translate: 0 6px; opacity: 0; } 40% { opacity: .9; } 100% { translate: 0 -22px; opacity: 0; } }
+.sa-steam { animation: sa-steam 2.4s ease-in-out infinite; }
+@keyframes sa-wag { 0%,100% { rotate: -10deg; } 50% { rotate: 14deg; } }
+.sa-wag { transform-origin: 0% 100%; animation: sa-wag 1.2s ease-in-out infinite; }
+@keyframes sa-blink { 0%,92%,100% { scale: 1 1; } 95% { scale: 1 .1; } }
+.sa-blink { transform-origin: center; animation: sa-blink 4s infinite; }
+@keyframes sa-brush { 0%,100% { rotate: -8deg; } 50% { rotate: 8deg; } }
+.sa-brush { transform-origin: 50% 100%; animation: sa-brush .5s ease-in-out infinite; }
+@keyframes sa-ripple { 0% { scale: .4; opacity: .9; } 100% { scale: 2.2; opacity: 0; } }
+.sa-ripple { transform-origin: center; animation: sa-ripple 1.6s ease-out infinite; }
+@keyframes sa-rain { from { translate: 0 0; } to { translate: -40px 470px; } }
+.sa-raindrop { animation: sa-rain .9s linear infinite; }
+@keyframes sa-rainwin { from { translate: 0 -30px; } to { translate: 0 40px; } }
+.sa-rainwin { animation: sa-rainwin 1s linear infinite; }
+@keyframes sa-rise { 0% { translate: 0 0; opacity: 0; } 15% { opacity: 1; } 100% { translate: 0 -360px; opacity: 0; } }
+.sa-rise { animation: sa-rise 4.5s ease-in infinite; }
+@keyframes sa-fall { from { translate: 0 0; rotate: 0deg; } to { translate: 30px 480px; rotate: 540deg; } }
+.sa-fall { transform-origin: center; animation: sa-fall 3s linear infinite; }
+@keyframes sa-zzz { 0% { translate: 0 0; opacity: 0; } 30% { opacity: 1; } 100% { translate: 30px -70px; opacity: 0; } }
+.sa-zzz { animation: sa-zzz 2.7s ease-out infinite; }
+@keyframes sa-firefly { 0%,100% { translate: 0 0; opacity: .2; } 25% { translate: 18px -14px; opacity: 1; } 50% { translate: 4px -28px; opacity: .4; } 75% { translate: -16px -10px; opacity: 1; } }
+.sa-firefly { animation: sa-firefly 5s ease-in-out infinite; }
+@keyframes sa-leaf { 0% { translate: 0 0; rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 100% { translate: 860px 120px; rotate: 720deg; opacity: 0; } }
+.sa-leaf { transform-origin: center; animation: sa-leaf 7s linear infinite; }
+@keyframes sa-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.sa-float { animation: sa-float 3s ease-in-out infinite; }
+@keyframes sa-flutter { 0%,100% { scale: 1 1; } 50% { scale: .3 1; } }
+.sa-flutter { transform-origin: center; animation: sa-flutter .35s ease-in-out infinite; }
+@keyframes sa-flutter-path { 0%,100% { translate: 0 0; } 25% { translate: 30px -20px; } 50% { translate: 60px 0; } 75% { translate: 30px 16px; } }
+.sa-flutter-path { animation: sa-flutter-path 6s ease-in-out infinite; }
+@keyframes sa-fly { from { translate: -200px 0; } to { translate: 900px -40px; } }
+.sa-fly { animation: sa-fly 9s linear infinite; }
+@keyframes sa-peck { 0%,55%,100% { rotate: 0deg; } 65% { rotate: -28deg; } 75% { rotate: 0deg; } 85% { rotate: -28deg; } }
+.sa-peck { animation: sa-peck 2.6s ease-in-out infinite; transform-origin: 30% 100%; }
+@keyframes sa-wing { 0%,100% { scale: 1 1; } 50% { scale: 1 -.6; } }
+.sa-wing { transform-origin: center; animation: sa-wing .5s ease-in-out infinite; }
+@keyframes sa-flag { 0%,100% { skew: 0deg 0deg; } 50% { skew: 0deg 8deg; } }
+.sa-flag { transform-origin: 0% 50%; animation: sa-flag 1s ease-in-out infinite; }
+.sa-flagup { transform-origin: 0% 100%; animation: sa-sway 2.5s ease-in-out infinite; }
+@keyframes sa-flap { 0%,100% { skew: 0deg 0deg; } 50% { skew: -6deg 0deg; } }
+.sa-flap { transform-origin: 50% 0%; animation: sa-flap 3s ease-in-out infinite; }
+@keyframes sa-crab { 0%,100% { translate: -20px 0; } 50% { translate: 20px 0; } }
+.sa-crab { animation: sa-crab 3s ease-in-out infinite; }
+@keyframes sa-waves { from { translate: 0 0; } to { translate: -160px 0; } }
+.sa-waves { animation: sa-waves 6s linear infinite; }
+.sa-waves2 { animation: sa-waves 4s linear infinite reverse; }
+@keyframes sa-awning { 0%,100% { skew: 0deg 0deg; } 50% { skew: 0deg 1.5deg; } }
+.sa-awning { transform-origin: 50% 0%; animation: sa-awning 3.5s ease-in-out infinite; }
+@keyframes sa-shine { 0%,100% { opacity: .2; } 50% { opacity: .9; } }
+.sa-shine { animation: sa-shine 3s ease-in-out infinite; }
+@keyframes sa-mo-breathe { 0%,100% { scale: 1 1; } 50% { scale: 1.012 1.025; } }
+.sa-mo-breathe { transform-origin: 50% 100%; animation: sa-mo-breathe 2.8s ease-in-out infinite; }
+@keyframes sa-mo-hop { 0%,55%,100% { translate: 0 0; scale: 1 1; } 62% { translate: 0 0; scale: 1.05 .94; } 75% { translate: 0 -30px; scale: .97 1.04; } 88% { translate: 0 0; scale: 1.04 .96; } 94% { scale: 1 1; } }
+.sa-mo-hop { transform-origin: 50% 100%; animation: sa-mo-hop 1.8s ease-in-out infinite; }
+@keyframes sa-shadow-hop { 0%,55%,100% { scale: 1 1; opacity: 1; } 75% { scale: .6 .6; opacity: .5; } 88% { scale: 1 1; opacity: 1; } }
+.sa-shadow-hop { transform-origin: center; animation: sa-shadow-hop 1.8s ease-in-out infinite; }
+@keyframes sa-mo-sway { 0%,100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+.sa-mo-sway { transform-origin: 50% 100%; animation: sa-mo-sway 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .story-art * { animation: none !important; }
+}
+.sa-raindrop--tall { animation-name: sa-rain-tall; animation-duration: 1.3s; }
+@keyframes sa-rain-tall { from { translate: 0 0; } to { translate: -60px 820px; } }
+@keyframes sa-drip { 0% { translate: 0 0; opacity: 0; } 20% { opacity: 1; } 100% { translate: -6px 60px; opacity: 0; } }
+.sa-drip { animation: sa-drip 1s ease-in infinite; }
+@keyframes sa-hopframe { 0%,70%,100% { translate: 0 0; } 82% { translate: 0 -26px; } }
+.sa-hopframe { animation: sa-hopframe 2.4s ease-in-out infinite; }
+@keyframes sa-crawl { 0%,100% { translate: -12px 0; } 50% { translate: 12px 0; } }
+.sa-crawl { animation: sa-crawl 8s ease-in-out infinite; }
+@keyframes sa-breathe-blanket { 0%,100% { scale: 1 1; } 50% { scale: 1 1.12; } }
+.sa-breathe-blanket { transform-origin: 50% 100%; animation: sa-breathe-blanket 3.6s ease-in-out infinite; }
+@keyframes sa-flash { 0%,86%,94%,100% { opacity: 0; } 88%,92% { opacity: .55; } }
+.sa-flash { opacity: 0; animation: sa-flash 4s linear infinite; }
+@keyframes sa-bolt { 0%,85%,100% { opacity: .4; } 88%,93% { opacity: 1; } }
+.sa-bolt { animation: sa-bolt 4s linear infinite; }
+@keyframes sa-shoot { 0%,60% { translate: 0 0; opacity: 0; } 64% { opacity: 1; } 80% { translate: 220px 90px; opacity: 0; } 100% { opacity: 0; } }
+.sa-shoot { animation: sa-shoot 4.5s ease-out infinite; }
+.sa-f { opacity: 0; animation-timing-function: step-end; animation-iteration-count: infinite; }
+@keyframes sa-f2 { 0% { opacity: 1; } 50.600%, 100% { opacity: 0; } }
+.sa-f2 { animation-name: sa-f2; }
+@keyframes sa-f3 { 0% { opacity: 1; } 33.933%, 100% { opacity: 0; } }
+.sa-f3 { animation-name: sa-f3; }
+@keyframes sa-f4 { 0% { opacity: 1; } 25.600%, 100% { opacity: 0; } }
+.sa-f4 { animation-name: sa-f4; }
+@keyframes sa-f5 { 0% { opacity: 1; } 20.600%, 100% { opacity: 0; } }
+.sa-f5 { animation-name: sa-f5; }
+@keyframes sa-f6 { 0% { opacity: 1; } 17.267%, 100% { opacity: 0; } }
+.sa-f6 { animation-name: sa-f6; }
+@keyframes sa-f7 { 0% { opacity: 1; } 14.886%, 100% { opacity: 0; } }
+.sa-f7 { animation-name: sa-f7; }
+@keyframes sa-f8 { 0% { opacity: 1; } 13.100%, 100% { opacity: 0; } }
+.sa-f8 { animation-name: sa-f8; }
+@keyframes sa-f9 { 0% { opacity: 1; } 11.711%, 100% { opacity: 0; } }
+.sa-f9 { animation-name: sa-f9; }
+@keyframes sa-f10 { 0% { opacity: 1; } 10.600%, 100% { opacity: 0; } }
+.sa-f10 { animation-name: sa-f10; }
+@keyframes sa-f11 { 0% { opacity: 1; } 9.691%, 100% { opacity: 0; } }
+.sa-f11 { animation-name: sa-f11; }
+@keyframes sa-f12 { 0% { opacity: 1; } 8.933%, 100% { opacity: 0; } }
+.sa-f12 { animation-name: sa-f12; }
+@keyframes sa-f13 { 0% { opacity: 1; } 8.292%, 100% { opacity: 0; } }
+.sa-f13 { animation-name: sa-f13; }
+@keyframes sa-f14 { 0% { opacity: 1; } 7.743%, 100% { opacity: 0; } }
+.sa-f14 { animation-name: sa-f14; }
+@keyframes sa-f15 { 0% { opacity: 1; } 7.267%, 100% { opacity: 0; } }
+.sa-f15 { animation-name: sa-f15; }
+@keyframes sa-f16 { 0% { opacity: 1; } 6.850%, 100% { opacity: 0; } }
+.sa-f16 { animation-name: sa-f16; }
+.sa-ballx { animation: sa-ballx 1.8s linear infinite; animation-delay: var(--sa-d, 0s); }
+.sa-bally { animation: sa-bally 1.8s linear infinite; animation-delay: var(--sa-d, 0s); }
+@keyframes sa-ballx { 0% { translate: 0 0; opacity: 0; } 4% { opacity: 1; } 60% { translate: 300px 0; opacity: 1; } 62%, 100% { translate: 300px 0; opacity: 0; } }
+@keyframes sa-bally { 0% { translate: 0 0; animation-timing-function: ease-out; } 30% { translate: 0 -120px; animation-timing-function: ease-in; } 60%, 100% { translate: 0 10px; } }
+.sa-bounce { animation: sa-bounce 0.9s infinite; animation-delay: var(--sa-d, 0s); transform-origin: 50% 100%; }
+@keyframes sa-bounce { 0%, 100% { translate: 0 0; scale: 1.15 .85; animation-timing-function: ease-out; } 10% { scale: 1 1; } 50% { translate: 0 -70px; scale: 1 1; animation-timing-function: ease-in; } 92% { scale: 1 1; } }
+.sa-ballshadow { animation: sa-ballshadow 0.9s infinite; animation-delay: var(--sa-d, 0s); transform-origin: center; }
+@keyframes sa-ballshadow { 0%, 100% { scale: 1; opacity: .22; animation-timing-function: ease-out; } 50% { scale: .5; opacity: .08; animation-timing-function: ease-in; } }
+.sa-toss { animation: sa-toss 2.2s infinite; animation-delay: var(--sa-d, 0s); }
+@keyframes sa-toss { 0%, 100% { translate: 0 0; animation-timing-function: ease-out; } 40% { translate: 0 -150px; animation-timing-function: ease-in-out; } 52% { translate: 0 -156px; animation-timing-function: ease-in; } 88% { translate: 0 0; } }
+.sa-swoosh { transform-origin: center; animation: sa-swoosh 1.8s ease-out infinite; animation-delay: var(--sa-d, 0s); }
+@keyframes sa-swoosh { 0%, 45% { opacity: 0; scale: .6; } 55% { opacity: 1; scale: 1; } 80%, 100% { opacity: 0; scale: 1.15; } }
+@media (prefers-reduced-motion: reduce) {
+  .story-art .sa-f { opacity: 0; }
+  .story-art .sa-f.sa-key { opacity: 1; }
+  .story-art .sa-ballx, .story-art .sa-bally { opacity: 1; }
+}
+.sa-rebx { animation: sa-rebx 1.8s linear infinite; animation-delay: var(--sa-d, 0s); }
+.sa-reby { animation: sa-reby 1.8s linear infinite; animation-delay: var(--sa-d, 0s); }
+@keyframes sa-rebx { 0% { translate: 0 0; opacity: 0; } 4% { opacity: 1; } 42% { translate: 150px 0; } 84% { translate: 0 0; opacity: 1; } 88%, 100% { translate: 0 0; opacity: 0; } }
+@keyframes sa-reby { 0% { translate: 0 0; animation-timing-function: ease-out; } 21% { translate: 0 -60px; animation-timing-function: ease-in; } 42% { translate: 0 -40px; animation-timing-function: ease-out; } 63% { translate: 0 -70px; animation-timing-function: ease-in; } 84%, 100% { translate: 0 0; } }
+.sa-rallyx { animation: sa-rallyx 3.6s linear infinite; animation-delay: var(--sa-d, 0s); }
+.sa-rallyy { animation: sa-rallyy 3.6s linear infinite; animation-delay: var(--sa-d, 0s); }
+@keyframes sa-rallyx { 0%, 100% { translate: 0 0; } 50% { translate: 340px 0; } }
+@keyframes sa-rallyy { 0% { translate: 0 0; animation-timing-function: ease-out; } 25% { translate: 0 -120px; animation-timing-function: ease-in; } 50% { translate: 0 0; animation-timing-function: ease-out; } 75% { translate: 0 -120px; animation-timing-function: ease-in; } 100% { translate: 0 0; } }
+.sa-target { transform-origin: center; animation: sa-target 1.6s ease-in-out infinite; }
+@keyframes sa-target { 0%, 100% { scale: 1; } 50% { scale: 1.12; } }
+.sa-step { opacity: 0; animation: sa-step 2.1s ease-out infinite; }
+@keyframes sa-step { 0% { opacity: 0; scale: .6; } 12% { opacity: 1; scale: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.sa-grow { transform-origin: 50% 100%; animation: sa-grow 3s ease-out infinite; }
+@keyframes sa-grow { 0% { scale: 1 0; } 30%, 100% { scale: 1 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .story-art .sa-ghost { opacity: 0 !important; }
+  .story-art .sa-step { opacity: 1; }
+}
+.sa-score { opacity: 0; animation: sa-score 6s step-end infinite; }
+@keyframes sa-score { 0% { opacity: 1; } 20%, 100% { opacity: 0; } }
+.sa-roll { animation: sa-roll 2.6s linear infinite; animation-delay: var(--sa-d, 0s); }
+@keyframes sa-roll { 0% { translate: -160px 0; opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { translate: 160px 0; opacity: 0; } }
+.sa-land { animation: sa-land 2.4s infinite; }
+@keyframes sa-land { 0% { translate: -90px -120px; animation-timing-function: ease-in; } 40% { translate: -6px 0; } 45% { translate: -6px 0; scale: 1.2 .8; } 52%, 100% { translate: -6px 0; scale: 1; } }
+.sa-mark { opacity: 0; animation: sa-mark 2.4s infinite; transform-origin: center; }
+@keyframes sa-mark { 0%, 40% { opacity: 0; scale: .4; } 46%, 92% { opacity: .55; scale: 1; } 100% { opacity: 0; } }
+.sa-puff { opacity: 0; animation: sa-puff 2.4s infinite; transform-origin: 50% 100%; }
+@keyframes sa-puff { 0%, 40% { opacity: 0; scale: .3; } 48% { opacity: .9; scale: 1; } 70%, 100% { opacity: 0; scale: 1.4; translate: 0 -10px; } }
+.sa-wiggle { transform-origin: 50% 0; animation: sa-wiggle 1.2s ease-in-out infinite; }
+@keyframes sa-wiggle { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .story-art .sa-score:first-of-type { opacity: 1; }
+  .story-art .sa-mark { opacity: .55; }
+}
+.sa-germ { transform-origin: center; animation: sa-germ 2.4s ease-in-out infinite; }
+@keyframes sa-germ { 0%, 100% { translate: 0 0; rotate: -8deg; } 50% { translate: 6px -8px; rotate: 8deg; } }
+.sa-flicker { transform-origin: 50% 100%; animation: sa-flicker .5s ease-in-out infinite alternate; }
+@keyframes sa-flicker { from { scale: 1 1; rotate: -3deg; } to { scale: .9 1.08; rotate: 3deg; } }
+.sa-coindrop { opacity: 0; animation: sa-coindrop 2.1s ease-in infinite; }
+@keyframes sa-coindrop { 0% { translate: 0 -30px; opacity: 0; } 15% { opacity: 1; } 55% { translate: 0 60px; opacity: 1; } 60%, 100% { translate: 0 60px; opacity: 0; } }
+.sa-fill { transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: reduce) { .story-art .sa-coindrop { opacity: 0; } }
+@keyframes sa-tent { 0%,100% { rotate: -7deg; } 50% { rotate: 7deg; } }
+.sa-tent { transform-origin: 50% 0%; animation: sa-tent 2.4s ease-in-out infinite; }
+@keyframes sa-camo { 0%,15% { opacity: 0; } 45%,70% { opacity: .95; } 100% { opacity: 0; } }
+.sa-camo { animation: sa-camo 5s ease-in-out infinite; }
+@keyframes sa-swim { 0%,100% { translate: -16px 0; rotate: -1.5deg; } 50% { translate: 16px -10px; rotate: 1.5deg; } }
+.sa-swim { transform-origin: center; animation: sa-swim 5s ease-in-out infinite; }
+@keyframes sa-flipper { 0%,100% { rotate: -16deg; } 50% { rotate: 14deg; } }
+.sa-flipper { transform-origin: 85% 15%; animation: sa-flipper 1.8s ease-in-out infinite; }
+@keyframes sa-tukik { 0% { translate: 0 0; scale: 1; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { translate: -150px -95px; scale: .55; opacity: 0; } }
+.sa-tukik { transform-origin: center; animation: sa-tukik 5s linear infinite; }
+@keyframes sa-fish { 0%,100% { translate: -18px 0; rotate: -3deg; } 50% { translate: 18px -6px; rotate: 3deg; } }
+.sa-fish { transform-origin: center; animation: sa-fish 3.6s ease-in-out infinite; }
+@keyframes sa-school { 0% { translate: 300px 0; opacity: 0; } 12%,88% { opacity: 1; } 50% { translate: 0 -18px; } 100% { translate: -300px 0; opacity: 0; } }
+.sa-school { animation: sa-school 11s linear infinite; }
+@keyframes sa-jelly { 0%,100% { translate: 0 0; scale: 1 1; } 40% { translate: 0 -22px; scale: 1.04 .88; } }
+.sa-jelly { transform-origin: 50% 0%; animation: sa-jelly 3.4s ease-in-out infinite; }
+@keyframes sa-ray { 0%,100% { opacity: .15; } 50% { opacity: .45; } }
+.sa-ray { animation: sa-ray 7s ease-in-out infinite; }
+@keyframes sa-tankfish { from { translate: 900px 0; } to { translate: -200px 0; } }
+.sa-tankfish { animation: sa-tankfish 16s linear infinite; }
+@keyframes sa-wobble { 0%,100% { rotate: -7deg; } 50% { rotate: 7deg; } }
+.sa-wobble { transform-origin: center; animation: sa-wobble 3s ease-in-out infinite; }
+@keyframes sa-quake { 0%,100% { translate: 0 0; } 10% { translate: -6px 2px; } 20% { translate: 5px -2px; } 30% { translate: -4px 1px; } 40% { translate: 6px 2px; } 50% { translate: -3px -1px; } 60% { translate: 2px 1px; } 70%,90% { translate: 0 0; } }
+.sa-quake { animation: sa-quake 1.6s linear infinite; }
+@keyframes sa-tilt { 0%,40%,100% { rotate: 0deg; } 55% { rotate: -9deg; } 70% { rotate: 7deg; } 85% { rotate: -4deg; } }
+.sa-tilt { transform-origin: 50% 0%; animation: sa-tilt 1.6s ease-in-out infinite; }
+@keyframes sa-dust { 0% { translate: 0 0; opacity: 0; } 20% { opacity: .8; } 100% { translate: 10px 220px; opacity: 0; } }
+.sa-dust { animation: sa-dust 1.8s linear infinite; }
+@keyframes sa-buzz { 0%,100% { translate: 0 0; } 25% { translate: 14px -8px; } 50% { translate: 0 -14px; } 75% { translate: -14px -6px; } }
+.sa-buzz { animation: sa-buzz 2.2s ease-in-out infinite; }
+@keyframes sa-poke { 0% { translate: 0 0; scale: 1 1; } 25% { translate: 0 -22px; scale: .94 1.08; } 50% { translate: 0 0; scale: 1.1 .9; } 70% { rotate: -6deg; scale: 1 1; } 85% { rotate: 5deg; } 100% { translate: 0 0; rotate: 0deg; scale: 1 1; } }
+.sa-poke { transform-origin: 50% 100%; animation: sa-poke .8s ease-out; }
+@keyframes sa-poke-color { 0% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(160deg) saturate(1.4); } 100% { filter: hue-rotate(0deg); } }
+.sa-poke-color { animation: sa-poke .8s ease-out, sa-poke-color .9s ease-in-out; }
+@keyframes sa-find { 0%,88%,100% { rotate: 0deg; } 92% { rotate: -12deg; } 96% { rotate: 10deg; } }
+.sa-find { transform-origin: 50% 100%; animation: sa-find 4.5s ease-in-out infinite; }
+@keyframes sa-found { 0% { scale: 1; } 40% { scale: 1.8; } 100% { scale: 1.25; } }
+.sa-find.is-found { animation: sa-found .6s ease-out forwards; filter: drop-shadow(0 0 6px #FFE27A) drop-shadow(0 0 2px #fff); }
+@keyframes sa-winrain { from { translate: 0 0; } to { translate: -8px 170px; } }
+.sa-winrain { animation: sa-winrain .85s linear infinite; }
+@keyframes sa-windrop { 0% { translate: 0 0; opacity: 0; } 15% { opacity: .8; } 100% { translate: 0 110px; opacity: 0; } }
+.sa-windrop { animation: sa-windrop 4.2s ease-in infinite; }
+.el-still .story-art [class^="sa-"], .el-still .story-art [class*=" sa-"],
+.story-art.el-measure [class^="sa-"], .story-art.el-measure [class*=" sa-"] { animation: none !important; }

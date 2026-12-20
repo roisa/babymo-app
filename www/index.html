@@ -367,6 +367,7 @@ body::before{
   pointer-events:none;
 }
 .ai-square.g-puzzle    {background:linear-gradient(160deg,#FF8A65,#E54F3D);}
+.ai-square.g-buku      {background:linear-gradient(160deg,#FFB86B,#E8590C);}
 .ai-square.g-sholat    {background:linear-gradient(160deg,#4FC0A5,#1F7A60);}
 .ai-square.g-doa       {background:linear-gradient(160deg,#5E8BD0,#2D4F8A);}
 .ai-square.g-dua       {background:linear-gradient(160deg,#9B6DCA,#5A2D8F);}
@@ -1861,6 +1862,11 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
       </div>
       <h3 class="hg-title hg-huruf"><span class="hg-ic" aria-hidden="true"><b class="hg-ar">ب</b></span><span data-i18n="grp_huruf">Huruf &amp; Kata</span></h3>
       <div class="icon-grid home-grid">
+        <a class="app-icon" href="#rak" data-rak>
+          <div class="ai-square has-art g-buku"><img class="ai-art" src="./icons/games/buku-cerita.svg" alt="" draggable="false"></div>
+          <div class="ai-label" data-i18n="g_buku">Buku Cerita</div>
+          <div class="ai-sub" data-i18n="g_buku_sub">165 Buku</div>
+        </a>
         <a class="app-icon" href="./babymo-hijaiyah.html">
           <div class="ai-square has-art g-hijaiyah"><img class="ai-art" src="./icons/games/hijaiyah.svg" alt="" draggable="false"></div>
           <div class="ai-label">Pulau Hijaiyah</div>
@@ -2466,7 +2472,7 @@ const I18N={
   feat_kenalan_sub:{id:'Puzzle interaktif · Perkenalan',en:'Interactive puzzle · Introduction'},
   sec_semua:{id:'Semua Game',en:'All Games'},sec_count:{id:'15 game',en:'15 games'},
   grp_ibadah:{id:'Ibadah & Doa',en:'Worship & Du\'a'},grp_huruf:{id:'Huruf & Kata',en:'Letters & Words'},grp_otak:{id:'Asah Otak',en:'Brain Games'},grp_gerak:{id:'Gerak & Sayang',en:'Move & Care'},g_sholat:{id:'Sholat Bareng Mo',en:'Pray with Mo'},g_doa:{id:'Doa Harian',en:'Daily Dua'},g_dua_sub:{id:'Memori',en:'Memory'},
-  g_kata:{id:'Kata Islam',en:'Islamic Words'},g_kata_sub:{id:'Susun',en:'Spelling'},
+  g_kata:{id:'Kata Islam',en:'Islamic Words'},g_buku:{id:'Buku Cerita',en:'Storybooks'},g_buku_sub:{id:'165 Buku',en:'165 Books'},g_kata_sub:{id:'Susun',en:'Spelling'},
   g_dream_sub:{id:'Tidur',en:'Sleep'},g_hij_sub:{id:'Jelajah',en:'Explore'},
   g_kbaik:{id:'Kata Baik',en:'Good Words'},g_kbaik_sub:{id:'Akhlak',en:'Character'},
   g_find:{id:'Cari Baby Mo',en:'Find Baby Mo'},g_mem_sub:{id:'Kartu',en:'Cards'},g_beat_sub:{id:'Ritme',en:'Rhythm'},
@@ -2837,6 +2843,7 @@ document.querySelectorAll('.app-icon, .h-card, .hero-btn, .lrow').forEach(el=>{
 <script src="bm-story.js" defer></script>
 <script src="bm-book-data.js" defer></script>
 <script src="bm-book.js" defer></script>
+<script src="bm-rak.js" defer></script>
 <script>
 /* App Store badge: shown on the website only (never inside the iOS app); a grown-up answers the gate first. */
 document.addEventListener('DOMContentLoaded',function(){
