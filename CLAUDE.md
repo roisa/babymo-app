@@ -28,7 +28,7 @@
    (`baby-mo-dua-smile`, `babymo-companion/mo-assets/*`). Don't bring them back.
 
 ## Other standing rules
-- Home screen stays uncluttered (owner, 20 Dec 2026): no Mo's Room banner or other extra cards on the hub. Mo's Room opens from the star jar (tap the star counter → sheet → Kamar Mo); a tiny house badge on the star counter shows when there are stars to spend. New features find a home behind an existing control, not as a new home-screen card.
+- Home screen stays uncluttered (owner, 20 Dec 2026): no Mo's Room banner or other extra cards on the hub. Mo's Room and Cerita Mo open from the star jar (tap the star counter → sheet → Cerita Mo / Kamar Mo); a tiny house badge on the star counter shows when there are stars to spend, an orange book badge when a story ending is ready. New features find a home behind an existing control, not as a new home-screen card.
 - Never depict Allah, prophets or angels. Arabic text must stay exact.
 - Every user-facing string in Indonesian and English; dark mode must work.
 - Kids Category: no third-party data; parental gate on external links and sharing.

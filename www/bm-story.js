@@ -142,6 +142,14 @@
 
   /* ── home card ── */
   function card() {
+    // On the hub the story lives in the star jar (tap the star counter), not as a home card:
+    // just keep the counter's badge up to date. Pages without a star jar keep the card.
+    var jar = D.getElementById("starPill");
+    if (jar) {
+      var old = D.getElementById("stCard"); if (old) old.remove();
+      try { var st = status(); jar.classList.toggle("story-ready", st.ready); } catch (e) {}
+      return;
+    }
     var anchor = D.getElementById("mrCard") || D.getElementById("homeCardsEnd") || D.getElementById("dailyCard");
     if (!anchor) return;
     css();
@@ -192,5 +200,12 @@
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 80); }); else setTimeout(boot, 80);
   D.addEventListener("visibilitychange", function () { if (!D.hidden) card(); });
   W.addEventListener("pageshow", function () { card(); });
-  W.BMStory = { open: open, refresh: card, chapters: CH.length };
+  /* for the star jar sheet: chapter n/7, title, state and a small picture */
+  function status() {
+    var s = advance(load()), c = cur(s), fin = done(s), ready = !fin && playedToday(c);
+    return { n: s.ch + 1, title: L(c.t[0], c.t[1]), fin: fin, ready: ready,
+      sub: fin ? L("Bab berikutnya besok ✨", "Next chapter tomorrow ✨") : ready ? L("Kamu sudah membantu! Lihat akhirnya", "You helped! See how it ends") : L("Bab baru hari ini · ketuk untuk membaca", "Today's chapter · tap to read"),
+      thumb: '<svg viewBox="80 40 240 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (fin ? c.z() : c.a()) + "</svg>" };
+  }
+  W.BMStory = { open: open, refresh: card, status: status, chapters: CH.length };
 })();
