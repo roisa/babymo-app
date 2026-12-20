@@ -428,6 +428,9 @@ html[data-bm-theme="bright"] .b1{color:#fff;text-shadow:0 1px 1px rgba(0,60,30,.
 .rc-a{grid-column:2/3;font-size:20px;color:var(--arabic);line-height:1.6;text-align:right;}
 .rc-m{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.35;}
 @media(prefers-reduced-motion:reduce){.sky svg,.hero-t .moon,.mo-big img,.mo-here img,.dn img,.node.cur .di,.back::after,.node .tod{animation:none!important}}
+
+/* grows with the child: the Si Besar tab glows after the step-up suggestion */
+.mode button.nudge{animation:djNudge 1.6s ease-in-out infinite}@keyframes djNudge{0%,100%{box-shadow:0 0 0 0 rgba(255,184,0,0)}50%{box-shadow:0 0 0 5px rgba(255,184,0,.55)}}
 </style>
 <link rel="canonical" href="https://play.babymo.id/babymo-dua-game.html">
 <meta name="robots" content="index,follow">
@@ -881,9 +884,11 @@ function load(){
     }catch(e){}
     r.mig=1; save(r);
   }
-  if(r.mode!=='little'&&r.mode!=='big') r.mode='little';
+  // no choice yet: the child's age (bm-profiles.js) picks where to start; everyone else starts with Si Kecil
+  if(r.mode!=='little'&&r.mode!=='big') r.mode=bmKidAge()==='6-8'?'big':'little';
   return r;
 }
+function bmKidAge(){try{var p=JSON.parse(localStorage.getItem('bm_profiles')||'null');if(!p||!p.list)return '';for(var i=0;i<p.list.length;i++)if(p.list[i].id===p.active)return p.list[i].age||'';}catch(e){}return '';}
 function save(r){ try{ localStorage.setItem(KEY,JSON.stringify(r)); }catch(e){} }
 let R = load();
 const recOf = (sid,mode)=>(R.stops[sid]||{})[mode]||null;
@@ -912,7 +917,7 @@ function renderMap(){
   R=load();
   const tot=STOPS.reduce((a,s)=>a+bestStars(s.id),0);
   $('totStars').innerHTML=ui('star')+'<b>'+tot+'</b>/'+(STOPS.length*3);
-  document.querySelectorAll('.mode button').forEach(b=>{ const on=b.dataset.mode===R.mode; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
+  document.querySelectorAll('.mode button').forEach(b=>{ const on=b.dataset.mode===R.mode; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); b.classList.toggle('nudge',b.dataset.mode==='big'&&R.upSeen===1&&R.mode==='little'); });
   renderDod();
   const j=$('journey'), f=furthest(), cur=Math.min(f+1,STOPS.length-1);
   j.style.height=(TOP+GAP*(STOPS.length-1)+BOT)+'px';
@@ -1031,7 +1036,7 @@ function renderDod(){
   const p=el.querySelector('.dod-play'); if(p) p.addEventListener('click',()=>tapStop(+p.dataset.i));
   el.hidden=false;
 }
-document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{ R=load(); R.mode=b.dataset.mode; save(R); renderMap(); }));
+document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{ R=load(); R.mode=b.dataset.mode; if(R.mode==='big'&&R.upSeen===1) R.upSeen=2; save(R); renderMap(); }));
 addEventListener('resize',()=>{ drawRoad(); if($('gameScreen').classList.contains('active')) fitGrid(); });
 
 // ════════════ STOP SHEET ════════════
@@ -1211,6 +1216,9 @@ function finish(){
     bestMoves:prev&&prev.bestMoves!=null?Math.min(prev.bestMoves,G.moves):G.moves,
     bestTime:prev&&prev.bestTime!=null?Math.min(prev.bestTime,G.secs):G.secs,
     perfect:!!(perfect||(prev&&prev.perfect)), plays:(prev&&prev.plays||0)+1};
+  // grows with the child: 3 stops with 3 stars in Si Kecil → Mo suggests Si Besar (once; the tab glows on the map)
+  let stepUp=false;
+  if(G.mode==='little'&&!R.upSeen&&bmKidAge()!=='2-3'&&STOPS.filter(x=>((R.stops[x.id]||{}).little||{}).stars===3).length>=3){ R.upSeen=1; stepUp=true; }
   save(R);
   const cur=st[G.mode], opened=furthest()>before&&G.i+1<STOPS.length;
   try{ window.BabyMo&&BabyMo.daily&&BabyMo.daily.mark('dua-game','level'); }catch(e){}
@@ -1224,6 +1232,7 @@ function finish(){
   const b=[];
   if(opened) b.push('<span class="bdg g">'+ui('unlock')+L('Terbuka: ','Unlocked: ')+esc(T2(STOPS[G.i+1].name))+'</span>');
   if(perfect) b.push('<span class="bdg">'+ui('medal')+L('Tanpa Salah!','No Misses!')+'</span>');
+  if(stepUp){ b.push('<span class="bdg g">'+ui('star')+L('Siap coba Si Besar!','Ready for Big Kids!')+'</span>'); setTimeout(()=>{ try{ window.BMGuide&&BMGuide.say(['Hebat! Kamu sudah siap mencoba Si Besar.','Great job! You are ready to try Big Kids.']); }catch(e){} },1800); }
   if(prev&&prev.bestMoves!=null&&(G.moves<prev.bestMoves||G.secs<prev.bestTime)) b.push('<span class="bdg">'+ui('trophy')+L('Rekor baru!','New record!')+'</span>');
   if(G.bonus) b.push('<span class="bdg">'+ui('star')+L('Bonus kartu hari ini','Star card bonus')+'</span>');
   $('dnBadges').innerHTML=b.join('');

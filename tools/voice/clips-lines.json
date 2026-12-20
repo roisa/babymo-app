@@ -841,6 +841,9 @@
 {"id":"lines-601d778c","t":"Tombol GALI dan BANGUN, ambil atau pasang balok","lang":"id","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — Indonesia","p":["index"]},
 {"id":"lines-29d84b72","t":"Dekati kotak emas, dengar hurufnya dan kumpulkan 28!","lang":"id","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — Indonesia","p":["index"]},
 {"id":"lines-0fb63ec1","t":"Sapa warga kampung, mereka memberi petunjuk huruf","lang":"id","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — Indonesia","p":["index"]},
+{"id":"lines-0b76707e","t":"Siapa yang mau main?","lang":"id","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — Indonesia","p":["index"]},
+{"id":"lines-e5a43b3f","t":"Hebat! Kamu sudah siap mencoba Si Besar.","lang":"id","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — Indonesia","p":["index"]},
+{"id":"lines-f1069a4b","t":"Tanpa salah! Mau coba yang lebih seru?","lang":"id","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — Indonesia","p":["index"]},
 {"id":"lines-53ef3658","t":"Hi!","lang":"en","sec":"lines","k":"line","h":"sapaan dengan nama anak / greeting with the child's name","g":"Beranda — English","p":["index"]},
 {"id":"lines-c33433a1","t":"Bismillah, let's start learning!","lang":"en","sec":"lines","k":"line","h":"sapaan / greeting","g":"Beranda — English","p":["index"]},
 {"id":"lines-496a611d","t":"It's late, don't forget your bedtime dua","lang":"en","sec":"lines","k":"line","h":"sapaan / greeting","g":"Beranda — English","p":["index"]},
@@ -876,5 +879,7 @@
 {"id":"lines-64fd369d","t":"DIG and BUILD buttons, take or place blocks","lang":"en","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — English","p":["index"]},
 {"id":"lines-0123030f","t":"Go near the gold boxes, hear the letter and collect all 28!","lang":"en","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — English","p":["index"]},
 {"id":"lines-efa9c62a","t":"Say hi to the villagers, they give you letter clues","lang":"en","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — English","p":["index"]},
-{"id":"lines-6aec4fe2","t":"Peach","lang":"en","sec":"lines","k":"line","h":"nama krayon / crayon name","g":"Meet Baby Mo — English","p":["babymo-puzzle"]}
+{"id":"lines-4346a610","t":"Who wants to play?","lang":"en","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — English","p":["index"]},
+{"id":"lines-c0592996","t":"Great job! You are ready to try Big Kids.","lang":"en","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — English","p":["index"]},
+{"id":"lines-88ed0694","t":"No mistakes! Want to try something harder?","lang":"en","sec":"lines","k":"line","h":"petunjuk yang dibacakan / hint read aloud","g":"Beranda — English","p":["index"]}
 ]

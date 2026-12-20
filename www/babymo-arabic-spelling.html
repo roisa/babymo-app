@@ -1495,6 +1495,8 @@ html[data-bm-theme="classic"] .toast{background:#1F2A6E!important;color:#fff!imp
 .round-card p{color:var(--text-soft);font-weight:700;margin:0 0 14px}
 .round-go{width:100%;min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#34D399,#0EA5A0);color:#fff;font:800 17px var(--f-body,inherit);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 10px 20px -10px rgba(16,150,100,.7)}
 .round-go .wa{width:22px;height:22px}
+.round-go.round-up{background:linear-gradient(135deg,#FFC83D,#F08C00);color:#3A2300;margin-bottom:10px;animation:ruPulse 1.6s ease-in-out infinite}@keyframes ruPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.round-go.round-alt{min-height:48px;font-size:15.5px;opacity:.92}
 .round-rest{margin-top:8px;width:100%;min-height:46px;border-radius:999px;border:1px solid rgba(16,185,129,.25);background:transparent;color:var(--text);font:700 15px var(--f-body,inherit);cursor:pointer}
 .loop-card.album .alb-peek{display:flex;width:74px;flex-wrap:wrap;gap:2px}.loop-card.album .alb-peek span .wa{width:34px;height:34px;display:block}
 html[data-bm-theme="bright"] .loop-card.album{background:linear-gradient(150deg,#FFF1F6,#F3EEFF);border-color:#F5B5CF}
@@ -2532,7 +2534,7 @@ function startGame(startIdx) {
   /* free version (bm-unlock.js): the first word groups are free; the word of the day is always free */
   var bmSec = WORDS[startIdx] ? SECTIONS.findIndex(function (s) { return s.id === WORDS[startIdx].section; }) : 0;
   if (window.BMUnlock && !BMUnlock.allow('kata', bmSec, { onDone: function () { renderMenu(); startGame(startIdx); } })) return;
-  state.roundN = 0;
+  state.roundN = 0; state.roundWrong = 0;
   cancelSpeech(); stopSpeed();
   state.mode = 'learn';
   state.currentIdx = startIdx;
@@ -2627,7 +2629,7 @@ function onTileTap(tile) {
     const nx = document.querySelector('.slot[data-index="' + nextIdx + '"]');
     if (nx) { nx.classList.remove('nudge'); void nx.offsetWidth; nx.classList.add('nudge'); }
     tile.classList.add('wrong');
-    state.wrongCount++; state.wordWrong++;
+    state.wrongCount++; state.wordWrong++; state.roundWrong = (state.roundWrong || 0) + 1;
     // Encourage on a wrong tap (a reaction every correct letter would be
     // too noisy in a spelling game — correct letters just get a soft sfx).
     if (window.BabyMo && BabyMo.react) BabyMo.react('wrong');
@@ -2961,7 +2963,8 @@ document.addEventListener('click', function (e) {
 const ROUND_N = 5;
 const DISTRACT = ['ب','ت','س','م','ن','ل','ر','د','ك','ف','ق','ج','ه','و','ي','ع'];
 const LVKEY = 'bm_kata_level';
-function kLevel() { try { const v = localStorage.getItem(LVKEY); return v === 'medium' || v === 'hard' ? v : 'easy'; } catch (e) { return 'easy'; } }
+function kLevel() { try { const v = localStorage.getItem(LVKEY); return v === 'medium' || v === 'hard' ? v : v === 'easy' ? 'easy' : (bmKidAge() === '6-8' ? 'medium' : 'easy'); } catch (e) { return 'easy'; } }
+function bmKidAge(){try{var p=JSON.parse(localStorage.getItem('bm_profiles')||'null');if(!p||!p.list)return '';for(var i=0;i<p.list.length;i++)if(p.list[i].id===p.active)return p.list[i].age||'';}catch(e){}return '';}
 function setLevel(v) {
   try { localStorage.setItem(LVKEY, v); } catch (e) {}
   const seg = document.querySelector('#lvlBox .lvl-seg'); if (!seg) { renderLevels(); return; }
@@ -3031,18 +3034,25 @@ function iconBurst(word) {
 /* short rounds: a breather every 5 words */
 function showRoundBreak(nextIdx) {
   const done = state.completedWords.slice(-ROUND_N), m = document.getElementById('roundModal');
+  // grows with the child: 5 words with no wrong tap → Mo offers the next level (the child chooses)
+  const lvI = LEVELS.findIndex(function (x) { return x.id === kLevel(); }), up = !state.roundWrong && lvI < LEVELS.length - 1 && bmKidAge() !== '2-3' ? LEVELS[lvI + 1] : null;
   const sec = getSection(WORDS[nextIdx].section), list = getSectionWords(sec.id), left = list.length - list.indexOf(WORDS[nextIdx]);
   document.getElementById('roundCard').innerHTML =
     '<img class="round-mo" src="baby-mo-poses/baby-mo-yeyy.webp" alt="">'
     + '<h3>' + L('Hebat! 5 kata selesai', 'Great! 5 words done') + '</h3>'
     + '<div class="round-stk">' + done.map(function (w) { return '<span>' + wordArt(w) + '</span>'; }).join('') + '</div>'
     + '<p>' + L('Masih ada ' + left + ' kata ' + sec.name, left + ' more ' + (window.BM_T ? BM_T(sec.name) : sec.name) + ' words to go') + '</p>'
-    + '<button class="round-go" type="button" id="roundGo">' + bwIcon('crescent') + ' ' + L('Lanjut 5 kata lagi', 'Next 5 words') + '</button>'
+    + (up ? '<button class="round-go round-up" type="button" id="roundUp">' + bwIcon('star5') + ' ' + L('Naik ke ' + up.t[0] + '!', 'Try ' + up.t[1] + '!') + '</button>' : '')
+    + '<button class="round-go' + (up ? ' round-alt' : '') + '" type="button" id="roundGo">' + bwIcon('crescent') + ' ' + L('Lanjut 5 kata lagi', 'Next 5 words') + '</button>'
     + '<button class="round-rest" type="button" id="roundRest">' + L('Istirahat dulu', 'Take a break') + '</button>';
   m.hidden = false;
   try { window.BabyMo && BabyMo.react && BabyMo.react('win'); } catch (e) {}
-  document.getElementById('roundGo').onclick = function () { m.hidden = true; state.roundN = 0; state.currentIdx = nextIdx; renderWord(); };
-  document.getElementById('roundRest').onclick = function () { m.hidden = true; state.roundN = 0; cancelSpeech(); showView('Menu'); };
+  document.getElementById('roundGo').onclick = function () { m.hidden = true; state.roundN = 0; state.roundWrong = 0; state.currentIdx = nextIdx; renderWord(); };
+  if (up) {
+    document.getElementById('roundUp').onclick = function () { setLevel(up.id); m.hidden = true; state.roundN = 0; state.roundWrong = 0; state.currentIdx = nextIdx; renderWord(); };
+    setTimeout(function () { try { window.BMGuide && BMGuide.say(['Tanpa salah! Mau coba yang lebih seru?', 'No mistakes! Want to try something harder?']); } catch (e) {} }, 900);
+  }
+  document.getElementById('roundRest').onclick = function () { m.hidden = true; state.roundN = 0; state.roundWrong = 0; cancelSpeech(); showView('Menu'); };
 }
 /* sticker album: every word built becomes a sticker; a full category earns a gold badge */
 function renderAlbumCard() {

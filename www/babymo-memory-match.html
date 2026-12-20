@@ -2257,7 +2257,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
 /* ════════════════════════════════════════════
    HOME: one big "Ayo Main!" (the level to play next) + the full list folded away for parents
    ════════════════════════════════════════════ */
-function suggestedMode(){ let m='easy'; try{ m=localStorage.getItem('bm_mm_next')||'easy'; }catch(e){} m=MODES[m]?m:'easy'; return mmFree(m)?m:'medium'; }
+function bmKidAge(){try{var p=JSON.parse(localStorage.getItem('bm_profiles')||'null');if(!p||!p.list)return '';for(var i=0;i<p.list.length;i++)if(p.list[i].id===p.active)return p.list[i].age||'';}catch(e){}return '';}
+function suggestedMode(){ let m='easy'; try{ m=localStorage.getItem('bm_mm_next')||(bmKidAge()==='6-8'?'medium':'easy'); }catch(e){} m=MODES[m]?m:'easy'; return mmFree(m)?m:'medium'; }
 function renderPlayButton(){
   const m=suggestedMode(), c=MODES[m]; if(!c) return;
   document.getElementById('mp-ic').innerHTML=MM_IC(m);

@@ -46,7 +46,8 @@
       return { k: "doa", id: d[0], d: d, sc: (r.bad || 0) * 12 - (r.ok || 0) * 3 + Math.min(20, since(r.last, t)) * 2 + jit(d[0], 6) }; }); }
   function plan() {
     var a = letterPool().sort(function (x, y) { return y.sc - x.sc; }), b = doaPool().sort(function (x, y) { return y.sc - x.sc; }), out = [];
-    while (out.length < 3 && (a.length || b.length)) {
+    var n = 3; try { var pf = JSON.parse(localStorage.getItem("bm_profiles") || "null"), c = pf && pf.list.filter(function (p) { return p.id === pf.active; })[0]; if (c && c.age === "2-3") n = 2; } catch (e) {}
+    while (out.length < n && (a.length || b.length)) {
       var pickDoa = b.length && (!a.length || out.length % 2 === 0);
       out.push(pickDoa ? b.shift() : a.shift());
     }
