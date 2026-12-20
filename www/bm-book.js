@@ -439,7 +439,30 @@
       "html[data-theme='dark'] .bk-w.on{color:#3A2410}html[data-theme='dark'] .bk-name{color:#6EE7B7}",
       "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
       "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-mine{background:#2E2442;color:#F9A8C0}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-bi{color:#D8C8B8;border-top-color:rgba(255,255,255,.15)}html[data-theme='dark'] .bk-yt{color:#FFB37A}html[data-theme='dark'] .bk-fav{background:rgba(255,255,255,.08);color:#8A6A80}html[data-theme='dark'] .bk-fav.on{color:#FB7185;background:rgba(244,63,94,.18)}html[data-theme='dark'] .bk-fav.big{color:#F9A8C0}html[data-theme='dark'] .bk-setp{background:#241C34;color:#FFF1E2}html[data-theme='dark'] .bk-setp .sz button{background:#2E2442;color:#FFF1E2;border-color:#4A3A60}html[data-theme='dark'] .bk-setp .sz button.on{background:#E8590C;border-color:#E8590C}html[data-theme='dark'] .bk-sw .tg{background:#4A3A60}html[data-theme='dark'] .bk-fpr{color:#6EE7B7}html[data-theme='dark'] .bk-hook{background:rgba(255,255,255,.08);color:#E8DACB}html[data-theme='dark'] .bk-hook b{color:#FFB37A}html[data-theme='dark'] .bk-lesson{background:rgba(16,167,101,.16);color:#C8F2DC}html[data-theme='dark'] .bk-lesson b{color:#6EE7B7}html[data-theme='dark'] .bk-bonus{color:#FFD9A0}html[data-theme='dark'] .bk.onsheet .bk-nav{background:linear-gradient(180deg,rgba(46,32,56,0),#2E2038 55%)}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
-      "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i,.bk-wv i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
+      /* the picture layer; the "camera" (camera()) frames it per page */
+      ".bk-art{position:absolute;inset:0;overflow:hidden;transform-origin:var(--cx,50%) var(--cy,80%)}",
+      ".bk-art.cam-est{animation:bkEst 1.6s cubic-bezier(.2,.8,.3,1) both}@keyframes bkEst{from{transform:scale(1.14)}to{transform:none}}",
+      ".bk-art.cam-close{animation:bkClose 1.1s cubic-bezier(.3,.8,.3,1) .15s both}@keyframes bkClose{from{transform:none}to{transform:scale(var(--s,1.2))}}",
+      ".bk-art.cam-push{animation:bkPush 9s ease-out both}@keyframes bkPush{from{transform:none}to{transform:scale(var(--s,1.1))}}",
+      ".bk-art.cam-panl{animation:bkPanL 11s ease-in-out both}@keyframes bkPanL{from{transform:scale(1.14) translateX(4%)}to{transform:scale(1.14) translateX(-4%)}}",
+      ".bk-art.cam-panr{animation:bkPanR 11s ease-in-out both}@keyframes bkPanR{from{transform:scale(1.14) translateX(-4%)}to{transform:scale(1.14) translateX(4%)}}",
+      ".bk-art.cam-low{animation:bkLow 1.3s cubic-bezier(.2,.8,.3,1) both}@keyframes bkLow{from{transform:scale(1.2) translateY(-5%)}to{transform:scale(1.08)}}",
+      /* the turning page darkens towards its spine, like paper */
+      ".bk-pg.out::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%,rgba(255,255,255,.12) 85%,rgba(0,0,0,.25));pointer-events:none;z-index:9}",
+      /* cover: title card on top, the picture in a framed window, buttons under it (nothing covers Mo) */
+      ".bk-pg.cv{background:linear-gradient(165deg,#FFB067,#F07A2E 55%,#C4500F)}.bk.dk .bk-pg.cv,html[data-theme='dark'] .bk-pg.cv{background:linear-gradient(165deg,#3B2A58,#241A38 60%,#170F26)}",
+      ".bk-cvw{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top) + 66px) 5% calc(env(safe-area-inset-bottom) + 14px)}",
+      ".bk-cvw .bk-cover{position:relative;left:auto;right:auto;top:auto;flex:0 0 auto;padding:14px 14px 12px}",
+      ".bk-cvw .bk-art{position:relative;inset:auto;flex:1 1 auto;min-height:150px;border-radius:26px;border:4px solid rgba(255,251,242,.95);box-shadow:0 18px 34px -16px rgba(60,20,0,.75);background:#2A2040}",
+      ".bk.dk .bk-cvw .bk-art,html[data-theme='dark'] .bk-cvw .bk-art{border-color:rgba(255,241,226,.18)}",
+      ".bk-cvw .bk-act.cov{position:relative;left:auto;right:auto;bottom:auto;flex:0 0 auto}",
+      ".bk-cvw .bk-title{font-size:30px;margin:4px 0 6px}",
+      "details.bk-hook{margin:10px auto 0;padding:7px 12px}details.bk-hook summary{cursor:pointer;font-weight:900;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#C2410C;list-style:none;text-align:center}details.bk-hook summary::-webkit-details-marker{display:none}",
+      "details.bk-hook summary::after{content:' ▾'}details.bk-hook[open] summary::after{content:' ▴'}details.bk-hook[open] summary{margin-bottom:4px}",
+      "html[data-theme='dark'] .bk-hook{background:rgba(255,179,122,.12);color:#F3DCC8}html[data-theme='dark'] details.bk-hook summary{color:#FFB37A}",
+      "@media (min-width:600px){.bk-cvw .bk-act.cov{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bk-cvw .bk-act.cov .bk-cont,.bk-cvw .bk-act.cov .bk-setc{grid-column:1/-1;justify-self:center}.bk-cvw .bk-act.cov .bk-cont{justify-self:stretch}}",
+      "@media (max-height:700px){.bk-cvw{gap:9px}.bk-cvw .bk-title{font-size:25px}.bk-cvw .bk-act.cov .bk-btn{min-height:50px;font-size:16px}.bk-cvw .bk-cover{padding:10px 12px 9px}}",
+      "@media (prefers-reduced-motion:reduce){.bk-art,.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i,.bk-wv i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
     ];
     /* .bk.dk (a night-time book, e.g. from Dreamtime) uses the dark-theme look in any theme */
     rules = rules.concat(rules.filter(function (r) { return r.indexOf("html[data-theme='dark'] ") === 0; }).map(function (r) {
@@ -575,8 +598,46 @@
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
-    requestAnimationFrame(function () { placeStar(pg); });
+    requestAnimationFrame(function () { placeStar(pg); camera(pg, i); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
+  }
+
+  /* ── the camera: pages in the same room shouldn't all look the same ──
+     a new place opens wide (settling in); more pages in that place get a close-up on the
+     characters, a slow push-in or a slow pan, never the same framing twice in a row;
+     sad / scared / hugging pages get a close-up. */
+  function sceneOf(p) { if (!p) return ""; if (p.bg) return p.bg; var m = p.svg && /story-bg-([\w-]+)\.webp/.exec(p.svg); return m ? m[1] : p.svg ? "drawn" : ""; }
+  var FEEL = /\b(sedih|menangis|nangis|takut|kaget|peluk|memeluk|cemas|khawatir|malu|marah|sad|cry|cried|crying|tears|scared|afraid|frightened|hug|hugged|worried|shy|angry|upset)\b/i;
+  function camera(pg, i) {
+    var P = R.b.pages, p = P[i], art = pg.querySelector(".bk-art");
+    if (!art || !p || /^(cover|parent|end)$/.test(p.k || "")) return;
+    var sc = sceneOf(p); if (!sc) return;
+    var run = 0; for (var k = 1; k < i; k++) if (sceneOf(P[k]) === sc) run++;   // earlier pages in this place
+    var cams = ["close", "push", "panl", "close", "panr", "low"], cam = run === 0 ? "est" : cams[(run - 1 + (i % 2)) % cams.length];
+    var txt = String((p.t && (p.t[0] + " " + p.t[1])) || "");
+    if (run > 0 && FEEL.test(txt)) cam = "close";
+    if (cam === "close" || cam === "push") {
+      // frame the characters: origin at their feet, as close as fits under the text card
+      var a = art.getBoundingClientRect(), u = null;
+      art.querySelectorAll("[data-who] image,.bk-fig").forEach(function (el) {
+        var r = el.getBoundingClientRect(); if (!r.width || r.height < a.height * .08) return;
+        // story-art pose images are square with empty sides: count the middle 60%
+        var pad = el.tagName.toLowerCase() === "image" ? r.width * .2 : 0, l = r.left + pad, rr = r.right - pad;
+        u = u ? { l: Math.min(u.l, l), r: Math.max(u.r, rr), t: Math.min(u.t, r.top), b: Math.max(u.b, r.bottom) } : { l: l, r: rr, t: r.top, b: r.bottom };
+      });
+      if (!u) { cam = cam === "close" ? "low" : "push"; art.style.setProperty("--cx", "50%"); art.style.setProperty("--cy", "75%"); art.style.setProperty("--s", "1.1"); }
+      else {
+        var card = pg.querySelector(".bk-card"), cb = card ? card.getBoundingClientRect().bottom + 8 : a.top + a.height * .2;
+        var feet = Math.min(u.b, a.bottom - a.height * .04), cx = (u.l + u.r) / 2;
+        var s = Math.min(1.26, (a.width * .94) / Math.max(1, u.r - u.l), feet - u.t > 0 ? (feet - cb) / (feet - u.t) : 1.2);
+        if (cam === "push") s = Math.min(s, 1.1);
+        if (s < 1.06) cam = run % 2 ? "panl" : "panr";
+        else { art.style.setProperty("--cx", ((cx - a.left) / a.width * 100).toFixed(1) + "%"); art.style.setProperty("--cy", ((feet - a.top) / a.height * 100).toFixed(1) + "%"); art.style.setProperty("--s", s.toFixed(3)); }
+      }
+    }
+    if (cam !== "est" && cam === R.lastCam) cam = { close: "low", low: "push", panl: "panr", panr: "low", push: "panl" }[cam];   // never the same framing twice in a row
+    R.lastCam = cam;
+    art.classList.add("cam-" + cam); pg.setAttribute("data-cam", cam);
   }
 
   function placeStar(pg) {
@@ -597,7 +658,7 @@
   function text(p) { return age() === "2-3" && p.s ? T(p.s) : T(p.t); }
   function build(p, i) {
     var pg = D.createElement("div"); pg.className = "bk-pg";
-    var h = "";
+    var h = "";   // the picture goes in .bk-art (the "camera" frames it; on the cover it is the window between title and buttons)
     if (p.svg) h += '<div class="bk-svgw">' + p.svg.replace("<svg", '<svg preserveAspectRatio="xMidYMax slice"') + "</div>";
     if (p.bg) h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v1.webp);background-position:' + (p.fx || 50) + '% 50%"></div>';
     if (p.night) { h += nightSky(); pg.classList.add("night"); }
@@ -608,7 +669,8 @@
         '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '></div>';
     });
     (p.props || []).forEach(function (q) { if (q[7]) h += prop(q); });
-    if (p.k === "cover") h += cover();
+    h = '<div class="bk-art">' + h + "</div>";
+    if (p.k === "cover") { var cv = cover(); h = '<div class="bk-cvw">' + cv[0] + h + cv[1] + "</div>"; pg.classList.add("cv"); }
     else if (p.k === "parent") h += parentCard(p);
     else if (p.k === "end") h += endPage();
     else {
@@ -627,14 +689,14 @@
   }
   function cover() {
     var n = kidName();
-    return '<div class="bk-cover"><div class="bk-kick">' + (R.b.web ? esc(R.b.kick || L("Buku Cerita", "Storybooks")) : L("Buku Cerita Mo · Bab ", "Mo's Storybook · Chapter ") + (R.ch + 1)) + "</div>" +
+    return ['<div class="bk-cover"><div class="bk-kick">' + (R.b.web ? esc(R.b.kick || L("Buku Cerita", "Storybooks")) : L("Buku Cerita Mo · Bab ", "Mo's Storybook · Chapter ") + (R.ch + 1)) + "</div>" +
       (R.b.fav ? favBtn() : "") + '<div class="bk-title">' + esc(T(R.b.title)) + "</div>" +
       '<div class="bk-for">' + starSvg("#FF8A8A").replace("<svg", '<svg style="width:18px;height:18px"') + L("Dibacakan untuk ", "Read for ") + "<b>" + esc(n || L("kamu", "you")) + "</b></div>" +
-      (R.b.hook ? '<div class="bk-hook"><b>' + L("Sebelum membaca, tanya si kecil:", "Before reading, ask your little one:") + "</b>" + esc(T(R.b.hook)) + "</div>" : "") + "</div>" +
+      (R.b.hook ? '<details class="bk-hook"><summary>' + L("Sebelum membaca, tanya si kecil", "Before reading, ask your little one") + "</summary>" + esc(T(R.b.hook)) + "</details>" : "") + "</div>",
       '<div class="bk-act cov">' + (R.resumeAt ? '<button class="bk-btn g bk-cont">' + IC.next.replace("<svg", '<svg style="width:22px;height:22px"') + L("Lanjutkan · halaman " + R.resumeAt, "Continue · page " + R.resumeAt) + "</button>" : "") +
       '<button class="bk-btn ' + (R.resumeAt ? "w" : "g") + ' bk-listen">' + IC.ear + L("Dengarkan cerita", "Listen to the story") + "</button>" +
       '<button class="bk-btn w bk-read">' + IC.book + L("Baca bersama", "Read together") + "</button>" +
-      '<button type="button" class="bk-autot bk-setc">' + setLabel() + "</button></div>";
+      '<button type="button" class="bk-autot bk-setc">' + setLabel() + "</button></div>"];
   }
   function favBtn(big) { var on = R.b.fav && R.b.fav.is(); return '<button class="bk-fav' + (big ? " big" : "") + (on ? " on" : "") + '" aria-pressed="' + !!on + '" aria-label="' + L("Simpan ke Favorit", "Save to favourites") + '">' + IC.heart + (big ? "<span>" + L("Favoritku", "My favourite") + "</span>" : "") + "</button>"; }
   function helpBox() {
