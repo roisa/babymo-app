@@ -2493,7 +2493,19 @@ function startSleep(){
       speechSynthesis.speak(u);
     });
   }
+  /* Tonight's story is a real picture book from the bookshelf (bm-rak.js: one calm bedtime book a night,
+     read in the book reader with the night look). The short text stories below are only the fallback
+     when the book can't load (first open while offline on the web). */
   function openStory(){
+    if (window.BMRak && window.BMBook && BMBook.openWeb) {
+      stopRead();
+      BMRak.openSlug(BMRak.tonight(), { kick: L('Cerita malam ini', "Tonight's story"), dark: 1,
+        doneLabel: { id: 'Selamat tidur', en: 'Good night' }, onFail: openCard });
+      return;
+    }
+    openCard();
+  }
+  function openCard(){
     var st = tonight(), lines = EN ? st.en : st.id;
     document.getElementById('storyCard').innerHTML =
       '<span class="sem">'+IC.book+'</span><div class="sk">'+ic('book','dt-inl')+' '+L('Cerita malam ini', "Tonight's story")+'</div>'
@@ -2513,6 +2525,7 @@ function startSleep(){
     document.getElementById('homeMoon').innerHTML = moonHtml(d, false);
     var hs = document.getElementById('homeStoryT'); hs.innerHTML = '<small></small><b></b>';
     hs.firstChild.textContent = L('Cerita malam ini:', "Tonight's Story:"); hs.lastChild.textContent = tonight().t[EN ? 1 : 0];
+    if (window.BMRak) BMRak.titleOf(BMRak.tonight(), function(t){ if (t) hs.lastChild.textContent = t; });
   }
   document.getElementById('homeMoon').addEventListener('click', function(){ vib(30); openStory(); });
   document.getElementById('homeStory').addEventListener('click', function(){ vib(30); openStory(); });
@@ -2533,9 +2546,12 @@ function startSleep(){
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) renderHome(); });
   window.BM_DREAM = { load:load, night:night, tonight:tonight, storyFor:storyFor, stories:STORIES.length }; /* read-only hook for tests */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderHome); else renderHome();
+  window.addEventListener('load', renderHome);   /* bm-rak.js (deferred) knows tonight's book title */
 })();
 </script>
 <script src="/bm-kit.js" defer></script>
+<script src="bm-book.js" defer></script>
+<script src="bm-rak.js" defer></script>
 
 <style id="dt-fix-1126">
 /* Mo sits a little higher in bed */

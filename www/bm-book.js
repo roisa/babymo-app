@@ -202,7 +202,7 @@
   function css() {
     if (D.getElementById("bm-book-css")) return;
     var st = D.createElement("style"); st.id = "bm-book-css";
-    st.textContent = [
+    var rules = [
       ".bk{position:fixed;inset:0;z-index:100000;background:#1B1430;display:flex;justify-content:center;opacity:0;transition:opacity .28s;font-family:'Nunito',system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:pan-y}",
       ".bk.open{opacity:1}.bk-blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.55);transform:scale(1.1)}",
       ".bk-stage{position:relative;height:100%;width:min(100vw,66vh);overflow:hidden;perspective:1400px;background:#2A2040}",
@@ -288,7 +288,12 @@
       "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
       "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}",
       "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
-    ].join("\n");
+    ];
+    /* .bk.dk (a night-time book, e.g. from Dreamtime) uses the dark-theme look in any theme */
+    rules = rules.concat(rules.filter(function (r) { return r.indexOf("html[data-theme='dark'] ") === 0; }).map(function (r) {
+      return r.replace(/html\[data-theme='dark'\] \.bk([\w-]*)/g, function (m, rest) { return ".bk.dk .bk" + rest; }).replace(/\.bk\.dk \.bk(?=[\s{,])/g, ".bk.dk");
+    }));
+    st.textContent = rules.join("\n");
     D.head.appendChild(st);
   }
 
@@ -316,7 +321,7 @@
     w.pages.forEach(function (p) { pages.push({ k: "story", svg: p.svg, blur: blur(p.svg), t: pair(p.t), q: pair(p.q), star: [Math.round(12 + rnd() * 76), Math.round(44 + rnd() * 26)] }); });
     if (w.card) pages.push({ k: "parent", title: pair(w.card.title), tips: w.card.items.id.map(function (t, i) { return [t, w.card.items.en[i] || t]; }), talk: [] });
     pages.push({ k: "end" });
-    var b = { web: 1, slug: w.slug, title: pair(w.title), kick: w.kick, thumb: w.thumb, pages: pages, onDone: w.onDone };
+    var b = { web: 1, slug: w.slug, title: pair(w.title), kick: w.kick, thumb: w.thumb, pages: pages, onDone: w.onDone, onClose: w.onClose, dark: w.dark, doneLabel: pair(w.doneLabel) };
     return start(b, "w_" + w.slug, -1, (opt && opt.page) || undefined, null);
   }
   function start(b, key, ch, page, opt) {
@@ -328,7 +333,7 @@
     var hi = helpIndex(b);
     if (start === hi && did(b.game, b.task)) { start = hi + 1; opt = opt || { back: 1 }; }
     R = { ch: ch, key: key, b: b, i: -1, auto: false, sound: !muted(), z: 1 };
-    var root = D.createElement("div"); root.className = "bk"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", T(b.title));
+    var root = D.createElement("div"); root.className = "bk" + (b.dark ? " dk" : ""); root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", T(b.title));
     root.innerHTML = '<div class="bk-blur"></div><div class="bk-stage"><div class="bk-top">' +
       '<button class="bk-ib bk-close" aria-label="' + L("Tutup buku", "Close the book") + '">' + IC.x + "</button>" +
       '<div class="bk-chip" aria-label="' + L("Bintang ditemukan", "Stars found") + '">' + starSvg() + '<span class="bk-fn">0/0</span></div><span class="bk-sp"></span>' +
@@ -453,7 +458,7 @@
     return '<div class="bk-sheet"><div class="bk-end"><div class="stk thumb">' + (b.thumb || "") + '<span class="ok">' + IC.check + "</span></div><h3>" + L("Tamat!", "The End!") + "</h3>" +
       "<p>" + L("Terima kasih sudah membaca bersama Mo!", "Thanks for reading with Mo!") + "</p>" +
       '<div class="bk-stars">' + starSvg() + f + "/" + n + L(" bintang ditemukan", " stars found") + (got ? " · +1" : "") + "</div>" +
-      '<button class="bk-btn g bk-done">' + IC.check + L("Kembali ke rak", "Back to the shelf") + "</button>" +
+      '<button class="bk-btn g bk-done">' + IC.check + (b.doneLabel ? esc(T(b.doneLabel)) : L("Kembali ke rak", "Back to the shelf")) + "</button>" +
       '<button class="bk-btn w bk-again">' + IC.again + L("Baca lagi", "Read again") + "</button></div></div>";
   }
   function endPage() {
@@ -538,6 +543,7 @@
 
   /* back from the "help Mo" game: carry on reading on the next page */
   function resume() {
+    if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;   // only the hub carries on a chapter
     var s = load(), r = s.resume; if (!r || R) return;
     if (r.day !== today()) { delete s.resume; save(s); return; }
     var b = BOOKS[r.ch]; if (!b || !did(b.game, b.task)) return;
