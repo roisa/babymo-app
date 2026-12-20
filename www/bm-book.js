@@ -72,7 +72,7 @@
         { k: "story", bg: "kitchen", fx: 36, floor: 94, cast: [["mo-pose24", 54, 27, "mo"]], star: [12, 56],
           t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
           s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
-        { k: "story", bg: "house", fx: 50, floor: 95, cast: [["umi-cheer", 32, 45, "umi"], ["mo-yeyy", 68, 30, "mo"]], star: [84, 34],
+        { k: "story", bg: "house", fx: 50, floor: 80, cast: [["umi-cheer", 32, 45, "umi"], ["mo-yeyy", 68, 30, "mo"]], star: [84, 34],
           t: ["“Setiap pagi adalah hadiah dari Allah,” kata Umi. “Terima kasih, ya Allah, untuk pagi yang indah!” seru Mo.", "“Every morning is a gift from Allah,” says Umi. “Thank you, Allah, for this beautiful morning!” Mo cheers."],
           s: ["“Terima kasih, ya Allah!” seru Mo.", "“Thank you, Allah!” Mo cheers."] },
         { k: "parent", title: ["Pagi Bersama Doa", "Mornings with Du'a"],
@@ -87,6 +87,36 @@
     }
   };
 
+  if (W.BM_BOOKS) Object.keys(W.BM_BOOKS).forEach(function (k) { BOOKS[k] = W.BM_BOOKS[k]; });
+
+  /* drawn scenery props: [kind, x%, bottom%, height%, rotate°, arg]; viewBox → width from aspect-ratio */
+  var PROPS = {
+    bedWilt: [200, 90, function () { var h = '<ellipse cx="100" cy="78" rx="96" ry="12" fill="#7A4A26"/><path d="M6 76q94-26 188 0v8H6z" fill="#8F5A30"/>';
+      [30, 62, 100, 138, 170].forEach(function (x, i) { h += '<path d="M' + x + ' 72q2-26 14-30t16 14" fill="none" stroke="#9AA25A" stroke-width="5" stroke-linecap="round"/><ellipse cx="' + (x + 30) + '" cy="58" rx="9" ry="5" fill="#B9B26A" transform="rotate(50 ' + (x + 30) + ' 58)"/><ellipse cx="' + (x + 8) + '" cy="56" rx="8" ry="4.5" fill="#A8A85E" transform="rotate(-30 ' + (x + 8) + ' 56)"/>'; }); return h; }],
+    bedBloom: [200, 110, function () { var h = '<ellipse cx="100" cy="98" rx="96" ry="12" fill="#7A4A26"/><path d="M6 96q94-26 188 0v8H6z" fill="#8F5A30"/>', c = ["#FF6FA3", "#FFD34D", "#A57BD8", "#FF8A3D", "#FF6FA3"];
+      [30, 62, 100, 138, 170].forEach(function (x, i) { var y = 26 + (i % 2) * 10; h += '<path d="M' + x + ' 92V' + (y + 8) + '" stroke="#3FA34D" stroke-width="5" stroke-linecap="round"/><ellipse cx="' + (x - 9) + '" cy="' + (y + 40) + '" rx="11" ry="5.5" fill="#4CBF5A" transform="rotate(-30 ' + (x - 9) + " " + (y + 40) + ')"/><ellipse cx="' + (x + 9) + '" cy="' + (y + 30) + '" rx="11" ry="5.5" fill="#4CBF5A" transform="rotate(30 ' + (x + 9) + " " + (y + 30) + ')"/>';
+        for (var k = 0; k < 6; k++) { var an = k * Math.PI / 3; h += '<circle cx="' + (x + Math.cos(an) * 8).toFixed(1) + '" cy="' + (y + Math.sin(an) * 8).toFixed(1) + '" r="7" fill="' + c[i] + '"/>'; }
+        h += '<circle cx="' + x + '" cy="' + y + '" r="6" fill="#FFF3B0"/>'; }); return h; }],
+    net: [300, 80, function () { var h = '<rect x="4" y="6" width="8" height="74" rx="3" fill="#E8E8EE"/><rect x="288" y="6" width="8" height="74" rx="3" fill="#E8E8EE"/>';
+      for (var x = 16; x < 288; x += 12) h += '<path d="M' + x + ' 14V72" stroke="#fff" stroke-width="1.2" opacity=".7"/>'; for (var y = 22; y < 72; y += 10) h += '<path d="M12 ' + y + 'H288" stroke="#fff" stroke-width="1.2" opacity=".7"/>';
+      return h + '<rect x="10" y="10" width="280" height="7" rx="3" fill="#fff"/><path d="M12 72H288" stroke="#fff" stroke-width="3"/>'; }],
+    ball: [40, 40, function () { return '<circle cx="20" cy="20" r="17" fill="#D8F04A" stroke="#B5CF2A" stroke-width="2"/><path d="M6 12q10 8 0 18M34 10q-10 10 0 20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'; }],
+    bowl: [90, 46, function () { return '<ellipse cx="45" cy="14" rx="40" ry="9" fill="#F2A14A"/><circle cx="33" cy="11" r="5" fill="#C9772E"/><circle cx="48" cy="9" r="5" fill="#D8873A"/><circle cx="58" cy="13" r="5" fill="#C9772E"/>' +
+      '<path d="M5 14q4 30 40 30t40-30z" fill="#4C9BE8"/><path d="M12 22q33 14 66 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>'; }],
+    drops: [80, 60, function () { var h = ""; [[14, 20], [40, 8], [64, 26], [30, 44], [56, 50]].forEach(function (d) { h += '<path d="M' + d[0] + " " + d[1] + 'q8 10 0 16q-8-6 0-16z" fill="#6EC6FF" opacity=".9"/>'; }); return h; }],
+    card: [60, 74, function (l, c) { return '<rect x="3" y="3" width="54" height="68" rx="10" fill="#fff" stroke="' + (c || "#17A86B") + '" stroke-width="4"/><text x="30" y="52" text-anchor="middle" font-size="40" fill="' + (c || "#17A86B") + '" font-family="Scheherazade New,Amiri,serif">' + l + "</text>"; }]
+  };
+  function prop(q) {
+    if (q[0] === "icon") return '<img class="bk-prop" src="' + q[5] + '" alt="" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:1;transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)">';
+    var P = PROPS[q[0]]; if (!P) return "";
+    return '<div class="bk-prop" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
+  }
+  function nightSky() {
+    var st = "", pts = [[12, 10], [26, 22], [70, 8], [86, 20], [58, 26], [40, 6], [92, 34], [8, 32]];
+    pts.forEach(function (p, i) { st += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 ? 0.7 : 1.1) + '" fill="#FFF6C8" style="animation-delay:' + (i * 0.4) + 's"/>'; });
+    return '<div class="bk-night"></div><svg class="bk-sky" viewBox="0 0 100 40" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="80" cy="12" r="5" fill="#FFF3B0"/><circle cx="82.4" cy="10.6" r="4.4" fill="#2A2C6A"/>' + st + "</svg>";
+  }
+
   /* lines Mo says that aren't in a page */
   var UI = {
     find: ["Cari bintang kecil di setiap halaman!", "Find the little star on every page!"],
@@ -94,7 +124,8 @@
     great: ["Hebat!", "Great job!"],
     back: ["Kamu berhasil membantu Mo! Ayo lanjut.", "You helped Mo! Let's keep reading."],
     end: ["Tamat! Kamu dapat stiker baru.", "The end! You got a new sticker."],
-    mo: ["Halo!", "Hello!"], umi: ["Assalamu'alaikum, Sayang!", "Assalamu'alaikum, sweetheart!"]
+    mo: ["Halo!", "Hello!"], umi: ["Assalamu'alaikum, Sayang!", "Assalamu'alaikum, sweetheart!"],
+    ais: ["Hai, aku Ais!", "Hi, I'm Ais!"], adam: ["Ayo semangat!", "Let's go!"], abi: ["Assalamu'alaikum, Nak!", "Assalamu'alaikum, my dear!"]
   };
 
   /* ── narration: Mo's recorded clip if there is one, else the phone voice; the words light up ── */
@@ -138,7 +169,7 @@
     if (!n) t = String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); });
     return String(t).split(/\s+/).filter(function (w) { return w; }).map(function (w) {
       if (w.indexOf("{n}") >= 0) return '<b class="bk-name">' + esc(n) + "</b>" + esc(w.replace("{n}", ""));
-      var core = w.replace(/[^\p{L}-]/gu, ""), shout = /^(kukuruyuk|cock-a-doodle-doo|hap|yum|hore|hooray)$/i.test(core);
+      var core = w.replace(/[^\p{L}-]/gu, ""), shout = /^(kukuruyuk|cock-a-doodle-doo|hap|yum|hore|hooray|byur|splash|duk|bonk|plok|thwack|wusss|whoosh|meong|meow|prrr|purrr)$/i.test(core);
       return '<span class="bk-w' + (shout ? " sfx" : "") + '">' + esc(w) + "</span>";
     }).join(" ");
   }
@@ -182,6 +213,10 @@
       "@keyframes bkOut{to{transform:rotateY(-88deg);opacity:.6;filter:brightness(.6)}}@keyframes bkOutB{to{transform:translateX(30%);opacity:0}}",
       ".bk-bg{position:absolute;inset:0;background-size:cover;animation:bkKen 16s ease-in-out infinite alternate}",
       "@keyframes bkKen{from{transform:scale(1.02)}to{transform:scale(1.08)}}",
+      ".bk-prop{position:absolute;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}.bk-prop svg{width:100%;height:100%;display:block;overflow:visible}",
+      ".bk-night{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,70,.72),rgba(30,26,90,.5) 60%,rgba(20,16,60,.55));pointer-events:none}",
+      ".bk-sky{position:absolute;left:0;top:0;width:100%;height:46%;pointer-events:none}.bk-sky circle{animation:bkTw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}",
+      ".bk-pg.night .bk-fig{filter:drop-shadow(0 10px 10px rgba(0,0,0,.35)) brightness(.9) saturate(.92)}",
       ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}",
       ".bk-fig img{display:block;width:100%;height:100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
       ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
@@ -197,6 +232,7 @@
       ".bk-name{color:#0E8A4A;font-weight:900;background:rgba(16,167,101,.12);padding:0 4px;border-radius:8px;margin-right:1px}",
       ".bk-ar{margin:10px 0 0;padding:10px 10px 6px;border-radius:18px;background:rgba(16,167,101,.09);text-align:center}",
       ".bk-ar .a{font-family:'Scheherazade New','Amiri',serif;font-size:calc(27px * var(--bkz,1));line-height:1.9;color:#0B6B44;direction:rtl}.bk-ar .a.on{color:#E8590C}",
+      ".bk-ar.long .a{font-size:calc(21px * var(--bkz,1));line-height:1.75}.bk-ar.long .m{font-size:calc(13px * var(--bkz,1))}",
       ".bk-ar .m{font-weight:700;font-size:calc(14.5px * var(--bkz,1));color:#5A4A3A;margin-top:2px}",
       ".bk-top{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0}",
       ".bk-ib{width:46px;height:46px;border-radius:50%;border:none;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#3A2410;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}.bk-ib svg{width:22px;height:22px}",
@@ -345,17 +381,20 @@
     var pg = D.createElement("div"); pg.className = "bk-pg";
     var h = "";
     if (p.bg) h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v1.webp);background-position:' + (p.fx || 50) + '% 50%"></div>';
+    if (p.night) { h += nightSky(); pg.classList.add("night"); }
+    (p.props || []).forEach(function (q) { if (!q[7]) h += prop(q); });
     (p.cast || []).forEach(function (c, j) {
       var floor = p.floor || 92;
       h += '<div class="bk-shadow" style="left:' + c[1] + '%;top:' + (floor - 1.2) + '%;width:' + (c[2] * 0.62) + '%"></div>' +
         '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor) + "%;height:" + c[2] + '%"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"></div>';
     });
+    (p.props || []).forEach(function (q) { if (q[7]) h += prop(q); });
     if (p.k === "cover") h += cover();
     else if (p.k === "parent") h += parentCard(p);
     else if (p.k === "end") h += endPage();
     else {
       h += '<div class="bk-card"><p class="bk-txt" data-say="main">' + words(text(p)) + "</p>" +
-        (p.ar ? '<div class="bk-ar"><div class="a" lang="ar" dir="rtl">' + p.ar.a + '</div><div class="m">' + esc(T(p.ar.m)) + "</div></div>" : "") + "</div>";
+        (p.ar ? '<div class="bk-ar' + (p.ar.a.length > 60 ? " long" : "") + '"><div class="a" lang="ar" dir="rtl">' + p.ar.a + '</div><div class="m">' + esc(T(p.ar.m)) + "</div></div>" : "") + "</div>";
       if (p.k === "choice") h += '<div class="bk-act row"><div class="bk-q">' + esc(T(p.choice.q)) + "</div>" + p.choice.o.map(function (o, k) { return '<button class="bk-btn w bk-opt" data-k="' + k + '">' + esc(T(o.l)) + "</button>"; }).join("") + "</div>";
       if (p.k === "chant") h += '<div class="bk-act side"><div class="bk-q">' + esc(T(p.chant)) + '</div><button class="bk-mic" aria-label="' + L("Aku sudah bilang!", "I said it!") + '">' + IC.mic + "</button></div>";
       if (p.k === "help") h += helpBox();
