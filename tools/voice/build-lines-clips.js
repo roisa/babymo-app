@@ -184,9 +184,13 @@ const PAGES = {
       if (window.BMRak && BMRak.bedtime) BMRak.bedtime.forEach(slug => {
         const x = new XMLHttpRequest(); x.open('GET', 'rak/' + slug + '.json', false); x.send(); if (x.status !== 200) return;
         const w = JSON.parse(x.responseText), k = M === 'en' ? 'en' : 'id', g = 'Buku Cerita · malam / bedtime · ' + slug;
+        // lines the TTS voice keeps garbling as a whole (28 s of noise for one sentence): recorded sentence by sentence;
+        // bm-voice.js plays the sentence clips back to back when the whole line has no clip
+        const SPLIT = ['Baby Mo memegang tiang. Baby Ais membawa pasak. Umi menyiapkan selimut dan lampu kemah.'];
+        const push = (t, h) => SPLIT.includes(t) ? (t.match(/[^.!?…]+[.!?…]*/g) || []).forEach(x => a.push([x.trim(), M, h + ' (per kalimat / per sentence)'])) : a.push([t, M, h]);
         const sp = t => String(t).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, (m, b, c) => b + c.toUpperCase());
         if (w.title && w.title[k]) a.push([sp(w.title[k]), M, g + ' · judul / title']);
-        w.pages.forEach((pg, i) => { if (pg.t && pg.t[k]) a.push([sp(pg.t[k]), M, g + ' · hal. ' + (i + 1)]); if (pg.q && pg.q[k]) a.push([sp(pg.q[k]), M, g + ' · tanya / question']); });
+        w.pages.forEach((pg, i) => { if (pg.t && pg.t[k]) push(sp(pg.t[k]), g + ' · hal. ' + (i + 1)); if (pg.q && pg.q[k]) a.push([sp(pg.q[k]), M, g + ' · tanya / question']); });
       });
       const H = M === 'en'
         ? ['Tap the green button to play!', "Here's how to play.", 'Tap the letters to build the word', 'Listen, then build it!', 'Tap a letter to hear it', 'Tap the letter!',
