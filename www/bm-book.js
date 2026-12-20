@@ -35,6 +35,10 @@
             k: "cover" | "story" | "choice" | "chant" | "help" | "parent" | "end", ...}
      Heights keep the family's sizes: Mo 27% of the page, Umi 45% (adult). {n} = the child's name. */
   var FIG = "book/fig/", BGP = "book/bg/";
+  // figure shapes (width/height of book/fig/*.webp): Safari sizes a height-only box from the
+  // image's natural width, which stretched the figures on iPad. A new figure without an entry
+  // keeps its shape too (object-fit + the size is read when it loads).
+  var FIGAR = {"abi-arms-open-welcome":"458/640","abi-dua-mat-kneel":"426/507","abi-idea-point-stand":"334/639","abi-kneel-arms-open":"390/436","abi-thumbs-up-stand":"216/587","abi-tie-shoes":"223/436","abi-wave-hello":"295/619","adam-clap-cheer":"402/640","adam-crouch-pat":"466/597","adam-give-ball":"274/619","adam-high-five-mo":"571/601","adam-kneel-talk":"452/597","adam-offer":"350/640","adam-proud-hands-hips":"352/640","adam-tennis-hit-forehand":"534/587","adam-tennis-hold-ball":"325/640","adam-tennis-win-fist":"405/606","ais-cheer-fist":"347/625","ais-heart-hands-smile":"299/613","ais-hug-cat":"372/489","ais-hug-kitten":"295/451","ais-idea-point":"349/640","ais-jump-joy":"388/557","ais-sad-tears":"278/500","ais-surprised":"320/640","ais-think-question":"315/582","ais-watering-can":"328/498","ais-wave-hello":"402/601","mo-idea":"313/601","mo-ok":"312/609","mo-pj":"189/360","mo-pose03":"308/596","mo-pose12":"308/479","mo-pose24":"319/600","mo-takbir-mat":"552/504","mo-thanks":"316/606","mo-w01-niat":"469/640","mo-w05-wajah":"475/640","mo-w10-doa":"469/640","mo-wave":"310/602","mo-wow":"281/605","mo-yes":"390/613","mo-yeyy":"401/590","umi-cheer":"240/596","umi-dua":"203/595","umi-explain":"311/600","umi-hold-quran":"197/593","umi-hug-mo":"279/352","umi-offer":"202/587","umi-think":"252/607","umi-wave":"222/585","umi-welcome":"244/594"};
   var BOOKS = {
     0: {
       id: "pagi", title: ["Selamat Pagi, Mo!", "Good Morning, Mo!"], game: "doa-harian", task: "read", url: "babymo-doa-harian.html",
@@ -222,7 +226,7 @@
       ".bk-sky{position:absolute;left:0;top:0;width:100%;height:46%;pointer-events:none}.bk-sky circle{animation:bkTw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}",
       ".bk-pg.night .bk-fig{filter:drop-shadow(0 10px 10px rgba(0,0,0,.35)) brightness(.9) saturate(.92)}",
       ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}",
-      ".bk-fig img{display:block;width:100%;height:100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
+      ".bk-fig img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
       ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
       ".bk-pg.in .bk-fig{animation:bkPop .7s cubic-bezier(.3,1.5,.5,1) both}.bk-pg.in .bk-fig:nth-of-type(2){animation-delay:.12s}",
       "@keyframes bkPop{from{opacity:0;transform:translateX(-50%) translateY(14%) scale(.9)}to{opacity:1;transform:translateX(-50%)}}",
@@ -415,7 +419,7 @@
     (p.cast || []).forEach(function (c, j) {
       var floor = p.floor || 92;
       h += '<div class="bk-shadow" style="left:' + c[1] + '%;top:' + (floor - 1.2) + '%;width:' + (c[2] * 0.62) + '%"></div>' +
-        '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor) + "%;height:" + c[2] + '%"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"></div>';
+        '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '></div>';
     });
     (p.props || []).forEach(function (q) { if (q[7]) h += prop(q); });
     if (p.k === "cover") h += cover();
