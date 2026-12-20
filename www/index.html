@@ -3426,6 +3426,8 @@ document.addEventListener('DOMContentLoaded',function(){
     var fav=null, best=0; for(var g2 in out.games) if(out.games[g2]>best){ best=out.games[g2]; fav=g2; } out.fav=fav;
     var sy=lj('bm_story_v1')||{}; out.story=(sy.ch|0)+(sy.doneDay?1:0); out.weeks=sy.weeks|0;
     var R=lj('bm_room_v1')||{}, own=R.own||{}; out.room=Object.keys(own).length;
+    var K=lj('bm_rak_v1')||{}, lg=(K.log||[]).filter(function(x){ return x&&x.d>=from; }), seen={}; lg.forEach(function(x){ seen[x.s]=1; });
+    out.books=Object.keys(seen).length; out.lastBook=lg.length?lg[lg.length-1].t:null; out.favs=Object.keys(K.fav||{}).length;
     return out; }
   function render(){
     var el=document.getElementById('weekCard'); if(!el) return; var w=week(), E=en();
@@ -3436,12 +3438,14 @@ document.addEventListener('DOMContentLoaded',function(){
       '<div class="wk-days">'+w.played.map(function(x){ return '<div class="wk-d'+(x.on?' on':'')+(x.today?' today':'')+'"><i>'+(x.on?'✓':'')+'</i>'+wd[x.d.getDay()]+'</div>'; }).join('')+'</div>'+
       row('🤲',L(w.duas+' dari 32 doa dipelajari',w.duas+" of 32 du'as learned"),L('Dibaca '+w.reads+'× minggu ini',"Read "+w.reads+"× this week"))+
       row('✍️',L(w.letters+' huruf hijaiyah dilatih',w.letters+' Hijaiyah letters practised'),L('Huruf yang sulit muncul lagi di "Mo Ingat!"','Tricky letters come back in "Mo Remembers!"'))+
+      row('📚',L(w.books+' buku cerita selesai dibaca',w.books+(w.books===1?' storybook':' storybooks')+' finished'),w.lastBook?L('Terakhir: '+w.lastBook[0],'Last: '+w.lastBook[1])+(w.favs?L(' · '+w.favs+' favorit',' · '+w.favs+(w.favs===1?' favourite':' favourites')):''):L('Buka "Buku Cerita" di grup Huruf & Kata','Open "Storybooks" in the Letters & Words group'))+
       row('🎯',L(w.missions+' misi harian selesai',w.missions+' daily missions done'),fav?L('Paling sering dimainkan: '+fav,'Played most: '+fav):L('Belum ada game minggu ini','No games yet this week'))+
       row('📖',L('Cerita Mo: '+Math.min(7,w.story)+' dari 7 bab selesai',"Mo's Story: "+Math.min(7,w.story)+' of 7 chapters done'),(w.weeks?L('Sudah tamat '+w.weeks+'× · ','Finished '+w.weeks+'× · '):'')+L(w.room+' barang di Kamar Mo',w.room+" things in Mo's Room"))+
       '<div class="wk-note">'+L('Hanya tersimpan di perangkat ini. Tidak ada data yang dikirim.','Saved on this device only. Nothing is sent anywhere.')+'</div>';
   }
   render();
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) render(); });
+  window.addEventListener('bm:read',function(){ setTimeout(render,0); });
   document.querySelectorAll('[data-tab="about"]').forEach(function(t){ t.addEventListener('click',function(){ setTimeout(render,30); }); });
   document.querySelectorAll('#langToggle .lang-opt').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(render,60); }); });
 

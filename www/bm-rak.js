@@ -12,7 +12,7 @@
   function en() { try { return (localStorage.getItem("bm_lang") || "id") === "en"; } catch (e) { return false; } }
   function L(a, b) { return en() ? b : a; }
   function T(o) { return o ? (en() ? o.en || o.id : o.id) : ""; }
-  function load() { var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {} s = s && typeof s === "object" ? s : {}; s.read = s.read || {}; s.recent = s.recent || []; return s; }
+  function load() { var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {} s = s && typeof s === "object" ? s : {}; s.read = s.read || {}; s.fav = s.fav || {}; s.recent = s.recent || []; return s; }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function sfx(n) { try { W.BabyMo && BabyMo.sfx && BabyMo.sfx(n); } catch (e) {} }
@@ -83,6 +83,7 @@
       ".rk-ft .go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:8px 13px;border-radius:999px;background:#fff;color:var(--c);font-weight:900;font-size:13.5px;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}.rk-ft .go svg{width:18px;height:18px}",
       ".rk-ft:active{transform:scale(.98)}",
       ".rk-ftdots{display:flex;justify-content:center;gap:6px;margin-top:8px}.rk-ftdots i{width:8px;height:8px;border-radius:50%;background:rgba(138,90,58,.3);transition:width .2s}.rk-ftdots i.c{width:20px;border-radius:4px;background:#E8590C}",
+      ".rk-cv .hf{position:absolute;left:12px;top:7px;z-index:2;width:26px;height:26px;border-radius:50%;background:#fff;color:#F43F5E;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}.rk-cv .hf svg{width:16px;height:16px}",
       ".rk-crow{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 4px;scrollbar-width:none}.rk-crow::-webkit-scrollbar{display:none}",
       ".rk-cb{flex:0 0 auto;width:min(300px,82vw);display:flex;align-items:center;gap:11px;padding:9px 12px 9px 9px;border:none;border-radius:20px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 18px -14px rgba(120,60,0,.6)}",
       ".rk-cv.sm{width:58px!important;height:72px!important;flex:0 0 auto;border-radius:12px}.rk-cb .tx{flex:1;min-width:0}.rk-cb b{display:block;font-weight:900;font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-cb small{display:block;font-weight:700;font-size:12.5px;color:#8A5A3A;margin-top:2px}",
@@ -113,6 +114,7 @@
     D.head.appendChild(st);
   }
   var IC = {
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.6 6.9 4.6c2 0 3.6 1.2 5.1 3 1.5-1.8 3.1-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></svg>',
     read: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>',
     star: '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="#FFC531" stroke="#E8A200" stroke-width="1.2" stroke-linejoin="round"/></svg>',
     find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>',
@@ -144,7 +146,7 @@
     return out;
   }
   function bookBtn(b, st) {
-    return '<button class="rk-b" data-slug="' + esc(b.slug) + '"><div class="rk-cv" data-th="' + esc(b.slug) + '">' + (st.read[b.slug] ? '<span class="ok">' + IC.ok + "</span>" : "") + "</div><b>" + esc(T(b.title)) + "</b></button>";
+    return '<button class="rk-b" data-slug="' + esc(b.slug) + '"><div class="rk-cv" data-th="' + esc(b.slug) + '">' + (st.read[b.slug] ? '<span class="ok">' + IC.ok + "</span>" : "") + (st.fav && st.fav[b.slug] ? '<span class="hf">' + IC.heart + "</span>" : "") + "</div><b>" + esc(T(b.title)) + "</b></button>";
   }
   /* ── front page (20 Dec 2026): Mo's picks carousel, series chips, progress, shelves with planks ── */
   var cat = "";
@@ -221,6 +223,8 @@
     h += progress(st);
     var byS = {}; shelf.books.forEach(function (b) { byS[b.slug] = b; });
     var rec = st.recent.map(function (s) { return byS[s]; }).filter(Boolean).slice(0, 10);
+    var favs = Object.keys(st.fav).sort(function (x, y) { return st.fav[y] - st.fav[x]; }).map(function (s) { return byS[s]; }).filter(Boolean);
+    if (favs.length) h += '<div class="rk-sec rk-favs">' + secHead("#F43F5E", L("Favoritku", "My favourites"), '<span class="ag">' + favs.length + "</span>") + shelfRow(favs, st) + "</div>";
     if (rec.length) h += '<div class="rk-sec">' + secHead("#E8590C", L("Baru dibaca", "Read recently")) + shelfRow(rec, st) + "</div>";
     var secs = sections(shelf), picked = {}; picks(st).forEach(function (b) { picked[b.slug] = 1; });
     var fresh = shelf.books.filter(function (b) { return !st.read[b.slug] && !picked[b.slug]; }).sort(function (x, y) { return hash(x.slug + "n" + dayNo()) - hash(y.slug + "n" + dayNo()); }).slice(0, 10);
@@ -274,8 +278,13 @@
       st.recent = [slug].concat(st.recent.filter(function (s) { return s !== slug; })).slice(0, 12); save(st);
       w.kick = (opt && opt.kick) || k.kick; w.thumb = k.b && k.b.thumb;
       if (opt) { w.dark = opt.dark; w.doneLabel = opt.doneLabel; }
+      w.fav = { is: function () { return !!load().fav[slug]; }, toggle: function () { var s = load(); if (s.fav[slug]) delete s.fav[slug]; else s.fav[slug] = Date.now(); save(s); return !!s.fav[slug]; } };
       w.onDone = function () {
-        var s = load(); s.read[slug] = 1; save(s);
+        var s = load(); s.read[slug] = 1;
+        // reading log for the grown-ups' "This week" card (this device only)
+        var d = new Date(), ds = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+        s.log = (s.log || []).concat([{ d: ds, s: slug, t: [k.b ? k.b.title.id : slug, k.b ? k.b.title.en : slug] }]).slice(-120); save(s);
+        try { W.dispatchEvent(new Event("bm:read")); } catch (e) {}
         try { W.BabyMo && BabyMo.sfx && BabyMo.sfx("win"); } catch (e) {}
         try { return !!(W.BabyMo && BabyMo.daily && BabyMo.daily.reward("rak", "read", 1)); } catch (e) { return false; }
       };
