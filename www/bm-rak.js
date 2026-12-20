@@ -59,6 +59,7 @@
       ".rk-cv{position:relative;width:124px;height:155px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#FFE0B8,#FFC891);box-shadow:0 10px 20px -12px rgba(120,60,0,.6),inset 0 0 0 1px rgba(0,0,0,.04)}",
       ".rk-cv svg{width:100%;height:100%;display:block}.rk-cv::before{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent);z-index:1}",
       ".rk-cv .ok{position:absolute;right:6px;top:6px;z-index:2;width:28px;height:28px;border-radius:50%;background:#10A765;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2.5px #fff}.rk-cv .ok svg{width:16px;height:16px}",
+      ".rk-cv .lk{position:absolute;right:6px;bottom:6px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(58,36,16,.78);color:#FFD34D;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(255,255,255,.85)}.rk-cv .lk svg{width:17px;height:17px}.rk-cv.sm .lk{width:22px;height:22px;right:3px;bottom:3px}.rk-cv.sm .lk svg{width:13px;height:13px}",
       ".rk-cv .ld{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(255,246,230,.7)}.rk-cv .ld i{width:34px;height:34px;border-radius:50%;border:4px solid #FFD9B0;border-top-color:#E8590C;animation:rkSpin .8s linear infinite}@keyframes rkSpin{to{transform:rotate(1turn)}}",
       ".rk-b b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-weight:800;font-size:13.5px;line-height:1.25}",
       ".rk-b:active .rk-cv{transform:scale(.95)}",
@@ -114,6 +115,7 @@
     D.head.appendChild(st);
   }
   var IC = {
+    lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
     heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.6 6.9 4.6c2 0 3.6 1.2 5.1 3 1.5-1.8 3.1-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></svg>',
     read: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>',
     star: '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="#FFC531" stroke="#E8A200" stroke-width="1.2" stroke-linejoin="round"/></svg>',
@@ -146,7 +148,7 @@
     return out;
   }
   function bookBtn(b, st) {
-    return '<button class="rk-b" data-slug="' + esc(b.slug) + '"><div class="rk-cv" data-th="' + esc(b.slug) + '">' + (st.read[b.slug] ? '<span class="ok">' + IC.ok + "</span>" : "") + (st.fav && st.fav[b.slug] ? '<span class="hf">' + IC.heart + "</span>" : "") + "</div><b>" + esc(T(b.title)) + "</b></button>";
+    return '<button class="rk-b" data-slug="' + esc(b.slug) + '"><div class="rk-cv" data-th="' + esc(b.slug) + '">' + lockOf(b.slug) + (st.read[b.slug] ? '<span class="ok">' + IC.ok + "</span>" : "") + (st.fav && st.fav[b.slug] ? '<span class="hf">' + IC.heart + "</span>" : "") + "</div><b>" + esc(T(b.title)) + "</b></button>";
   }
   /* ── front page (20 Dec 2026): Mo's picks carousel, series chips, progress, shelves with planks ── */
   var cat = "";
@@ -162,7 +164,7 @@
       var sx = seriesOf(x.series), sy = seriesOf(y.series);
       return (!!st.read[x.slug] - !!st.read[y.slug]) || ((a ? fits(sy && sy.age, a) : 0) - (a ? fits(sx && sx.age, a) : 0)) || (hash(x.slug + d) - hash(y.slug + d));
     });
-    list.forEach(function (b) { if (out.length < 3 && !used[b.series]) { used[b.series] = 1; out.push(b); } });
+    list.forEach(function (b) { if (out.length < 3 && !used[b.series] && bookFree(b.slug)) { used[b.series] = 1; out.push(b); } });   // Mo only picks books the child can open
     return out;
   }
   function greet() {
@@ -268,7 +270,16 @@
     var s = null; shelf.series.forEach(function (x) { if (b && x.key === b.series) s = x; });
     return { b: b, kick: s ? T(s.title) : L("Buku Cerita", "Storybooks") };
   }
+  function lockOf(slug) { return bookFree(slug) ? "" : '<span class="lk">' + IC.lock + "</span>"; }
+  /* free version: the 15 bedtime books, the first 2 books of every series and the first 5 other books (shelf order) */
+  function bookFree(slug) {
+    if (!W.BMUnlock || BMUnlock.owned() || BEDTIME.indexOf(slug) >= 0 || !shelf) return true;
+    var n = {}, ok = false;
+    shelf.books.some(function (b) { var k = b.series || "_other"; n[k] = (n[k] || 0) + 1; if (b.slug === slug) { ok = n[k] <= (b.series ? 2 : 5); return true; } return false; });
+    return ok;
+  }
   function openBook(slug, el, opt) {
+    if (!bookFree(slug)) { BMUnlock.allow("buku", 1, { title: [kickOf(slug).b ? kickOf(slug).b.title.id : "Buku ini", kickOf(slug).b ? kickOf(slug).b.title.en : "This book"], heading: ["Buku ini ada di Baby Mo Lengkap", "This book is in the full Baby Mo"], onDone: function () { paint(); openBook(slug, el, opt); } }); return; }
     if (busy || !W.BMBook || !BMBook.openWeb) return; busy = true; sfx("tap");
     var cv = el && el.querySelector(".rk-cv,.cv"), ld = null;
     if (cv) { ld = D.createElement("span"); ld.className = "ld"; ld.innerHTML = "<i></i>"; cv.appendChild(ld); }
@@ -383,5 +394,6 @@
     });
   }
   function titleOf(slug, cb) { getShelf(function (sh) { var t = null; (sh ? sh.books : []).forEach(function (b) { if (b.slug === slug) t = T(b.title); }); cb(t); }); }
-  W.BMRak = { open: open, close: close, openSlug: openSlug, tonight: tonight, titleOf: titleOf, bedtime: BEDTIME, lines: function (lang) { return [[GREET[lang === "en" ? 1 : 0], "Buku Cerita · rak / shelf"]]; } };
+  if (W.BMUnlock && BMUnlock.onChange) BMUnlock.onChange(function () { try { if (root && shelf) paint(); } catch (e) {} });
+  W.BMRak = { bookFree: function (s) { return bookFree(s); }, open: open, close: close, openSlug: openSlug, tonight: tonight, titleOf: titleOf, bedtime: BEDTIME, lines: function (lang) { return [[GREET[lang === "en" ? 1 : 0], "Buku Cerita · rak / shelf"]]; } };
 })();
