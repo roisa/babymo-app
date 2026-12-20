@@ -135,3 +135,27 @@ automatically; add a couple of watch screenshots there.
 - Keeps going when the screen dims if the **Mindfulness** background mode is on (see 13 Nov above).
 
 Only `TasbihView.swift` and `WristMotion.swift` changed — no new files, nothing new to drag in.
+
+### Update 20 Dec: after-prayer dhikr, dhikr reminder, double tap
+
+- **Home → Dzikir sholat / After-prayer dhikr** (also a button on the Prayer screen): the same order
+  as "Pray with Mo" on the phone — Istighfar ×3, Subḥānallāh ×33, Alḥamdulillāh ×33, Allāhu akbar
+  ×33, Tahlīl, the closing dhikr (lā ḥawla wa lā quwwata illā billāh) and Āyat al-Kursī read line
+  by line (9 lines). Arabic is copied exactly from the phone app; the meaning shows under it in
+  ID/EN. Seven little bars at the top show which part you're on.
+  - **Count it yourself**: tap the screen, turn the Digital Crown or move the wrist (uses the
+    tasbih ⚙︎ settings: motion, sound, wrist taps).
+  - **Putar / Play**: Mo reads every phrase in his voice and the count runs by itself through all
+    seven parts, with "N to go" for the whole sequence. Tap the screen to pause.
+  - **⏭** skips to the next part (handy if you already did some of it).
+- **Prayer → Ingatkan dzikir / Dhikr reminder**: a gentle alert 20 minutes after each adhan
+  ("Finished Asr? Let's do dhikr") for the next 3 days, topped up whenever the app opens. Tapping it
+  opens the dhikr screen. The wudu reminder is now also topped up at launch.
+- **Double tap** (pinch twice, Apple Watch Series 9 / Ultra 2 or later on watchOS 11): presses
+  Play/Pause on the tasbih and dhikr screens and Listen on a du'a. Older watches simply ignore it.
+- New links: `babymo://dzikir`, `babymo://dzikir/play` (starts reading) and `babymo://tasbih`.
+
+New files to drag in: **`DzikirView.swift`** and the 12 new clips in **`Audio/`**
+(`z-istighfar`, `z-tahlil`, `z-hawqala`, `z-kursi-1…9.mp3` — Mo's voice, the same recordings the
+phone app uses). If `Audio` was added as a folder reference they're picked up automatically;
+otherwise drag the new files onto the watch target.

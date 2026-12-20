@@ -107,6 +107,7 @@ struct TasbihView: View {
                                                                          : AnyShapeStyle(LinearGradient(colors: [BM.greenHi, BM.green], startPoint: .top, endPoint: .bottom))))
                             }
                             .buttonStyle(.plain)
+                            .bmPrimaryAction()
                             .accessibilityLabel(autoPlay ? L("Jeda dzikir", "Pause the dhikr") : L("Putar dzikir otomatis", "Play the dhikr for me"))
                             if autoPlay {
                                 Text(L("\(goals[set] - count) lagi", "\(goals[set] - count) to go"))

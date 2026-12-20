@@ -74,3 +74,15 @@ extension View {
         self.navigationTitle("")
     }
 }
+
+extension View {
+    /// Apple Watch double tap (pinch finger and thumb twice, Series 9 / Ultra 2 and later,
+    /// watchOS 11): presses this button. Use on one button per screen: the Play button.
+    @ViewBuilder func bmPrimaryAction() -> some View {
+        if #available(watchOS 11.0, *) {
+            self.handGestureShortcut(.primaryAction)
+        } else {
+            self
+        }
+    }
+}
