@@ -499,6 +499,8 @@
 
   function open(ch, page, opt) {
     ch = ch | 0; if (!has(ch)) return false;
+    // chapters 1–2 are free; the rest are in the full Baby Mo (the unlock sheet opens the chapter once bought)
+    if (W.BMUnlock && !BMUnlock.levelFree("cerita", ch)) { BMUnlock.allow("cerita", ch, { onDone: function () { open(ch, page, opt); } }); return "locked"; }
     return start(BOOKS[ch], "c" + ch, ch, page, opt);
   }
   /* a babymo.id picture book from the bookshelf (www/rak/<slug>.json, see bm-rak.js) */
@@ -610,7 +612,7 @@
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
-    requestAnimationFrame(function () { placeStar(pg); camera(pg, i); });
+    requestAnimationFrame(function () { if (!R) return; placeStar(pg); camera(pg, i); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
     if (R.turns && R.turns[i]) setTimeout(function () { if (R && R.i === i && !cur && !(ss && ss.speaking)) showTurn(i, function () { autoNext(i); }); }, 1600);   // voice off (or nothing being read): the moment comes on its own
   }

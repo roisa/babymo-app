@@ -59,7 +59,11 @@
     kebun:    { title: ["Kebun Ais", "Ais's Garden"], unit: ["Tanaman lainnya", "More plants"], icon: "kebun-ais", free: 3 },
     tenis:    { title: ["Tenis Adam", "Adam's Tennis"], unit: ["Latihan berikutnya", "The next drills"], icon: "tenis-adam", free: 3 },
     dua:      { title: ["Dua Journey", "Dua Journey"], unit: ["Perjalanan berikutnya", "The next stops"], icon: "dua-journey", free: 3 },
-    colour:   { title: ["Mewarnai Baby Mo", "Colour Baby Mo"], unit: ["Halaman mewarnai berikutnya", "More colouring pages"], icon: "puzzle", free: 5 }
+    colour:   { title: ["Mewarnai Baby Mo", "Colour Baby Mo"], unit: ["Halaman mewarnai berikutnya", "More colouring pages"], icon: "puzzle", free: 5 },
+    // books (Dec 2026): Cerita Mo chapters 1–2 and about 40 shelf books are free (BMRak.bookFree: the 15 bedtime
+    // books, the first 2 of every series, the first 5 other books); reading aloud stays free in every open book
+    cerita:   { title: ["Cerita Mo", "Mo's Story"], unit: ["Bab Cerita Mo berikutnya", "The next Mo's Story chapters"], icon: "buku-cerita", free: 2, sub: ["Bab 1 dan 2 sudah kamu baca! Minta Ayah atau Bunda membuka bab berikutnya, ya.", "You've read chapters 1 and 2! Ask a grown-up to open the next chapters."] },
+    buku:     { title: ["Buku Cerita", "Storybooks"], unit: ["Buku cerita lainnya", "More storybooks"], icon: "buku-cerita", free: 1, sub: ["Ada banyak buku gratis di rak. Untuk buku ini, minta Ayah atau Bunda membukanya, ya.", "There are lots of free books on the shelf. For this one, ask a grown-up to unlock it."] }
   };
   var FEATURES = {
     // Doa Harian "Dengarkan Semua": the free version plays the first du'a of the playlist
@@ -199,7 +203,7 @@
     if (levelFree(game, i)) return true;
     var g = GAMES[game]; o = o || {};
     var t = o.title || g.unit;
-    ask({ title: t, heading: o.heading || [t[0] + " ada di Baby Mo Lengkap", t[1] + " are waiting in the full Baby Mo"], icon: g.icon, kind: "level", game: g.title, onDone: o.onDone });
+    ask({ title: t, heading: o.heading || [t[0] + " ada di Baby Mo Lengkap", t[1] + " are waiting in the full Baby Mo"], icon: g.icon, kind: "level", game: g.title, sub: o.sub || g.sub, onDone: o.onDone });
     return false;
   }
   function featureOpen(f) { return owned() || !FEATURES[f]; }
@@ -382,7 +386,7 @@
       '<span class="gi"><img src="' + img("icons/games/" + icon + ".svg") + '" alt="" draggable="false"></span><span class="lk">' + LOCK_SVG + "</span></div>" +
       '<div class="bmu-k">' + L("Baby Mo Lengkap", "The full Baby Mo") + "</div>" +
       '<h2 id="bmuT">' + (o.heading ? esc(L(o.heading[0], o.heading[1])) : esc(L(t[0], t[1])) + L(" ada di Baby Mo Lengkap", " is in the full Baby Mo")) + "</h2>" +
-      '<p class="bmu-sub">' + (o.kind === "level" ? L("Hebat, bagian gratisnya sudah kamu mainkan! Minta Ayah atau Bunda membuka sisanya ya 💛", "Well done, you've played the free part! Ask a grown-up to unlock the rest 💛")
+      '<p class="bmu-sub">' + (o.sub ? esc(L(o.sub[0], o.sub[1])) : o.kind === "level" ? L("Hebat, bagian gratisnya sudah kamu mainkan! Minta Ayah atau Bunda membuka sisanya ya 💛", "Well done, you've played the free part! Ask a grown-up to unlock the rest 💛")
         : L("Minta Ayah atau Bunda membukanya ya 💛", "Ask a grown-up to unlock it 💛")) + "</p>" +
       '<button type="button" class="bmu-btn sun" data-a="grown">' + L("Panggil Ayah / Bunda", "Get a grown-up") + "</button>" +
       '<button type="button" class="bmu-link" data-a="close">' + (onCover ? L("Kembali ke beranda", "Back to home") : L("Main yang lain", "Play something else")) + "</button>";
@@ -401,6 +405,7 @@
         "<li><i>✓</i>" + L("Semua level di setiap game: 28 huruf hijaiyah, semua musim Pulau Hijaiyah, semua ruangan, latihan, dan kata",
           "Every level of every game: all 28 hijaiyah letters, every Hijaiyah Island season, every room, drill and word group") + "</li>" +
         "<li><i>✓</i>" + L("Semua 40 halaman Mewarnai Baby Mo", "All 40 Colour Baby Mo pages") + "</li>" +
+        "<li><i>✓</i>" + L("Semua buku di rak Buku Cerita dan ketujuh bab Cerita Mo, lengkap dengan dibacakan dan Giliranmu!", "Every book on the Storybooks shelf and all seven Mo's Story chapters, read aloud, with \"Your turn!\" moments") + "</li>" +
         "<li><i>✓</i>" + L("🎧 Dengarkan Semua: doa pagi, siang, sore, dan malam diputar berurutan, bisa diulang 3× untuk menghafal",
           "🎧 Listen to All: the morning, daytime, evening and night du'as play one after another, with 3× repeat for memorising") + "</li>" +
         "<li><i>✓</i>" + L("Semua level dan game baru berikutnya", "Every new level and game we add") + "</li>" +
