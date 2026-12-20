@@ -1,0 +1,86 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Start dhikr with ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai dzikir dengan ${applicationName}"
+          }
+        }
+      }
+    },
+    "After-prayer dhikr with ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzikir sesudah sholat dengan ${applicationName}"
+          }
+        }
+      }
+    },
+    "Bedtime with ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidur bareng ${applicationName}"
+          }
+        }
+      }
+    },
+    "Good night ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selamat tidur ${applicationName}"
+          }
+        }
+      }
+    },
+    "Tasbih with ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasbih bersama ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open ${applicationName} tasbih": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka tasbih ${applicationName}"
+          }
+        }
+      }
+    },
+    "Sleep du'a with ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doa tidur bersama ${applicationName}"
+          }
+        }
+      }
+    },
+    "Read the sleep du'a with ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bacakan doa tidur dengan ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

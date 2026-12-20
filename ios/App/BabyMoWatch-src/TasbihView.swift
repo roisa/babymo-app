@@ -42,6 +42,7 @@ struct TasbihView: View {
     @State private var crown = 0.0
     @State private var lastCrownStep = 0
     @State private var bob = false
+    @State private var earned = 0
 
     private var goals: [Int] { mode == 1 ? [33, 33, 33] : [33, 33, 34] }
 
@@ -195,6 +196,7 @@ struct TasbihView: View {
                 .foregroundStyle(Color(red: 0.23, green: 0.16, blue: 0))
                 .padding(.horizontal, 10).padding(.vertical, 2)
                 .background(Capsule().fill(BM.gold))
+            if earned > 0 { StarsEarned(stars: earned) }
             Spacer(minLength: 0)
             Image("mo-happy-up")
                 .resizable().scaledToFit()
@@ -262,6 +264,8 @@ struct TasbihView: View {
         if count >= goals[set] {
             if set == 2 {
                 bmHaptic(.success, enabled: haptic)
+                DhikrLog.finishedTasbih()
+                earned = StarSync.shared.award(3, for: "tasbih")
                 withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) { done = true }
             } else {
                 bmHaptic(.notification, enabled: haptic)

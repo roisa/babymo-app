@@ -44,6 +44,7 @@ final class PetState: ObservableObject {
             streak += 1
             store.set(streak, forKey: "bm_pet_streak")
             store.set(Self.dayKey(), forKey: "bm_pet_last_done")
+            StarSync.shared.award(2, for: "pet")
         }
     }
 }

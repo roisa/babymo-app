@@ -159,3 +159,35 @@ New files to drag in: **`DzikirView.swift`** and the 12 new clips in **`Audio/`*
 (`z-istighfar`, `z-tahlil`, `z-hawqala`, `z-kursi-1…9.mp3` — Mo's voice, the same recordings the
 phone app uses). If `Audio` was added as a folder reference they're picked up automatically;
 otherwise drag the new files onto the watch target.
+
+### Update 20 Dec (part 2): Bedtime with Mo, stars to the iPhone, Dhikr complication, Siri
+
+- **Bedtime with Mo** (Home → *Tidur bareng Mo*; same screen engine as the dhikr): the du'a before
+  sleeping in Mo's voice, then 33 Subḥānallāh · 33 Alḥamdulillāh · 34 Allāhu akbar, then a dark
+  "Good night! Mo is off to sleep too" screen (motion counting stops so the watch can rest). Play,
+  tap, crown, wrist and double tap all work as on the dhikr screen. Watch art only (render 1 Mo).
+- **Stars go to the iPhone star jar** (`StarSync.swift` on the watch, `WatchStars` at the bottom of
+  `ios/App/App/AppDelegate.swift` on the phone): after-prayer dhikr +5 (up to 5 a day), bedtime +3,
+  tasbih +3, Mo's pet +2, listening to a du'a to the end +1 (up to 5 a day). The finish screens say
+  "+5 to the star jar". The watch hands them to the phone with WatchConnectivity; when Baby Mo is open
+  on the iPhone the stars fly into the jar (`BabyMo.addStars`). Phone ↔ watch only, no server.
+- **Dhikr complication** (`../BabyMoWatchWidget-src/DhikrWidget.swift`): a ring that fills with
+  today's after-prayer dhikr (0–5), a moon once bedtime is done; rises in the Smart Stack 20 minutes
+  after each prayer; tapping opens the dhikr (or Bedtime with Mo after 20:00). Circular, corner,
+  rectangular and inline.
+- **Siri / Shortcuts** (`WatchShortcuts.swift`): "Start dhikr with Baby Mo", "Bedtime with Baby Mo",
+  "Tasbih with Baby Mo", "Sleep du'a with Baby Mo" — and in Indonesian "Mulai dzikir dengan Baby Mo",
+  "Tidur bareng Baby Mo", "Tasbih bersama Baby Mo", "Doa tidur bersama Baby Mo"
+  (`AppShortcuts.xcstrings`). Also show up as actions in the Shortcuts app.
+- New links: `babymo://bedtime`, `babymo://bedtime/play`.
+
+Add in Xcode (once, after `git pull`)
+1. Drag **`DhikrLog.swift`**, **`StarSync.swift`**, **`WatchShortcuts.swift`** and
+   **`AppShortcuts.xcstrings`** onto the **BabyMoWatch Watch App** group (Copy items off, target =
+   the watch app).
+2. Select `DhikrLog.swift` → File inspector → Target Membership → also tick **BabyMoWatchWidget**.
+3. Drag `../BabyMoWatchWidget-src/DhikrWidget.swift` onto the **BabyMoWatchWidget** group (widget only).
+4. For Indonesian Siri phrases: Project → **Info → Localizations → +** → Indonesian (if it isn't
+   there already).
+5. The iPhone app needs nothing new: the star code lives in `AppDelegate.swift`, which is already in
+   the App target, and WatchConnectivity is a system framework.

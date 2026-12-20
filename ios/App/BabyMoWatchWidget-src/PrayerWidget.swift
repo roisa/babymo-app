@@ -114,5 +114,6 @@ struct BabyMoWidgets: WidgetBundle {
         PrayerWidget()
         DuaNowWidget()
         RamadanWidget()
+        DhikrWidget()
     }
 }
