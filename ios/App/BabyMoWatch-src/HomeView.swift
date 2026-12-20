@@ -56,6 +56,15 @@ struct HomeView: View {
                 .buttonStyle(.plain)
 
                 NavigationLink {
+                    DzikirView()
+                } label: {
+                    HomeTile(icon: "icon-tasbih",
+                             title: L("Dzikir sholat", "After-prayer dhikr"),
+                             sub: L("Istighfar · tasbih · Ayat Kursi", "Istighfar · tasbih · Ayat al-Kursi"))
+                }
+                .buttonStyle(.plain)
+
+                NavigationLink {
                     QiblaView()
                 } label: {
                     HomeTile(icon: "icon-pray",

@@ -153,6 +153,7 @@ struct DuaPlayerView: View {
                             .background(Circle().fill(BM.greenLo).offset(y: 3))
                     }
                     .buttonStyle(.plain)
+                    .bmPrimaryAction()
                     .accessibilityLabel(L("Dengarkan", "Listen"))
                 }
 

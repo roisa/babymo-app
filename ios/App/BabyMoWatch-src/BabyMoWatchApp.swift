@@ -12,10 +12,13 @@ enum Route: Hashable {
     case dua(String, autoplay: Bool)
     case qibla
     case ramadan
+    case dzikir(autoplay: Bool)
+    case tasbih
 }
 
-/// Shared navigation state: widgets open babymo://dua/<id>, babymo://qibla, babymo://ramadan;
-/// the wake-up notification opens the waking-up du'a and plays it.
+/// Shared navigation state: widgets open babymo://dua/<id>, babymo://qibla, babymo://ramadan,
+/// babymo://dzikir (add /play to start reading) and babymo://tasbih; the wake-up notification
+/// opens the waking-up du'a and plays it; the dhikr reminder opens the after-prayer dhikr.
 final class AppRouter: ObservableObject {
     static let shared = AppRouter()
     @Published var path: [Route] = []
@@ -28,6 +31,8 @@ final class AppRouter: ObservableObject {
             if WatchDuas.byId(id) != nil { path = [.dua(id, autoplay: false)] }
         case "qibla": path = [.qibla]
         case "ramadan": path = [.ramadan]
+        case "dzikir": path = [.dzikir(autoplay: url.lastPathComponent == "play")]
+        case "tasbih": path = [.tasbih]
         default: break
         }
     }
@@ -37,6 +42,9 @@ final class AppDelegate: NSObject, WKApplicationDelegate, UNUserNotificationCent
     func applicationDidFinishLaunching() {
         UNUserNotificationCenter.current().delegate = self
         WakeUp.refresh()
+        // top up the prayer alerts (they are scheduled a few days ahead)
+        if PrayerSettings.remindersOn { PrayerReminders.schedule(city: PrayerSettings.city) }
+        DzikirReminders.refresh()
     }
 
     // Show the wake-up alert even when the app is open.
@@ -48,8 +56,11 @@ final class AppDelegate: NSObject, WKApplicationDelegate, UNUserNotificationCent
     // Tapping the wake-up alert opens the waking-up du'a and Mo reads it.
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        if response.notification.request.identifier.hasPrefix(WakeUp.prefix) {
+        let id = response.notification.request.identifier
+        if id.hasPrefix(WakeUp.prefix) {
             DispatchQueue.main.async { AppRouter.shared.path = [.dua("wakeup", autoplay: true)] }
+        } else if id.hasPrefix(DzikirReminders.prefix) {
+            DispatchQueue.main.async { AppRouter.shared.path = [.dzikir(autoplay: false)] }
         }
         completionHandler()
     }
@@ -70,6 +81,8 @@ struct BabyMoWatchApp: App {
                             if let d = WatchDuas.byId(id) { DuaPlayerView(dua: d, autoplay: autoplay) }
                         case .qibla: QiblaView()
                         case .ramadan: RamadanView()
+                        case let .dzikir(autoplay): DzikirView(autoplay: autoplay)
+                        case .tasbih: TasbihView()
                         }
                     }
             }

@@ -20,6 +20,7 @@ private func countdown(from now: Date, to t: Date) -> String {
 struct PrayerView: View {
     @State private var city = PrayerSettings.city
     @State private var reminders = PrayerSettings.remindersOn
+    @State private var dzikirReminders = DzikirReminders.on
 
     var body: some View {
         TimelineView(.everyMinute) { ctx in
@@ -83,6 +84,23 @@ struct PrayerView: View {
                     }
                     .tint(BM.green)
                     .padding(.horizontal, 6)
+
+                    Toggle(isOn: $dzikirReminders) {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(L("Ingatkan dzikir", "Dhikr reminder")).font(BM.display(13))
+                            Text(L("\(DzikirReminders.delayMinutes) menit sesudah adzan", "\(DzikirReminders.delayMinutes) min after each adhan")).font(BM.body(10.5)).opacity(0.75)
+                        }
+                    }
+                    .tint(BM.green)
+                    .padding(.horizontal, 6)
+
+                    NavigationLink {
+                        DzikirView()
+                    } label: {
+                        Label(L("Dzikir sesudah sholat", "After-prayer dhikr"), systemImage: "sparkles")
+                    }
+                    .buttonStyle(BMButtonStyle())
+                    .padding(.top, 2)
                 }
                 .padding(.horizontal, 4)
             }
@@ -93,6 +111,17 @@ struct PrayerView: View {
             PrayerSettings.city = c
             WidgetCenter.shared.reloadAllTimelines()
             if reminders { PrayerReminders.schedule(city: c) }
+            if dzikirReminders { DzikirReminders.schedule(city: c) }
+        }
+        .onChange(of: dzikirReminders) { _, on in
+            DzikirReminders.on = on
+            if on {
+                DzikirReminders.enable(city: city) { granted in
+                    if !granted { dzikirReminders = false; DzikirReminders.on = false }
+                }
+            } else {
+                DzikirReminders.clear()
+            }
         }
         .onChange(of: reminders) { _, on in
             PrayerSettings.remindersOn = on
