@@ -133,8 +133,8 @@
   };
 
   /* ── narration: Mo's recorded clip if there is one, else the phone voice; the words light up ── */
-  var ss = W.speechSynthesis, tick = 0, cur = null;
-  function stop() { clearInterval(tick); tick = 0; cur = null; try { ss && ss.cancel(); } catch (e) {} D.querySelectorAll(".bk-w.on").forEach(function (w) { w.classList.remove("on"); }); }
+  var ss = W.speechSynthesis, tick = 0, cur = null, seq = null;
+  function stop() { clearInterval(tick); tick = 0; cur = null; seq = null; try { ss && ss.cancel(); } catch (e) {} D.querySelectorAll(".bk-w.on").forEach(function (w) { w.classList.remove("on"); }); }
   function spokenOf(t) {
     var n = kidName();
     return String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); }) || "";
@@ -142,10 +142,11 @@
   function speakSeq(items, done) {
     stop();
     if (muted() || !ss || !W.SpeechSynthesisUtterance || !items.length) { if (done) done(); return; }
-    var i = 0, me = {}; cur = me;
+    var i = 0, me = {}; cur = me; seq = { items: items, done: done, at: 0 };
     function next() {
       if (cur !== me) return;
-      if (i >= items.length) { clearInterval(tick); tick = 0; if (done) done(); return; }
+      if (i >= items.length) { clearInterval(tick); tick = 0; cur = null; seq = null; paintPP(); if (done) done(); return; }
+      seq.at = i;
       var it = items[i++], u = new SpeechSynthesisUtterance(it.t), words = it.el ? it.el.querySelectorAll(".bk-w") : [], t0 = 0;
       u.lang = it.lang || (en() ? "en-US" : "id-ID"); u.rate = it.lang === "ar-SA" ? 0.8 : 0.92;
       var total = 0, ends = []; for (var w = 0; w < words.length; w++) { total += words[w].textContent.length + 1; ends.push(total); }
@@ -163,9 +164,29 @@
       u.onend = fin; u.onerror = fin;
       try { ss.speak(u); } catch (e) { fin(); }
     }
-    next();
+    next(); paintPP();
   }
   function sayOne(t, cb) { speakSeq([{ t: t }], cb); }
+  /* pause / play: pausing keeps the sentence Mo was on; play says it again from there */
+  function pauseRead() {
+    if (!R || !seq) return;
+    var rest = seq.items.slice(seq.at), d = seq.done;
+    stop(); R.paused = { items: rest, done: d }; paintPP();
+  }
+  function playRead() {
+    if (!R) return;
+    if (!R.sound) { R.sound = true; paintTop(); }
+    var p = R.paused; R.paused = null;
+    if (p && p.items.length) speakSeq(p.items, p.done); else narrate();
+  }
+  function paintPP() {
+    if (!R || !R.root) return; var b = R.root.querySelector(".bk-pp"); if (!b) return;
+    var on = !!cur; b.hidden = !R.sound;
+    b.innerHTML = on ? IC.pause : IC.play;
+    b.setAttribute("aria-label", on ? L("Jeda", "Pause") : L("Putar", "Play"));
+  }
+  function autoPref() { try { return localStorage.getItem("bm_book_auto") === "1"; } catch (e) { return false; } }
+  function autoLabel() { return L("Balik halaman otomatis: ", "Turn pages automatically: ") + "<b>" + (autoPref() ? L("Nyala", "On") : L("Mati", "Off")) + "</b>"; }
 
   /* words as spans (sound words big), {n} = the child's name */
   function words(t) {
@@ -190,6 +211,7 @@
     book: '<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
     mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     again: '<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
@@ -244,7 +266,8 @@
       ".bk-ar .m{font-weight:700;font-size:calc(14.5px * var(--bkz,1));color:#5A4A3A;margin-top:2px}",
       ".bk-top{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0}",
       ".bk-ib{width:46px;height:46px;border-radius:50%;border:none;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#3A2410;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}.bk-ib svg{width:22px;height:22px}",
-      ".bk-ib.off{color:#A89A8A}.bk-sp{flex:1}",
+      ".bk-ib.off{color:#A89A8A}.bk-sp{flex:1}.bk-ib[hidden]{display:none}",
+      ".bk-autot{align-self:center;border:none;background:rgba(255,255,255,.88);color:#5A4632;font:800 13.5px Nunito,sans-serif;padding:8px 14px;min-height:36px;border-radius:999px;cursor:pointer;box-shadow:0 4px 12px -8px rgba(0,0,0,.5)}.bk-autot b{color:#C2410C}.bk-autot[aria-pressed=true] b{color:#0B8A55}",
       ".bk-chip{display:flex;align-items:center;gap:5px;height:46px;padding:0 14px 0 9px;border-radius:999px;background:rgba(255,255,255,.92);font-weight:900;font-size:17px;color:#7A3E00;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}.bk-chip svg{width:26px;height:26px}",
       ".bk-chip.bump{animation:bkBump .6s cubic-bezier(.3,1.6,.5,1)}@keyframes bkBump{40%{transform:scale(1.25)}}",
       ".bk-nav{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:0 14px calc(env(safe-area-inset-bottom) + 14px)}",
@@ -290,7 +313,7 @@
       "html[data-theme='dark'] .bk-ar{background:rgba(16,167,101,.16)}html[data-theme='dark'] .bk-ar .a{color:#6EE7B7}html[data-theme='dark'] .bk-ar .m,html[data-theme='dark'] .bk-for{color:#D8C8B8}",
       "html[data-theme='dark'] .bk-w.on{color:#3A2410}html[data-theme='dark'] .bk-name{color:#6EE7B7}",
       "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
-      "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}",
+      "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
       "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
     ];
     /* .bk.dk (a night-time book, e.g. from Dreamtime) uses the dark-theme look in any theme */
@@ -342,6 +365,7 @@
       '<button class="bk-ib bk-close" aria-label="' + L("Tutup buku", "Close the book") + '">' + IC.x + "</button>" +
       '<div class="bk-chip" aria-label="' + L("Bintang ditemukan", "Stars found") + '">' + starSvg() + '<span class="bk-fn">0/0</span></div><span class="bk-sp"></span>' +
       '<button class="bk-ib bk-sz" aria-label="' + L("Ukuran huruf", "Text size") + '" style="font:900 17px Nunito,sans-serif">Aa</button>' +
+      '<button class="bk-ib bk-pp" hidden></button>' +
       '<button class="bk-ib bk-snd" aria-label="' + L("Bacakan", "Read aloud") + '"></button></div>' +
       '<div class="bk-nav"><button class="bk-arrow prev" aria-label="' + L("Halaman sebelumnya", "Previous page") + '">' + IC.prev + '</button><div class="bk-dots"></div>' +
       '<button class="bk-arrow next" aria-label="' + L("Halaman berikutnya", "Next page") + '">' + IC.next + "</button></div></div>";
@@ -349,7 +373,8 @@
     root.querySelector(".bk-close").onclick = close;
     root.querySelector(".bk-arrow.prev").onclick = function () { go(R.i - 1); };
     root.querySelector(".bk-arrow.next").onclick = function () { go(R.i + 1); };
-    root.querySelector(".bk-snd").onclick = function () { R.sound = !R.sound; if (!R.sound) { R.auto = false; stop(); } else narrate(); paintTop(); };
+    root.querySelector(".bk-snd").onclick = function () { R.sound = !R.sound; R.paused = null; if (!R.sound) { R.auto = false; stop(); } else narrate(); paintTop(); };
+    root.querySelector(".bk-pp").onclick = function () { if (cur) pauseRead(); else playRead(); };
     root.querySelector(".bk-sz").onclick = function () { R.z = R.z >= 1.3 ? 1 : +(R.z + 0.15).toFixed(2); root.style.setProperty("--bkz", R.z); };
     var x0 = null, y0 = 0;
     root.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
@@ -389,6 +414,7 @@
     root.querySelector(".bk-arrow.prev").hidden = R.i <= 0;
     var nx = root.querySelector(".bk-arrow.next"); nx.hidden = R.i >= P.length - 1 || p.k === "cover" || (p.k === "help" && !helped());
     nx.classList.remove("pulse");
+    paintPP();
   }
 
   function go(i, opt) {
@@ -396,7 +422,7 @@
     if (i < 0 || i >= P.length || i === R.i) return;
     if (blocked(i)) { var hb = R.root.querySelector(".bk-help"); if (hb) { hb.classList.remove("shake"); void hb.offsetWidth; hb.classList.add("shake"); } return; }
     var back = i < R.i, stage = R.root.querySelector(".bk-stage"), old = stage.querySelector(".bk-pg:not(.out)");
-    stop(); R.i = i; savePos(); sfx("tap");
+    stop(); R.paused = null; R.i = i; savePos(); sfx("tap");
     var pg = build(P[i], i); pg.classList.add("in"); if (back) pg.classList.add("back");
     stage.insertBefore(pg, R.root.querySelector(".bk-top"));
     if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
@@ -443,7 +469,8 @@
       '<div class="bk-title">' + esc(T(R.b.title)) + "</div>" +
       '<div class="bk-for">' + starSvg("#FF8A8A").replace("<svg", '<svg style="width:18px;height:18px"') + L("Dibacakan untuk ", "Read for ") + "<b>" + esc(n || L("kamu", "you")) + "</b></div></div>" +
       '<div class="bk-act cov"><button class="bk-btn g bk-listen">' + IC.ear + L("Dengarkan cerita", "Listen to the story") + "</button>" +
-      '<button class="bk-btn w bk-read">' + IC.book + L("Baca bersama", "Read together") + "</button></div>";
+      '<button class="bk-btn w bk-read">' + IC.book + L("Baca bersama", "Read together") + "</button>" +
+      '<button type="button" class="bk-autot" aria-pressed="' + autoPref() + '">' + autoLabel() + "</button></div>";
   }
   function helpBox() {
     var b = R.b;
@@ -495,8 +522,15 @@
       if (R.sound && !(ss && ss.speaking)) sayOne(T(UI.found));
     });
     var a;
-    if ((a = pg.querySelector(".bk-listen"))) a.onclick = function () { R.auto = true; R.sound = true; paintTop(); sayOne(T(UI.find), function () { go(1); }); };
-    if ((a = pg.querySelector(".bk-read"))) a.onclick = function () { R.auto = false; go(1); };
+    // "Listen": Mo reads each page and waits for the next-page tap (auto page-turn is a grown-up choice on the cover, off by default)
+    if ((a = pg.querySelector(".bk-listen"))) a.onclick = function () { R.auto = autoPref(); R.sound = true; paintTop(); sayOne(T(UI.find), function () { go(1); }); };
+    // "Read together": a grown-up reads, so Mo stays quiet (the speaker or play button reads a page)
+    if ((a = pg.querySelector(".bk-read"))) a.onclick = function () { R.auto = false; R.sound = false; stop(); paintTop(); go(1); };
+    if ((a = pg.querySelector(".bk-autot"))) a.onclick = function (e) {
+      e.stopPropagation(); var b = e.currentTarget, v = !autoPref();
+      try { localStorage.setItem("bm_book_auto", v ? "1" : "0"); } catch (x) {}
+      b.setAttribute("aria-pressed", v); b.innerHTML = autoLabel();
+    };
     pg.querySelectorAll(".bk-opt").forEach(function (btn) {
       btn.onclick = function () {
         var o = p.choice.o[+btn.getAttribute("data-k")], act = pg.querySelector(".bk-act"), r = act.querySelector(".bk-reply");
