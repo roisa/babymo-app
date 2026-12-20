@@ -62,17 +62,27 @@
       ".rk-cv .ld{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:rgba(255,246,230,.7)}.rk-cv .ld i{width:34px;height:34px;border-radius:50%;border:4px solid #FFD9B0;border-top-color:#E8590C;animation:rkSpin .8s linear infinite}@keyframes rkSpin{to{transform:rotate(1turn)}}",
       ".rk-b b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-weight:800;font-size:13.5px;line-height:1.25}",
       ".rk-b:active .rk-cv{transform:scale(.95)}",
+      ".rk-q{display:flex;align-items:center;gap:8px;padding:0 16px 8px}.rk-qb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:999px;background:#fff;color:#C2410C;box-shadow:0 6px 16px -10px rgba(120,60,0,.55),inset 0 0 0 2px rgba(232,89,12,.12)}",
+      ".rk-qb:focus-within{box-shadow:0 6px 16px -10px rgba(120,60,0,.55),inset 0 0 0 2.5px #E8590C}.rk-qb svg{width:22px;height:22px;flex:0 0 auto}",
+      ".rk-qb input{flex:1;min-width:0;border:none;outline:none;background:none;font:800 16px 'Nunito',sans-serif;color:#3A2410;-webkit-appearance:none;appearance:none}.rk-qb input::placeholder{color:#B08A6A;font-weight:700}.rk-qb input::-webkit-search-cancel-button{display:none}",
+      ".rk-qx{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:none;display:grid;place-items:center;background:#fff;color:#8A5A3A;cursor:pointer;box-shadow:0 6px 16px -10px rgba(120,60,0,.55)}.rk-qx[hidden]{display:none}.rk-qx svg{width:20px;height:20px}",
+      ".rk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:16px 12px;padding:2px 16px 8px;justify-items:center}",
+      ".rk-none{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px;padding:20px 16px;border-radius:24px;background:rgba(255,255,255,.75);text-align:center}.rk-none img{width:110px;height:110px;object-fit:contain}.rk-none b{font-size:17px}.rk-none span{font-weight:700;color:#8A5A3A}",
+      "html[data-theme='dark'] .rk-qb,html[data-theme='dark'] .rk-qx{background:#2E2442;color:#FFB938}html[data-theme='dark'] .rk-qb input{color:#FFF1E2}html[data-theme='dark'] .rk-qb input::placeholder{color:#A898B8}",
+      "html[data-theme='dark'] .rk-none{background:rgba(46,36,66,.8)}html[data-theme='dark'] .rk-none span{color:#D8C8B8}",
       ".rk-off{margin:10px 16px;padding:12px 14px;border-radius:18px;background:#fff;font-weight:800;font-size:15px;text-align:center}",
       "html[data-theme='dark'] .rk{background:linear-gradient(180deg,#1E1830,#2A1F3A);color:#FFF1E2}",
       "html[data-theme='dark'] .rk-x{background:#2E2442;color:#FFB938}html[data-theme='dark'] .rk-h small,html[data-theme='dark'] .rk-st .ct{color:#D8C8B8}",
       "html[data-theme='dark'] .rk-st .ag{background:rgba(255,255,255,.1);color:#E8D8C8}html[data-theme='dark'] .rk-off{background:#2E2442}",
       "html[data-theme='dark'] .rk-cv{box-shadow:0 10px 20px -12px rgba(0,0,0,.8)}",
-      "@media (min-width:700px){.rk-b,.rk-cv{width:150px}.rk-cv{height:188px}}",
+      "@media (min-width:700px){.rk-b,.rk-cv{width:150px}.rk-cv{height:188px}.rk-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}",
       "@media (prefers-reduced-motion:reduce){.rk,.rk-mo,.rk-cv .ld i{animation:none!important;transition:none!important}}"
     ].join("\n");
     D.head.appendChild(st);
   }
   var IC = {
+    find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
     ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
@@ -106,6 +116,7 @@
     if (!root) return;
     var body = root.querySelector(".rk-body"), st = load();
     if (!shelf) { body.innerHTML = '<div class="rk-off">' + L("Rak buku belum bisa dibuka. Coba lagi sebentar, ya.", "The bookshelf couldn't open. Please try again in a moment.") + "</div>"; return; }
+    if (fold(query).trim()) return paintFound(body, st);
     var h = "", story = null;
     try { story = W.BMStory && BMStory.status ? BMStory.status() : null; } catch (e) {}
     if (story) h += '<button class="rk-hero"><span class="th">' + story.thumb + '</span><span class="tx"><small>' + L("Cerita Mo · Bab ", "Mo's Story · Chapter ") + story.n + "/7</small><b>" + esc(story.title) + "</b><span>" + esc(story.sub) + '</span></span><span class="go" aria-hidden="true">›</span></button>';
@@ -163,15 +174,59 @@
     });
   }
 
+  /* search: titles (both languages) and series names; accents, case and punctuation ignored */
+  var query = "";
+  function fold(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’‘`]/g, "").replace(/[^a-z0-9\u0600-\u06ff]+/g, " "); }
+  var SYN = { tidur: "sleep bed", sleep: "tidur bed", malam: "night tidur", night: "malam tidur",
+    sholat: "salat shalat prayer pray", prayer: "sholat salat shalat", doa: "dua du a pray", dua: "doa", gigi: "teeth tooth sikat brush", teeth: "gigi sikat",
+    ikan: "fish laut sea", fish: "ikan laut", laut: "sea ocean ikan", sea: "laut ikan", hewan: "animal", animal: "hewan binatang", tenis: "tennis", tennis: "tenis",
+    ramadan: "ramadhan puasa fasting", puasa: "fasting ramadan ramadhan", allah: "iman faith", ibu: "umi mum mom", ayah: "abi dad", mom: "umi ibu", dad: "abi ayah" };
+  function hay(b, sMap) {
+    if (b._h) return b._h;
+    var se = sMap[b.series];
+    return (b._h = " " + fold([b.title && b.title.id, b.title && b.title.en, se && se.title && se.title.id, se && se.title && se.title.en, b.slug.replace(/-/g, " ")].join(" ")) + " ");
+  }
+  function search(q) {
+    var sMap = {}; shelf.series.forEach(function (x) { sMap[x.key] = x; });
+    var words = fold(q).trim().split(/\s+/).filter(Boolean);
+    var scored = [];
+    shelf.books.forEach(function (b) {
+      var h = hay(b, sMap), score = 0, ok = words.every(function (w) {
+        var alts = [w].concat((SYN[w] || "").split(" ").filter(Boolean));
+        var hit = 0; alts.forEach(function (a, k) { if (h.indexOf(" " + a) >= 0) hit = Math.max(hit, k ? 1 : 3); else if (!k && w.length > 2 && h.indexOf(a) >= 0) hit = Math.max(hit, 2); });
+        score += hit; return hit > 0;
+      });
+      if (ok) { if (fold(T(b.title)).indexOf(fold(q).trim()) === 0) score += 5; scored.push({ b: b, s: score }); }
+    });
+    scored.sort(function (x, y) { return y.s - x.s; });
+    return scored.map(function (x) { return x.b; });
+  }
+  function paintFound(body, st) {
+    var res = search(query);
+    var h = '<div class="rk-sec"><div class="rk-st"><i style="background:#E8590C"></i>' + (res.length ? L(res.length + " buku ditemukan", res.length + (res.length === 1 ? " book found" : " books found")) : L("Belum ketemu", "Nothing found yet")) + "</div>";
+    if (res.length) h += '<div class="rk-grid">' + res.map(function (b) { return bookBtn(b, st); }).join("") + "</div>";
+    else h += '<div class="rk-none"><img src="book/fig/mo-idea.webp" alt=""><b>' + L("Mo belum menemukan buku itu.", "Mo couldn't find that book.") + "</b><span>" + L("Coba kata lain, misalnya “tidur”, “Ais”, atau “sholat”.", "Try another word, like “sleep”, “Ais” or “prayer”.") + "</span></div>";
+    body.innerHTML = h + "</div>";
+    body.scrollTop = 0;
+    body.querySelectorAll(".rk-b").forEach(function (el) { el.onclick = function () { openBook(el.getAttribute("data-slug"), el); }; });
+    lazyThumbs(body);
+  }
   function open() {
     if (root) return;
+    query = "";
     css();
     if (!D.getElementById("bm-rak-art")) { var l = D.createElement("link"); l.id = "bm-rak-art"; l.rel = "stylesheet"; l.href = "rak/story-art.css"; D.head.appendChild(l); }
     root = D.createElement("div"); root.className = "rk"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", L("Buku Cerita", "Storybooks"));
     root.innerHTML = '<div class="rk-top"><button class="rk-x" aria-label="' + L("Kembali", "Back") + '">' + IC.back + '</button><div class="rk-h"><b>' + L("Buku Cerita", "Storybooks") + '</b><small class="rk-n">&nbsp;</small></div>' +
-      '<img class="rk-mo" src="book/fig/mo-wave.webp" alt=""></div><div class="rk-body"></div>';
+      '<img class="rk-mo" src="book/fig/mo-wave.webp" alt=""></div>' +
+      '<div class="rk-q"><label class="rk-qb">' + IC.find + '<input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="' + L("Cari buku… (misal: tidur, Umi, ikan)", "Search books… (e.g. sleep, Umi, fish)") + '" aria-label="' + L("Cari buku", "Search books") + '"></label>' +
+      '<button class="rk-qx" hidden aria-label="' + L("Hapus pencarian", "Clear search") + '">' + IC.x + '</button></div><div class="rk-body"></div>';
     D.body.appendChild(root);
     root.querySelector(".rk-x").onclick = close;
+    var qi = root.querySelector(".rk-q input"), qx = root.querySelector(".rk-qx"), qt = 0;
+    qi.oninput = function () { qx.hidden = !qi.value; clearTimeout(qt); qt = setTimeout(function () { query = qi.value; paint(); }, 120); };
+    qi.onkeydown = function (e) { if (e.key === "Enter") qi.blur(); };
+    qx.onclick = function () { qi.value = ""; qx.hidden = true; query = ""; paint(); qi.focus(); };
     D.addEventListener("keydown", onKey);
     D.documentElement.style.overflow = "hidden";
     requestAnimationFrame(function () { root && root.classList.add("open"); });
