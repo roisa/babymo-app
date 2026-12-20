@@ -185,7 +185,10 @@
      wet paint; a drag brushes it on under the finger. */
   const mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
   const colorC = mk(), eyeC = mk(), strokeC = mk(), maskC = mk(), srcC = mk(), tmpC = mk(), eyeTmpC = mk(), targetC = mk(), eyeTargetC = mk();
-  const cx = c => c.getContext('2d', { willReadFrequently: true });
+  /* only the canvases whose pixels are read back right after drawing (picture analysis) live on the CPU;
+     everything drawn every frame stays on the GPU — all 9 on the CPU made painting lag on iPad */
+  const mkR = () => { const c = mk(); c.__rd = 1; return c; };
+  const cx = c => c.getContext('2d', { willReadFrequently: !!c.__rd });
   let faceEyes = [];
   let lineWall = null, openTok = 0, guideWait = null, magicQueued = false;
   let root, cvs, ctx, fx, fctx, lineImg, labels, regions, order, start, bgL = -1, opts = {}, audio, cur = CRAYONS[0],
@@ -290,7 +293,7 @@
     root.querySelectorAll('.mc-paper canvas').forEach(v => { v.style.width = v.style.height = (k * 100) + '%'; v.style.left = v.style.top = (-c * k * 100) + '%'; });
   }
   function analyse(img) {
-    const c = mk(), x = cx(c); fitDraw(x, img); lineImg = c;
+    const c = mkR(), x = cx(c); fitDraw(x, img); lineImg = c;
     const d = x.getImageData(0, 0, N, N).data, wall = new Uint8Array(N * N);
     for (let i = 0; i < N * N; i++) { if (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11 < 160) wall[i] = 1; }
     lineWall = wall;
@@ -399,7 +402,7 @@
   }
   function mx2Ok(r, g, b) { return true; }
   function alignGuide() {
-    const f = mk(), fx_ = cx(f); fitDraw(fx_, guideImg); if (!lineWall) return f;
+    const f = mkR(), fx_ = cx(f); fitDraw(fx_, guideImg); if (!lineWall) return f;
     const gd = fx_.getImageData(0, 0, N, N).data, dark = new Uint8Array(N * N);
     for (let i = 0; i < N * N; i++) dark[i] = Math.max(gd[i * 4], gd[i * 4 + 1], gd[i * 4 + 2]) < 95 ? 1 : 0;
     const grow = (m, r) => { let a = m; for (let k = 0; k < r; k++) { const o = a.slice(); for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) { const i = y * N + x; if (!a[i] && (a[i - 1] || a[i + 1] || a[i - N] || a[i + N])) o[i] = 1; } a = o; } return a; };
@@ -414,7 +417,7 @@
     for (let sc = best[0] - .02; sc <= best[0] + .021; sc += .005) for (let dx = best[1] - 4; dx <= best[1] + 4; dx++) for (let dy = best[2] - 4; dy <= best[2] + 4; dy++) { const v = score(near, sc, dx, dy); if (v > fs) { fs = v; fb = [sc, dx, dy]; } }
     if (fs < s0 * 1.04 || (fb[0] === 1 && !fb[1] && !fb[2])) return f;
     // draw it so the guide's point c + s(p - c) + d lands on the page's point p
-    const o = mk(), ox = cx(o); ox.fillStyle = '#fff'; ox.fillRect(0, 0, N, N);
+    const o = mkR(), ox = cx(o); ox.fillStyle = '#fff'; ox.fillRect(0, 0, N, N);
     ox.setTransform(1 / fb[0], 0, 0, 1 / fb[0], c - (c + fb[1]) / fb[0], c - (c + fb[2]) / fb[0]); ox.drawImage(f, 0, 0); ox.setTransform(1, 0, 0, 1, 0, 0);
     return o;
   }
@@ -638,8 +641,15 @@
   }
 
   /* ── drawing ── */
-  function compose() {
+  /* while a finger drags, only the area under the new dabs is recomposited (rc = [x, y, w, h]);
+     anything else redraws the whole picture */
+  function clipIn(c, rc) { c.save(); if (rc) { c.beginPath(); c.rect(rc[0], rc[1], rc[2], rc[3]); c.clip(); } return c; }
+  function compose(rc) {
     if (!stroke) return;
+    if (rc) { clipIn(cx(tmpC), rc); if (stroke.magic) clipIn(cx(eyeTmpC), rc); }
+    try { composeIn(); } finally { if (rc) { cx(tmpC).restore(); if (stroke && stroke.magic) cx(eyeTmpC).restore(); } }
+  }
+  function composeIn() {
     const t = cx(tmpC); t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, N, N); t.drawImage(srcC, 0, 0);
     t.globalCompositeOperation = 'destination-in'; t.drawImage(strokeC, 0, 0);
     if (stroke.mask) t.drawImage(stroke.mask, 0, 0);
@@ -647,15 +657,29 @@
     if (stroke.magic) { const e = cx(eyeTmpC); e.globalCompositeOperation = 'source-over'; e.clearRect(0, 0, N, N); e.drawImage(eyeTargetC, 0, 0);
       e.globalCompositeOperation = 'destination-in'; e.drawImage(strokeC, 0, 0); e.globalCompositeOperation = 'source-over'; }
   }
-  function render() {
+  function render(rc) {
+    if (!rc) { renderIn(); return; }
+    clipIn(ctx, rc); const e = clipIn(cx(eyeTmpC), rc);
+    try { renderIn(); } finally { ctx.restore(); e.restore(); }
+  }
+  function renderIn() {
     ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(colorC, 0, 0);
     if (stroke) ctx.drawImage(tmpC, 0, 0);
     ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(lineImg, 0, 0); ctx.globalCompositeOperation = 'source-over';
     if (stroke && !stroke.magic) { const t = cx(eyeTmpC); t.clearRect(0, 0, N, N); t.drawImage(eyeC, 0, 0); t.globalCompositeOperation = 'destination-out'; t.drawImage(tmpC, 0, 0); t.globalCompositeOperation = 'source-over'; ctx.drawImage(eyeTmpC, 0, 0); }
     else { ctx.drawImage(eyeC, 0, 0); if (stroke && stroke.magic) ctx.drawImage(eyeTmpC, 0, 0); }
   }
-  let raf = 0; function draw() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; compose(); render(); }); }
+  let raf = 0, dirt = null, dirtAll = false;
+  function draw(part) {
+    if (!part) dirtAll = true;
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0;
+      const rc = !dirtAll && dirt ? [dirt[0], dirt[1], dirt[2] - dirt[0], dirt[3] - dirt[1]] : null;
+      dirt = null; dirtAll = false; compose(rc); render(rc); });
+  }
   function dab(x, y, r) {
+    const x0 = Math.max(0, Math.floor(x - r - 2)), y0 = Math.max(0, Math.floor(y - r - 2)), x1 = Math.min(N, Math.ceil(x + r + 2)), y1 = Math.min(N, Math.ceil(y + r + 2));
+    dirt = dirt ? [Math.min(dirt[0], x0), Math.min(dirt[1], y0), Math.max(dirt[2], x1), Math.max(dirt[3], y1)] : [x0, y0, x1, y1];
     const s = cx(strokeC), g = s.createRadialGradient(x, y, r * .35, x, y, r);
     g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.75, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     s.fillStyle = g; s.beginPath(); s.arc(x, y, r, 0, Math.PI * 2); s.fill();
@@ -685,7 +709,7 @@
   function reach(x, y) {
     const L = labels[(Math.max(0, Math.min(N - 1, y | 0))) * N + Math.max(0, Math.min(N - 1, x | 0))];
     if (L < 0 || stroke.regs.has(L)) return;
-    stroke.regs.add(L); cx(stroke.mask).drawImage(regionMask(L), 0, 0);
+    stroke.regs.add(L); cx(stroke.mask).drawImage(regionMask(L), 0, 0); dirtAll = true;   // earlier dabs over the new shape show at once
   }
   function onDown(e) {
     if (!labels || autoRun || (stroke && stroke.spreading)) return;
@@ -707,15 +731,15 @@
     if (stroke.magic) { wand = { x, y }; trail(x, y); }
     stroke.x = x; stroke.y = y; stroke.moved += dist;
     const now = performance.now();
-    if (stroke.moved - stroke.lastNote > N * (stroke.magic ? .05 : .09)) { stroke.lastNote = stroke.moved; if (stroke.magic) tone(PENTA[5 + Math.floor(Math.random() * 5)], .08, 'sine', .09); else note(.1); addTwinkle(x, y, stroke.magic || stroke.glitter ? 3 : 2); if (stroke.glitter) glitPts.push([x, y]); }
+    if (stroke.moved - stroke.lastNote > N * (stroke.magic ? .05 : .09)) { stroke.lastNote = stroke.moved; if (stroke.magic) tone(PENTA[5 + Math.floor(Math.random() * 5)], .08, 'sine', .09); else note(.1); addTwinkle(x, y, stroke.magic || stroke.glitter ? 3 : 2); if (stroke.glitter) glitPush([x, y]); }
     if (now - stroke.lastSwish > 150) { stroke.lastSwish = now; swish(.12); }
-    draw();
+    draw(true);
   }
   function onUp() {
     shimmerOff(); wand = null;
     if (!stroke || stroke.spreading) return;
     const tap = stroke.moved < N * .02 && performance.now() - stroke.t0 < 450;
-    if (tap && stroke.L >= 0) spread(stroke); else { if (stroke.glitter) glitPts.push([stroke.x, stroke.y]); commit(); }
+    if (tap && stroke.L >= 0) spread(stroke); else { if (stroke.glitter) glitPush([stroke.x, stroke.y]); commit(); }
   }
   /* a tap: the colour spreads over the whole shape like wet paint, from the finger outwards */
   function spread(s, done) {
@@ -734,7 +758,7 @@
       else {
         cx(strokeC).fillStyle = '#fff'; cx(strokeC).fillRect(0, 0, N, N);   // finish the whole shape cleanly
         if (s.magic) revealEyes(L);
-        if (s.glitter) glitPts.push([s.x0, s.y0]);
+        if (s.glitter) glitPush([s.x0, s.y0]);
         twinkleRegion(L, s.magic || s.glitter ? 12 : 7); if (cur.kind !== 'erase') coverRegion(L, false);
         if (s.magic) chime([1319, 1568, 2093], 55);
         commit(); done && done();
@@ -875,11 +899,13 @@
     fctx.beginPath(); fctx.moveTo(0, -s); fctx.quadraticCurveTo(0, 0, s, 0); fctx.quadraticCurveTo(0, 0, 0, s); fctx.quadraticCurveTo(0, 0, -s, 0); fctx.quadraticCurveTo(0, 0, 0, -s); fctx.fill(); fctx.restore();
   }
   let lastGlint = 0;
+  let glitT = 0; function glitPush(q) { glitT = performance.now(); glitPts.push(q); }
   function runFx() { if (fxOn) return; fxOn = true; requestAnimationFrame(fxLoop); }
   function fxLoop(now) {
     if (!root || !root.classList.contains('on')) { fxOn = false; return; }
     fctx.clearRect(0, 0, N, N);
-    if (glitPts.length && now - lastGlint > 150) { lastGlint = now;
+    const glitOn = glitPts.length && now - glitT < 4000;
+    if (glitOn && now - lastGlint > 150) { lastGlint = now;
       for (let k = 0; k < 3; k++) { const q = glitPts[Math.floor(Math.random() * glitPts.length)]; twinkles.push({ x: q[0] + (Math.random() - .5) * BR * 2.5, y: q[1] + (Math.random() - .5) * BR * 2.5, t: now, life: 600, s: 6 + Math.random() * 8 }); } }
     flashes = flashes.filter(f => now < f.t + 520);
     flashes.forEach(f => { const u = (now - f.t) / 520; fctx.save(); fctx.globalAlpha = .6 * Math.sin(Math.PI * Math.min(1, u * 1.3)); fctx.drawImage(regionMask(f.L), 0, 0); fctx.restore(); });
@@ -896,7 +922,7 @@
       fctx.fillStyle = g; fctx.beginPath(); fctx.arc(wand.x, wand.y, r * 2.4, 0, Math.PI * 2); fctx.fill();
       fctx.save(); fctx.translate(wand.x, wand.y); fctx.rotate(now / 400); fctx.fillStyle = '#FFE27A'; fctx.strokeStyle = '#fff'; fctx.lineWidth = 3; fctx.shadowColor = '#FFB13B'; fctx.shadowBlur = 14;
       fctx.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * .45 : r, an = k * Math.PI / 5 - Math.PI / 2; fctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } fctx.closePath(); fctx.fill(); fctx.stroke(); fctx.restore(); }
-    if (twinkles.length || glitPts.length || parts.length || flashes.length || wand) requestAnimationFrame(fxLoop); else { fxOn = false; fctx.clearRect(0, 0, N, N); }
+    if (twinkles.length || glitOn || parts.length || flashes.length || wand) requestAnimationFrame(fxLoop); else { fxOn = false; fctx.clearRect(0, 0, N, N); }
   }
 
   /* ── "✨ Sim salabim": a magic brush sweeps over the picture and paints it in Mo's real colours ── */

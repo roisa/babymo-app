@@ -1342,8 +1342,10 @@
     st.textContent =
       ".bm-jar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:2147483000;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;border-radius:999px;" +
       "background:linear-gradient(180deg,#FFF8D6,#FFE48A);color:#6A3D00;font:800 18px/1 'Fredoka','Nunito',system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none;" +
-      "box-shadow:0 0 0 2px rgba(255,255,255,.9),0 12px 26px -10px rgba(170,110,0,.6);transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.34,1.5,.5,1)}" +
-      ".bm-jar.on{transform:translate(-50%,0)}.bm-jar svg{width:34px;height:38px;display:block}" +
+      "box-shadow:0 0 0 2px rgba(255,255,255,.9),0 12px 26px -10px rgba(170,110,0,.6);" +
+      /* hidden = fully above the screen (past the iPad's status-bar inset too) and invisible; it used to peek out under the status bar */
+      "transform:translate(-50%,calc(-100% - env(safe-area-inset-top,0px) - 24px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.34,1.5,.5,1),opacity .3s,visibility 0s linear .45s}" +
+      ".bm-jar.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.34,1.5,.5,1),opacity .2s,visibility 0s}.bm-jar svg{width:34px;height:38px;display:block}" +
       ".bm-jar.bump svg{animation:bmJarBump .3s ease}@keyframes bmJarBump{50%{transform:scale(1.18) rotate(-4deg)}}" +
       ".bm-jar b{min-width:1.4em;text-align:left}" +
       ".bm-flystar{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:2147483001;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 4px 6px rgba(160,100,0,.35))}" +
