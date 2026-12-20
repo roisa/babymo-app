@@ -166,14 +166,13 @@
     text-align: center;
     transition: opacity 0.35s ease, transform 0.35s ease;
   }
-  .screen.hidden { opacity: 0; transform: scale(0.96); pointer-events: none; }
+  .screen.hidden { opacity: 0; transform: scale(0.96); pointer-events: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
   #home {
     background:
       radial-gradient(circle at 50% 30%, rgba(255,255,255,0.0) 40%, rgba(168, 224, 99, 0.18) 100%),
       linear-gradient(180deg, rgba(198, 232, 250, 0.6) 0%, rgba(221, 241, 184, 0.7) 60%, rgba(255, 248, 224, 0.6) 100%);
-    backdrop-filter: blur(2px);
-  }
+  }   /* no full-screen backdrop blur: it re-blurred the moving court under it every frame (heat) */
   .logo-wrap {
     width: 64%; max-width: 280px;
     animation: logoFloat 3.2s ease-in-out infinite;
@@ -266,6 +265,7 @@
     backdrop-filter: blur(10px) saturate(1.1);
     -webkit-backdrop-filter: blur(10px) saturate(1.1);
   }
+  #pause.hidden, #gameover.hidden { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .panel {
     background: white;
     border-radius: 28px;
@@ -2308,6 +2308,12 @@ function pulseBeat() {
 /* ─── Game loop ─────────────────────────────────────────────────────────── */
 let lastTime = 0;
 function loop(now) {
+  // heat: full speed only while playing; the court behind the menus draws at 15 fps (6 fps when paused/over, 4 when resting)
+  if (state.scene !== 'playing') {
+    const gap = (window.BMRest && BMRest.on()) ? 250 : (state.scene === 'home' ? 66 : 160);
+    if (now - (loop.at || 0) < gap) { requestAnimationFrame(loop); return; }
+    loop.at = now;
+  }
   const dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
   lastTime = now;
 

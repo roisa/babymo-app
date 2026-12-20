@@ -419,8 +419,8 @@ html[data-bm-theme="classic"] .prog-closer-mo{background:rgba(255,255,255,.1);bo
 /* ===== MODALS (iOS alert sheets) ===== */
 .modal-overlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
   padding:calc(16px + var(--safe-top)) 20px calc(16px + var(--safe-bottom));background:var(--scrim);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
-.modal-overlay.open{opacity:1;pointer-events:auto}
+  opacity:0;pointer-events:none;transition:opacity .35s}
+.modal-overlay.open{opacity:1;pointer-events:auto;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}   /* blur only while open: a hidden full-screen blur still costs the GPU */
 .modal-card{position:relative;width:100%;max-width:360px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;text-align:center;
   padding:26px 20px 20px;border-radius:32px;background:var(--sheet);border:1px solid var(--edge);
   -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
