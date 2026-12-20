@@ -1,4 +1,4 @@
-/* Baby Mo — "Mo ingat!" (Mo remembers): a gentle daily review on the home screen.
+/* Baby Mo — "Mo ingat!" (Mo remembers): a gentle daily review, opened from a Misi Hari Ini mission.
    Mo brings back things the child has already met: Hijaiyah letters from the letter game's
    practice record (babymo_hijaiyah_srs_v1 — weak and due letters first, the same record the
    game uses, so answers here feed it back) and du'as learned in Doa Harian (bm_doa_harian_v2).
@@ -120,19 +120,8 @@
     if (q.k === "doa") return L("Mo ingat kamu belajar " + q.d[2] + ". Masih ingat?", "Mo remembers you learned the " + q.d[3] + ". Still remember?");
     return L("Mo ingat huruf " + LBY[q.id][3] + ". Masih ingat?", "Mo remembers the letter " + LBY[q.id][3] + ". Still remember?");
   }
-  function card() {
-    var c = D.getElementById("mrCard"), anchor = D.getElementById("homeCardsEnd") || D.getElementById("dailyCard");
-    if (!anchor) return;
-    if (!ready()) { if (c) c.remove(); return; }
-    css();
-    if (!c) { c = D.createElement("button"); c.id = "mrCard"; c.className = "mr-card"; c.type = "button"; anchor.parentNode.insertBefore(c, anchor); c.addEventListener("click", open); }
-    var M = memo(), done = M.day === today() && M.done, first = plan()[0];
-    c.classList.toggle("done", !!done);
-    c.innerHTML = '<span class="mr-face"><img src="baby-mo-poses/baby-mo-' + (done ? "yes" : "idea") + '.webp" alt=""></span>' +
-      '<span class="mr-b"><span class="mr-t" style="display:block">' + L("Mo Ingat! 🧠", "Mo Remembers! 🧠") + '</span><span class="mr-s" style="display:block">' +
-      (done ? L("Hari ini sudah. Besok Mo tanya lagi ya!", "Done for today. Mo will ask again tomorrow!") : hook(first)) + '</span></span>' +
-      '<span class="mr-go">' + (done ? "✓ " + L("Lagi?", "Again?") : "▶ +1 ⭐") + '</span>';
-  }
+  // Mo Ingat lives in Misi Hari Ini now (owner, 20 Dec 2026): no home card.
+  function card() { var c = D.getElementById("mrCard"); if (c) c.remove(); }
 
   /* ── the review sheet ── */
   var Q = [], qi = 0, res = [], busy = false, bg = null;
@@ -183,6 +172,7 @@
     var M = memo(), t = today(), first = !(M.day === t && M.done), got = false;
     M.day = t; M.done = true; sj(MEMO_KEY, M);
     if (first) { try { got = W.BabyMo && BabyMo.daily && BabyMo.daily.reward("mo-ingat", "review", 1); } catch (e) {} }
+    try { W.BabyMo && BabyMo.daily && BabyMo.daily.mark("mo-ingat", "review"); } catch (e) {}   // ticks the Misi Hari Ini token
     var n = res.filter(Boolean).length, sh = bg.querySelector(".mr-sh");
     sfx("win");
     sh.innerHTML = '<button class="mr-x" aria-label="' + L("Tutup", "Close") + '">✕</button><div class="mr-end"><img class="mr-mo hop" src="baby-mo-poses/baby-mo-yeyy.webp" alt="">' +
@@ -194,9 +184,13 @@
     sh.querySelector(".mr-btn").onclick = close;
   }
 
-  function boot() { card(); }
+  function boot() {
+    card();
+    // the Misi Hari Ini token links to index.html?ingat=1
+    try { if (/[?&]ingat=1/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); if (ready()) setTimeout(open, 300); } } catch (e) {}
+  }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 50); }); else setTimeout(boot, 50);
   D.addEventListener("visibilitychange", function () { if (!D.hidden) card(); });
   W.addEventListener("pageshow", function () { card(); });
-  W.BMRemember = { open: open, plan: plan, refresh: card };
+  W.BMRemember = { open: open, plan: plan, ready: ready, refresh: card };
 })();

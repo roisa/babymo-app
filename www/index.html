@@ -2995,6 +2995,7 @@ document.addEventListener('DOMContentLoaded',function(){
     document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('#langBtn,.lang-opt')) setTimeout(render,40); });
     card.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('.dm-row,.dm-tok'); if(!a) return;
+      if(a.dataset.mission==='mo-ingat'&&window.BMRemember&&BMRemember.ready&&BMRemember.ready()){ e.preventDefault(); setTimeout(function(){ BMRemember.open(); },120); }
       try{ BabyMo.sfx('tap'); var r=a.getBoundingClientRect(); window.burst&&burst(r.left+r.width/2,r.top+r.height/2,6); BabyMo.track('daily_open',{id:a.dataset.mission}); }catch(er){}
     });
     // midnight rollover while the hub stays open
