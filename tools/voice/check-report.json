@@ -15983,5 +15983,751 @@
   ],
   "ok": false,
   "file": "www/doa-voice/d-rabbana.mp3"
+ },
+ {
+  "text": "Ayo baca doa bareng Mo! Ketuk doanya, lalu dengarkan.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-doa-harian",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-bf0a01c2.mp3"
+ },
+ {
+  "text": "Ayo cocokkan kartu doa! Ketuk kotak di dekat Mo.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-dua-game",
+  "heard": [
+   "ketuk",
+   "ketuk Kotak di dekat"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b2c0fa36.mp3"
+ },
+ {
+  "text": "Ayo susun huruf jadi kata Arab! Ketuk tombol hijau untuk mulai.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-arabic-spelling",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-8dbfe293.mp3"
+ },
+ {
+  "text": "Sudah waktunya tidur. Ayo siap-siap bareng Mo!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-dreamtime",
+  "heard": [
+   "sudah waktunya tidur ayo siap-siap bareng",
+   "sudah waktunya tidur ayo siap-siap bareng mau",
+   "sudah waktunya tidur ayo siap-siap bareng ngono"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-013b7375.mp3"
+ },
+ {
+  "text": "Ayo jelajahi pulau dan temukan huruf hijaiyah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-hijaiyah",
+  "heard": [
+   "huruf hijaiyah"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-33c4b512.mp3"
+ },
+ {
+  "text": "Ayo belajar huruf hijaiyah! Ketuk hurufnya untuk mendengar.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-hijaiyah-classic",
+  "heard": [
+   "huruf-huruf",
+   "huruf-hurufnya",
+   "huruf-huruf mad"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-29da4fb5.mp3"
+ },
+ {
+  "text": "Ayo belajar kata baik bareng Mo! Ketuk kotaknya.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-puzzle-katabaik",
+  "heard": [
+   "Ayo belajar",
+   "Ayu belajar",
+   "Ayo belajar ke"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-55f01563.mp3"
+ },
+ {
+  "text": "Ayo cari Baby Mo dan benda-benda yang tersembunyi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-look-and-find",
+  "heard": [
+   "yang tersembunyi",
+   "tersembunyi",
+   "apa yang tersembunyi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2686b91a.mp3"
+ },
+ {
+  "text": "Ayo cari dua kartu yang sama! Ketuk tombol hijau untuk main.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-memory-match",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-47f3842c.mp3"
+ },
+ {
+  "text": "Ayo rawat sahabat hewan bareng Mo!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-sahabat-hewan",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-1711b276.mp3"
+ },
+ {
+  "text": "Halo, aku Ais! Ayo tanam dan siram tanaman bareng aku.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-kebun-ais",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-906f0ebe.mp3"
+ },
+ {
+  "text": "Halo, aku Kak Adam! Ayo belajar tenis bareng aku.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-tenis-adam",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-1a7f5322.mp3"
+ },
+ {
+  "text": "Ketuk tombolnya untuk mulai, lalu pukul bola ikuti iramanya!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: baby-mo-forehand-beat",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-7c64d880.mp3"
+ },
+ {
+  "text": "Sebelum sholat, kita wudhu dulu. Ayo belajar bareng Mo!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-wudhu",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-91a7eab8.mp3"
+ },
+ {
+  "text": "Yuk sholat bareng Mo! Ikuti gerakannya satu per satu.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-pray-with-mo",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-602e698c.mp3"
+ },
+ {
+  "text": "Siapa aku? Ketuk kotaknya untuk melihat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-puzzle",
+  "heard": [
+   "siapa aku",
+   "siapa Aku ketuk",
+   "siapa Aku ketuk kotak"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-5a0b373a.mp3"
+ },
+ {
+  "text": "Ini kamar Mo! Pakai bintangmu untuk menghias.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-room",
+  "heard": [
+   "ini kamarmu pakai Bintangmu untuk menghias",
+   "ini kamarmu Pakai bintang untuk menghias",
+   "ini kamarmu Pakai bintang mu untuk menghias"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-b4d4f9f7.mp3"
+ },
+ {
+  "text": "Ketuk tombol hijau untuk main!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-70023e7a.mp3"
+ },
+ {
+  "text": "Begini cara mainnya.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-dc278b24.mp3"
+ },
+ {
+  "text": "Ketuk huruf untuk menyusun",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "ketuk huruf untuk menyusun",
+   "huruf untuk menyusun",
+   "ketuk untuk menyusun"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ea35beee.mp3"
+ },
+ {
+  "text": "Dengarkan, lalu susun!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "dengarkan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-6bd56180.mp3"
+ },
+ {
+  "text": "Ketuk huruf untuk mendengar",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "huruf untuk",
+   "guru untuk",
+   "Guruku untuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-09a4cf8e.mp3"
+ },
+ {
+  "text": "Ketuk hurufnya!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-9247625e.mp3"
+ },
+ {
+  "text": "Geser joystick kiri, untuk berjalan",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "untuk berjalan",
+   "untuk berjualan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-77213eb1.mp3"
+ },
+ {
+  "text": "Geser layar kanan, untuk melihat sekeliling",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "untuk melihat",
+   "untuk",
+   "jus untuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2bfdf534.mp3"
+ },
+ {
+  "text": "Tombol GALI dan BANGUN, ambil atau pasang balok",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-601d778c.mp3"
+ },
+ {
+  "text": "Dekati kotak emas, dengar hurufnya dan kumpulkan 28!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "dengan hurufnya dan kumpulkan 28",
+   "dengar hurufnya dan kumpulkan 28",
+   "hurufnya dan kumpulkan 28"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-29d84b72.mp3"
+ },
+ {
+  "text": "Sapa warga kampung, mereka memberi petunjuk huruf",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-0fb63ec1.mp3"
+ },
+ {
+  "text": "Siapa yang mau main?",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-0b76707e.mp3"
+ },
+ {
+  "text": "Hebat! Kamu sudah siap mencoba Si Besar.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e5a43b3f.mp3"
+ },
+ {
+  "text": "Tanpa salah! Mau coba yang lebih seru?",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-f1069a4b.mp3"
+ },
+ {
+  "text": "Let's read du'as with Mo! Tap a du'a, then listen.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-doa-harian",
+  "heard": [
+   "let's read duas with MO",
+   "let's read duas with mou",
+   "let's read duas with Moe",
+   " taped Dua then listen",
+   " taped then listen",
+   " taped dewa then listen"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3b3b964d.mp3"
+ },
+ {
+  "text": "Let's match the du'a cards! Tap the box next to Mo.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-dua-game",
+  "heard": [
+   "let's match the Dua cards tap the box next to mow",
+   "let's match the Dua card tap the box next to mow",
+   "let's match the dewa cards tap the box next to mow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-cd514b61.mp3"
+ },
+ {
+  "text": "Let's build Arabic words! Tap the green button to start.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-arabic-spelling",
+  "heard": [
+   "let's build the Arabic words tap the green button to start",
+   "let's build Arabic words tap the green button to start",
+   "let's billed Arabic words tap the green button to start"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-62715838.mp3"
+ },
+ {
+  "text": "It's bedtime. Let's get ready with Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-dreamtime",
+  "heard": [
+   "it's bedtime let's get ready with MO",
+   "it's bedtime let's get ready with mou",
+   "it's bedtime let's get ready with Moe"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b841421a.mp3"
+ },
+ {
+  "text": "Let's explore the island and find the Hijaiyah letters!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-hijaiyah",
+  "heard": [
+   "let's explore the island and find the hijaiyah letters",
+   "let's explore the island and find the hija letters",
+   "let's explore the island and find the hijjah letters"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-016e53ce.mp3"
+ },
+ {
+  "text": "Let's learn the Hijaiyah letters! Tap a letter to hear it.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-hijaiyah-classic",
+  "heard": [
+   "let's learn the hijaiyah letters tap a letter to hear it",
+   "let's learn the hijaiyah letters Tapp a letter to hear it",
+   "let's learn the hijaiyah letters tappe a letter to hear it"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-80713ba8.mp3"
+ },
+ {
+  "text": "Let's learn good words with Mo! Tap a box.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-puzzle-katabaik",
+  "heard": [
+   "let's learn good words with Mo tap a box",
+   "let's learn good words with mou tap a box",
+   "let's learn good words with Moe tap a box"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-70f0e5b5.mp3"
+ },
+ {
+  "text": "Let's find Baby Mo and the hidden things!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-look-and-find",
+  "heard": [
+   "let's find Baby Mo and the hidden things",
+   "let's find baby Moe and the hidden things",
+   "let's find baby mow and the hidden things"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-6e023f21.mp3"
+ },
+ {
+  "text": "Let's find two cards that match! Tap the green button to play.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-memory-match",
+  "heard": [
+   "let's find 2 cards that match",
+   "let's fined 2 cards that match",
+   "let's find 2 kards that match",
+   " tap the green button to play",
+   " up the green button to play",
+   " tap the green button to plaits"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d190a9bc.mp3"
+ },
+ {
+  "text": "Let's look after our animal friends with Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-sahabat-hewan",
+  "heard": [
+   "let's look after our animal friends with MO",
+   "let's look after our animal friends with mou",
+   "let's look after our animal friends with Moe"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-04a84508.mp3"
+ },
+ {
+  "text": "Hi, I'm Ais! Let's plant and water the garden together.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-kebun-ais",
+  "heard": [
+   "hi I'm Ace let's plant and water the garden together",
+   "hi I'm aice let's plant and water the garden together",
+   "hi I'm ayce let's plant and water the garden together"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-08d62916.mp3"
+ },
+ {
+  "text": "Hi, I'm Adam! Let's learn tennis together.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-tenis-adam",
+  "heard": [
+   "hi I'm Adam let's learn tennis together",
+   "hi I'm atom let's learn tennis together",
+   "hi I'm Adam let's learn tennis twogether"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-39769413.mp3"
+ },
+ {
+  "text": "Tap the button to start, then hit the ball to the beat!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: baby-mo-forehand-beat",
+  "heard": [
+   "tap the button to start then hit the ball to the beat",
+   "tap the button to start then hit the ball to the Beet",
+   "tap the button to start then hid the ball to the beat"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2cfbae97.mp3"
+ },
+ {
+  "text": "Before we pray, we make wudu. Let's learn with Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-wudhu",
+  "heard": [
+   "before we pray we make woo",
+   "before we pray we make woooo",
+   "before we pray we make woule",
+   " let's learn with MO",
+   " let's learn with mou",
+   " let's learn with Moe"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0cc4d856.mp3"
+ },
+ {
+  "text": "Let's pray with Mo! Follow the moves one by one.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-pray-with-mo",
+  "heard": [
+   "let's pray with MO",
+   "let's pray with mou",
+   "let's pray with Moe",
+   " follow the moves 1 by 1",
+   " follow the moves 1 buy 1"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-49d8ffba.mp3"
+ },
+ {
+  "text": "Who am I? Tap the boxes to find out!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-puzzle",
+  "heard": [
+   "who am I tap the boxes to find out",
+   "who mmm I tap the boxes to find out",
+   "who am I Tapp the boxes to find out"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a92e9320.mp3"
+ },
+ {
+  "text": "This is Mo's room! Use your stars to decorate it.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Mo menyapa di layar mulai / start-screen line: babymo-room",
+  "heard": [
+   "this is Moe's room use your stars to decorate it",
+   "this is Mos room use your stars to decorate it",
+   "this is Moe's room use your Starz to decorate it"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c0974778.mp3"
+ },
+ {
+  "text": "Tap the green button to play!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "tap the green button to play",
+   "tap the green button to plaits",
+   "Tapp the green button to play"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-33f30565.mp3"
+ },
+ {
+  "text": "Here's how to play.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "here's how to play",
+   "here's how to plaits",
+   "here's Howe to play"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-50cfcb9a.mp3"
+ },
+ {
+  "text": "Tap the letters to build the word",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "tap the letters to build the word",
+   "Tapp the letters to build the word",
+   "tappe the letters to build the word"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4067f203.mp3"
+ },
+ {
+  "text": "Listen, then build it!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "listen then build it",
+   "listened then build it",
+   "lison then build it"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d642d27b.mp3"
+ },
+ {
+  "text": "Tap a letter to hear it",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "tap a letter to hear it",
+   "Tapp a letter to hear it",
+   "tappe a letter to hear it"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e0c75162.mp3"
+ },
+ {
+  "text": "Tap the letter!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "tap the letter",
+   "Tapp the letter",
+   "tappe the letter"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-203aca0d.mp3"
+ },
+ {
+  "text": "Move the left joystick, to walk",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "move the left joystick to walk",
+   "move the left joystick to Wok",
+   "move the left joystick to Wolk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-33d35129.mp3"
+ },
+ {
+  "text": "Swipe the right side, to look around",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "swipe the right side",
+   "Swype the right side",
+   "swyp the right side",
+   " to look around",
+   " Tio look around",
+   " Teo look around"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-5569c291.mp3"
+ },
+ {
+  "text": "DIG and BUILD buttons, take or place blocks",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "dig and build buttons take her place blocks",
+   "dig and build buttons take or place blocks",
+   "dig and build buttons take her place Bloks"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-64fd369d.mp3"
+ },
+ {
+  "text": "Go near the gold boxes, hear the letter and collect all 28!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "go near the gold boxes hear the letter and collect all 28",
+   "go near the gold boxes hear the letter and collect awl 28",
+   "geaux near the gold boxes hear the letter and collect all 28"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0123030f.mp3"
+ },
+ {
+  "text": "Say hi to the villagers, they give you letter clues",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "say hi to the villagers they give you letter Clues",
+   "say hi to the villagers they give you letter cluse",
+   "say hi to the villagers they give you letter kloos"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-efa9c62a.mp3"
+ },
+ {
+  "text": "Who wants to play?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "who wants to play",
+   "who wants to plaits",
+   "who wants to playe"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4346a610.mp3"
+ },
+ {
+  "text": "Great job! You are ready to try Big Kids.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "great job you are ready to try big kids",
+   "great job you are ready to try big Kidz",
+   "great job you are ready to try a big kids"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c0592996.mp3"
+ },
+ {
+  "text": "No mistakes! Want to try something harder?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "petunjuk yang dibacakan / hint read aloud",
+  "heard": [
+   "no mistakes want to try something harder",
+   "no mistakes want to try Somethin harder",
+   "no mistake's want to try something harder"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-88ed0694.mp3"
  }
 ]
