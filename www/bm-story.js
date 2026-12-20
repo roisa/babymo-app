@@ -142,7 +142,7 @@
 
   /* ── home card ── */
   function card() {
-    var anchor = D.getElementById("mrCard") || D.getElementById("roomCard") || D.getElementById("dailyCard");
+    var anchor = D.getElementById("mrCard") || D.getElementById("homeCardsEnd") || D.getElementById("dailyCard");
     if (!anchor) return;
     css();
     var s = advance(load()), c = cur(s), el = D.getElementById("stCard");

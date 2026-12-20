@@ -121,7 +121,7 @@
     return L("Mo ingat huruf " + LBY[q.id][3] + ". Masih ingat?", "Mo remembers the letter " + LBY[q.id][3] + ". Still remember?");
   }
   function card() {
-    var c = D.getElementById("mrCard"), anchor = D.getElementById("roomCard") || D.getElementById("dailyCard");
+    var c = D.getElementById("mrCard"), anchor = D.getElementById("homeCardsEnd") || D.getElementById("dailyCard");
     if (!anchor) return;
     if (!ready()) { if (c) c.remove(); return; }
     css();
