@@ -145,9 +145,9 @@
     var n = kidName();
     return String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); }) || "";
   }
-  function speakSeq(items, done) {
+  function speakSeq(items, done, force) {
     stop();
-    if ((R && !R.sound) || muted() || !ss || !W.SpeechSynthesisUtterance || !items.length) { paintPP(); if (done) done(); return; }
+    if ((R && !R.sound && !force) || muted() || !ss || !W.SpeechSynthesisUtterance || !items.length) { paintPP(); if (done) done(); return; }
     var i = 0, me = {}; cur = me; seq = { items: items, done: done, at: 0 };
     function next() {
       if (cur !== me) return;
@@ -176,7 +176,9 @@
     }
     next(); paintPP();
   }
-  function sayOne(t, cb) { speakSeq([{ t: t }], cb); }
+  function sayOne(t, cb, force) { speakSeq([{ t: t }], cb, force); }
+  /* "Giliranmu! Ucapkan bersama Mo: Alhamdulillah!" → "Alhamdulillah!" (what Mo and the child say together) */
+  function chantWord(p) { var t = String(p || ""), k = t.lastIndexOf(":"); return (k >= 0 ? t.slice(k + 1) : t).trim(); }
   /* tap a word: Mo (the device voice) says just that word, even with the reading voice off */
   function sayWord(el) {
     var w = String(el.textContent || "").replace(/[^\p{L}\p{N}'’-]+/gu, " ").trim(); if (!w) return;
@@ -385,7 +387,7 @@
       ".bk-q{align-self:center;padding:7px 16px;border-radius:999px;background:#E8590C;color:#fff;font-weight:900;font-size:16px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}",
       ".bk-reply{align-self:center;max-width:100%;padding:10px 14px;border-radius:18px;background:#fff;color:#3A2410;font-weight:800;font-size:15.5px;text-align:center;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}",
       ".bk-mic{align-self:center;width:96px;height:96px;border-radius:50%;border:none;color:#fff;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,#FF6FA3,#C0356E);box-shadow:0 0 0 0 rgba(255,111,163,.6);animation:bkMic 1.4s ease-out infinite}",
-      ".bk-mic svg{width:44px;height:44px}@keyframes bkMic{0%{box-shadow:0 0 0 0 rgba(255,111,163,.6)}100%{box-shadow:0 0 0 26px rgba(255,111,163,0)}}",
+      ".bk-mic.busy{transform:scale(1.08);background:linear-gradient(135deg,#10A765,#0A7FB0)}.bk-mic.said:not(.busy){background:linear-gradient(135deg,#10A765,#0A7FB0)}.bk-mic svg{width:44px;height:44px}@keyframes bkMic{0%{box-shadow:0 0 0 0 rgba(255,111,163,.6)}100%{box-shadow:0 0 0 26px rgba(255,111,163,0)}}",
       ".bk-cover{position:absolute;left:6%;right:6%;top:calc(env(safe-area-inset-top) + 70px);text-align:center;padding:18px 14px 16px;border-radius:28px;background:rgba(255,251,242,.95);color:#3A2410;box-shadow:0 16px 34px -14px rgba(60,30,0,.6)}",
       ".bk-kick{font-weight:900;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#C2410C}",
       ".bk-title{font:700 32px/1.1 'Fredoka','Nunito',sans-serif;margin:6px 0 8px;color:#3A2410}",
@@ -697,7 +699,14 @@
         else { btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake"); sfx("wrong"); sayOne(T(o.r)); }
       };
     });
-    if ((a = pg.querySelector(".bk-mic"))) a.onclick = function () { a.style.animation = "none"; sfx("win"); confetti(); sayOne(T(UI.great), function () { autoNext(i, 1); }); };
+    // "Say it together": Mo says the words with the child (even with the reading voice off), then cheers
+    pg.querySelectorAll(".bk-mic").forEach(function (m) { m.onclick = function () {
+      if (m.classList.contains("busy")) return;
+      m.classList.add("busy", "said"); m.style.animation = "none"; sfx("tap");
+      var cheer = function () { m.classList.remove("busy"); sfx("win"); confetti(); sayOne(T(UI.great), function () { autoNext(i, 1); }, true); };
+      if (muted()) { cheer(); return; }
+      speakSeq([{ t: chantWord(T(p.chant)) }], function () { setTimeout(cheer, 350); }, true);
+    }; });
     if ((a = pg.querySelector(".bk-help"))) a.addEventListener("click", function () {
       var s = load(); s.resume = { ch: R.ch, page: i, day: today() }; save(s); stop();
     });
@@ -758,7 +767,7 @@
         add(p.t, tag + " · hal. " + i); add(p.s, tag + " · hal. " + i + " (versi pendek / short)");
         if (p.ar) add(p.ar.m, tag + " · arti doa / du'a meaning");
         if (p.choice) { add(p.choice.q, tag + " · pilihan / choice"); p.choice.o.forEach(function (o) { add(o.r, tag + " · jawaban / reply"); }); }
-        add(p.chant, tag + " · giliranmu / your turn");
+        add(p.chant, tag + " · giliranmu / your turn"); if (p.chant) out.push([spokenOfLang(chantWord(p.chant[k]), k), tag + " · diucapkan bersama / said together"]);
       });
     });
     Object.keys(UI).forEach(function (u) { add(UI[u], "Buku Cerita Mo · " + u); });
