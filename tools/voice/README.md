@@ -26,6 +26,10 @@ as before. The manifests ship empty or partly filled, so the games work with or 
   animals, stations…), and takes the English text exactly as `bm-i18n.js` produces it for an Indonesian utterance.
   Lines that are only an Arabic transliteration ("Bismillah") are left out: `aliases.json` plays the Arabic clip.
   Mixed lines ("Alhamdulillah! Panen Tomat") are one Indonesian (or English) clip.
+- `clips-books.json` — made by `build-book-clips.js`: every line of the 150 shelf picture books that are not bedtime
+  books (sec `book`, ids `bk-…`), in Indonesian and English. These are an OPTIONAL download (`www/bm-bookvoice.js`),
+  not part of the app: `make-book-voices.sh id|en` (Cloud Shell, batches, resumable) makes them into
+  `www/bookvoice/<lang>/` and `gen-books.py --pack` writes the per-book packs and `www/bookvoice/index.json`.
 - `aliases.json` — Latin transliterations the games speak on their own ("Bismillah", "Bismika Allahumma ahya wa
   amut", "Masya Allah"…) → the Arabic text whose clip should play.
 

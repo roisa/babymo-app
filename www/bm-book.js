@@ -524,7 +524,9 @@
       tips: w.card ? w.card.items.id.map(function (t, i) { return [t, w.card.items.en[i] || t]; }) : [], talk: talk });
     pages.push({ k: "end" });
     var b = { web: 1, tap: w.tap || null, slug: w.slug, title: pair(w.title), hook: pair(w.hook), kick: w.kick, fav: w.fav, thumb: w.thumb, pages: pages, onDone: w.onDone, onClose: w.onClose, dark: w.dark, doneLabel: pair(w.doneLabel) };
-    return start(b, "w_" + w.slug, -1, (opt && opt.page) || undefined, null);
+    var r = start(b, "w_" + w.slug, -1, (opt && opt.page) || undefined, null);
+    try { if (W.BMBookVoice) BMBookVoice.use(w.slug); } catch (e) {}   // a downloaded story voice plays instead of the phone's
+    return r;
   }
   function start(b, key, ch, page, opt) {
     css(); stop(); var R0 = 0;
@@ -570,6 +572,7 @@
   function onKey(e) { if (!R) return; if (e.key === "ArrowRight") go(R.i + 1); else if (e.key === "ArrowLeft") go(R.i - 1); else if (e.key === "Escape") close(); }
   function close() {
     if (!R) return; stop(); recFree(); savePos();
+    try { if (W.BMBookVoice) BMBookVoice.release(); } catch (e) {}
     var root = R.root, bk = R.b; R = null; root.classList.remove("open");
     if (bk.onClose) setTimeout(function () { try { bk.onClose(); } catch (e) {} }, 0);
     D.removeEventListener("keydown", onKey); D.documentElement.style.overflow = "";
@@ -711,6 +714,7 @@
       '<div class="bk-act cov">' + (R.resumeAt ? '<button class="bk-btn g bk-cont">' + IC.next.replace("<svg", '<svg style="width:22px;height:22px"') + L("Lanjutkan · halaman " + R.resumeAt, "Continue · page " + R.resumeAt) + "</button>" : "") +
       '<button class="bk-btn ' + (R.resumeAt ? "w" : "g") + ' bk-listen">' + IC.ear + L("Dengarkan cerita", "Listen to the story") + "</button>" +
       '<button class="bk-btn w bk-read">' + IC.book + L("Baca bersama", "Read together") + "</button>" +
+      (R.b.web && W.BMBookVoice ? '<div class="bv-w"></div>' : "") +
       '<button type="button" class="bk-autot bk-setc">' + setLabel() + "</button></div>"];
   }
   function favBtn(big) { var on = R.b.fav && R.b.fav.is(); return '<button class="bk-fav' + (big ? " big" : "") + (on ? " on" : "") + '" aria-pressed="' + !!on + '" aria-label="' + L("Simpan ke Favorit", "Save to favourites") + '">' + IC.heart + (big ? "<span>" + L("Favoritku", "My favourite") + "</span>" : "") + "</button>"; }
@@ -943,6 +947,7 @@
     if ((a = pg.querySelector(".bk-read"))) a.onclick = function () { R.auto = false; R.sound = false; stop(); paintTop(); go(1); };
     if ((a = pg.querySelector(".bk-cont"))) a.onclick = function () { var to = R.resumeAt; R.resumeAt = 0; go(to); };
     pg.querySelectorAll(".bk-duap").forEach(function (el) { el.onclick = function (e) { e.stopPropagation(); playDua(el.getAttribute("data-d"), el); }; });
+    if ((a = pg.querySelector(".bv-w")) && W.BMBookVoice) BMBookVoice.cover(a, R.b.slug);   // optional story-voice download (bm-bookvoice.js)
     if ((a = pg.querySelector(".bk-setc"))) a.onclick = function (e) { e.stopPropagation(); openSettings(); };
     pg.querySelectorAll(".bk-txt .bk-w").forEach(function (w) { w.addEventListener("click", function (e) { e.stopPropagation(); sayWord(w); }); });
     if ((a = pg.querySelector(".bk-fav"))) a.onclick = function (e) { e.stopPropagation(); var on = R.b.fav.toggle(); sfx(on ? "star" : "tap"); pg.querySelectorAll(".bk-fav").forEach(function (f) { f.classList.toggle("on", on); f.setAttribute("aria-pressed", on); }); };

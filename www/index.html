@@ -2345,6 +2345,12 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
             <button class="lang-opt" data-snd="off" onclick="bmSetSound(false)" data-i18n="sound_off">Mati</button>
           </div>
         </div>
+        <!-- Optional story voices for the bookshelf books (bm-bookvoice.js fills it; hidden until there is something to download) -->
+        <div class="lrow" id="bvRow" style="flex-wrap:wrap;gap:10px" hidden>
+          <div class="lrow-icon has-art"><img class="lrow-art" src="./icons/ui/sound.svg" alt="" draggable="false"></div>
+          <div class="lrow-body" style="min-width:180px"><div class="lrow-title" data-i18n="bv_row">Suara cerita</div><div class="lrow-sub"></div></div>
+          <div class="bv-ls"></div>
+        </div>
       </div>
 
 
@@ -2538,7 +2544,7 @@ const I18N={
   doa_dua_s:{id:'Cocokkan doa dengan artinya',en:'Match duas with their meanings'},
   doa_dream_s:{id:'Doa & rutinitas tidur',en:'Dua & bedtime routine'},
   foot_doa:{id:'Ya Tuhanku, tambahkanlah ilmuku',en:'O my Lord, increase me in knowledge'},
-  about_title:{id:'Orang Tua',en:'Parents'},guard_group:{id:'Waktu Main & Sholat',en:'Play Time & Prayer'},full_group:{id:'Baby Mo Lengkap',en:'The full Baby Mo'},guard_timer:{id:'Istirahat setiap',en:'Break every'},guard_daily:{id:'Batas main per hari',en:'Daily play limit'},guard_pray:{id:'Pengingat waktu sholat',en:'Prayer time reminder'},guard_off:{id:'Mati',en:'Off'},disp_group:{id:'Tampilan & Suara',en:'Display & Sound'},theme_row:{id:'Tema',en:'Theme'},theme_auto:{id:'Otomatis',en:'Auto'},theme_light:{id:'☀️ Terang',en:'☀️ Light'},theme_dark:{id:'🌙 Gelap',en:'🌙 Dark'},sound_row:{id:'Suara & musik',en:'Sound & music'},sound_sub:{id:'Efek suara dan bacaan',en:'Sound effects and read-aloud'},sound_on:{id:'Nyala',en:'On'},sound_off:{id:'Mati',en:'Off'},lang_group:{id:'Bahasa / Language',en:'Language / Bahasa'},
+  about_title:{id:'Orang Tua',en:'Parents'},guard_group:{id:'Waktu Main & Sholat',en:'Play Time & Prayer'},full_group:{id:'Baby Mo Lengkap',en:'The full Baby Mo'},guard_timer:{id:'Istirahat setiap',en:'Break every'},guard_daily:{id:'Batas main per hari',en:'Daily play limit'},guard_pray:{id:'Pengingat waktu sholat',en:'Prayer time reminder'},guard_off:{id:'Mati',en:'Off'},disp_group:{id:'Tampilan & Suara',en:'Display & Sound'},theme_row:{id:'Tema',en:'Theme'},theme_auto:{id:'Otomatis',en:'Auto'},theme_light:{id:'☀️ Terang',en:'☀️ Light'},theme_dark:{id:'🌙 Gelap',en:'🌙 Dark'},sound_row:{id:'Suara & musik',en:'Sound & music'},sound_sub:{id:'Efek suara dan bacaan',en:'Sound effects and read-aloud'},sound_on:{id:'Nyala',en:'On'},sound_off:{id:'Mati',en:'Off'},bv_row:{id:'Suara cerita',en:'Story voices'},lang_group:{id:'Bahasa / Language',en:'Language / Bahasa'},
   about_app:{id:'Aplikasi',en:'App'},about_ver:{id:'Versi',en:'Version'},about_ver_web:{id:'Versi web · play.babymo.id',en:'Web version · play.babymo.id'},
   about_total:{id:'Total Game',en:'Total Games'},about_total_s:{id:'19 game siap dimainkan',en:'19 games ready to play'},
   cat_tenis_t:{id:'Akademi Tenis Kak Adam',en:"Kak Adam's Tennis Academy"},cat_tenis_s:{id:'Belajar tenis dari bola merah sampai bertanding',en:'Learn tennis from the red ball to your first match'},
@@ -2888,6 +2894,7 @@ document.querySelectorAll('.app-icon, .h-card, .hero-btn, .lrow').forEach(el=>{
 <script src="bm-book-data.js" defer></script>
 <script src="bm-book.js" defer></script>
 <script src="bm-rak.js" defer></script>
+<script src="bm-bookvoice.js" defer></script>
 <script>
 /* App Store badge: shown on the website only (never inside the iOS app); a grown-up answers the gate first. */
 document.addEventListener('DOMContentLoaded',function(){
