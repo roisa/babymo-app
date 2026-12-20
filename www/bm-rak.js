@@ -83,6 +83,12 @@
       ".rk-ft .go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:8px 13px;border-radius:999px;background:#fff;color:var(--c);font-weight:900;font-size:13.5px;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}.rk-ft .go svg{width:18px;height:18px}",
       ".rk-ft:active{transform:scale(.98)}",
       ".rk-ftdots{display:flex;justify-content:center;gap:6px;margin-top:8px}.rk-ftdots i{width:8px;height:8px;border-radius:50%;background:rgba(138,90,58,.3);transition:width .2s}.rk-ftdots i.c{width:20px;border-radius:4px;background:#E8590C}",
+      ".rk-crow{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 4px;scrollbar-width:none}.rk-crow::-webkit-scrollbar{display:none}",
+      ".rk-cb{flex:0 0 auto;width:min(300px,82vw);display:flex;align-items:center;gap:11px;padding:9px 12px 9px 9px;border:none;border-radius:20px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 18px -14px rgba(120,60,0,.6)}",
+      ".rk-cv.sm{width:58px!important;height:72px!important;flex:0 0 auto;border-radius:12px}.rk-cb .tx{flex:1;min-width:0}.rk-cb b{display:block;font-weight:900;font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-cb small{display:block;font-weight:700;font-size:12.5px;color:#8A5A3A;margin-top:2px}",
+      ".rk-cb .bar{display:block;height:7px;border-radius:4px;background:#FFE6CC;margin-top:6px;overflow:hidden}.rk-cb .bar i{display:block;height:100%;background:linear-gradient(90deg,#34D399,#10A765)}",
+      ".rk-cb .go{width:40px;height:40px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:#10A765;color:#fff}.rk-cb .go svg{width:20px;height:20px}",
+      "html[data-theme='dark'] .rk-cb{background:#2E2442}html[data-theme='dark'] .rk-cb small{color:#D8C8B8}html[data-theme='dark'] .rk-cb .bar{background:#3E3058}",
       ".rk-chips{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}.rk-chips::-webkit-scrollbar{display:none}",
       ".rk-chip{flex:0 0 auto;border:none;cursor:pointer;min-height:40px;padding:8px 15px;border-radius:999px;font:800 14px 'Nunito',sans-serif;color:var(--c);background:#fff;box-shadow:inset 0 0 0 2px var(--c),0 4px 10px -8px rgba(0,0,0,.4);white-space:nowrap}.rk-chip.on{background:var(--c);color:#fff}",
       ".rk-prog{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:12px 14px;border-radius:22px;background:#fff;box-shadow:0 8px 18px -14px rgba(120,60,0,.6)}",
@@ -100,6 +106,7 @@
       "html[data-theme='dark'] .rk-x{background:#2E2442;color:#FFB938}html[data-theme='dark'] .rk-h small,html[data-theme='dark'] .rk-st .ct{color:#D8C8B8}",
       "html[data-theme='dark'] .rk-st .ag{background:rgba(255,255,255,.1);color:#E8D8C8}html[data-theme='dark'] .rk-off{background:#2E2442}",
       "html[data-theme='dark'] .rk-cv{box-shadow:0 10px 20px -12px rgba(0,0,0,.8)}",
+      "@media (max-width:359px){.rk-ft{gap:11px;padding:13px}.rk-ft .cv{width:92px;height:116px}.rk-ft b{font-size:17px}.rk-ft .go{padding:7px 11px;font-size:12.5px}}",
       "@media (min-width:700px){.rk-b,.rk-cv{width:150px}.rk-cv{height:188px}.rk-shelf{--cvh:188px}.rk-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.rk-sec.big .rk-shelf{--cvh:238px}.rk-sec.big .rk-b,.rk-sec.big .rk-cv{width:190px}.rk-sec.big .rk-cv{height:238px}.rk-ft{flex-basis:calc(50% - 22px)}.rk-ft .cv{width:150px;height:188px}.rk-ft b{font-size:25px}}",
       "@media (prefers-reduced-motion:reduce){.rk,.rk-mo,.rk-pstar svg,.rk-cv .ld i{animation:none!important;transition:none!important}}"
     ].join("\n");
@@ -190,6 +197,16 @@
       : L("Tinggal " + left + " buku lagi menuju " + g + " buku!", left + " more " + (left === 1 ? "book" : "books") + " to reach " + g + "!");
     return '<div class="rk-prog"><div class="rk-pstar">' + IC.star + "<b>" + r + '</b></div><div class="rk-ptx"><b>' + L("Sudah dibaca: " + r + " dari " + n + " buku", r + " of " + n + " books read") + "</b><span>" + msg + '</span><div class="rk-pbar"><i style="width:' + Math.max(r ? 3 : 0, pct) + '%"></i></div></div></div>';
   }
+  /* "Lanjutkan membaca": shelf books left part-way (any day), with how far along they are */
+  function continueRow() {
+    var ip = []; try { ip = W.BMBook && BMBook.inProgress ? BMBook.inProgress() : []; } catch (e) {}
+    var byS = {}; shelf.books.forEach(function (b) { byS[b.slug] = b; });
+    ip = ip.filter(function (x) { return byS[x.slug]; }).slice(0, 6); if (!ip.length) return "";
+    return '<div class="rk-sec rk-cont">' + secHead("#10A765", L("Lanjutkan membaca", "Continue reading")) + '<div class="rk-crow">' + ip.map(function (x) {
+      var b = byS[x.slug], pct = Math.round(x.page / Math.max(1, x.n - 1) * 100);
+      return '<button class="rk-cb" data-slug="' + esc(b.slug) + '"><span class="rk-cv sm" data-th="' + esc(b.slug) + '"></span><span class="tx"><b>' + esc(T(b.title)) + "</b><small>" + L("Halaman " + x.page + " dari " + (x.n - 1), "Page " + x.page + " of " + (x.n - 1)) + '</small><span class="bar"><i style="width:' + pct + '%"></i></span></span><span class="go">' + IC.read + "</span></button>";
+    }).join("") + "</div></div>";
+  }
   function shelfRow(books, st) { return '<div class="rk-shelf"><div class="rk-row">' + books.map(function (b) { return bookBtn(b, st); }).join("") + "</div></div>"; }
   function secHead(dot, title, extra) { return '<div class="rk-st"><i style="background:' + dot + '"></i>' + title + (extra || "") + "</div>"; }
   function paint() {
@@ -198,7 +215,7 @@
     if (!shelf) { body.innerHTML = '<div class="rk-off">' + L("Rak buku belum bisa dibuka. Coba lagi sebentar, ya.", "The bookshelf couldn't open. Please try again in a moment.") + "</div>"; return; }
     if (fold(query).trim()) return paintFound(body, st);
     if (cat) return paintCat(body, st);
-    var keep = body.scrollTop, h = featured(st) + chips(), story = null;
+    var keep = body.scrollTop, h = continueRow() + featured(st) + chips(), story = null;
     try { story = W.BMStory && BMStory.status ? BMStory.status() : null; } catch (e) {}
     if (story) h += '<button class="rk-hero"><span class="th">' + story.thumb + '</span><span class="tx"><small>' + L("Cerita Mo · Bab ", "Mo's Story · Chapter ") + story.n + "/7</small><b>" + esc(story.title) + "</b><span>" + esc(story.sub) + '</span></span><span class="go" aria-hidden="true">›</span></button>';
     h += progress(st);
@@ -227,7 +244,7 @@
   function wireBody(body) {
     var hero = body.querySelector(".rk-hero");
     if (hero) hero.onclick = function () { sfx("tap"); try { BMStory.open(); } catch (e) {} };
-    body.querySelectorAll(".rk-b,.rk-ft").forEach(function (el) { el.onclick = function () { openBook(el.getAttribute("data-slug"), el); }; });
+    body.querySelectorAll(".rk-b,.rk-ft,.rk-cb").forEach(function (el) { el.onclick = function () { openBook(el.getAttribute("data-slug"), el); }; });
     body.querySelectorAll("[data-cat]").forEach(function (el) { el.onclick = function () { sfx("tap"); cat = el.getAttribute("data-cat"); paint(); if (!cat) body.scrollTop = 0; var on = body.querySelector(".rk-chip.on"); if (on && on.scrollIntoView) try { on.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }; });
     var fr = body.querySelector(".rk-ftrow"), dots = body.querySelectorAll(".rk-ftdots i");
     if (fr) fr.addEventListener("scroll", function () { var k = Math.round(fr.scrollLeft / Math.max(1, fr.firstChild.offsetWidth + 12)); dots.forEach(function (d, j) { d.classList.toggle("c", j === k); }); }, { passive: true });
