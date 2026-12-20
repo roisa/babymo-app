@@ -1358,14 +1358,14 @@ html[data-theme="dark"] .pd-book-go{color:#E8B04A}
 .pd-scene .birds{fill:none;stroke:#4A6A8A;stroke-width:1.8;stroke-linecap:round;opacity:.7}
 .pd-scene .stars-n,.pd-scene .moon{display:none}
 /* gentle life */
-.pd-scene .cl{animation:pdDrift 26s ease-in-out infinite alternate}
+.pd-scene .cl{animation:none}
 .pd-scene .c-b{animation-duration:34s;animation-delay:-8s}.pd-scene .c-c{animation-duration:30s;animation-delay:-15s}
 @keyframes pdDrift{from{translate:-10px 0}to{translate:14px 0}}
-.pd-scene .birds{animation:pdBirds 9s ease-in-out infinite}
+.pd-scene .birds{animation:none}
 @keyframes pdBirds{0%,100%{translate:0 0}50%{translate:18px -6px}}
 .pd-scene .glow{animation:pdGlow 6s ease-in-out infinite;transform-origin:center}
 @keyframes pdGlow{0%,100%{opacity:.85}50%{opacity:1}}
-.pd-scene .stars-n circle{animation:pdTw 3s ease-in-out infinite}.pd-scene .stars-n circle:nth-child(odd){animation-delay:-1.5s}
+.pd-scene .stars-n circle:nth-child(odd){opacity:.55}
 @keyframes pdTw{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.pd-scene *{animation:none!important}}
 /* evening */
