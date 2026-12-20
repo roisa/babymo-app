@@ -166,7 +166,7 @@
   /* words as spans (sound words big), {n} = the child's name */
   function words(t) {
     var n = kidName();
-    if (!n) t = String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); });
+    if (!n && /\{n\}/.test(t)) t = String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); });
     return String(t).split(/\s+/).filter(function (w) { return w; }).map(function (w) {
       if (w.indexOf("{n}") >= 0) return '<b class="bk-name">' + esc(n) + "</b>" + esc(w.replace("{n}", ""));
       var core = w.replace(/[^\p{L}-]/gu, ""), shout = /^(kukuruyuk|cock-a-doodle-doo|hap|yum|hore|hooray|byur|splash|duk|bonk|plok|thwack|wusss|whoosh|meong|meow|prrr|purrr)$/i.test(core);
@@ -211,6 +211,10 @@
       ".bk-pg.out{animation:bkOut .5s cubic-bezier(.5,0,.7,.4) both;z-index:3}.bk-pg.out.back{animation-name:bkOutB}",
       "@keyframes bkIn{from{transform:translateX(18%);opacity:.2}to{transform:none;opacity:1}}@keyframes bkInB{from{transform:translateX(-18%);opacity:.2}to{transform:none;opacity:1}}",
       "@keyframes bkOut{to{transform:rotateY(-88deg);opacity:.6;filter:brightness(.6)}}@keyframes bkOutB{to{transform:translateX(30%);opacity:0}}",
+      ".bk-svgw{position:absolute;inset:0}.bk-svgw svg{position:absolute;inset:0;width:100%;height:100%;display:block}",
+      ".bk-quote{margin:8px 0 0;padding:8px 10px;border-radius:14px;background:rgba(16,167,101,.09);font-weight:700;font-style:italic;font-size:calc(14.5px * var(--bkz,1));line-height:1.45;text-align:center;color:#5A4A3A}",
+      ".bk-end .stk.thumb{position:relative;width:150px;height:188px;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(60,30,0,.6)}.bk-end .stk.thumb .ok{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:#10A765;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}.bk-end .stk.thumb .ok svg{width:24px;height:24px}",
+      "html[data-theme='dark'] .bk-quote{background:rgba(16,167,101,.16);color:#D8C8B8}",
       ".bk-bg{position:absolute;inset:0;background-size:cover;animation:bkKen 16s ease-in-out infinite alternate}",
       "@keyframes bkKen{from{transform:scale(1.02)}to{transform:scale(1.08)}}",
       ".bk-prop{position:absolute;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}.bk-prop svg{width:100%;height:100%;display:block;overflow:visible}",
@@ -291,21 +295,39 @@
   /* ── the reader ── */
   var R = null;   // {ch, b, i, root, auto, sound, z}
   function has(ch) { return !!BOOKS[ch]; }
-  function stState() { var s = load(), k = "c" + R.ch; s[k] = s[k] || {}; return s; }
-  function found() { var s = load(), c = s["c" + R.ch] || {}; return (c.day === today() && c.found) || []; }
+  function stState() { var s = load(), k = R.key; s[k] = s[k] || {}; return s; }
+  function found() { var s = load(), c = s[R.key] || {}; return (c.day === today() && c.found) || []; }
   function storyPages() { return R.b.pages.filter(function (p) { return p.star; }).length; }
-  function savePos() { var s = stState(), c = s["c" + R.ch]; if (c.day !== today()) { c.found = []; } c.day = today(); c.page = R.i; save(s); }
+  function savePos() { var s = stState(), c = s[R.key]; if (c.day !== today()) { c.found = []; } c.day = today(); c.page = R.i; save(s); }
 
   function open(ch, page, opt) {
     ch = ch | 0; if (!has(ch)) return false;
+    return start(BOOKS[ch], "c" + ch, ch, page, opt);
+  }
+  /* a babymo.id picture book from the bookshelf (www/rak/<slug>.json, see bm-rak.js) */
+  function openWeb(w, opt) {
+    if (!w || !w.pages) return false;
+    if (!D.getElementById("bm-rak-art")) { var l = D.createElement("link"); l.id = "bm-rak-art"; l.rel = "stylesheet"; l.href = "rak/story-art.css"; D.head.appendChild(l); }
+    var pair = function (o) { return o ? [o.id, o.en] : null; }, h = 0, k;
+    for (k = 0; k < w.slug.length; k++) h = (h * 31 + w.slug.charCodeAt(k)) >>> 0;
+    var rnd = function () { h = (h * 1103515245 + 12345) >>> 0; return (h >>> 8) / 16777216; };
+    var blur = function (svg) { var m = /href="(rak\/img\/story-bg[^"]+)"/.exec(svg); return m ? m[1] : ""; };
+    var pages = [{ k: "cover", svg: w.cover, blur: blur(w.cover) }];
+    w.pages.forEach(function (p) { pages.push({ k: "story", svg: p.svg, blur: blur(p.svg), t: pair(p.t), q: pair(p.q), star: [Math.round(12 + rnd() * 76), Math.round(44 + rnd() * 26)] }); });
+    if (w.card) pages.push({ k: "parent", title: pair(w.card.title), tips: w.card.items.id.map(function (t, i) { return [t, w.card.items.en[i] || t]; }), talk: [] });
+    pages.push({ k: "end" });
+    var b = { web: 1, slug: w.slug, title: pair(w.title), kick: w.kick, thumb: w.thumb, pages: pages, onDone: w.onDone };
+    return start(b, "w_" + w.slug, -1, (opt && opt.page) || undefined, null);
+  }
+  function start(b, key, ch, page, opt) {
     css(); stop();
     markGuide();
-    var b = BOOKS[ch], s = load(), c = s["c" + ch] || {}, start = 0;
+    var s = load(), c = s[key] || {}, start = 0;
     if (typeof page === "number") start = page;
     else if (c.day === today() && c.page > 0 && c.page < b.pages.length - 1) start = c.page;
     var hi = helpIndex(b);
     if (start === hi && did(b.game, b.task)) { start = hi + 1; opt = opt || { back: 1 }; }
-    R = { ch: ch, b: b, i: -1, auto: false, sound: !muted(), z: 1 };
+    R = { ch: ch, key: key, b: b, i: -1, auto: false, sound: !muted(), z: 1 };
     var root = D.createElement("div"); root.className = "bk"; root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", T(b.title));
     root.innerHTML = '<div class="bk-blur"></div><div class="bk-stage"><div class="bk-top">' +
       '<button class="bk-ib bk-close" aria-label="' + L("Tutup buku", "Close the book") + '">' + IC.x + "</button>" +
@@ -335,7 +357,8 @@
   function onKey(e) { if (!R) return; if (e.key === "ArrowRight") go(R.i + 1); else if (e.key === "ArrowLeft") go(R.i - 1); else if (e.key === "Escape") close(); }
   function close() {
     if (!R) return; stop(); savePos();
-    var root = R.root; R = null; root.classList.remove("open");
+    var root = R.root, bk = R.b; R = null; root.classList.remove("open");
+    if (bk.onClose) setTimeout(function () { try { bk.onClose(); } catch (e) {} }, 0);
     D.removeEventListener("keydown", onKey); D.documentElement.style.overflow = "";
     setTimeout(function () { root.remove(); }, 300);
     try { W.BMStory && BMStory.refresh && BMStory.refresh(); } catch (e) {}
@@ -369,7 +392,7 @@
     stage.insertBefore(pg, R.root.querySelector(".bk-top"));
     if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
     var p = P[i];
-    R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v1.webp)" : "none";
+    R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v1.webp)" : p.blur ? "url(" + p.blur + ")" : "none";
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
@@ -380,6 +403,7 @@
   function build(p, i) {
     var pg = D.createElement("div"); pg.className = "bk-pg";
     var h = "";
+    if (p.svg) h += '<div class="bk-svgw">' + p.svg.replace("<svg", '<svg preserveAspectRatio="xMidYMax slice"') + "</div>";
     if (p.bg) h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v1.webp);background-position:' + (p.fx || 50) + '% 50%"></div>';
     if (p.night) { h += nightSky(); pg.classList.add("night"); }
     (p.props || []).forEach(function (q) { if (!q[7]) h += prop(q); });
@@ -393,7 +417,7 @@
     else if (p.k === "parent") h += parentCard(p);
     else if (p.k === "end") h += endPage();
     else {
-      h += '<div class="bk-card"><p class="bk-txt" data-say="main">' + words(text(p)) + "</p>" +
+      h += '<div class="bk-card"><p class="bk-txt" data-say="main">' + words(text(p)) + "</p>" + (p.q ? '<p class="bk-quote">' + esc(T(p.q)) + "</p>" : "") +
         (p.ar ? '<div class="bk-ar' + (p.ar.a.length > 60 ? " long" : "") + '"><div class="a" lang="ar" dir="rtl">' + p.ar.a + '</div><div class="m">' + esc(T(p.ar.m)) + "</div></div>" : "") + "</div>";
       if (p.k === "choice") h += '<div class="bk-act row"><div class="bk-q">' + esc(T(p.choice.q)) + "</div>" + p.choice.o.map(function (o, k) { return '<button class="bk-btn w bk-opt" data-k="' + k + '">' + esc(T(o.l)) + "</button>"; }).join("") + "</div>";
       if (p.k === "chant") h += '<div class="bk-act side"><div class="bk-q">' + esc(T(p.chant)) + '</div><button class="bk-mic" aria-label="' + L("Aku sudah bilang!", "I said it!") + '">' + IC.mic + "</button></div>";
@@ -406,7 +430,7 @@
   }
   function cover() {
     var n = kidName();
-    return '<div class="bk-cover"><div class="bk-kick">' + L("Buku Cerita Mo · Bab ", "Mo's Storybook · Chapter ") + (R.ch + 1) + "</div>" +
+    return '<div class="bk-cover"><div class="bk-kick">' + (R.b.web ? esc(R.b.kick || L("Buku Cerita", "Storybooks")) : L("Buku Cerita Mo · Bab ", "Mo's Storybook · Chapter ") + (R.ch + 1)) + "</div>" +
       '<div class="bk-title">' + esc(T(R.b.title)) + "</div>" +
       '<div class="bk-for">' + starSvg("#FF8A8A").replace("<svg", '<svg style="width:18px;height:18px"') + L("Dibacakan untuk ", "Read for ") + "<b>" + esc(n || L("kamu", "you")) + "</b></div></div>" +
       '<div class="bk-act cov"><button class="bk-btn g bk-listen">' + IC.ear + L("Dengarkan cerita", "Listen to the story") + "</button>" +
@@ -420,10 +444,20 @@
   }
   function parentCard(p) {
     return '<div class="bk-sheet"><div class="bk-pcard"><span class="tag">' + L("Kartu untuk Ayah & Bunda", "A card for grown-ups") + "</span><h3>" + esc(T(p.title)) + "</h3><ol>" +
-      p.tips.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ol><h4>" + L("Ngobrol, yuk!", "Let's talk!") + "</h4><ul>" +
-      p.talk.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ul></div></div>";
+      p.tips.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ol>" + (p.talk && p.talk.length ? "<h4>" + L("Ngobrol, yuk!", "Let's talk!") + "</h4><ul>" +
+      p.talk.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ul>" : "") + "</div></div>";
+  }
+  function webEnd() {
+    var b = R.b, got = false, f = found().length, n = storyPages();
+    try { got = b.onDone ? b.onDone() : false; } catch (e) {}
+    return '<div class="bk-sheet"><div class="bk-end"><div class="stk thumb">' + (b.thumb || "") + '<span class="ok">' + IC.check + "</span></div><h3>" + L("Tamat!", "The End!") + "</h3>" +
+      "<p>" + L("Terima kasih sudah membaca bersama Mo!", "Thanks for reading with Mo!") + "</p>" +
+      '<div class="bk-stars">' + starSvg() + f + "/" + n + L(" bintang ditemukan", " stars found") + (got ? " · +1" : "") + "</div>" +
+      '<button class="bk-btn g bk-done">' + IC.check + L("Kembali ke rak", "Back to the shelf") + "</button>" +
+      '<button class="bk-btn w bk-again">' + IC.again + L("Baca lagi", "Read again") + "</button></div></div>";
   }
   function endPage() {
+    if (R.b.web) return webEnd();
     var b = R.b, res = null, st = load();
     if (helped()) { try { res = W.BMStory && BMStory.finish ? BMStory.finish(R.ch) : null; } catch (e) {} }
     if (helped()) { st.stickers = st.stickers || []; if (st.stickers.indexOf(b.sticker.id) < 0) st.stickers.push(b.sticker.id); save(st); }
@@ -447,7 +481,7 @@
     var star = pg.querySelector(".bk-star");
     if (star) star.addEventListener("click", function (e) {
       e.stopPropagation(); star.classList.add("got"); sfx("star");
-      var s = stState(), c = s["c" + R.ch]; if (c.day !== today()) c.found = []; c.day = today(); c.found = (c.found || []); if (c.found.indexOf(i) < 0) c.found.push(i); save(s);
+      var s = stState(), c = s[R.key]; if (c.day !== today()) c.found = []; c.day = today(); c.found = (c.found || []); if (c.found.indexOf(i) < 0) c.found.push(i); save(s);
       var chip = R.root.querySelector(".bk-chip"); chip.classList.remove("bump"); void chip.offsetWidth; chip.classList.add("bump"); paintTop();
       if (R.sound && !(ss && ss.speaking)) sayOne(T(UI.found));
     });
@@ -481,6 +515,7 @@
     else if (p.k === "end") items.push({ t: T(UI.end) });
     else if (p.t) {
       items.push({ t: spokenOf(text(p)), el: pg.querySelector(".bk-txt") });
+      if (p.q) items.push({ t: T(p.q) });
       if (p.ar) { items.push({ t: p.ar.a, lang: "ar-SA", ar: 1 }); items.push({ t: T(p.ar.m) }); }
       if (p.k === "choice") items.push({ t: T(p.choice.q) });
       if (p.k === "chant") items.push({ t: T(p.chant) });
@@ -530,5 +565,5 @@
     return out;
   }
 
-  W.BMBook = { open: open, close: close, has: has, lines: lines, books: BOOKS };
+  W.BMBook = { open: open, openWeb: openWeb, close: close, has: has, lines: lines, books: BOOKS };
 })();
