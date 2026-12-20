@@ -19,7 +19,10 @@
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function muted() { try { return (W.BabyMo && BabyMo.isMuted && BabyMo.isMuted()) || localStorage.getItem("bm_muted") === "1"; } catch (e) { return false; } }
   function dark() { var h = D.documentElement; return h.getAttribute("data-bm-theme") === "classic" || h.getAttribute("data-theme") === "dark"; }
-  var REP_KEY = "bm_doa_listen_rep";
+  var REP_KEY = "bm_doa_listen_rep", SPD_KEY = "bm_doa_listen_speed";
+  /* reciting speed for little ones (recorded clip playbackRate, pitch kept): slow is the default */
+  var SPEEDS = { slow: 0.8, slower: 0.65, normal: 1 };
+  function spd() { var v = "slow"; try { v = localStorage.getItem(SPD_KEY) || "slow"; } catch (e) {} return SPEEDS[v] ? v : "slow"; }
 
   function css() {
     if (D.getElementById("lsn-css")) return;
@@ -61,6 +64,7 @@
       "#lsn .ctl svg{width:26px;height:26px;fill:currentColor}#lsn .ctl .pp svg{width:36px;height:36px}" +
       "#lsn .ctl button:active{transform:scale(.93)}" +
       "#lsn .reps{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:6px;font-size:13.5px;font-weight:800}" +
+      "#lsn .reps.spd{margin-top:8px;flex-wrap:wrap}#lsn .reps.spd button{padding:0 14px}" +
       "#lsn .reps button{min-width:54px;min-height:40px;border-radius:999px;border:none;cursor:pointer;font:900 15px/1 'Nunito',sans-serif;color:inherit;background:rgba(255,255,255,.7)}" +
       "#lsn.dk .reps button{background:rgba(255,255,255,.12)}#lsn .reps button.on{background:#6B4BE0;color:#fff}" +
       "#lsn .fin{display:none;text-align:center;padding:20px 18px 24px}#lsn.done .fin{display:block}#lsn.done .tx,#lsn.done .art{display:none}" +
@@ -112,7 +116,8 @@
     el.querySelector(".pp").innerHTML = P.playing ? ICON.pause : ICON.play;
     el.querySelector(".pp").setAttribute("aria-label", P.playing ? L("Jeda", "Pause") : L("Putar", "Play"));
     el.querySelector(".rp").textContent = P.rep > 1 ? L("Ulangan " + P.r + " dari " + P.rep, "Repeat " + P.r + " of " + P.rep) : "";
-    Array.prototype.forEach.call(el.querySelectorAll(".reps button"), function (b) { b.classList.toggle("on", +b.dataset.n === P.rep); });
+    Array.prototype.forEach.call(el.querySelectorAll(".reps button[data-n]"), function (b) { b.classList.toggle("on", +b.dataset.n === P.rep); });
+    Array.prototype.forEach.call(el.querySelectorAll(".reps button[data-s]"), function (b) { b.classList.toggle("on", b.dataset.s === spd()); });
   }
   function playOne() {
     stopAudio();
@@ -122,6 +127,7 @@
     if (muted()) { P.timer = setTimeout(after, 4000); return; }
     if (f) {
       var a = P.audio = new Audio("doa-voice/" + f);
+      try { a.preservesPitch = a.webkitPreservesPitch = true; } catch (e) {} a.playbackRate = a.defaultPlaybackRate = SPEEDS[spd()];
       a.onended = after;
       a.onerror = function () { if (P && P.audio === a) { P.audio = null; tts(d.arabic, after); } };
       a.play().catch(function () { if (P && P.audio === a) { P.playing = false; upd(); } });
@@ -130,7 +136,7 @@
   function tts(text, after) {
     try {
       if (!W.speechSynthesis) { P.timer = setTimeout(after, 4000); return; }
-      var u = new SpeechSynthesisUtterance(text); u.lang = "ar-SA"; u.rate = 0.8; u.onend = after; u.onerror = after;
+      var u = new SpeechSynthesisUtterance(text); u.lang = "ar-SA"; u.rate = 0.8 * SPEEDS[spd()]; u.onend = after; u.onerror = after;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     } catch (e) { P.timer = setTimeout(after, 4000); }
   }
@@ -184,12 +190,14 @@
       '<div class="ctl"><button class="sk" type="button" data-c="prev" aria-label="' + L("Sebelumnya", "Previous") + '">' + ICON.prev + '</button>' +
         '<button class="pp" type="button" data-c="pp"></button>' +
         '<button class="sk" type="button" data-c="next" aria-label="' + L("Berikutnya", "Next") + '">' + ICON.next + "</button></div>" +
-      '<div class="reps"><span>' + L("Ulangi tiap doa", "Repeat each du'a") + '</span><button type="button" data-n="1">1×</button><button type="button" data-n="3">3×</button></div>';
+      '<div class="reps"><span>' + L("Ulangi tiap doa", "Repeat each du'a") + '</span><button type="button" data-n="1">1×</button><button type="button" data-n="3">3×</button></div>' +
+      '<div class="reps spd"><span>' + L("Kecepatan", "Speed") + '</span><button type="button" data-s="slower">' + L("Lebih pelan", "Slower") + '</button><button type="button" data-s="slow">' + L("Pelan", "Slow") + '</button><button type="button" data-s="normal">Normal</button></div>';
     D.body.appendChild(el);
     P = { el: el, list: o.list.slice(), name: o.name || ["", ""], i: 0, r: 1, rep: rep, playing: true, audio: null, timer: 0, lock: null };
     el.querySelector(".x").onclick = close;
     el.onclick = function (e) {
-      var c = e.target.closest("[data-c]"), n = e.target.closest("[data-n]"), f = e.target.closest("[data-f]");
+      var c = e.target.closest("[data-c]"), n = e.target.closest("[data-n]"), f = e.target.closest("[data-f]"), sp = e.target.closest("[data-s]");
+      if (sp) { try { localStorage.setItem(SPD_KEY, sp.dataset.s); } catch (er) {} if (P.audio) P.audio.playbackRate = SPEEDS[spd()]; upd(); return; }
       if (c) {
         var a = c.getAttribute("data-c");
         if (a === "pp") { if (P.el.classList.contains("done")) { go(0); return; } P.playing = !P.playing; upd(); if (P.playing) playOne(); else stopAudio(); }
