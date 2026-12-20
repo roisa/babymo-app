@@ -2,6 +2,7 @@
 # Record Mo's new spoken lines in Google Cloud Shell — one paste, no other steps.
 # Covers everything Mo says that has no recorded clip yet: the start-screen line of every game,
 # the hints read aloud, "Siapa yang mau main?" and the level-up suggestions.
+# Also the 15 bedtime picture books (Dreamtime "Cerita malam ini"): their title, pages and questions.
 # It signs in to GitHub if needed, gets the latest app, makes only the missing clips
 # (tools/voice/cloudshell.sh lines: Google TTS, the app's usual voice, checked with speech-to-text)
 # and pushes a voice-clips-… branch. Then tell Claude the branch name.

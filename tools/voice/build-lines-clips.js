@@ -179,6 +179,15 @@ const PAGES = {
       // bm-book.js: Buku Cerita Mo — every page, the short versions, choices, replies and the book's own lines
       if (window.BMBook) BMBook.lines(M).forEach(l => a.push([l[0], M, l[1]]));
       if (window.BMRak) BMRak.lines(M).forEach(l => a.push([l[0], M, l[1]]));
+      // bm-rak.js: the 15 calm bedtime books (Dreamtime "Cerita malam ini" + the evening shelf row) are read in Mo's voice:
+      // title, every page's text and question, spoken exactly as bm-book.js narrate() sends them (other shelf books use the device voice)
+      if (window.BMRak && BMRak.bedtime) BMRak.bedtime.forEach(slug => {
+        const x = new XMLHttpRequest(); x.open('GET', 'rak/' + slug + '.json', false); x.send(); if (x.status !== 200) return;
+        const w = JSON.parse(x.responseText), k = M === 'en' ? 'en' : 'id', g = 'Buku Cerita · malam / bedtime · ' + slug;
+        const sp = t => String(t).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, (m, b, c) => b + c.toUpperCase());
+        if (w.title && w.title[k]) a.push([sp(w.title[k]), M, g + ' · judul / title']);
+        w.pages.forEach((pg, i) => { if (pg.t && pg.t[k]) a.push([sp(pg.t[k]), M, g + ' · hal. ' + (i + 1)]); if (pg.q && pg.q[k]) a.push([sp(pg.q[k]), M, g + ' · tanya / question']); });
+      });
       const H = M === 'en'
         ? ['Tap the green button to play!', "Here's how to play.", 'Tap the letters to build the word', 'Listen, then build it!', 'Tap a letter to hear it', 'Tap the letter!',
            'Move the left joystick, to walk', 'Swipe the right side, to look around', 'DIG and BUILD buttons, take or place blocks', 'Go near the gold boxes, hear the letter and collect all 28!', 'Say hi to the villagers, they give you letter clues', 'Who wants to play?', 'Great job! You are ready to try Big Kids.', 'No mistakes! Want to try something harder?']
