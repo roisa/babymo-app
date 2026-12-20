@@ -20850,19 +20850,6 @@
   "file": "www/voice/lines-e6e83405.mp3"
  },
  {
-  "text": "Baby Mo memegang tiang. Baby Ais membawa pasak. Umi menyiapkan selimut dan lampu kemah.",
-  "lang": "id",
-  "sec": "lines",
-  "hint": "Buku Cerita · malam / bedtime · kemah-di-halaman-belakang · hal. 2",
-  "heard": [
-   "bumi menyiapkan selimut",
-   "Umi menyiapkan",
-   "Umi menyiapkan selimut"
-  ],
-  "ok": true,
-  "file": "www/voice/lines-9509b2a4.mp3"
- },
- {
   "text": "Matahari terbenam. Langit jadi merah muda, lalu ungu. Jangkrik bernyanyi: krik… Krik…",
   "lang": "id",
   "sec": "lines",
@@ -25265,5 +25252,18 @@
   ],
   "ok": true,
   "file": "www/voice/lines-87507710.mp3"
+ },
+ {
+  "text": "Baby Mo memegang tiang. Baby Ais membawa pasak. Umi menyiapkan selimut dan lampu kemah.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kemah-di-halaman-belakang · hal. 2",
+  "heard": [
+   "selimut selimut",
+   "selimut",
+   "baby selimut"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9509b2a4.mp3"
  }
 ]
