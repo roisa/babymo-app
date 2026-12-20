@@ -38,3 +38,12 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme BabyMo \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Check the watch app and complication are inside the iPhone app
+        run: |
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -path "*iphonesimulator/App.app" -maxdepth 6 | head -1)
+          W="$APP/Watch/BabyMoWatch.app"
+          ls "$W" | head -50
+          test -f "$W/PlugIns/BabyMoWatchWidget.appex/BabyMoWatchWidget"
+          test -f "$W/z-kursi-9.mp3" && test -f "$W/d-sleep.mp3" && test -f "$W/Assets.car"
+          plutil -p "$W/Info.plist" | grep -E "WKCompanion|WKApplication|WKBackground|mindfulness|CFBundleDisplayName|CFBundleIdentifier"
+          plutil -p "$W/PlugIns/BabyMoWatchWidget.appex/Info.plist" | grep -E "NSExtensionPointIdentifier|CFBundleIdentifier"
