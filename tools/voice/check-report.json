@@ -16729,5 +16729,699 @@
   ],
   "ok": true,
   "file": "www/voice/lines-88ed0694.mp3"
+ },
+ {
+  "text": "Selamat Pagi, Mo!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · judul / title",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-341edb97.mp3"
+ },
+ {
+  "text": "Kukuruyuk! Matahari mengintip dari jendela kamar. Baby Mo membuka mata pelan-pelan.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 1",
+  "heard": [
+   "Google yuk matahari mengintip dari jendela kamar",
+   "Google yuk matahari mengintip dari jendela kamar baby",
+   "Google Ayuk matahari mengintip dari jendela kamar"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-46b2f60c.mp3"
+ },
+ {
+  "text": "Kukuruyuk! Mo bangun.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 1 (versi pendek / short)",
+  "heard": [
+   "mau bangun",
+   "bangun",
+   "Aku mau bangun"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a620de26.mp3"
+ },
+ {
+  "text": "Sebelum turun dari kasur, Mo ingat pesan Umi: bangun tidur, baca doa dulu!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 2",
+  "heard": [
+   "Sebelum turun dari kasur Umi bangun tidur",
+   "Sebelum turun dari Umi bangun tidur",
+   "Sebelum turun dari Catur Umi bangun tidur"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-44378232.mp3"
+ },
+ {
+  "text": "Bangun tidur, baca doa dulu!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 2 (versi pendek / short)",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-efeea9df.mp3"
+ },
+ {
+  "text": "Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · arti doa / du'a meaning",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e2579213.mp3"
+ },
+ {
+  "text": "Giliranmu! Ucapkan bersama Mo: Alhamdulillah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · giliranmu / your turn",
+  "heard": [
+   "ucapkan bersamamu",
+   "Ucapkan bersama mu",
+   "ucapkan bersamamu Alhamdulillah"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-1d7b3767.mp3"
+ },
+ {
+  "text": "Mo berganti baju dan berlari ke ruang tengah. \"Selamat pagi, Sayang!\" sapa Umi.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 3",
+  "heard": [
+   "mau berganti",
+   "mau berganti baju"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-29539a9e.mp3"
+ },
+ {
+  "text": "\"Selamat pagi, Sayang!\" kata Umi.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 3 (versi pendek / short)",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-93e1beb4.mp3"
+ },
+ {
+  "text": "Mainan Mo ada di lantai. Mo ingin langsung main! Tapi pagi ini Umi mau mengajak Mo belajar doa pagi.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 4",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-bb5bcca7.mp3"
+ },
+ {
+  "text": "Mo mau main. Tapi Umi mengajak belajar doa.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 4 (versi pendek / short)",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-d2e6cd49.mp3"
+ },
+ {
+  "text": "Apa yang Mo lakukan?",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · pilihan / choice",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-d0a2bee2.mp3"
+ },
+ {
+  "text": "Hmm, kalau main dulu, nanti Mo bisa lupa. Coba lagi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · jawaban / reply",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b73a2eb3.mp3"
+ },
+ {
+  "text": "Betul! Doa dulu, main kemudian.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · jawaban / reply",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-215b23a5.mp3"
+ },
+ {
+  "text": "Ada banyak doa pagi. Tapi Mo masih sering lupa! Maukah kamu membantu Mo membaca doa?",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 5",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-dc2b367a.mp3"
+ },
+ {
+  "text": "Mo lupa doanya! Bantu Mo, yuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 5 (versi pendek / short)",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b255921a.mp3"
+ },
+ {
+  "text": "Hore! Berkat bantuanmu, Mo membaca doa dengan suara yang indah. Umi memeluk Mo erat-erat.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 6",
+  "heard": [
+   "berkat bantuan Indah Umi",
+   "berkat bantuan Indah Ummi",
+   "berkat bantuan Indah UMY"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-f9e1b039.mp3"
+ },
+ {
+  "text": "Hore! Mo bisa! Umi memeluk Mo.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 6 (versi pendek / short)",
+  "heard": [
+   "Puri mau B",
+   "curi mobil",
+   "Fury mobil"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-5d1ec61d.mp3"
+ },
+ {
+  "text": "Sarapan sudah siap! Sebelum makan, Mo membaca doa:",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 7",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-9086219a.mp3"
+ },
+ {
+  "text": "Sarapan! Mo membaca doa:",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 7 (versi pendek / short)",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-546d6e8f.mp3"
+ },
+ {
+  "text": "Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 8",
+  "heard": [
+   "Habib",
+   "Habibie",
+   "Habi"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-27324e78.mp3"
+ },
+ {
+  "text": "Hap! Enak sekali!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 8 (versi pendek / short)",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-58741f24.mp3"
+ },
+ {
+  "text": "\"Setiap pagi adalah hadiah dari Allah,\" kata Umi. \"Terima kasih, ya Allah, untuk pagi yang indah!\" seru Mo.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 9",
+  "heard": [
+   "Terima kasih untuk pagi yang indah",
+   "Terima kasih ya untuk pagi yang indah",
+   "Terima kasih untuk yang indah"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-0fef0d08.mp3"
+ },
+ {
+  "text": "\"Terima kasih, ya Allah!\" seru Mo.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 9 (versi pendek / short)",
+  "heard": [
+   "terima kasih",
+   "Terima kasih ya"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-92c561c9.mp3"
+ },
+ {
+  "text": "Cari bintang kecil di setiap halaman!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · find",
+  "heard": [
+   "Bintang Kecil",
+   "Bintang"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8243a8ee.mp3"
+ },
+ {
+  "text": "Kamu berhasil membantu Mo! Ayo lanjut.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · back",
+  "heard": [
+   "kamu",
+   "kamus"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d9df92a0.mp3"
+ },
+ {
+  "text": "Tamat! Kamu dapat stiker baru.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · end",
+  "heard": [
+   "kamu dapat stiker baru",
+   "kamu dapat diperbarui"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-cb72ca7b.mp3"
+ },
+ {
+  "text": "Assalamu'alaikum, Sayang!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · umi",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-7042017a.mp3"
+ },
+ {
+  "text": "Good Morning, Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · judul / title",
+  "heard": [
+   "good morning Mo",
+   "good morning Moe",
+   "good morning mow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0efffd8f.mp3"
+ },
+ {
+  "text": "Cock-a-doodle-doo! The sun peeks in through the window. Baby Mo slowly opens his eyes.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 1",
+  "heard": [
+   "Kaka doodle do the sun peeks in through the window",
+   "caca doodle do the sun peeks in through the window",
+   "Kaka Doodle Doo the Sun Peaks in through the window",
+   " Baby Mo slowly opens his eyes",
+   " baby Moe slowly opens his eyes",
+   " baby mow slowly opens his eyes"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-cb890f0d.mp3"
+ },
+ {
+  "text": "Cock-a-doodle-doo! Mo wakes up.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 1 (versi pendek / short)",
+  "heard": [
+   "Kaka doodle doo Mo wakes up",
+   "caca doodle doo Mo wakes up",
+   "Kaka doodle doo Moe wakes up"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-300d88c9.mp3"
+ },
+ {
+  "text": "Before getting out of bed, Mo remembers what Umi says: when you wake up, say a du'a first!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 2",
+  "heard": [
+   "before getting out of bed mo remembers what Umi says when you wake up say a do off first",
+   "before getting out of bed Moe remembers what Umi says when you wake up say a do off first",
+   "before getting out of bed mow remembers what Umi says when you wake up say a do off first"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-a3462f70.mp3"
+ },
+ {
+  "text": "Wake up, say a du'a first!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 2 (versi pendek / short)",
+  "heard": [
+   "wake up say a Dua first",
+   "wake up say a duh first",
+   "wake up say it to our first"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-5745f4ad.mp3"
+ },
+ {
+  "text": "All praise to Allah who revived us after death.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · arti doa / du'a meaning",
+  "heard": [
+   "all praise to Allah who revived us after death",
+   "all prays to Allah who revived us after death",
+   "awl praise to Allah who revived us after death"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2b8c8d47.mp3"
+ },
+ {
+  "text": "Your turn! Say it with Mo: Alhamdulillah!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · giliranmu / your turn",
+  "heard": [
+   "your turn say it with MO alhamdulillah",
+   "your turn say it with Moe alhamdulillah",
+   "your turn say it with mow alhamdulillah"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-89c4021a.mp3"
+ },
+ {
+  "text": "Mo gets dressed and runs to the living room. \"Good morning, sweetheart!\" says Umi.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 3",
+  "heard": [
+   "Mo gets dressed and runs to the living room good morning sweetheart says Umi",
+   "Moe gets dressed and runs to the living room good morning sweetheart says Umi",
+   "mow gets dressed and runs to the living room good morning sweetheart says Umi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-89c70fad.mp3"
+ },
+ {
+  "text": "\"Good morning, sweetheart!\" says Umi.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 3 (versi pendek / short)",
+  "heard": [
+   "good morning sweetheart says Umi",
+   "good morning sweetheart says oomi",
+   "good morning sweetheart says oumi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e3e6da0e.mp3"
+ },
+ {
+  "text": "Mo's toys are on the floor. Mo wants to play right away! But this morning Umi wants to learn the morning du'as with Mo.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 4",
+  "heard": [
+   "most toys are on the floor Mo wants to play right away but this morning I want to learn the morning duas with MO",
+   "most toys are on the floor Mo wants to play right away but this morning I want to learn the morning duas with mou",
+   "most toys are on the floor Moe wants to play right away but this morning I want to learn the morning duas with MO"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-10650066.mp3"
+ },
+ {
+  "text": "Mo wants to play. But Umi says: let's learn du'as.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 4 (versi pendek / short)",
+  "heard": [
+   "Mo wants to play but Umi says let's learn to us",
+   "Moe wants to play but Umi says let's learn to us",
+   "mow wants to play but Umi says let's learn to us"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-53b33947.mp3"
+ },
+ {
+  "text": "What should Mo do?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · pilihan / choice",
+  "heard": [
+   "what should mow do",
+   "what should Mo do",
+   "what should Moe do"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7e02a4fd.mp3"
+ },
+ {
+  "text": "Hmm, if Mo plays first, Mo might forget. Try again!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · jawaban / reply",
+  "heard": [
+   "hm if Mo plays first mow might forget",
+   "hmm if Mo plays first mow might forget",
+   "hm if Mo plays first Mo might forget",
+   " try again",
+   " try againt"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b9c04111.mp3"
+ },
+ {
+  "text": "That's right! Du'a first, then play.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · jawaban / reply",
+  "heard": [
+   "that's right Dua first then play",
+   "that's right dewa first then play",
+   "that's alright Dua first then play"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f99f505f.mp3"
+ },
+ {
+  "text": "There are lots of morning du'as, but Mo still forgets! Will you help Mo read the du'as?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 5",
+  "heard": [
+   "there are lots of morning duas but most still forgets will you help mow read the duas",
+   "there are lots of morning duas but most still forgets will you help Mo read the duas",
+   "there are lots of morning duas but most still forgets will you help Moe read the duas"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-d7d2fde5.mp3"
+ },
+ {
+  "text": "Mo forgot the du'as! Help Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 5 (versi pendek / short)",
+  "heard": [
+   "Mo forgot the duas help MO",
+   "Moe forgot the duas help MO",
+   "Mo forgot the duas help mow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9172bf5b.mp3"
+ },
+ {
+  "text": "Hooray! Thanks to you, Mo read the du'as so beautifully. Umi gives Mo a big hug.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 6",
+  "heard": [
+   "hooray thanks to you mow read the Dua so beautifully Umi gives Mo a big hug",
+   "hurray thanks to you mow read the Dua so beautifully Umi gives Mo a big hug",
+   "hooray thanks to you mow read the dewa so beautifully Umi gives Mo a big hug"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-db3efb9c.mp3"
+ },
+ {
+  "text": "Hooray! Mo did it! Umi hugs Mo.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 6 (versi pendek / short)",
+  "heard": [
+   "hooray Mo did it I hugs MO",
+   "hooray Moe did it I hugs MO",
+   "hurray Mo did it I hugs MO"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-b4bb5c0a.mp3"
+ },
+ {
+  "text": "Breakfast is ready! Before eating, Mo says:",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 7",
+  "heard": [
+   "breakfast is ready before eating Moses",
+   "breakfast is ready before eating Moises",
+   "breakfast is ready before eating mos's"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-64243301.mp3"
+ },
+ {
+  "text": "Breakfast! Mo says:",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 7 (versi pendek / short)",
+  "heard": [
+   "breakfast Moses",
+   "breakfast Mo says",
+   "breakfast Moe says"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-68f16fc2.mp3"
+ },
+ {
+  "text": "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 8",
+  "heard": [
+   "yum umi's fried rice is so tasty Mo eats with the right hand nice and slow",
+   "yum umi's fried rice is so tasty Moe eats with the right hand nice and slow",
+   "yum umi's fried rice is so tasty mow eats with the right hand nice and slow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0ca9b30b.mp3"
+ },
+ {
+  "text": "Yum! So tasty!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 8 (versi pendek / short)",
+  "heard": [
+   "yum so tasty",
+   "Yom so tasty",
+   "Yumm so tasty"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7973127b.mp3"
+ },
+ {
+  "text": "\"Every morning is a gift from Allah,\" says Umi. \"Thank you, Allah, for this beautiful morning!\" Mo cheers.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 9",
+  "heard": [
+   "every morning is a gift from Allah says Umi thank you Allah for this beautiful morning Mo cheers",
+   "every morning is a gift from Allah says Umi thank you Allah for this beautiful morning Moe cheers",
+   "every morning is a gift from Allah says Umi thank you Allah for this beautiful morning mow cheers"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0c688d68.mp3"
+ },
+ {
+  "text": "\"Thank you, Allah!\" Mo cheers.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · hal. 9 (versi pendek / short)",
+  "heard": [
+   "thank you Allah Mo cheers",
+   "thank you Allah Moe cheers",
+   "thank you Allah mow cheers"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c0adddff.mp3"
+ },
+ {
+  "text": "Find the little star on every page!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · find",
+  "heard": [
+   "find the Little Star on every page",
+   "find a little star on every page",
+   "find the Little Star on every Paige"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0eec299f.mp3"
+ },
+ {
+  "text": "Found it!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · found",
+  "heard": [
+   "found it",
+   "found aiti",
+   "found' it"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-af44eb47.mp3"
+ },
+ {
+  "text": "You helped Mo! Let's keep reading.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · back",
+  "heard": [
+   "you helped Mo let's keep reading",
+   "you helped Moe let's keep reading",
+   "you helped mow let's keep reading"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a6a4a71c.mp3"
+ },
+ {
+  "text": "The end! You got a new sticker.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · end",
+  "heard": [
+   "the end you got a new sticker",
+   "the end you got a new stickr",
+   "the end you got a knew sticker"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-6937673b.mp3"
+ },
+ {
+  "text": "Hello!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · mo",
+  "heard": [
+   "hello",
+   "hellow",
+   "hellooooo"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1ffcfa9d.mp3"
+ },
+ {
+  "text": "Assalamu'alaikum, sweetheart!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo · umi",
+  "heard": [
+   "assalamu alaykum sweetheart",
+   "assalamu alaykum sweethart",
+   "assalamu alaykum sweet-heart"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-b3e5714b.mp3"
  }
 ]
