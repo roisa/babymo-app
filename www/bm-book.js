@@ -119,7 +119,7 @@
   function prop(q) {
     if (q[0] === "icon") return '<img class="bk-prop" src="' + q[5] + '" alt="" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:1;transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)">';
     var P = PROPS[q[0]]; if (!P) return "";
-    return '<div class="bk-prop" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
+    return '<div class="bk-prop" data-k="' + q[0] + '" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
   }
   function nightSky() {
     var st = "", pts = [[12, 10], [26, 22], [70, 8], [86, 20], [58, 26], [40, 6], [92, 34], [8, 32]];
@@ -444,6 +444,12 @@
       ".bk-art::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--lx,50%) var(--ly,60%),rgba(10,8,40,0) 0,rgba(10,8,40,.72) 70%);opacity:0;transition:opacity .5s;pointer-events:none}.bk-art.dim::after{opacity:1}",
       ".bk-burst{position:absolute;width:0;height:0;z-index:5;pointer-events:none}.bk-burst i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;animation:bkBurst .85s ease-out forwards}.bk-burst svg{width:100%;height:100%;display:block}",
       "@keyframes bkBurst{0%{transform:rotate(var(--a)) translateX(0) scale(.4);opacity:1}100%{transform:rotate(var(--a)) translateX(46px) scale(1);opacity:0}}",
+      ".bk-turn{position:absolute;left:4%;right:4%;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:6;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 8px;border-radius:24px;background:#FFF8EE;color:#3A2410;box-shadow:0 0 0 3px #FFB938,0 14px 30px -12px rgba(60,30,0,.6);animation:bkTurnIn .5s cubic-bezier(.3,1.5,.5,1) both}",
+      ".bk-turn img{width:58px;height:58px;flex:0 0 auto;object-fit:cover;object-position:50% 12%;border-radius:50%;background:#FFE3C2}.bk-turn .tx{flex:1;min-width:0}.bk-turn b{display:block;font:700 19px 'Fredoka','Nunito',sans-serif;color:#E8590C}.bk-turn span{display:block;font-weight:800;font-size:calc(16px * var(--bkz,1));line-height:1.35}",
+      ".bk-turn .bk-did{flex:0 0 auto;min-height:52px;padding:6px 16px;font-size:16px;border-radius:18px}.bk-turn.ok{box-shadow:0 0 0 3px #10A765,0 14px 30px -12px rgba(0,60,30,.6)}.bk-turn.ok b{color:#0B8A55}.bk-turn.bye{opacity:0;transform:translateY(16px);transition:.35s}",
+      "@keyframes bkTurnIn{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}",
+      ".bk-hint{animation:bkHint 1.1s ease-in-out infinite}.bk-fig.bk-hint img{animation:bkHint 1.1s ease-in-out infinite}@keyframes bkHint{0%,100%{filter:drop-shadow(0 0 0 rgba(255,211,77,0))}50%{filter:drop-shadow(0 0 10px #FFD34D) drop-shadow(0 0 4px #fff)}}",
+      "html[data-theme='dark'] .bk-turn{background:#2E2442;color:#FFF1E2}",
       /* the picture layer; the "camera" (camera()) frames it per page */
       ".bk-art{position:absolute;inset:0;overflow:hidden;transform-origin:var(--cx,50%) var(--cy,80%)}",
       ".bk-art.cam-est{animation:bkEst 1.6s cubic-bezier(.2,.8,.3,1) both}@keyframes bkEst{from{transform:scale(1.14)}to{transform:none}}",
@@ -537,6 +543,7 @@
       '<button class="bk-ib bk-snd" aria-label="' + L("Bacakan", "Read aloud") + '"></button></div>' +
       '<div class="bk-nav"><button class="bk-arrow prev" aria-label="' + L("Halaman sebelumnya", "Previous page") + '">' + IC.prev + '</button><div class="bk-dots"></div><button class="bk-eqp" aria-label="' + L("Jeda", "Pause") + '">' + IC.sound + '<span class="bk-eq"><i></i><i></i><i></i><i></i><i></i></span><b>' + L("Mo membaca", "Mo is reading") + '</b></button>' +
       '<button class="bk-arrow next" aria-label="' + L("Halaman berikutnya", "Next page") + '">' + IC.next + "</button></div></div>";
+    try { R.turns = ch >= 0 && CHTURN[ch] ? CHTURN[ch] : turnsOf(b); } catch (e) { R.turns = {}; }
     D.body.appendChild(root); R.root = root;
     root.querySelector(".bk-close").onclick = close;
     root.querySelector(".bk-arrow.prev").onclick = function () { go(R.i - 1); };
@@ -594,7 +601,7 @@
     if (i < 0 || i >= P.length || i === R.i) return;
     if (blocked(i)) { var hb = R.root.querySelector(".bk-help"); if (hb) { hb.classList.remove("shake"); void hb.offsetWidth; hb.classList.add("shake"); } return; }
     var back = i < R.i, stage = R.root.querySelector(".bk-stage"), old = stage.querySelector(".bk-pg:not(.out)");
-    stop(); recFree(); R.paused = null; R.i = i; savePos(); sfx("tap");
+    stop(); recFree(); R.paused = null; R.want = null; R.i = i; savePos(); sfx("tap");
     var pg = build(P[i], i); pg.classList.add("in"); if (back) pg.classList.add("back");
     stage.insertBefore(pg, R.root.querySelector(".bk-top"));
     if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
@@ -605,6 +612,7 @@
     if (p.cheer) confetti();
     requestAnimationFrame(function () { placeStar(pg); camera(pg, i); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
+    if (R.turns && R.turns[i]) setTimeout(function () { if (R && R.i === i && !cur && !(ss && ss.speaking)) showTurn(i, function () { autoNext(i); }); }, 1600);   // voice off (or nothing being read): the moment comes on its own
   }
 
   /* ── the camera: pages in the same room shouldn't all look the same ──
@@ -769,6 +777,8 @@
   function artTap(pg, e) {
     var art = pg.querySelector(".bk-svgw"); if (!art) return;
     var el = e.target.closest && e.target.closest("[data-k],[data-who]");
+    // a "find it" moment is on: a tap on or near the thing asked for counts, even if something overlaps it
+    if (R.want && art.contains(R.want)) { var wr = R.want.getBoundingClientRect(); if (Math.hypot(Math.max(wr.left - e.clientX, 0, e.clientX - wr.right), Math.max(wr.top - e.clientY, 0, e.clientY - wr.bottom)) <= 34) el = R.want; }
     if (!el || !art.contains(el)) {
       el = null; var best = 34, area = 1e9;
       art.querySelectorAll("[data-k],[data-who]").forEach(function (c) {
@@ -787,12 +797,132 @@
     if (name && !cur && !(ss && ss.speaking) && !muted()) sayOne(name, null, true);
   }
 
+  /* ── "Giliranmu!" — 2–3 moments per book where the child does something ──
+     find: "Find the lamp! Tap, tap!" (a named thing or a family member in the picture);
+     copy: "Can you yawn like Mo?" (from the page's own words: yawn, wave, hug, clap, jump…), then "I did it!".
+     Picked per book from the page text and the picture (turnsOf), spread over the book, never two
+     pages in a row; a moment comes after Mo finishes reading the page (or after a moment with the
+     voice off), never blocks the page, and the target must be visible on this screen. */
+  var ACT = [
+    ["yawn", /\b(menguap|nguap|hoa+m)\b|\byawn/i, ["Bisa menguap seperti Mo? Hoaaahm…", "Can you yawn like Mo? Haaa-um…"]],
+    ["stretch", /\b(meregang|menggeliat|peregangan)\b|\bstretch/i, ["Ayo meregang! Tangan ke atas, tinggi-tinggi!", "Let's stretch! Arms up, up high!"]],
+    ["wave", /\b(melambai|lambai|dadah)\b|\bwav(e|ed|ing)\b/i, ["Lambaikan tanganmu, yuk! Dadah!", "Wave your hand! Bye-bye!"]],
+    ["clap", /\b(tepuk tangan|bertepuk|prok)\b|\bclap/i, ["Tepuk tangan, yuk! Prok, prok, prok!", "Let's clap! Clap, clap, clap!"]],
+    ["hug", /\b(peluk|memeluk|dipeluk|pelukan)\b|\bhug/i, ["Peluk dirimu sendiri erat-erat!", "Give yourself a big, tight hug!"]],
+    ["jump", /\b(lompat|melompat|meloncat|loncat)\b|\b(jump|hop)(s|ed|ing)?\b/i, ["Lompat di tempat, yuk! Satu, dua, tiga!", "Jump on the spot! One, two, three!"]],
+    ["blow", /\b(tiup|meniup|ditiup)\b|\bblow/i, ["Tiup pelan-pelan… fuuuh!", "Blow gently… whooo!"]],
+    ["brush", /\b(sikat gigi|gosok gigi|menggosok gigi)\b|\bbrush(ed|ing)? (his|her|their|our|your)? ?teeth/i, ["Pura-pura gosok gigi, yuk! Sikat, sikat!", "Pretend to brush your teeth! Brush, brush!"]],
+    ["wash", /\b(cuci tangan|mencuci tangan|sabun)\b|\b(wash(ed|ing)? (his|her|their|our|your)? ?hands|soap)\b/i, ["Gosok-gosok tanganmu, seperti pakai sabun!", "Rub your hands, like washing with soap!"]],
+    ["eat", /\b(nyam|lahap)\b|\b(yum|munch)/i, ["Pura-pura makan, yuk! Nyam, nyam!", "Pretend to eat! Yum, yum!"]],
+    ["smile", /\b(tersenyum|senyum)\b|\bsmil(e|ed|ing)\b/i, ["Tunjukkan senyummu yang paling lebar!", "Show me your biggest smile!"]],
+    ["shh", /\b(berbisik|ssst+|sstt)\b|\b(whisper|shh+)/i, ["Ssst… bisikkan \"halo\" pelan-pelan.", "Shh… whisper \"hello\" very softly."]],
+    ["sleep", /\b(tertidur|terlelap|mendengkur)\b|\b(fell asleep|snor(e|ed|ing)|zzz)/i, ["Pura-pura tidur, yuk… Zzz…", "Pretend to sleep… Zzz…"]]
+  ];
+  var SACRED = /ﷺ|\bdu'?a|\bdoa\b|berdoa|\bpray|sholat|shalat|salat|takbir|allahu akbar|bismi|hasbun|qur'?an|surah|surat\b|\bayat|\bverse|masjid|mosque|wudh?u/i;
+  var WHO = { mo: "Baby Mo", ais: "Baby Ais", adam: "Kak Adam", umi: "Umi", abi: "Abi", ayah: "Abi" };
+  var NOFIND = /^(heart|sleeper|blocksfall|litter|footprints|swoosh|bonk|ballmark|cracks|germs|goldstar|wall|counter|progresschart|glassbroken|tomatodry|carmud|minirainbow|ballfly|ballrally|balltoss|ballrebound|bloom)$/;
+  var NOUN = { kitten: ["anak kucing", "kitten"], dog: ["anjing", "dog"], rooster: ["ayam jago", "rooster"], octopushide: ["gurita", "octopus"], orangutanswing: ["orangutan", "orangutan"], faucet: ["keran air", "water tap"], hatchlings: ["tukik", "baby turtles"] };
+  function nounOf(tap, k) {
+    if (NOUN[k]) return NOUN[k]; var t = tap && tap[k]; if (!t) return null;
+    var f = function (x, eng) { x = String(x).split(/[!…]/)[0].replace(/^(halo|hello|a|an|the),?\s+/i, "").trim(); if (!x || x.length > 22) return ""; return /^(Al-|Qur|Kak |Baby )/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1); };
+    var a = f(t.id), b = f(t.en, 1); return a && b ? [a, b] : null;
+  }
+  /* Cerita Mo chapters: hand-picked moments on their story pages (the chapters already have a choice, a chant and a "help Mo" page) */
+  function cp(id, en) { return { k: "copy", a: "x", say: [id, en] }; }
+  function fw(k) { return { k: "find", sel: '.bk-fig[data-who="' + k + '"]', say: ["Mana " + WHO[k] + "? Ketuk " + WHO[k] + "!", "Where's " + WHO[k] + "? Tap " + WHO[k] + "!"] }; }
+  var CHTURN = {
+    0: { 1: [cp("Bangun, yuk! Regangkan badanmu tinggi-tinggi!", "Wake up! Stretch up high, like Mo!")], 8: [cp("Pura-pura makan dengan tangan kanan… nyam, nyam!", "Pretend to eat with your right hand… yum, yum!")] },
+    1: { 5: [cp("Pura-pura menyiram bunga, yuk! Ciprat, ciprat!", "Pretend to water the flowers! Splish, splash!")], 8: [fw("ais")] },
+    2: { 2: [fw("abi")], 8: [cp("Peluk dirimu erat-erat, seperti Mo memeluk Abi!", "Give yourself a big hug, like Mo hugs Abi!")] },
+    3: { 1: [{ k: "find", sel: '.bk-prop[data-k="ball"]', say: ["Cari bolanya! Ketuk, ketuk!", "Find the ball! Tap, tap!"] }, fw("adam")], 7: [cp("Tepuk tangan bersama Mo, yuk! Prok, prok, prok!", "Clap along with Mo! Clap, clap, clap!")] },
+    4: { 2: [cp("Tiup seperti angin… fuuuh!", "Blow like the wind… whooosh!")], 6: [cp("Hore! Tepuk tangan, yuk!", "Hooray! Let's clap!")] },
+    5: { 1: [cp("Tirukan suara anak kucing, yuk… meong, meong!", "Make a little kitten sound… meow, meow!")], 8: [fw("ais")] },
+    6: { 1: [fw("umi"), fw("abi")], 8: [cp("Pejamkan matamu sebentar… selamat tidur!", "Close your eyes for a moment… good night!")] }
+  };
+  function turnsOf(b) {
+    if (b.ch >= 0 && CHTURN[b.ch]) return CHTURN[b.ch];
+    var P = b.pages, story = [], i;
+    for (i = 0; i < P.length; i++) if (P[i].k === "story" && P[i].t) story.push(i);
+    if (story.length < 4) return {};
+    var cand = story.slice(1).map(function (i) {
+      var p = P[i], txt = p.t[0] + " \n " + p.t[1], c = { i: i, list: [] };
+      // no "copy me" games on a du'a, prayer or Qur'an page: those moments stay calm
+      if (!SACRED.test(txt)) ACT.forEach(function (a) { if (!c.list.some(function (x) { return x.k === "copy"; }) && a[1].test(txt)) c.list.push({ k: "copy", a: a[0], say: a[2] }); });
+      var seen = {};
+      if (p.svg) {
+        (p.svg.match(/class="sa-tap" data-k="[^"]+"/g) || []).forEach(function (m) { var k = m.slice(23, -1), n; if (seen[k] || NOFIND.test(k) || !(n = nounOf(b.tap, k))) return; seen[k] = 1; c.list.push({ k: "find", sel: '[data-k="' + k + '"]', say: ["Cari " + n[0] + "! Ketuk, ketuk!", "Find the " + n[1] + "! Tap, tap!"], w: 2 }); });
+        (p.svg.match(/data-who="[a-z]+"/g) || []).forEach(function (m) { var k = m.slice(10, -1); if (seen[k] || !WHO[k]) return; seen[k] = 1; c.list.push({ k: "find", sel: '[data-who="' + k + '"]', say: ["Mana " + WHO[k] + "? Ketuk " + WHO[k] + "!", "Where's " + WHO[k] + "? Tap " + WHO[k] + "!"], w: k === "mo" ? 0 : 1 }); });
+      }
+      (p.cast || []).forEach(function (cc) { var k = cc[3]; if (seen[k] || !WHO[k]) return; seen[k] = 1; c.list.push({ k: "find", sel: '.bk-fig[data-who="' + k + '"]', say: ["Mana " + WHO[k] + "? Ketuk " + WHO[k] + "!", "Where's " + WHO[k] + "? Tap " + WHO[k] + "!"], w: k === "mo" ? 0 : 1 }); });
+      c.list.sort(function (x, y) { return (y.k === "copy" ? 3 : y.w) - (x.k === "copy" ? 3 : x.w); });
+      return c;
+    }).filter(function (c) { return c.list.length; });
+    var n = story.length >= 10 ? 3 : 2, out = {}, last = "", lastI = -9, seg = cand.length / n, used = {};
+    var score = function (x) { return (x.k === "copy" ? 3 : x.w) - (x.k === last ? 4 : 0); };
+    for (var s = 0; s < n; s++) {
+      // in this part of the book: a different kind from the last moment, never the same thing twice in a book
+      var best = null;
+      cand.slice(Math.floor(s * seg), Math.floor((s + 1) * seg)).forEach(function (c) {
+        if (c.i - lastI <= 2) return;
+        var items = c.list.filter(function (x) { return !used[x.sel || x.a]; }).sort(function (x, y) { return score(y) - score(x); });
+        if (items.length && (!best || score(items[0]) > score(best.items[0]))) best = { i: c.i, items: items };
+      });
+      if (!best) continue;
+      out[best.i] = best.items.slice(0, 3); used[best.items[0].sel || best.items[0].a] = 1;
+      last = best.items[0].k; lastI = best.i;
+    }
+    return out;
+  }
+  /* for the voice builder: every moment prompt of a book */
+  function turnLines(b, lang) { var k = lang === "en" ? 1 : 0, o = [], t = turnsOf(b); Object.keys(t).forEach(function (i) { t[i].forEach(function (x) { o.push(x.say[k]); }); }); return o; }
+
+  function seen(el, pg) {
+    var r = el.getBoundingClientRect(), a = pg.getBoundingClientRect(); if (r.width < 24 || r.height < 24) return false;
+    var cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+    if (cx < a.left + a.width * .08 || cx > a.right - a.width * .08 || cy < a.top || cy > a.bottom - 150) return false;
+    var c = pg.querySelector(".bk-card"); if (c) { var q = c.getBoundingClientRect(); if (cy < q.bottom + 10) return false; }
+    return true;
+  }
+  function showTurn(i, then) {
+    if (!R || R.i !== i || !R.turns || !R.turns[i]) { if (then) then(); return; }
+    var pg = R.root.querySelector(".bk-pg:not(.out)"); if (!pg || pg.querySelector(".bk-turn")) return;
+    var t = null, target = null;
+    R.turns[i].some(function (x) { if (x.k === "copy") { t = x; return true; } var el = pg.querySelector(".bk-art " + x.sel); if (el && seen(el, pg)) { t = x; target = el; return true; } return false; });
+    if (!t) { if (then) then(); return; }
+    var box = D.createElement("div"); box.className = "bk-turn"; box.setAttribute("role", "status");
+    box.innerHTML = '<img src="baby-mo-poses/baby-mo-yes.webp" alt=""><div class="tx"><b>' + L("Giliranmu!", "Your turn!") + "</b><span>" + esc(T(t.say)) + "</span></div>" +
+      (t.k === "copy" ? '<button class="bk-btn g bk-did">' + IC.check + L("Sudah!", "I did it!") + "</button>" : "");
+    pg.appendChild(box); sfx("star"); R.want = target;
+    if (target) {   // the bubble never covers what the child has to find: move it up under the text card
+      var tr = target.getBoundingClientRect(), br = box.getBoundingClientRect(), pr = pg.getBoundingClientRect();
+      if (tr.bottom - pr.top > box.offsetTop - 8) {   /* offsetTop: the layout spot, not the slide-in animation */ var cd = pg.querySelector(".bk-card"), top = cd ? cd.getBoundingClientRect().bottom - pr.top + 10 : 80; box.style.bottom = "auto"; box.style.top = top + "px"; }
+    }
+    if (R.sound) sayOne(T(t.say));
+    var done = false, hint = 0, idle = setTimeout(function () { if (!done && then) { var t2 = then; then = null; t2(); } }, 15000);   // never hold up auto page turns for long
+    function ok() {
+      if (done || !R || R.i !== i) return; done = true; clearTimeout(hint); clearTimeout(idle); R.want = null;
+      if (target) target.classList.remove("bk-hint");
+      R.turnsDone = (R.turnsDone || 0) + 1; confetti(); sfx("win");
+      box.classList.add("ok"); box.innerHTML = '<img src="baby-mo-poses/baby-mo-yeyy.webp" alt=""><div class="tx"><b>' + (t.k === "find" ? L("Ketemu! Hebat!", "You found it! Great job!") : L("Hebat sekali!", "Well done!")) + "</b></div>";
+      try { W.dispatchEvent(new CustomEvent("bm:bookturn", { detail: { k: t.k, page: i } })); } catch (e) {}
+      var fin = function () { setTimeout(function () { if (box.parentNode) box.classList.add("bye"); setTimeout(function () { box.remove(); }, 400); if (then) then(); }, 900); };
+      if (!muted()) sayOne(t.k === "find" ? L("Ketemu! Hebat!", "You found it! Great job!") : L("Hebat sekali!", "Well done!"), fin, true); else fin();
+    }
+    if (t.k === "copy") box.querySelector(".bk-did").onclick = function (e) { e.stopPropagation(); ok(); };
+    else {
+      var onTap = function (e) { var x = e.detail || {}; if (x.page === i && target && (target.getAttribute("data-k") === x.k || target.getAttribute("data-who") === x.k)) { W.removeEventListener("bm:booktap", onTap); setTimeout(ok, 350); } };
+      W.addEventListener("bm:booktap", onTap);
+      hint = setTimeout(function () { if (!done && target) target.classList.add("bk-hint"); }, 7000);   // a gentle glow after a while
+    }
+  }
+
   function wire(pg, p, i) {
     var svgw = pg.querySelector(".bk-svgw"); if (svgw) svgw.addEventListener("click", function (e) { artTap(pg, e); });
-    pg.querySelectorAll(".bk-prop").forEach(function (q) { q.addEventListener("click", function (e) { poke(q); sfx("tap"); burst(pg, e.clientX, e.clientY); }); });
+    pg.querySelectorAll(".bk-prop").forEach(function (q) { q.addEventListener("click", function (e) { poke(q); sfx("tap"); burst(pg, e.clientX, e.clientY); try { W.dispatchEvent(new CustomEvent("bm:booktap", { detail: { k: q.getAttribute("data-k"), page: R.i } })); } catch (x) {} }); });
     pg.querySelectorAll(".bk-fig").forEach(function (f) {
       f.addEventListener("click", function (e) {
         f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); sfx("correct"); burst(pg, e.clientX, e.clientY, true);
+        try { W.dispatchEvent(new CustomEvent("bm:booktap", { detail: { k: f.getAttribute("data-who"), who: true, page: R.i } })); } catch (x) {}
         if (cur || (ss && ss.speaking) || muted()) return;   // like tapping a word: said even with the reading voice off, never over Mo's reading
         sayOne(T(UI[f.getAttribute("data-who")] || UI.mo), null, true);
       });
@@ -901,7 +1031,8 @@
       if (p.k === "chant") items.push({ t: T(p.chant) });
     }
     var arEl = pg.querySelector(".bk-ar .a"), arWrap = { querySelectorAll: function () { return arEl ? [arEl] : []; } };
-    speakSeq(items.map(function (it) { return it.ar ? { t: it.t, lang: it.lang, el: arWrap } : it; }), function () { autoNext(R && R.i); });
+    var at = R.i;
+    speakSeq(items.map(function (it) { return it.ar ? { t: it.t, lang: it.lang, el: arWrap } : it; }), function () { if (R && R.turns && R.turns[at]) showTurn(at, function () { autoNext(at); }); else autoNext(R && R.i); });
   }
   function autoNext(i, answered) {
     if (!R || R.i !== i) return;
@@ -943,8 +1074,11 @@
       });
     });
     Object.keys(UI).forEach(function (u) { add(UI[u], "Buku Cerita Mo · " + u); });
+    // "Giliranmu!" moments: the chapters' prompts and the praise after any moment
+    Object.keys(CHTURN).forEach(function (ch) { Object.keys(CHTURN[ch]).forEach(function (i) { CHTURN[ch][i].forEach(function (x) { add(x.say, "Buku Cerita Mo bab " + (+ch + 1) + " · giliranmu / your turn"); }); }); });
+    add(["Ketemu! Hebat!", "You found it! Great job!"], "Buku Cerita · giliranmu berhasil / your turn done"); add(["Hebat sekali!", "Well done!"], "Buku Cerita · giliranmu berhasil / your turn done");
     return out;
   }
 
-  W.BMBook = { open: open, openWeb: openWeb, close: close, has: has, lines: lines, books: BOOKS, inProgress: inProgress };
+  W.BMBook = { turnLines: turnLines, turnsOf: turnsOf, open: open, openWeb: openWeb, close: close, has: has, lines: lines, books: BOOKS, inProgress: inProgress };
 })();

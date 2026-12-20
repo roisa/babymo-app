@@ -191,6 +191,10 @@ const PAGES = {
         const sp = t => String(t).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, (m, b, c) => b + c.toUpperCase());
         if (w.title && w.title[k]) a.push([sp(w.title[k]), M, g + ' · judul / title']);
         w.pages.forEach((pg, i) => { if (pg.t && pg.t[k]) push(sp(pg.t[k]), g + ' · hal. ' + (i + 1)); if (pg.q && pg.q[k]) a.push([sp(pg.q[k]), M, g + ' · tanya / question']); });
+        // its "Giliranmu!" moments (bm-book.js turnsOf: the same picks the reader makes)
+        if (window.BMBook && BMBook.turnLines) { const sh = new XMLHttpRequest(); sh.open('GET', 'rak/shelf.json', false); sh.send();
+          const tap = sh.status === 200 ? JSON.parse(sh.responseText).tap : {};
+          BMBook.turnLines({ web: 1, tap, pages: [{ k: 'cover' }].concat(w.pages.map(q => ({ k: 'story', svg: q.svg, t: [q.t.id, q.t.en] }))) }, M).forEach(t => a.push([t, M, g + ' · giliranmu / your turn'])); }
       });
       // bm-book.js artTap(): the name said when a child taps a thing in a shelf-book picture (shelf.json "tap")
       { const x = new XMLHttpRequest(); x.open('GET', 'rak/shelf.json', false); x.send();
