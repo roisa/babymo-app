@@ -277,6 +277,7 @@
       var k = kickOf(slug), st = load();
       st.recent = [slug].concat(st.recent.filter(function (s) { return s !== slug; })).slice(0, 12); save(st);
       w.kick = (opt && opt.kick) || k.kick; w.thumb = k.b && k.b.thumb;
+      w.tap = shelf && shelf.tap;   // names said when a child taps a thing in the picture
       if (opt) { w.dark = opt.dark; w.doneLabel = opt.doneLabel; }
       w.fav = { is: function () { return !!load().fav[slug]; }, toggle: function () { var s = load(); if (s.fav[slug]) delete s.fav[slug]; else s.fav[slug] = Date.now(); save(s); return !!s.fav[slug]; } };
       w.onDone = function () {

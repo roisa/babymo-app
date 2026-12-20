@@ -439,6 +439,11 @@
       "html[data-theme='dark'] .bk-w.on{color:#3A2410}html[data-theme='dark'] .bk-name{color:#6EE7B7}",
       "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
       "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-mine{background:#2E2442;color:#F9A8C0}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-bi{color:#D8C8B8;border-top-color:rgba(255,255,255,.15)}html[data-theme='dark'] .bk-yt{color:#FFB37A}html[data-theme='dark'] .bk-fav{background:rgba(255,255,255,.08);color:#8A6A80}html[data-theme='dark'] .bk-fav.on{color:#FB7185;background:rgba(244,63,94,.18)}html[data-theme='dark'] .bk-fav.big{color:#F9A8C0}html[data-theme='dark'] .bk-setp{background:#241C34;color:#FFF1E2}html[data-theme='dark'] .bk-setp .sz button{background:#2E2442;color:#FFF1E2;border-color:#4A3A60}html[data-theme='dark'] .bk-setp .sz button.on{background:#E8590C;border-color:#E8590C}html[data-theme='dark'] .bk-sw .tg{background:#4A3A60}html[data-theme='dark'] .bk-fpr{color:#6EE7B7}html[data-theme='dark'] .bk-hook{background:rgba(255,255,255,.08);color:#E8DACB}html[data-theme='dark'] .bk-hook b{color:#FFB37A}html[data-theme='dark'] .bk-lesson{background:rgba(16,167,101,.16);color:#C8F2DC}html[data-theme='dark'] .bk-lesson b{color:#6EE7B7}html[data-theme='dark'] .bk-bonus{color:#FFD9A0}html[data-theme='dark'] .bk.onsheet .bk-nav{background:linear-gradient(180deg,rgba(46,32,56,0),#2E2038 55%)}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
+      ".bk-svgw [data-k],.bk-svgw [data-who],.bk-prop{cursor:pointer}.bk-prop{pointer-events:auto;transform-origin:50% 100%}.bk-prop.sa-poke{animation:bkPoke .8s ease-out}.bk-svgw .sa-poke{transform-box:fill-box}",
+      "@keyframes bkPoke{0%{translate:0 0;scale:1 1}25%{translate:0 -22px;scale:.94 1.08}50%{translate:0 0;scale:1.1 .9}70%{rotate:-6deg;scale:1 1}85%{rotate:5deg}100%{translate:0 0;rotate:0deg;scale:1 1}}",
+      ".bk-art::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--lx,50%) var(--ly,60%),rgba(10,8,40,0) 0,rgba(10,8,40,.72) 70%);opacity:0;transition:opacity .5s;pointer-events:none}.bk-art.dim::after{opacity:1}",
+      ".bk-burst{position:absolute;width:0;height:0;z-index:5;pointer-events:none}.bk-burst i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;animation:bkBurst .85s ease-out forwards}.bk-burst svg{width:100%;height:100%;display:block}",
+      "@keyframes bkBurst{0%{transform:rotate(var(--a)) translateX(0) scale(.4);opacity:1}100%{transform:rotate(var(--a)) translateX(46px) scale(1);opacity:0}}",
       /* the picture layer; the "camera" (camera()) frames it per page */
       ".bk-art{position:absolute;inset:0;overflow:hidden;transform-origin:var(--cx,50%) var(--cy,80%)}",
       ".bk-art.cam-est{animation:bkEst 1.6s cubic-bezier(.2,.8,.3,1) both}@keyframes bkEst{from{transform:scale(1.14)}to{transform:none}}",
@@ -510,7 +515,7 @@
       title: w.card ? pair(w.card.title) : ["Pesan dari cerita ini", "What this story teaches"],
       tips: w.card ? w.card.items.id.map(function (t, i) { return [t, w.card.items.en[i] || t]; }) : [], talk: talk });
     pages.push({ k: "end" });
-    var b = { web: 1, slug: w.slug, title: pair(w.title), hook: pair(w.hook), kick: w.kick, fav: w.fav, thumb: w.thumb, pages: pages, onDone: w.onDone, onClose: w.onClose, dark: w.dark, doneLabel: pair(w.doneLabel) };
+    var b = { web: 1, tap: w.tap || null, slug: w.slug, title: pair(w.title), hook: pair(w.hook), kick: w.kick, fav: w.fav, thumb: w.thumb, pages: pages, onDone: w.onDone, onClose: w.onClose, dark: w.dark, doneLabel: pair(w.doneLabel) };
     return start(b, "w_" + w.slug, -1, (opt && opt.page) || undefined, null);
   }
   function start(b, key, ch, page, opt) {
@@ -750,12 +755,46 @@
       '<button class="bk-btn w bk-again">' + IC.again + L("Baca lagi", "Read again") + "</button></div></div>";
   }
 
+  /* tap anything in the picture: it bounces (story-art .sa-poke), sparkles, and its name is said
+     (shelf.json "tap", from babymo-web TAP_NAMES) unless Mo is reading. Small fingers miss small
+     things, so the nearest tappable thing within 34 px counts; the sky and the floor still sparkle. */
+  function burst(pg, x, y, heart) {
+    var r = pg.getBoundingClientRect(), b = D.createElement("span"); b.className = "bk-burst";
+    b.style.left = (x - r.left) + "px"; b.style.top = (y - r.top) + "px";
+    for (var k = 0; k < 5; k++) b.innerHTML += '<i style="--a:' + (k * 72 - 90) + 'deg">' + (heart && k % 2 === 0 ? '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.6 6.9 4.6c2 0 3.6 1.2 5.1 3 1.5-1.8 3.1-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.6-9.3 9.2-9.3 9.2z" fill="#FF6F9A"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFD34D"/></svg>') + "</i>";
+    pg.appendChild(b); setTimeout(function () { b.remove(); }, 900);
+  }
+  function poke(el) { el.classList.remove("sa-poke"); void el.getBoundingClientRect(); el.classList.add("sa-poke"); setTimeout(function () { el.classList.remove("sa-poke"); }, 900); }
+  function tapName(k) { var t = R && R.b.tap && R.b.tap[k]; if (t) return en() ? t.en : t.id; if (k === "abi" || k === "ayah") return en() ? "Abi!" : "Abi!"; return ""; }
+  function artTap(pg, e) {
+    var art = pg.querySelector(".bk-svgw"); if (!art) return;
+    var el = e.target.closest && e.target.closest("[data-k],[data-who]");
+    if (!el || !art.contains(el)) {
+      el = null; var best = 34, area = 1e9;
+      art.querySelectorAll("[data-k],[data-who]").forEach(function (c) {
+        var b = c.getBoundingClientRect(); if (!b.width) return;
+        var d = Math.hypot(Math.max(b.left - e.clientX, 0, e.clientX - b.right), Math.max(b.top - e.clientY, 0, e.clientY - b.bottom)), ar = b.width * b.height;
+        if (d < best || (d === best && ar < area)) { best = d; area = ar; el = c; }
+      });
+    }
+    if (!el) { sfx("tap"); burst(pg, e.clientX, e.clientY); return; }
+    var who = el.getAttribute("data-who"), k = who || el.getAttribute("data-k");
+    poke(el); sfx(who ? "correct" : "tap"); burst(pg, e.clientX, e.clientY, !!who);
+    // lights: a lamp, lantern or torch switches the room dark and back
+    if (/^(lamp|lantern|camplight|flashlight|candle|fanous)$/.test(k)) { var a = pg.querySelector(".bk-art"); if (a) a.classList.toggle("dim"); }
+    try { W.dispatchEvent(new CustomEvent("bm:booktap", { detail: { k: k, who: !!who, page: R.i } })); } catch (x) {}
+    var name = tapName(k);
+    if (name && !cur && !(ss && ss.speaking) && !muted()) sayOne(name, null, true);
+  }
+
   function wire(pg, p, i) {
+    var svgw = pg.querySelector(".bk-svgw"); if (svgw) svgw.addEventListener("click", function (e) { artTap(pg, e); });
+    pg.querySelectorAll(".bk-prop").forEach(function (q) { q.addEventListener("click", function (e) { poke(q); sfx("tap"); burst(pg, e.clientX, e.clientY); }); });
     pg.querySelectorAll(".bk-fig").forEach(function (f) {
-      f.addEventListener("click", function () {
-        f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); sfx("correct");
-        if (!R.sound || (ss && ss.speaking)) return;
-        sayOne(T(UI[f.getAttribute("data-who")] || UI.mo));
+      f.addEventListener("click", function (e) {
+        f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); sfx("correct"); burst(pg, e.clientX, e.clientY, true);
+        if (cur || (ss && ss.speaking) || muted()) return;   // like tapping a word: said even with the reading voice off, never over Mo's reading
+        sayOne(T(UI[f.getAttribute("data-who")] || UI.mo), null, true);
       });
     });
     var star = pg.querySelector(".bk-star");
