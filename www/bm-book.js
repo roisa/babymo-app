@@ -181,8 +181,25 @@
   /* the child's own voice on "Say it together" pages: memory only, freed on page turn / close */
   var REC = { deny: false }, SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
   function canRec() { return !REC.deny && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && W.MediaRecorder); }
+  /* live sound bars while the mic listens: bar heights follow the child's voice level */
+  function meter(st, q) {
+    var wv = q && q.querySelector(".bk-wv"), ac = REC.ac; if (!wv || !ac) return;
+    try {
+      if (ac.state === "suspended" && ac.resume) ac.resume();
+      var an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(st).connect(an);
+      var buf = new Uint8Array(an.fftSize), bars = wv.querySelectorAll("i"), shape = [.45, .65, .85, .95, 1, .95, .85, .65, .45], lv = 0;
+      wv.classList.add("live");
+      (function loop() {
+        an.getByteTimeDomainData(buf); var sum = 0; for (var k = 0; k < buf.length; k++) { var v = (buf[k] - 128) / 128; sum += v * v; }
+        var rms = Math.sqrt(sum / buf.length), tgt = Math.min(1, rms * 5); lv += (tgt - lv) * (tgt > lv ? .6 : .2);
+        for (var j = 0; j < bars.length; j++) bars[j].style.height = Math.round(16 + 12 * (.5 + .5 * Math.sin(Date.now() / 170 + j * .9)) + 72 * lv * shape[j] * (.75 + .25 * Math.random())) + "%";
+        REC.raf = requestAnimationFrame(loop);
+      })();
+    } catch (e) { wv.classList.remove("live"); }
+  }
+  function meterOff() { try { cancelAnimationFrame(REC.raf); } catch (e) {} try { if (REC.ac && REC.ac.close) REC.ac.close(); } catch (e) {} REC.ac = null; }
   function recFree(keepDeny) {
-    clearTimeout(REC.t);
+    clearTimeout(REC.t); meterOff();
     try { if (REC.mr && REC.mr.state !== "inactive") { REC.mr.onstop = null; REC.mr.stop(); } } catch (e) {}
     try { if (REC.st) REC.st.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     try { if (REC.a) REC.a.pause(); } catch (e) {}
@@ -399,7 +416,7 @@
       ".bk-q{align-self:center;padding:7px 16px;border-radius:999px;background:#E8590C;color:#fff;font-weight:900;font-size:16px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}",
       ".bk-reply{align-self:center;max-width:100%;padding:10px 14px;border-radius:18px;background:#fff;color:#3A2410;font-weight:800;font-size:15.5px;text-align:center;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}",
       ".bk-mic{align-self:center;width:96px;height:96px;border-radius:50%;border:none;color:#fff;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,#FF6FA3,#C0356E);box-shadow:0 0 0 0 rgba(255,111,163,.6);animation:bkMic 1.4s ease-out infinite}",
-      ".bk-mic.mo,.bk-mic.play{transform:scale(1.06);background:linear-gradient(135deg,#10A765,#0A7FB0);animation:none}.bk-mic.said{background:linear-gradient(135deg,#10A765,#0A7FB0);animation:none}.bk-mic.rec{background:linear-gradient(135deg,#F43F5E,#BE123C);animation:bkRec 1s ease-out infinite}@keyframes bkRec{0%{box-shadow:0 0 0 0 rgba(244,63,94,.7)}100%{box-shadow:0 0 0 22px rgba(244,63,94,0)}}.bk-mine{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:none;border-radius:999px;background:#fff;color:#BE185D;font:900 15px Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}.bk-mine svg{width:16px;height:16px}@media (max-height:720px){.bk-act.side .bk-mine{position:absolute;right:0;top:-48px}}.bk-mic svg{width:44px;height:44px}@keyframes bkMic{0%{box-shadow:0 0 0 0 rgba(255,111,163,.6)}100%{box-shadow:0 0 0 26px rgba(255,111,163,0)}}",
+      ".bk-mic.mo,.bk-mic.play{transform:scale(1.06);background:linear-gradient(135deg,#10A765,#0A7FB0);animation:none}.bk-mic.said{background:linear-gradient(135deg,#10A765,#0A7FB0);animation:none}.bk-mic.rec{background:linear-gradient(135deg,#F43F5E,#BE123C);animation:bkRec 1s ease-out infinite}@keyframes bkRec{0%{box-shadow:0 0 0 0 rgba(244,63,94,.7)}100%{box-shadow:0 0 0 22px rgba(244,63,94,0)}}.bk-wv{display:flex;align-items:center;justify-content:center;gap:4px;height:28px;margin-top:6px}.bk-wv i{display:block;width:5px;height:25%;border-radius:3px;background:#fff;opacity:.95}.bk-wv.live i{transition:height .07s linear}.bk-wv:not(.live) i{animation:bkWv .9s ease-in-out infinite}.bk-wv.play i{background:#FFE08A}.bk-wv.mo i{background:#C8F2DC;animation-duration:1.1s}.bk-wv i:nth-child(2){animation-delay:-.75s}.bk-wv i:nth-child(3){animation-delay:-.3s}.bk-wv i:nth-child(4){animation-delay:-.6s}.bk-wv i:nth-child(5){animation-delay:-.15s}.bk-wv i:nth-child(6){animation-delay:-.5s}.bk-wv i:nth-child(7){animation-delay:-.2s}.bk-wv i:nth-child(8){animation-delay:-.7s}.bk-wv i:nth-child(9){animation-delay:-.4s}@keyframes bkWv{0%,100%{height:22%}50%{height:100%}}.bk-mine{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:none;border-radius:999px;background:#fff;color:#BE185D;font:900 15px Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}.bk-mine svg{width:16px;height:16px}@media (max-height:720px){.bk-act.side .bk-mine{position:absolute;right:0;top:-48px}}.bk-mic svg{width:44px;height:44px}@keyframes bkMic{0%{box-shadow:0 0 0 0 rgba(255,111,163,.6)}100%{box-shadow:0 0 0 26px rgba(255,111,163,0)}}",
       ".bk-cover{position:absolute;left:6%;right:6%;top:calc(env(safe-area-inset-top) + 70px);text-align:center;padding:18px 14px 16px;border-radius:28px;background:rgba(255,251,242,.95);color:#3A2410;box-shadow:0 16px 34px -14px rgba(60,30,0,.6)}",
       ".bk-kick{font-weight:900;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#C2410C}",
       ".bk-title{font:700 32px/1.1 'Fredoka','Nunito',sans-serif;margin:6px 0 8px;color:#3A2410}",
@@ -422,7 +439,7 @@
       "html[data-theme='dark'] .bk-w.on{color:#3A2410}html[data-theme='dark'] .bk-name{color:#6EE7B7}",
       "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
       "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-mine{background:#2E2442;color:#F9A8C0}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-bi{color:#D8C8B8;border-top-color:rgba(255,255,255,.15)}html[data-theme='dark'] .bk-yt{color:#FFB37A}html[data-theme='dark'] .bk-fav{background:rgba(255,255,255,.08);color:#8A6A80}html[data-theme='dark'] .bk-fav.on{color:#FB7185;background:rgba(244,63,94,.18)}html[data-theme='dark'] .bk-fav.big{color:#F9A8C0}html[data-theme='dark'] .bk-setp{background:#241C34;color:#FFF1E2}html[data-theme='dark'] .bk-setp .sz button{background:#2E2442;color:#FFF1E2;border-color:#4A3A60}html[data-theme='dark'] .bk-setp .sz button.on{background:#E8590C;border-color:#E8590C}html[data-theme='dark'] .bk-sw .tg{background:#4A3A60}html[data-theme='dark'] .bk-fpr{color:#6EE7B7}html[data-theme='dark'] .bk-hook{background:rgba(255,255,255,.08);color:#E8DACB}html[data-theme='dark'] .bk-hook b{color:#FFB37A}html[data-theme='dark'] .bk-lesson{background:rgba(16,167,101,.16);color:#C8F2DC}html[data-theme='dark'] .bk-lesson b{color:#6EE7B7}html[data-theme='dark'] .bk-bonus{color:#FFD9A0}html[data-theme='dark'] .bk.onsheet .bk-nav{background:linear-gradient(180deg,rgba(46,32,56,0),#2E2038 55%)}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
-      "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
+      "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i,.bk-wv i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
     ];
     /* .bk.dk (a night-time book, e.g. from Dreamtime) uses the dark-theme look in any theme */
     rules = rules.concat(rules.filter(function (r) { return r.indexOf("html[data-theme='dark'] ") === 0; }).map(function (r) {
@@ -715,7 +732,8 @@
     // The recording lives only in memory on this page: never saved, never sent; it is dropped on page turn or close.
     pg.querySelectorAll(".bk-mic").forEach(function (m) {
       var q = m.parentNode.querySelector(".bk-q"), q0 = q ? q.textContent : "", act = m.parentNode;
-      var set = function (st, txt) { m.setAttribute("data-s", st); m.className = "bk-mic " + st; m.innerHTML = st === "rec" ? IC.stop : IC.mic; if (q) q.textContent = txt || q0; };
+      var set = function (st, txt) { m.setAttribute("data-s", st); m.className = "bk-mic " + st; m.innerHTML = st === "rec" ? IC.stop : IC.mic;
+        if (q) { q.textContent = txt || q0; if (st === "rec" || st === "play" || st === "mo") q.insertAdjacentHTML("beforeend", '<span class="bk-wv ' + st + '" aria-hidden="true">' + new Array(10).join("<i></i>") + "</span>"); } };
       var cheer = function () {
         set("said"); sfx("win"); confetti(); sayOne(T(UI.great), function () { autoNext(i, 1); }, true);
         if (REC.url && !act.querySelector(".bk-mine")) {
@@ -740,11 +758,11 @@
           REC.mr = mr;
           mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
           mr.onstop = function () {
-            st.getTracks().forEach(function (t) { t.stop(); }); REC.st = null;      // mic off before playback (iOS plays quietly while it is open)
+            meterOff(); st.getTracks().forEach(function (t) { t.stop(); }); REC.st = null;      // mic off before playback (iOS plays quietly while it is open)
             if (chunks.length) { if (REC.url) URL.revokeObjectURL(REC.url); REC.url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || "audio/mp4" })); }
             setTimeout(playBack, 150);
           };
-          mr.start(); sfx("tap"); set("rec", L("Sekarang kamu! Mo mendengarkan…", "Your turn! Mo is listening…"));
+          mr.start(); sfx("tap"); set("rec", L("Sekarang kamu! Mo mendengarkan…", "Your turn! Mo is listening…")); meter(st, q);
           REC.t = setTimeout(stopRec, 4000);
         }).catch(function () { REC.deny = true; cheer(); });
       };
@@ -754,7 +772,7 @@
         if (st === "mo" || st === "play") return;
         stop(); recFree(true);
         // unlock one audio element inside the tap, so the playback after the recording may play (iOS)
-        if (canRec()) { try { REC.a = new Audio(SILENT); REC.a.play().catch(function () {}); } catch (e) {} }
+        if (canRec()) { try { REC.a = new Audio(SILENT); REC.a.play().catch(function () {}); } catch (e) {} try { var AC = W.AudioContext || W.webkitAudioContext; if (AC) REC.ac = new AC(); } catch (e) {} }
         set("mo"); sfx("tap");
         if (muted()) { startRec(); return; }
         speakSeq([{ t: chantWord(T(p.chant)) }], function () { setTimeout(startRec, 250); }, true);
