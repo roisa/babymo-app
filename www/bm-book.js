@@ -35,6 +35,12 @@
             k: "cover" | "story" | "choice" | "chant" | "help" | "parent" | "end", ...}
      Heights keep the family's sizes: Mo 27% of the page, Umi 45% (adult). {n} = the child's name. */
   var FIG = "book/fig/", BGP = "book/bg/";
+  // shelf-book pages that quote a du'a word-for-word like Doa Harian: show that du'a's exact Arabic
+  // (copied from babymo-doa-harian.html) and play its recorded clip. Only exact matches are listed.
+  var WEBDUA = { "ayam-jago-paling-pagi": { 12: "wakeup" }, "petani-cilik-di-ruang-main": { 14: "after_eat" }, "bandara-di-ruang-main": { 5: "vehicle" },
+    "polisi-lalu-lintas-cilik": { 11: "leave_home" }, "baby-mo-terpisah-di-supermarket": { 0: "leave_home" }, "mo-bisa-ke-kamar-mandi-sendiri": { 2: "bathroom_in" },
+    "hujan-tenis-batal": { 5: "rain" }, "hujan-pelangi-doa-baby-mo": { 4: "rain" }, "hujan-pertama-setelah-lama-kering": { 11: "rain" } };
+  var DUAAR = {"wakeup": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "after_eat": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ", "vehicle": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", "leave_home": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "bathroom_in": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبْثِ وَالْخَبَائِثِ", "rain": "اللَّهُمَّ صَيِّبًا نَافِعًا"};
   // figure shapes (width/height of book/fig/*.webp): Safari sizes a height-only box from the
   // image's natural width, which stretched the figures on iPad. A new figure without an entry
   // keeps its shape too (object-fit + the size is read when it loads).
@@ -134,7 +140,7 @@
 
   /* ── narration: Mo's recorded clip if there is one, else the phone voice; the words light up ── */
   var ss = W.speechSynthesis, tick = 0, cur = null, seq = null;
-  function stop() { clearInterval(tick); tick = 0; cur = null; seq = null; try { ss && ss.cancel(); } catch (e) {} D.querySelectorAll(".bk-w.on").forEach(function (w) { w.classList.remove("on"); }); }
+  function stop() { clearInterval(tick); tick = 0; cur = null; seq = null; try { if (duaA) duaA.pause(); } catch (e) {} try { ss && ss.cancel(); } catch (e) {} D.querySelectorAll(".bk-w.on").forEach(function (w) { w.classList.remove("on"); }); }
   function spokenOf(t) {
     var n = kidName();
     return String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); }) || "";
@@ -167,6 +173,13 @@
     next(); paintPP();
   }
   function sayOne(t, cb) { speakSeq([{ t: t }], cb); }
+  var duaA = null;
+  function playDua(id, btn) {
+    stop(); if (R) R.paused = null;
+    try { if (duaA) { duaA.pause(); } duaA = new Audio("doa-voice/d-" + id + ".mp3"); duaA.setAttribute("playsinline", ""); } catch (e) { return; }
+    btn.classList.add("on"); duaA.onended = duaA.onerror = function () { btn.classList.remove("on"); };
+    var pr = duaA.play(); if (pr && pr.catch) pr.catch(function () { btn.classList.remove("on"); });
+  }
   /* pause / play: pausing keeps the sentence Mo was on; play says it again from there */
   function pauseRead() {
     if (!R || !seq) return;
@@ -282,7 +295,7 @@
       ".bk-arrow{width:64px;height:64px;border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(135deg,#FFB938,#E8590C);box-shadow:0 10px 22px -10px rgba(160,60,0,.9),inset 0 2px 0 rgba(255,255,255,.4)}",
       ".bk-arrow svg{width:30px;height:30px}.bk-arrow.prev{background:rgba(255,255,255,.9);color:#C2410C}.bk-arrow[hidden]{visibility:hidden;display:grid}",
       ".bk-arrow.pulse{animation:bkPulse 1.2s ease-in-out infinite}@keyframes bkPulse{50%{transform:scale(1.1);box-shadow:0 0 0 10px rgba(255,185,56,.35)}}",
-      ".bk-dots{display:flex;gap:5px;padding:7px 10px;border-radius:999px;background:rgba(0,0,0,.25)}.bk-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}.bk-dots i.c{background:#FFD34D;width:20px;border-radius:4px}",
+      ".bk-dots{display:flex;align-items:center;gap:9px;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.3);color:#fff;font:900 14px Nunito,sans-serif;min-width:0;flex:0 1 auto}.bk-dots b{white-space:nowrap}.bk-dots .bar{display:block;width:clamp(48px,22vw,140px);height:7px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}.bk-dots .bar i{display:block;height:100%;border-radius:4px;background:#FFD34D;transition:width .3s}",
       ".bk-star{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border:none;padding:0;background:none;cursor:pointer;z-index:4;animation:bkTw 2.4s ease-in-out infinite}",
       ".bk-star svg{width:100%;height:100%;filter:drop-shadow(0 2px 4px rgba(120,60,0,.4))}@keyframes bkTw{0%,100%{transform:scale(.86) rotate(-8deg);opacity:.82}50%{transform:scale(1.02) rotate(6deg);opacity:1}}",
       ".bk-star.got{animation:bkGot .8s ease-out forwards;pointer-events:none}@keyframes bkGot{40%{transform:scale(1.9) rotate(30deg)}100%{transform:scale(.2) translateY(-200px);opacity:0}}",
@@ -290,6 +303,14 @@
       ".bk-act.row{flex-direction:row;flex-wrap:wrap}.bk-act.row .bk-q{flex:0 0 100%;text-align:center}.bk-act.row .bk-btn{flex:1 1 0;min-height:66px;font-size:16px;padding:8px 10px}",
       ".bk-act.side{left:46%;align-items:center}.bk-act.side .bk-q{text-align:center;font-size:14.5px;border-radius:18px}",
       ".bk-act.cov{bottom:calc(env(safe-area-inset-bottom) + 18px)}",
+      ".bk-hook{margin:12px auto 0;max-width:440px;padding:10px 13px;border-radius:16px;background:#FFF0DC;color:#5A3A1E;font-weight:700;font-size:14.5px;line-height:1.45;text-align:left}.bk-hook b{display:block;font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C2410C;margin-bottom:2px}",
+      ".bk-duap{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:none;cursor:pointer;padding:7px 14px;border-radius:999px;background:#10A765;color:#fff;font:900 13.5px Nunito,sans-serif}.bk-duap.on{background:#0B7A4A;box-shadow:0 0 0 4px rgba(16,167,101,.25)}",
+      ".bk-lesson{margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#E8F7EF;color:#14532D;font-weight:700;font-size:15.5px;line-height:1.45}.bk-lesson b{display:block;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0B8A55;margin-bottom:3px}",
+      ".bk-bonus{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 12px;max-width:340px;font-weight:800;font-size:15px;color:#7A4A00}.bk-bonus svg{width:22px;height:22px;flex:0 0 auto}.bk-bonus.tip{font-weight:700;font-size:14px;opacity:.8}",
+      ".bk.onend .bk-nav,.bk.onend .bk-chip,.bk.onend .bk-sz,.bk.onend .bk-pp,.bk.onend .bk-snd{visibility:hidden;pointer-events:none}",
+      ".bk.onsheet .bk-nav{background:linear-gradient(180deg,rgba(255,232,210,0),#FFE8D2 55%);padding-top:28px}.bk.dk.onsheet .bk-nav{background:linear-gradient(180deg,rgba(46,32,56,0),#2E2038 55%)}",
+      "@media (max-height:640px){.bk-quote{font-size:calc(13px * var(--bkz,1));line-height:1.4}.bk-ar .a{font-size:calc(24px * var(--bkz,1))!important}.bk-ar{padding:8px 10px!important}.bk-card{padding:11px 13px 12px}.bk-hook{font-size:13px;padding:8px 11px;margin-top:8px}.bk-cover .bk-title{font-size:30px}.bk-act.cov{gap:8px}.bk-act.cov .bk-btn{min-height:50px;font-size:16px}}",
+      "@media (max-height:720px){.bk-act.side{left:5%;flex-direction:row;align-items:center}.bk-act.side .bk-q{flex:1;text-align:left}.bk-act.side .bk-mic{width:74px;height:74px;flex:0 0 auto}.bk-act.side .bk-mic svg{width:34px;height:34px}.bk-end .stk.thumb{width:118px;height:148px}.bk-end h3{font-size:26px}}",
       ".bk.oncover .bk-nav{visibility:hidden}",
       ".bk-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:8px 18px;border:none;border-radius:22px;font:900 18px 'Nunito',system-ui,sans-serif;color:#fff;cursor:pointer;text-decoration:none;text-align:center;line-height:1.2;",
       "  background:linear-gradient(120deg,#FF8A3D,#E8590C);box-shadow:0 12px 24px -12px rgba(160,60,0,.9),inset 0 2px 0 rgba(255,255,255,.35)}.bk-btn svg{width:24px;height:24px;flex:0 0 auto}",
@@ -321,7 +342,7 @@
       "html[data-theme='dark'] .bk-ar{background:rgba(16,167,101,.16)}html[data-theme='dark'] .bk-ar .a{color:#6EE7B7}html[data-theme='dark'] .bk-ar .m,html[data-theme='dark'] .bk-for{color:#D8C8B8}",
       "html[data-theme='dark'] .bk-w.on{color:#3A2410}html[data-theme='dark'] .bk-name{color:#6EE7B7}",
       "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
-      "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
+      "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-hook{background:rgba(255,255,255,.08);color:#E8DACB}html[data-theme='dark'] .bk-hook b{color:#FFB37A}html[data-theme='dark'] .bk-lesson{background:rgba(16,167,101,.16);color:#C8F2DC}html[data-theme='dark'] .bk-lesson b{color:#6EE7B7}html[data-theme='dark'] .bk-bonus{color:#FFD9A0}html[data-theme='dark'] .bk.onsheet .bk-nav{background:linear-gradient(180deg,rgba(46,32,56,0),#2E2038 55%)}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
       "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
     ];
     /* .bk.dk (a night-time book, e.g. from Dreamtime) uses the dark-theme look in any theme */
@@ -338,7 +359,13 @@
   function stState() { var s = load(), k = R.key; s[k] = s[k] || {}; return s; }
   function found() { var s = load(), c = s[R.key] || {}; return (c.day === today() && c.found) || []; }
   function storyPages() { return R.b.pages.filter(function (p) { return p.star; }).length; }
-  function savePos() { var s = stState(), c = s[R.key]; if (c.day !== today()) { c.found = []; } c.day = today(); c.page = R.i; save(s); }
+  function savePos() { var s = stState(), c = s[R.key]; if (c.day !== today()) { c.found = []; } c.day = today(); c.page = R.i; c.n = R.b.pages.length; c.t = Date.now(); save(s); }
+  /* for the shelf: shelf books left part-way ({slug, page, n, t}), newest first */
+  function inProgress() {
+    var s = load(), out = [];
+    Object.keys(s).forEach(function (k) { var c = s[k]; if (k.indexOf("w_") === 0 && c && c.page > 1 && c.n && c.page < c.n - 2) out.push({ slug: k.slice(2), page: c.page, n: c.n, t: c.t || 0 }); });
+    return out.sort(function (a, b) { return b.t - a.t; });
+  }
 
   function open(ch, page, opt) {
     ch = ch | 0; if (!has(ch)) return false;
@@ -353,21 +380,30 @@
     var rnd = function () { h = (h * 1103515245 + 12345) >>> 0; return (h >>> 8) / 16777216; };
     var blur = function (svg) { var m = /href="(rak\/img\/story-bg[^"]+)"/.exec(svg); return m ? m[1] : ""; };
     var pages = [{ k: "cover", svg: w.cover, blur: blur(w.cover) }];
-    w.pages.forEach(function (p) { pages.push({ k: "story", svg: p.svg, blur: blur(p.svg), t: pair(p.t), q: pair(p.q), star: [Math.round(12 + rnd() * 76), Math.round(44 + rnd() * 26)] }); });
-    if (w.card) pages.push({ k: "parent", title: pair(w.card.title), tips: w.card.items.id.map(function (t, i) { return [t, w.card.items.en[i] || t]; }), talk: [] });
+    var dmap = WEBDUA[w.slug] || {};
+    w.pages.forEach(function (p, j) { pages.push({ k: "story", svg: p.svg, blur: blur(p.svg), t: pair(p.t), q: pair(p.q), du: dmap[j], star: [Math.round(12 + rnd() * 76), Math.round(44 + rnd() * 26)] }); });
+    // every shelf book ends with a grown-up card: the book's own tips, its lesson (takeaway) and talk prompts (its hook question + two open ones)
+    var talk = [];
+    if (w.hook) talk.push(pair(w.hook));
+    talk.push(["Bagian mana yang paling kamu suka? Kenapa?", "Which part did you like best? Why?"]);
+    talk.push(["Kalau kamu ada di cerita ini, apa yang akan kamu lakukan?", "If you were in this story, what would you do?"]);
+    pages.push({ k: "parent", lesson: pair(w.takeaway),
+      title: w.card ? pair(w.card.title) : ["Pesan dari cerita ini", "What this story teaches"],
+      tips: w.card ? w.card.items.id.map(function (t, i) { return [t, w.card.items.en[i] || t]; }) : [], talk: talk });
     pages.push({ k: "end" });
-    var b = { web: 1, slug: w.slug, title: pair(w.title), kick: w.kick, thumb: w.thumb, pages: pages, onDone: w.onDone, onClose: w.onClose, dark: w.dark, doneLabel: pair(w.doneLabel) };
+    var b = { web: 1, slug: w.slug, title: pair(w.title), hook: pair(w.hook), kick: w.kick, thumb: w.thumb, pages: pages, onDone: w.onDone, onClose: w.onClose, dark: w.dark, doneLabel: pair(w.doneLabel) };
     return start(b, "w_" + w.slug, -1, (opt && opt.page) || undefined, null);
   }
   function start(b, key, ch, page, opt) {
-    css(); stop();
+    css(); stop(); var R0 = 0;
     markGuide();
     var s = load(), c = s[key] || {}, start = 0;
     if (typeof page === "number") start = page;
-    else if (c.day === today() && c.page > 0 && c.page < b.pages.length - 1) start = c.page;
+    else if (b.web && c.page > 1 && c.page < b.pages.length - 2) R0 = c.page;   // shelf books: continue from the cover, any day
+    else if (!b.web && c.day === today() && c.page > 0 && c.page < b.pages.length - 1) start = c.page;
     var hi = helpIndex(b);
     if (start === hi && did(b.game, b.task)) { start = hi + 1; opt = opt || { back: 1 }; }
-    R = { ch: ch, key: key, b: b, i: -1, auto: false, sound: false, z: 1 };   // the voice starts off: a grown-up turns it on (Listen, play or the speaker)
+    R = { ch: ch, key: key, b: b, i: -1, auto: false, sound: false, z: 1, resumeAt: R0 };   // the voice starts off: a grown-up turns it on (Listen, play or the speaker)
     var root = D.createElement("div"); root.className = "bk" + (b.dark ? " dk" : ""); root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", T(b.title));
     root.innerHTML = '<div class="bk-blur"></div><div class="bk-stage"><div class="bk-top">' +
       '<button class="bk-ib bk-close" aria-label="' + L("Tutup buku", "Close the book") + '">' + IC.x + "</button>" +
@@ -417,9 +453,11 @@
     var f = found().length, n = storyPages(), root = R.root;
     root.querySelector(".bk-fn").textContent = f + "/" + n;
     var snd = root.querySelector(".bk-snd"); snd.innerHTML = R.sound ? IC.sound : IC.mute; snd.classList.toggle("off", !R.sound);
-    var d = "", P = R.b.pages; for (var i = 0; i < P.length; i++) d += '<i class="' + (i === R.i ? "c" : "") + '"></i>';
-    root.querySelector(".bk-dots").innerHTML = d;
+    var P = R.b.pages, last = P.length - 1;
+    // a compact "5 / 18" with a progress bar (a dot per page didn't fit small phones)
+    root.querySelector(".bk-dots").innerHTML = '<b>' + Math.min(R.i, last) + " / " + last + '</b><span class="bar"><i style="width:' + Math.round(R.i / last * 100) + '%"></i></span>';
     var p = P[R.i];
+    root.classList.toggle("onend", p.k === "end"); root.classList.toggle("onsheet", p.k === "parent");
     root.querySelector(".bk-arrow.prev").hidden = R.i <= 0;
     var nx = root.querySelector(".bk-arrow.next"); nx.hidden = R.i >= P.length - 1 || p.k === "cover" || (p.k === "help" && !helped());
     nx.classList.remove("pulse");
@@ -440,9 +478,25 @@
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
+    requestAnimationFrame(function () { placeStar(pg); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
   }
 
+  function placeStar(pg) {
+    var st = pg.querySelector(".bk-star"); if (!st) return;
+    var box = pg.getBoundingClientRect(); if (!box.height) return;
+    var strict = true, hit = function () { var r = st.getBoundingClientRect(), bad = false;
+      pg.querySelectorAll(strict ? ".bk-card,.bk-act,.bk-fig" : ".bk-card,.bk-act").forEach(function (el) { var q = el.getBoundingClientRect(); if (r.right > q.left - 6 && r.left < q.right + 6 && r.bottom > q.top - 6 && r.top < q.bottom + 6) bad = true; });
+      var nav = R.root.querySelector(".bk-nav").getBoundingClientRect(); if (r.bottom > nav.top - 8) bad = true; return bad; };
+    if (!hit()) return;
+    // try a few spots below the text card, left and right of the middle
+    var card = pg.querySelector(".bk-card"), top0 = card ? (card.getBoundingClientRect().bottom - box.top) / box.height * 100 + 7 : 30;
+    var xs = [12, 88, 24, 76, 50], ys = [top0, top0 + 8, top0 + 16];
+    for (var pass = 0; pass < 2; pass++, strict = false)
+      for (var a = 0; a < ys.length; a++) for (var b = 0; b < xs.length; b++) { st.style.left = xs[b] + "%"; st.style.top = Math.min(80, ys[a]) + "%"; if (!hit()) return; }
+    // no free spot (a very full page on a small phone): tuck it on the text card's top corner
+    if (card) { var c = card.getBoundingClientRect(); st.style.left = ((c.right - box.left) / box.width * 100 - 3) + "%"; st.style.top = ((c.top - box.top) / box.height * 100 + 1) + "%"; }
+  }
   function text(p) { return age() === "2-3" && p.s ? T(p.s) : T(p.t); }
   function build(p, i) {
     var pg = D.createElement("div"); pg.className = "bk-pg";
@@ -462,6 +516,7 @@
     else if (p.k === "end") h += endPage();
     else {
       h += '<div class="bk-card"><p class="bk-txt" data-say="main">' + words(text(p)) + "</p>" + (p.q ? '<p class="bk-quote">' + esc(T(p.q)) + "</p>" : "") +
+        (p.du && DUAAR[p.du] ? '<div class="bk-ar' + (DUAAR[p.du].length > 60 ? " long" : "") + '"><div class="a" lang="ar" dir="rtl">' + DUAAR[p.du] + '</div><button class="bk-duap" data-d="' + p.du + '">' + IC.play.replace("<svg", '<svg style="width:16px;height:16px"') + L("Dengar doa ini", "Hear this du'a") + "</button></div>" : "") +
         (p.ar ? '<div class="bk-ar' + (p.ar.a.length > 60 ? " long" : "") + '"><div class="a" lang="ar" dir="rtl">' + p.ar.a + '</div><div class="m">' + esc(T(p.ar.m)) + "</div></div>" : "") + "</div>";
       if (p.k === "choice") h += '<div class="bk-act row"><div class="bk-q">' + esc(T(p.choice.q)) + "</div>" + p.choice.o.map(function (o, k) { return '<button class="bk-btn w bk-opt" data-k="' + k + '">' + esc(T(o.l)) + "</button>"; }).join("") + "</div>";
       if (p.k === "chant") h += '<div class="bk-act side"><div class="bk-q">' + esc(T(p.chant)) + '</div><button class="bk-mic" aria-label="' + L("Aku sudah bilang!", "I said it!") + '">' + IC.mic + "</button></div>";
@@ -476,8 +531,10 @@
     var n = kidName();
     return '<div class="bk-cover"><div class="bk-kick">' + (R.b.web ? esc(R.b.kick || L("Buku Cerita", "Storybooks")) : L("Buku Cerita Mo · Bab ", "Mo's Storybook · Chapter ") + (R.ch + 1)) + "</div>" +
       '<div class="bk-title">' + esc(T(R.b.title)) + "</div>" +
-      '<div class="bk-for">' + starSvg("#FF8A8A").replace("<svg", '<svg style="width:18px;height:18px"') + L("Dibacakan untuk ", "Read for ") + "<b>" + esc(n || L("kamu", "you")) + "</b></div></div>" +
-      '<div class="bk-act cov"><button class="bk-btn g bk-listen">' + IC.ear + L("Dengarkan cerita", "Listen to the story") + "</button>" +
+      '<div class="bk-for">' + starSvg("#FF8A8A").replace("<svg", '<svg style="width:18px;height:18px"') + L("Dibacakan untuk ", "Read for ") + "<b>" + esc(n || L("kamu", "you")) + "</b></div>" +
+      (R.b.hook ? '<div class="bk-hook"><b>' + L("Sebelum membaca, tanya si kecil:", "Before reading, ask your little one:") + "</b>" + esc(T(R.b.hook)) + "</div>" : "") + "</div>" +
+      '<div class="bk-act cov">' + (R.resumeAt ? '<button class="bk-btn g bk-cont">' + IC.next.replace("<svg", '<svg style="width:22px;height:22px"') + L("Lanjutkan · halaman " + R.resumeAt, "Continue · page " + R.resumeAt) + "</button>" : "") +
+      '<button class="bk-btn ' + (R.resumeAt ? "w" : "g") + ' bk-listen">' + IC.ear + L("Dengarkan cerita", "Listen to the story") + "</button>" +
       '<button class="bk-btn w bk-read">' + IC.book + L("Baca bersama", "Read together") + "</button>" +
       '<button type="button" class="bk-autot" aria-pressed="' + autoPref() + '">' + autoLabel() + "</button></div>";
   }
@@ -488,18 +545,27 @@
       '<button class="bk-btn w bk-later" style="min-height:46px;font-size:15px">' + L("Nanti saja", "Maybe later") + "</button></div>";
   }
   function parentCard(p) {
-    return '<div class="bk-sheet"><div class="bk-pcard"><span class="tag">' + L("Kartu untuk Ayah & Bunda", "A card for grown-ups") + "</span><h3>" + esc(T(p.title)) + "</h3><ol>" +
-      p.tips.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ol>" + (p.talk && p.talk.length ? "<h4>" + L("Ngobrol, yuk!", "Let's talk!") + "</h4><ul>" +
+    return '<div class="bk-sheet"><div class="bk-pcard"><span class="tag">' + L("Kartu untuk Ayah & Bunda", "A card for grown-ups") + "</span><h3>" + esc(T(p.title)) + "</h3>" +
+      (p.lesson ? '<div class="bk-lesson"><b>' + L("Pesan cerita", "The lesson") + "</b>" + esc(T(p.lesson)) + "</div>" : "") +
+      (p.tips.length ? "<ol>" + p.tips.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ol>" : "") + (p.talk && p.talk.length ? "<h4>" + L("Ngobrol, yuk!", "Let's talk!") + "</h4><ul>" +
       p.talk.map(function (t) { return "<li>" + esc(T(t)) + "</li>"; }).join("") + "</ul>" : "") + "</div></div>";
   }
   function webEnd() {
     var b = R.b, got = false, f = found().length, n = storyPages();
     try { got = b.onDone ? b.onDone() : false; } catch (e) {}
+    try { var s0 = stState(); s0[R.key].page = 0; save(s0); } catch (e) {}
     return '<div class="bk-sheet"><div class="bk-end"><div class="stk thumb">' + (b.thumb || "") + '<span class="ok">' + IC.check + "</span></div><h3>" + L("Tamat!", "The End!") + "</h3>" +
       "<p>" + L("Terima kasih sudah membaca bersama Mo!", "Thanks for reading with Mo!") + "</p>" +
-      '<div class="bk-stars">' + starSvg() + f + "/" + n + L(" bintang ditemukan", " stars found") + (got ? " · +1" : "") + "</div>" +
+      starLine(f, n, got ? 1 : 0) +
       '<button class="bk-btn g bk-done">' + IC.check + (b.doneLabel ? esc(T(b.doneLabel)) : L("Kembali ke rak", "Back to the shelf")) + "</button>" +
       '<button class="bk-btn w bk-again">' + IC.again + L("Baca lagi", "Read again") + "</button></div></div>";
+  }
+  /* the end page celebrates finishing; hidden stars are a bonus, never "0/16" */
+  function starLine(f, n, plus) {
+    var h = plus ? '<div class="bk-stars">' + starSvg() + L("+" + plus + " bintang karena selesai membaca!", "+" + plus + (plus === 1 ? " star" : " stars") + " for finishing the book!") + "</div>" : "";
+    if (f) h += '<div class="bk-bonus">' + starSvg() + (f >= n ? L("Wah, semua " + n + " bintang tersembunyi ketemu!", "Wow, you found all " + n + " hidden stars!") : L("Bonus: " + f + " bintang tersembunyi ketemu", "Bonus: " + f + " hidden " + (f === 1 ? "star" : "stars") + " found")) + "</div>";
+    else h += '<div class="bk-bonus tip">' + L("Psst… ada bintang kecil tersembunyi di setiap halaman. Cari saat baca lagi, ya!", "Psst… a little star hides on every page. Look for them next time!") + "</div>";
+    return h;
   }
   function endPage() {
     if (R.b.web) return webEnd();
@@ -509,7 +575,7 @@
     var f = found().length, n = storyPages();
     return '<div class="bk-sheet"><div class="bk-end"><div class="stk">' + stickerSvg(b) + "</div><h3>" + L("Tamat!", "The End!") + "</h3>" +
       "<p>" + (helped() ? L("Kamu dapat stiker <b>" + esc(T(b.sticker.name)) + "</b>!", "You got the <b>" + esc(T(b.sticker.name)) + "</b> sticker!") : L("Terima kasih sudah membaca bersama Mo!", "Thanks for reading with Mo!")) + "</p>" +
-      '<div class="bk-stars">' + starSvg() + f + "/" + n + L(" bintang ditemukan", " stars found") + (res && res.got ? " · +2" : "") + "</div>" +
+      starLine(f, n, res && res.got ? 2 : 0) +
       "<p style=\"opacity:.75;font-size:15px\">" + (res && res.last ? L("Pekan Ceria selesai! Ada foto keluarga di Kamar Mo.", "Happy Week complete! There's a family photo in Mo's Room.") : L("Bab berikutnya besok, insyaAllah.", "Next chapter tomorrow, insyaAllah.")) + "</p>" +
       '<button class="bk-btn g bk-done">' + IC.check + L("Selesai", "Done") + "</button>" +
       '<button class="bk-btn w bk-again">' + IC.again + L("Baca lagi", "Read again") + "</button></div></div>";
@@ -535,6 +601,8 @@
     if ((a = pg.querySelector(".bk-listen"))) a.onclick = function () { R.auto = autoPref(); R.sound = true; paintTop(); sayOne(T(UI.find), function () { go(1); }); };
     // "Read together": a grown-up reads, so Mo stays quiet (the speaker or play button reads a page)
     if ((a = pg.querySelector(".bk-read"))) a.onclick = function () { R.auto = false; R.sound = false; stop(); paintTop(); go(1); };
+    if ((a = pg.querySelector(".bk-cont"))) a.onclick = function () { var to = R.resumeAt; R.resumeAt = 0; go(to); };
+    pg.querySelectorAll(".bk-duap").forEach(function (el) { el.onclick = function (e) { e.stopPropagation(); playDua(el.getAttribute("data-d"), el); }; });
     if ((a = pg.querySelector(".bk-autot"))) a.onclick = function (e) {
       e.stopPropagation(); var b = e.currentTarget, v = !autoPref();
       try { localStorage.setItem("bm_book_auto", v ? "1" : "0"); } catch (x) {}
@@ -618,5 +686,5 @@
     return out;
   }
 
-  W.BMBook = { open: open, openWeb: openWeb, close: close, has: has, lines: lines, books: BOOKS };
+  W.BMBook = { open: open, openWeb: openWeb, close: close, has: has, lines: lines, books: BOOKS, inProgress: inProgress };
 })();
