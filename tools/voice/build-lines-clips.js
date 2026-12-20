@@ -174,6 +174,14 @@ const PAGES = {
       a.push([c("Assalamu'alaikum! 👋"), M, 'sapaan / greeting']);                           // alias → Arabic clip
       a.push([M === 'en' ? 'Hi!' : 'Halo!', M, 'sapaan dengan nama anak / greeting with the child\'s name']);     // the name itself is not spoken
       Object.keys(X.GREETINGS).forEach(k => a.push([c(X.GREETINGS[k][M]), M, 'sapaan / greeting']));
+      // bm-guide.js (every page): the start-screen line of each game and the hints it reads aloud
+      if (window.BMGuide) BMGuide.lines(M).forEach(l => a.push([l[0], M, 'Mo menyapa di layar mulai / start-screen line: ' + l[1]]));
+      const H = M === 'en'
+        ? ['Tap the green button to play!', "Here's how to play.", 'Tap the letters to build the word', 'Listen, then build it!', 'Tap a letter to hear it', 'Tap the letter!',
+           'Move the left joystick, to walk', 'Swipe the right side, to look around', 'DIG and BUILD buttons, take or place blocks', 'Go near the gold boxes, hear the letter and collect all 28!', 'Say hi to the villagers, they give you letter clues']
+        : ['Ketuk tombol hijau untuk main!', 'Begini cara mainnya.', 'Ketuk huruf untuk menyusun', 'Dengarkan, lalu susun!', 'Ketuk huruf untuk mendengar', 'Ketuk hurufnya!',
+           'Geser joystick kiri, untuk berjalan', 'Geser layar kanan, untuk melihat sekeliling', 'Tombol GALI dan BANGUN, ambil atau pasang balok', 'Dekati kotak emas, dengar hurufnya dan kumpulkan 28!', 'Sapa warga kampung, mereka memberi petunjuk huruf'];
+      H.forEach(t => a.push([t, M, 'petunjuk yang dibacakan / hint read aloud']));
       return a;
     }
   },
