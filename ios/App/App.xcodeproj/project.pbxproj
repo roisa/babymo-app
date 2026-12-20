@@ -7,34 +7,199 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0AC08EC56C47CC705BEDAE71 /* WatchDuas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463E1B754E8BDEFD5CC81E13 /* WatchDuas.swift */; };
+		0AFD2C6F4A20756BE9163A95 /* BabyMoWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5F80E0BBCC5986E4EFDEBE1B /* BabyMoWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0B88986D0D0E7FE9D51AFB08 /* DzikirView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B0B3D998EF88E0E8062D20F /* DzikirView.swift */; };
+		0F8D43B8AC54094B2277B490 /* RamadanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F6CF9FDD8DC870F38D8581E /* RamadanView.swift */; };
+		0FE4CB625D7EAF810598B202 /* d-wakeup.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = D8BAF428353BAA92C08BF333 /* d-wakeup.mp3 */; };
+		1003F50F16B589BFCBCD6177 /* z-kursi-2.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 9BCA108546BB15A4990F46B8 /* z-kursi-2.mp3 */; };
+		14598EC2F509CD60F3B78430 /* d-sleep.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = C7D3C51C646B8EC87747AC64 /* d-sleep.mp3 */; };
+		15429E2F195DE1F1C1E0732B /* WristMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA84B616002EB4A18CA6C355 /* WristMotion.swift */; };
+		1EEC00B010AE45DA37F00645 /* RamadanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAB1DA8EB90FB5F0F970FDD /* RamadanWidget.swift */; };
+		1F5E06AF8840E83A230EF601 /* WatchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4539F5B18A41A6E1F3B99411 /* WatchTheme.swift */; };
+		1F5F80A39B85BD1B386D2C38 /* DhikrLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08A5DAC7B6DEA4B7626B9ED5 /* DhikrLog.swift */; };
+		2091D06ADD73924F607CB555 /* FastStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD9D69D6E7C24A7564733643 /* FastStore.swift */; };
+		2331C3547666F8D703B1DFB6 /* d-r_buka.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A949BD30C29DF2717FF52C7E /* d-r_buka.mp3 */; };
+		291E14505A24FAB7768345AA /* z-istighfar.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 46E18BE07B6CDBB254881521 /* z-istighfar.mp3 */; };
+		2AF790DDB21AE2DB9E80E409 /* d-leave_home.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = F1DEC67EEAF849485F9277EF /* d-leave_home.mp3 */; };
+		2E56FF0FB112D91E8C4E2578 /* d-enter_home.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 9009F091813C8EE677FF198B /* d-enter_home.mp3 */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
+		30813B205046A675FAACC455 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A782ED19D64DF05087D27DC /* PrayerTimes.swift */; };
+		3262DE6D17E284FCEE8799C2 /* d-r_niat.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 45308B8D422679D8CADECD2D /* d-r_niat.mp3 */; };
+		32BF8095A99C292BE496C845 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 39A7B8A1394F9DDBF2ADEDA1 /* AppShortcuts.xcstrings */; };
+		3D6F11543F0B02530FC575EA /* z-kursi-3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = C121C6D2125799D7F04F63DB /* z-kursi-3.mp3 */; };
+		42C39CECC19AF39D0331BA26 /* WakeUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 329CA124EC803235CF4FD8D4 /* WakeUp.swift */; };
+		4A8FEE0288628BE688206BBE /* BabyMoArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8FBA4E7A463A90A890EA726E /* BabyMoArt.xcassets */; };
+		4B179042EE6CAB4C0A351059 /* pet-pop.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8972E6AE96BF0A146732A960 /* pet-pop.wav */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
+		4D8FA1BF95D7D8251CEF1979 /* TasbihView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0631BAC54167B1C00F77E05E /* TasbihView.swift */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
-		B0A1D0A12F10000000000001 /* DuaIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A1D0A12F10000000000002 /* DuaIntents.swift */; };
-		B0A1D0A12F10000000000011 /* BabyMoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A1D0A12F10000000000012 /* BabyMoStore.swift */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
 		504EC30D1FED79650016851F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30B1FED79650016851F /* Main.storyboard */; };
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		548CD01E985738BC04D1836D /* BabyMoWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C863AEC0A86ADCC5154469E3 /* BabyMoWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5D4109F53FF1EE69B87B38EF /* z-kursi-7.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B5EF6BE629333E9E57C1D82E /* z-kursi-7.mp3 */; };
+		638DCF43DFEF53422013EE57 /* z-hawqala.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A9487207E560B532C037CBFD /* z-hawqala.mp3 */; };
+		6741ED0B1E629A5FE8A8B58D /* DuaViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD694B09EEA109D523F0F1D0 /* DuaViews.swift */; };
+		680B72960170F66DDC6E2CE9 /* PetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D550C9AC856271B11C790F9 /* PetView.swift */; };
+		6FC20949AF0291608FAEFDAD /* FastPractice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D8D8F1EDAF7F339270EC6E5 /* FastPractice.swift */; };
+		7591EF7112D1A83AF961A658 /* z-kursi-8.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 029AC68281403D518AD1362D /* z-kursi-8.mp3 */; };
+		7921234CD51E518EE9B3925E /* BabyMoArt.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8FBA4E7A463A90A890EA726E /* BabyMoArt.xcassets */; };
+		7A3C6746D78D02389C2C0B60 /* BabyMoWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50566E0E888F67851149062 /* BabyMoWatchApp.swift */; };
+		7EE51B897FC17D99E2CAFB60 /* t-alhamdulillah.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 7843872661F95EDD2A691745 /* t-alhamdulillah.mp3 */; };
+		81A12EE0B1D6997FFC84A645 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A782ED19D64DF05087D27DC /* PrayerTimes.swift */; };
+		862271E5BC74EAB5B839235A /* z-kursi-5.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 72FE123365F60B91CE33C7E2 /* z-kursi-5.mp3 */; };
+		86492392C139656E98CA3D5F /* WatchTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4539F5B18A41A6E1F3B99411 /* WatchTheme.swift */; };
+		89538473F9C37F15DD0C0453 /* QiblaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC3209BC831EF45568D99156 /* QiblaView.swift */; };
+		896B817FF318F8CAF153A928 /* d-r_after.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 96D184512D49D781FA0952BC /* d-r_after.mp3 */; };
+		8A3EBC1A2C23E1CE3E406AB1 /* FastStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD9D69D6E7C24A7564733643 /* FastStore.swift */; };
+		8F5AECF62DCC5D2940CE1A2F /* DhikrWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C8253E09B07F2F74850DD6 /* DhikrWidget.swift */; };
+		940290473F6DA93BD0F9AC4A /* WatchDuas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463E1B754E8BDEFD5CC81E13 /* WatchDuas.swift */; };
+		9BDE0D405276C06A0E6A79BB /* t-subhanallah.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 8C1843A140925845D1BB9A5D /* t-subhanallah.mp3 */; };
+		9DD565C95F4B10382E69D75C /* StarSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA407DD079C1DF526E5B09E6 /* StarSync.swift */; };
+		A60D6985257996D34E82721E /* WatchShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F725D15171ED5EC4C9DF0EE4 /* WatchShortcuts.swift */; };
+		A90C277618D247448DD8CD8C /* z-kursi-1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 0871C62FBE58996B0CA0C047 /* z-kursi-1.mp3 */; };
+		A9D9A2C42B4662FD782481DC /* t-allahuakbar.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2B1A2D419CD7AD556474D17E /* t-allahuakbar.mp3 */; };
+		AA07D63D76D10165E9BC0105 /* t-bead.wav in Resources */ = {isa = PBXBuildFile; fileRef = A4E8D659324E634C5BF14696 /* t-bead.wav */; };
+		AC3B0293BBE1DE7DAC4649CE /* DhikrLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08A5DAC7B6DEA4B7626B9ED5 /* DhikrLog.swift */; };
+		B0A1D0A12F10000000000001 /* DuaIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A1D0A12F10000000000002 /* DuaIntents.swift */; };
+		B0A1D0A12F10000000000011 /* BabyMoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0A1D0A12F10000000000012 /* BabyMoStore.swift */; };
+		B213069E43BD817590C1193F /* z-kursi-9.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 567F709D185B1EBDCD347D82 /* z-kursi-9.mp3 */; };
+		B96628B720FE3FDA0240C726 /* z-kursi-4.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 06C73F2506862AFD62F26E41 /* z-kursi-4.mp3 */; };
+		BB9A42FBFD6381F7B62527FF /* PrayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AD08525AEEA3ECF1135039 /* PrayerView.swift */; };
+		C3CE1FAC857AFD1943BB73B4 /* d-r_shaim.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = D0818C5B2A6FFEAA9F2B5F2F /* d-r_shaim.mp3 */; };
+		C526B46063AFEBCC66555E06 /* z-tahlil.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 3B9352CE921DBE01856D8E3D /* z-tahlil.mp3 */; };
+		C99A8B2E66996C1410E8E96C /* d-vehicle.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B4D6051620682E1230C1A4D2 /* d-vehicle.mp3 */; };
+		CDE2D50203733F42025B799E /* PrayerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 945C84A0596FD1B98FE3CD70 /* PrayerWidget.swift */; };
+		D8A9B5588B94A4248E5CDBE6 /* z-kursi-6.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 22A3E1F8A460FDA64CE09C01 /* z-kursi-6.mp3 */; };
+		DF75974B43D4150BC9E4E057 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D4F34F7803E5CD53251FFBA /* HomeView.swift */; };
+		F671E6AF0E377A8ECBB7A32E /* DuaNowWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F273FB998941CA8188FE9D7 /* DuaNowWidget.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		03BCAC4E4E111FA38A03F608 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8195BD0C583D709270C62693;
+			remoteInfo = BabyMoWatch;
+		};
+		109A4F990EAC150EC9C1348E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 217FD91A8198B6E4C538559C;
+			remoteInfo = BabyMoWatchWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0187CCF36AA58C651E7F9D3C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0AFD2C6F4A20756BE9163A95 /* BabyMoWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		858CCF52E67238BAC31BD056 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				548CD01E985738BC04D1836D /* BabyMoWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		029AC68281403D518AD1362D /* z-kursi-8.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-8.mp3"; sourceTree = "<group>"; };
+		0631BAC54167B1C00F77E05E /* TasbihView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TasbihView.swift; sourceTree = "<group>"; };
+		06C73F2506862AFD62F26E41 /* z-kursi-4.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-4.mp3"; sourceTree = "<group>"; };
+		0871C62FBE58996B0CA0C047 /* z-kursi-1.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-1.mp3"; sourceTree = "<group>"; };
+		08A5DAC7B6DEA4B7626B9ED5 /* DhikrLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DhikrLog.swift; sourceTree = "<group>"; };
+		22A3E1F8A460FDA64CE09C01 /* z-kursi-6.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-6.mp3"; sourceTree = "<group>"; };
+		2B0B3D998EF88E0E8062D20F /* DzikirView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DzikirView.swift; sourceTree = "<group>"; };
+		2B1A2D419CD7AD556474D17E /* t-allahuakbar.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "t-allahuakbar.mp3"; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		329CA124EC803235CF4FD8D4 /* WakeUp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WakeUp.swift; sourceTree = "<group>"; };
+		39A7B8A1394F9DDBF2ADEDA1 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		3A782ED19D64DF05087D27DC /* PrayerTimes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerTimes.swift; sourceTree = "<group>"; };
+		3B9352CE921DBE01856D8E3D /* z-tahlil.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-tahlil.mp3"; sourceTree = "<group>"; };
+		3F34D3A83708B1CFBE30122F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		45308B8D422679D8CADECD2D /* d-r_niat.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-r_niat.mp3"; sourceTree = "<group>"; };
+		4539F5B18A41A6E1F3B99411 /* WatchTheme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchTheme.swift; sourceTree = "<group>"; };
+		463E1B754E8BDEFD5CC81E13 /* WatchDuas.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchDuas.swift; sourceTree = "<group>"; };
+		46E18BE07B6CDBB254881521 /* z-istighfar.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-istighfar.mp3"; sourceTree = "<group>"; };
+		4D8D8F1EDAF7F339270EC6E5 /* FastPractice.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastPractice.swift; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B0A1D0A12F10000000000002 /* DuaIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuaIntents.swift; sourceTree = "<group>"; };
-		B0A1D0A12F10000000000012 /* BabyMoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BabyMoStore.swift; sourceTree = "<group>"; };
 		504EC3071FED79650016851F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		504EC30C1FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		504EC30E1FED79650016851F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		52C8253E09B07F2F74850DD6 /* DhikrWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DhikrWidget.swift; sourceTree = "<group>"; };
+		567F709D185B1EBDCD347D82 /* z-kursi-9.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-9.mp3"; sourceTree = "<group>"; };
+		57C14D7A932FFAAB5394E40C /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5F80E0BBCC5986E4EFDEBE1B /* BabyMoWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BabyMoWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F6CF9FDD8DC870F38D8581E /* RamadanView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RamadanView.swift; sourceTree = "<group>"; };
+		72FE123365F60B91CE33C7E2 /* z-kursi-5.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-5.mp3"; sourceTree = "<group>"; };
+		7843872661F95EDD2A691745 /* t-alhamdulillah.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "t-alhamdulillah.mp3"; sourceTree = "<group>"; };
+		7D4F34F7803E5CD53251FFBA /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		7F273FB998941CA8188FE9D7 /* DuaNowWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DuaNowWidget.swift; sourceTree = "<group>"; };
+		8972E6AE96BF0A146732A960 /* pet-pop.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "pet-pop.wav"; sourceTree = "<group>"; };
+		89AD08525AEEA3ECF1135039 /* PrayerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerView.swift; sourceTree = "<group>"; };
+		8C1843A140925845D1BB9A5D /* t-subhanallah.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "t-subhanallah.mp3"; sourceTree = "<group>"; };
+		8FBA4E7A463A90A890EA726E /* BabyMoArt.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = BabyMoArt.xcassets; sourceTree = "<group>"; };
+		9009F091813C8EE677FF198B /* d-enter_home.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-enter_home.mp3"; sourceTree = "<group>"; };
+		945C84A0596FD1B98FE3CD70 /* PrayerWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PrayerWidget.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		96D184512D49D781FA0952BC /* d-r_after.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-r_after.mp3"; sourceTree = "<group>"; };
+		9B33B86D6F7DEB162DD8003C /* BabyMoWatchWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = BabyMoWatchWidget.entitlements; sourceTree = "<group>"; };
+		9BCA108546BB15A4990F46B8 /* z-kursi-2.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-2.mp3"; sourceTree = "<group>"; };
+		9D550C9AC856271B11C790F9 /* PetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PetView.swift; sourceTree = "<group>"; };
+		A4E8D659324E634C5BF14696 /* t-bead.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = "t-bead.wav"; sourceTree = "<group>"; };
+		A50566E0E888F67851149062 /* BabyMoWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BabyMoWatchApp.swift; sourceTree = "<group>"; };
+		A9487207E560B532C037CBFD /* z-hawqala.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-hawqala.mp3"; sourceTree = "<group>"; };
+		A949BD30C29DF2717FF52C7E /* d-r_buka.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-r_buka.mp3"; sourceTree = "<group>"; };
+		AA84B616002EB4A18CA6C355 /* WristMotion.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WristMotion.swift; sourceTree = "<group>"; };
+		AC3209BC831EF45568D99156 /* QiblaView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QiblaView.swift; sourceTree = "<group>"; };
+		AD9D69D6E7C24A7564733643 /* FastStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FastStore.swift; sourceTree = "<group>"; };
+		B0A1D0A12F10000000000002 /* DuaIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuaIntents.swift; sourceTree = "<group>"; };
+		B0A1D0A12F10000000000012 /* BabyMoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BabyMoStore.swift; sourceTree = "<group>"; };
+		B4D6051620682E1230C1A4D2 /* d-vehicle.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-vehicle.mp3"; sourceTree = "<group>"; };
+		B5EF6BE629333E9E57C1D82E /* z-kursi-7.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-7.mp3"; sourceTree = "<group>"; };
+		BD694B09EEA109D523F0F1D0 /* DuaViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DuaViews.swift; sourceTree = "<group>"; };
+		BEAB1DA8EB90FB5F0F970FDD /* RamadanWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RamadanWidget.swift; sourceTree = "<group>"; };
+		C121C6D2125799D7F04F63DB /* z-kursi-3.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "z-kursi-3.mp3"; sourceTree = "<group>"; };
+		C243907025F5E389057FA589 /* BabyMoWatch.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = BabyMoWatch.entitlements; sourceTree = "<group>"; };
+		C7D3C51C646B8EC87747AC64 /* d-sleep.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-sleep.mp3"; sourceTree = "<group>"; };
+		C863AEC0A86ADCC5154469E3 /* BabyMoWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BabyMoWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0818C5B2A6FFEAA9F2B5F2F /* d-r_shaim.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-r_shaim.mp3"; sourceTree = "<group>"; };
+		D8BAF428353BAA92C08BF333 /* d-wakeup.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-wakeup.mp3"; sourceTree = "<group>"; };
+		DA407DD079C1DF526E5B09E6 /* StarSync.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StarSync.swift; sourceTree = "<group>"; };
+		F1DEC67EEAF849485F9277EF /* d-leave_home.mp3 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = audio.mp3; path = "d-leave_home.mp3"; sourceTree = "<group>"; };
+		F725D15171ED5EC4C9DF0EE4 /* WatchShortcuts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchShortcuts.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		3EED83759A931AEC4B1A4995 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3011FED79650016851F /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -43,15 +208,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F74523B5DC89ADE766598424 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		3B5969968E7BF6E7BABCB5C8 /* BabyMoWatchWidget */ = {
+			isa = PBXGroup;
+			children = (
+				9B33B86D6F7DEB162DD8003C /* BabyMoWatchWidget.entitlements */,
+				52C8253E09B07F2F74850DD6 /* DhikrWidget.swift */,
+				7F273FB998941CA8188FE9D7 /* DuaNowWidget.swift */,
+				57C14D7A932FFAAB5394E40C /* Info.plist */,
+				945C84A0596FD1B98FE3CD70 /* PrayerWidget.swift */,
+				BEAB1DA8EB90FB5F0F970FDD /* RamadanWidget.swift */,
+			);
+			name = BabyMoWatchWidget;
+			path = "BabyMoWatchWidget-src";
+			sourceTree = "<group>";
+		};
 		504EC2FB1FED79650016851F = {
 			isa = PBXGroup;
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
 				504EC3051FED79650016851F /* Products */,
+				F05373F90CE3CDBDED765519 /* BabyMoWatch */,
+				3B5969968E7BF6E7BABCB5C8 /* BabyMoWatchWidget */,
 			);
 			sourceTree = "<group>";
 		};
@@ -59,6 +247,8 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				C863AEC0A86ADCC5154469E3 /* BabyMoWatch.app */,
+				5F80E0BBCC5986E4EFDEBE1B /* BabyMoWatchWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -80,9 +270,92 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		7E547809AEB541DBFCB3C4A0 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				9009F091813C8EE677FF198B /* d-enter_home.mp3 */,
+				F1DEC67EEAF849485F9277EF /* d-leave_home.mp3 */,
+				96D184512D49D781FA0952BC /* d-r_after.mp3 */,
+				A949BD30C29DF2717FF52C7E /* d-r_buka.mp3 */,
+				45308B8D422679D8CADECD2D /* d-r_niat.mp3 */,
+				D0818C5B2A6FFEAA9F2B5F2F /* d-r_shaim.mp3 */,
+				C7D3C51C646B8EC87747AC64 /* d-sleep.mp3 */,
+				B4D6051620682E1230C1A4D2 /* d-vehicle.mp3 */,
+				D8BAF428353BAA92C08BF333 /* d-wakeup.mp3 */,
+				8972E6AE96BF0A146732A960 /* pet-pop.wav */,
+				7843872661F95EDD2A691745 /* t-alhamdulillah.mp3 */,
+				2B1A2D419CD7AD556474D17E /* t-allahuakbar.mp3 */,
+				A4E8D659324E634C5BF14696 /* t-bead.wav */,
+				8C1843A140925845D1BB9A5D /* t-subhanallah.mp3 */,
+				A9487207E560B532C037CBFD /* z-hawqala.mp3 */,
+				46E18BE07B6CDBB254881521 /* z-istighfar.mp3 */,
+				0871C62FBE58996B0CA0C047 /* z-kursi-1.mp3 */,
+				9BCA108546BB15A4990F46B8 /* z-kursi-2.mp3 */,
+				C121C6D2125799D7F04F63DB /* z-kursi-3.mp3 */,
+				06C73F2506862AFD62F26E41 /* z-kursi-4.mp3 */,
+				72FE123365F60B91CE33C7E2 /* z-kursi-5.mp3 */,
+				22A3E1F8A460FDA64CE09C01 /* z-kursi-6.mp3 */,
+				B5EF6BE629333E9E57C1D82E /* z-kursi-7.mp3 */,
+				029AC68281403D518AD1362D /* z-kursi-8.mp3 */,
+				567F709D185B1EBDCD347D82 /* z-kursi-9.mp3 */,
+				3B9352CE921DBE01856D8E3D /* z-tahlil.mp3 */,
+			);
+			name = Audio;
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		F05373F90CE3CDBDED765519 /* BabyMoWatch */ = {
+			isa = PBXGroup;
+			children = (
+				39A7B8A1394F9DDBF2ADEDA1 /* AppShortcuts.xcstrings */,
+				8FBA4E7A463A90A890EA726E /* BabyMoArt.xcassets */,
+				C243907025F5E389057FA589 /* BabyMoWatch.entitlements */,
+				A50566E0E888F67851149062 /* BabyMoWatchApp.swift */,
+				08A5DAC7B6DEA4B7626B9ED5 /* DhikrLog.swift */,
+				BD694B09EEA109D523F0F1D0 /* DuaViews.swift */,
+				2B0B3D998EF88E0E8062D20F /* DzikirView.swift */,
+				4D8D8F1EDAF7F339270EC6E5 /* FastPractice.swift */,
+				AD9D69D6E7C24A7564733643 /* FastStore.swift */,
+				7D4F34F7803E5CD53251FFBA /* HomeView.swift */,
+				3F34D3A83708B1CFBE30122F /* Info.plist */,
+				9D550C9AC856271B11C790F9 /* PetView.swift */,
+				3A782ED19D64DF05087D27DC /* PrayerTimes.swift */,
+				89AD08525AEEA3ECF1135039 /* PrayerView.swift */,
+				AC3209BC831EF45568D99156 /* QiblaView.swift */,
+				6F6CF9FDD8DC870F38D8581E /* RamadanView.swift */,
+				DA407DD079C1DF526E5B09E6 /* StarSync.swift */,
+				0631BAC54167B1C00F77E05E /* TasbihView.swift */,
+				329CA124EC803235CF4FD8D4 /* WakeUp.swift */,
+				463E1B754E8BDEFD5CC81E13 /* WatchDuas.swift */,
+				F725D15171ED5EC4C9DF0EE4 /* WatchShortcuts.swift */,
+				4539F5B18A41A6E1F3B99411 /* WatchTheme.swift */,
+				AA84B616002EB4A18CA6C355 /* WristMotion.swift */,
+				7E547809AEB541DBFCB3C4A0 /* Audio */,
+			);
+			name = BabyMoWatch;
+			path = "BabyMoWatch-src";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		217FD91A8198B6E4C538559C /* BabyMoWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9F13879CD75183DD99A45BDD /* Build configuration list for PBXNativeTarget "BabyMoWatchWidget" */;
+			buildPhases = (
+				6A23F50C3C80AD6DB806A34E /* Sources */,
+				3EED83759A931AEC4B1A4995 /* Frameworks */,
+				1C6B8ED7B1EB6DB0E8D12555 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BabyMoWatchWidget;
+			productName = BabyMoWatchWidget;
+			productReference = 5F80E0BBCC5986E4EFDEBE1B /* BabyMoWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		504EC3031FED79650016851F /* App */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 504EC3161FED79650016851F /* Build configuration list for PBXNativeTarget "App" */;
@@ -90,10 +363,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				858CCF52E67238BAC31BD056 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5D36A224B5C5A3A152FE310B /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -101,6 +376,25 @@
 			);
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8195BD0C583D709270C62693 /* BabyMoWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C4D695EC033E76E3EA57BA1 /* Build configuration list for PBXNativeTarget "BabyMoWatch" */;
+			buildPhases = (
+				0F7346E6C1CD7DF15AFDA098 /* Sources */,
+				F74523B5DC89ADE766598424 /* Frameworks */,
+				91CE5A178FA5863221B7BD9D /* Resources */,
+				0187CCF36AA58C651E7F9D3C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B24E3368B482B0B6693F5BF2 /* PBXTargetDependency */,
+			);
+			name = BabyMoWatch;
+			productName = BabyMoWatch;
+			productReference = C863AEC0A86ADCC5154469E3 /* BabyMoWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -113,10 +407,16 @@
 				LastSwiftUpdateCheck = 0920;
 				LastUpgradeCheck = 2640;
 				TargetAttributes = {
+					217FD91A8198B6E4C538559C = {
+						CreatedOnToolsVersion = 16.0;
+					};
 					504EC3031FED79650016851F = {
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
+					};
+					8195BD0C583D709270C62693 = {
+						CreatedOnToolsVersion = 16.0;
 					};
 				};
 			};
@@ -127,6 +427,7 @@
 			knownRegions = (
 				en,
 				Base,
+				id,
 			);
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
@@ -137,11 +438,21 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				8195BD0C583D709270C62693 /* BabyMoWatch */,
+				217FD91A8198B6E4C538559C /* BabyMoWatchWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1C6B8ED7B1EB6DB0E8D12555 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7921234CD51E518EE9B3925E /* BabyMoArt.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3021FED79650016851F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -155,9 +466,70 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		91CE5A178FA5863221B7BD9D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				32BF8095A99C292BE496C845 /* AppShortcuts.xcstrings in Resources */,
+				4A8FEE0288628BE688206BBE /* BabyMoArt.xcassets in Resources */,
+				2E56FF0FB112D91E8C4E2578 /* d-enter_home.mp3 in Resources */,
+				2AF790DDB21AE2DB9E80E409 /* d-leave_home.mp3 in Resources */,
+				896B817FF318F8CAF153A928 /* d-r_after.mp3 in Resources */,
+				2331C3547666F8D703B1DFB6 /* d-r_buka.mp3 in Resources */,
+				3262DE6D17E284FCEE8799C2 /* d-r_niat.mp3 in Resources */,
+				C3CE1FAC857AFD1943BB73B4 /* d-r_shaim.mp3 in Resources */,
+				14598EC2F509CD60F3B78430 /* d-sleep.mp3 in Resources */,
+				C99A8B2E66996C1410E8E96C /* d-vehicle.mp3 in Resources */,
+				0FE4CB625D7EAF810598B202 /* d-wakeup.mp3 in Resources */,
+				4B179042EE6CAB4C0A351059 /* pet-pop.wav in Resources */,
+				7EE51B897FC17D99E2CAFB60 /* t-alhamdulillah.mp3 in Resources */,
+				A9D9A2C42B4662FD782481DC /* t-allahuakbar.mp3 in Resources */,
+				AA07D63D76D10165E9BC0105 /* t-bead.wav in Resources */,
+				9BDE0D405276C06A0E6A79BB /* t-subhanallah.mp3 in Resources */,
+				638DCF43DFEF53422013EE57 /* z-hawqala.mp3 in Resources */,
+				291E14505A24FAB7768345AA /* z-istighfar.mp3 in Resources */,
+				A90C277618D247448DD8CD8C /* z-kursi-1.mp3 in Resources */,
+				1003F50F16B589BFCBCD6177 /* z-kursi-2.mp3 in Resources */,
+				3D6F11543F0B02530FC575EA /* z-kursi-3.mp3 in Resources */,
+				B96628B720FE3FDA0240C726 /* z-kursi-4.mp3 in Resources */,
+				862271E5BC74EAB5B839235A /* z-kursi-5.mp3 in Resources */,
+				D8A9B5588B94A4248E5CDBE6 /* z-kursi-6.mp3 in Resources */,
+				5D4109F53FF1EE69B87B38EF /* z-kursi-7.mp3 in Resources */,
+				7591EF7112D1A83AF961A658 /* z-kursi-8.mp3 in Resources */,
+				B213069E43BD817590C1193F /* z-kursi-9.mp3 in Resources */,
+				C526B46063AFEBCC66555E06 /* z-tahlil.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0F7346E6C1CD7DF15AFDA098 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A3C6746D78D02389C2C0B60 /* BabyMoWatchApp.swift in Sources */,
+				1F5F80A39B85BD1B386D2C38 /* DhikrLog.swift in Sources */,
+				6741ED0B1E629A5FE8A8B58D /* DuaViews.swift in Sources */,
+				0B88986D0D0E7FE9D51AFB08 /* DzikirView.swift in Sources */,
+				6FC20949AF0291608FAEFDAD /* FastPractice.swift in Sources */,
+				2091D06ADD73924F607CB555 /* FastStore.swift in Sources */,
+				DF75974B43D4150BC9E4E057 /* HomeView.swift in Sources */,
+				680B72960170F66DDC6E2CE9 /* PetView.swift in Sources */,
+				81A12EE0B1D6997FFC84A645 /* PrayerTimes.swift in Sources */,
+				BB9A42FBFD6381F7B62527FF /* PrayerView.swift in Sources */,
+				89538473F9C37F15DD0C0453 /* QiblaView.swift in Sources */,
+				0F8D43B8AC54094B2277B490 /* RamadanView.swift in Sources */,
+				9DD565C95F4B10382E69D75C /* StarSync.swift in Sources */,
+				4D8FA1BF95D7D8251CEF1979 /* TasbihView.swift in Sources */,
+				42C39CECC19AF39D0331BA26 /* WakeUp.swift in Sources */,
+				940290473F6DA93BD0F9AC4A /* WatchDuas.swift in Sources */,
+				A60D6985257996D34E82721E /* WatchShortcuts.swift in Sources */,
+				86492392C139656E98CA3D5F /* WatchTheme.swift in Sources */,
+				15429E2F195DE1F1C1E0732B /* WristMotion.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3001FED79650016851F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -168,7 +540,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6A23F50C3C80AD6DB806A34E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC3B0293BBE1DE7DAC4649CE /* DhikrLog.swift in Sources */,
+				8A3EBC1A2C23E1CE3E406AB1 /* FastStore.swift in Sources */,
+				30813B205046A675FAACC455 /* PrayerTimes.swift in Sources */,
+				0AC08EC56C47CC705BEDAE71 /* WatchDuas.swift in Sources */,
+				1F5E06AF8840E83A230EF601 /* WatchTheme.swift in Sources */,
+				8F5AECF62DCC5D2940CE1A2F /* DhikrWidget.swift in Sources */,
+				F671E6AF0E377A8ECBB7A32E /* DuaNowWidget.swift in Sources */,
+				CDE2D50203733F42025B799E /* PrayerWidget.swift in Sources */,
+				1EEC00B010AE45DA37F00645 /* RamadanWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5D36A224B5C5A3A152FE310B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = BabyMoWatch;
+			target = 8195BD0C583D709270C62693 /* BabyMoWatch */;
+			targetProxy = 03BCAC4E4E111FA38A03F608 /* PBXContainerItemProxy */;
+		};
+		B24E3368B482B0B6693F5BF2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = BabyMoWatchWidget;
+			target = 217FD91A8198B6E4C538559C /* BabyMoWatchWidget */;
+			targetProxy = 109A4F990EAC150EC9C1348E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -190,6 +593,39 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		4CF3C50B27997501AFBED920 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "BabyMoWatch-src/BabyMoWatch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7VJR9VXX6A;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "BabyMoWatch-src/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Baby Mo";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = id.babymo.app;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.babymo.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
@@ -365,6 +801,97 @@
 			};
 			name = Release;
 		};
+		E9394930B0A88BAC3C6FBBBC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "BabyMoWatch-src/BabyMoWatch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7VJR9VXX6A;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "BabyMoWatch-src/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Baby Mo";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = id.babymo.app;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.babymo.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		F385E66A40174DB7037C66AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "BabyMoWatchWidget-src/BabyMoWatchWidget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7VJR9VXX6A;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "BabyMoWatchWidget-src/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Baby Mo";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.babymo.app.watchkitapp.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		F8136577A947F8CE7A5FCB3C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "BabyMoWatchWidget-src/BabyMoWatchWidget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7VJR9VXX6A;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "BabyMoWatchWidget-src/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Baby Mo";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.babymo.app.watchkitapp.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -382,6 +909,24 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8C4D695EC033E76E3EA57BA1 /* Build configuration list for PBXNativeTarget "BabyMoWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9394930B0A88BAC3C6FBBBC /* Release */,
+				4CF3C50B27997501AFBED920 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9F13879CD75183DD99A45BDD /* Build configuration list for PBXNativeTarget "BabyMoWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8136577A947F8CE7A5FCB3C /* Release */,
+				F385E66A40174DB7037C66AD /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
