@@ -154,25 +154,37 @@
       if (i >= items.length) { clearInterval(tick); tick = 0; cur = null; seq = null; paintPP(); if (done) done(); return; }
       seq.at = i;
       var it = items[i++], u = new SpeechSynthesisUtterance(it.t), words = it.el ? it.el.querySelectorAll(".bk-w") : [], t0 = 0;
-      u.lang = it.lang || (en() ? "en-US" : "id-ID"); u.rate = it.lang === "ar-SA" ? 0.8 : 0.92;
+      u.lang = it.lang || (en() ? "en-US" : "id-ID"); u.rate = it.lang === "ar-SA" ? 0.8 : (slowPref() ? 0.74 : 0.92);
+      if (slowPref()) u.bmRate = 0.85;                       // Mo's recorded clips play a little slower too
+      var bd = -1, said = String(it.t || "").length || 1;  // word boundaries from the voice engine (Safari), when it sends them
       var total = 0, ends = []; for (var w = 0; w < words.length; w++) { total += words[w].textContent.length + 1; ends.push(total); }
       u.onstart = function () {
         t0 = Date.now(); clearInterval(tick);
         if (words.length) tick = setInterval(function () {
           var a = W.BMVoice && BMVoice.clipOf && BMVoice.clipOf(u), p;
           if (a && a.duration && isFinite(a.duration)) p = a.currentTime / a.duration;
-          else p = (Date.now() - t0) / (Math.max(1.2, total * (u.lang === "ar-SA" ? 0.11 : 0.068)) * 1000);
+          else if (bd >= 0) p = bd / said;
+          else p = (Date.now() - t0) / (Math.max(1.2, total * (u.lang === "ar-SA" ? 0.11 : 0.068) * (0.92 / (u.rate || 0.92))) * 1000);
           var k = 0, c = Math.min(0.999, p) * total; while (k < ends.length - 1 && ends[k] < c) k++;
           for (var j = 0; j < words.length; j++) words[j].classList.toggle("on", j === k);
         }, 60);
       };
       var fin = function () { clearInterval(tick); tick = 0; for (var j = 0; j < words.length; j++) words[j].classList.remove("on"); setTimeout(next, 260); };
       u.onend = fin; u.onerror = fin;
+      u.onboundary = function (e) { if (e && (!e.name || e.name === "word") && e.charIndex >= 0) bd = e.charIndex + 1; };
       try { ss.speak(u); } catch (e) { fin(); }
     }
     next(); paintPP();
   }
   function sayOne(t, cb) { speakSeq([{ t: t }], cb); }
+  /* tap a word: Mo (the device voice) says just that word, even with the reading voice off */
+  function sayWord(el) {
+    var w = String(el.textContent || "").replace(/[^\p{L}\p{N}'’-]+/gu, " ").trim(); if (!w) return;
+    el.classList.remove("tap"); void el.offsetWidth; el.classList.add("tap");
+    if (muted() || !ss || !W.SpeechSynthesisUtterance) return;
+    stop(); if (R) R.paused = null; paintPP();
+    try { var u = new SpeechSynthesisUtterance(w); u.lang = en() ? "en-US" : "id-ID"; u.rate = slowPref() ? 0.6 : 0.75; u.bmVoice = false; ss.speak(u); } catch (e) {}
+  }
   var duaA = null;
   function playDua(id, btn) {
     stop(); if (R) R.paused = null;
@@ -200,6 +212,39 @@
     R.root.classList.toggle("talking", on);
   }
   function autoPref() { try { return localStorage.getItem("bm_book_auto") === "1"; } catch (e) { return false; } }
+  function pref(k) { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } }
+  function setPref(k, v) { try { localStorage.setItem(k, v ? "1" : "0"); } catch (e) {} }
+  function biPref() { return pref("bm_book_bi"); }        // two languages: the other language under the text
+  function slowPref() { return pref("bm_book_slow"); }    // slower voice
+  function zPref() { var z = 0; try { z = parseFloat(localStorage.getItem("bm_book_z")) || 0; } catch (e) {} return z || (age() === "2-3" ? 1.15 : 1); }
+  function rerender() { if (!R) return; var i = R.i; stop(); R.i = -1; go(i); }
+  function openSettings() {
+    if (!R || R.root.querySelector(".bk-set")) return;
+    var el = D.createElement("div"); el.className = "bk-set"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", L("Atur cara membaca", "Reading settings"));
+    var sw = function (k, on, t, sub) { return '<button class="bk-sw" data-k="' + k + '" aria-pressed="' + on + '"><span class="tx"><b>' + t + "</b><small>" + sub + '</small></span><span class="tg"><i></i></span></button>'; };
+    var paint = function () {
+      el.innerHTML = '<div class="bk-setp"><div class="hd"><b>' + L("Atur cara membaca", "Reading settings") + '</b><button class="bk-ib x" aria-label="' + L("Tutup", "Close") + '">' + IC.x + "</button></div>" +
+        '<div class="sz"><span>' + L("Ukuran huruf", "Text size") + "</span>" + [[1, "A"], [1.15, "A"], [1.3, "A"]].map(function (z, k) { return '<button class="z' + k + (Math.abs(R.z - z[0]) < .01 ? " on" : "") + '" data-z="' + z[0] + '">' + z[1] + "</button>"; }).join("") + "</div>" +
+        sw("auto", autoPref(), L("Balik halaman otomatis", "Turn pages automatically"), L("Setelah Mo selesai membaca", "After Mo finishes reading")) +
+        sw("bi", biPref(), L("Dua bahasa", "Two languages"), L("Tampilkan bahasa Inggris di bawah teks", "Show Indonesian under the text")) +
+        sw("slow", slowPref(), L("Suara lebih pelan", "Slower voice"), L("Untuk si kecil yang baru belajar", "For little ones still learning")) + "</div>";
+      el.querySelector(".x").onclick = function () { el.remove(); };
+      el.querySelectorAll("[data-z]").forEach(function (b) { b.onclick = function () { R.z = +b.getAttribute("data-z"); R.root.style.setProperty("--bkz", R.z); try { localStorage.setItem("bm_book_z", R.z); } catch (e) {} paint(); }; });
+      el.querySelectorAll(".bk-sw").forEach(function (b) { b.onclick = function () {
+        var k = b.getAttribute("data-k");
+        if (k === "auto") { setPref("bm_book_auto", !autoPref()); if (R.sound) R.auto = autoPref(); }
+        if (k === "bi") { setPref("bm_book_bi", !biPref()); rerender(); }
+        if (k === "slow") setPref("bm_book_slow", !slowPref());
+        paint(); R.root.querySelectorAll(".bk-setc").forEach(function (cv) { cv.innerHTML = setLabel(); });
+      }; });
+    };
+    el.onclick = function (e) { if (e.target === el) el.remove(); };
+    paint(); R.root.querySelector(".bk-stage").appendChild(el);
+  }
+  function setLabel() {
+    var on = []; if (autoPref()) on.push(L("otomatis", "auto")); if (biPref()) on.push(L("2 bahasa", "2 languages")); if (slowPref()) on.push(L("pelan", "slow"));
+    return IC.gear + L("Atur cara membaca", "Reading settings") + (on.length ? " · <b>" + on.join(", ") + "</b>" : "");
+  }
   function autoLabel() { return L("Balik halaman otomatis: ", "Turn pages automatically: ") + "<b>" + (autoPref() ? L("Nyala", "On") : L("Mati", "Off")) + "</b>"; }
 
   /* words as spans (sound words big), {n} = the child's name */
@@ -225,6 +270,8 @@
     book: '<svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
     mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M4.2 7.5l2.2 1.3M17.6 15.2l2.2 1.3M4.2 16.5l2.2-1.3M17.6 8.8l2.2-1.3"/></svg>',
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.6 6.9 4.6c2 0 3.6 1.2 5.1 3 1.5-1.8 3.1-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></svg>',
     pause: '<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.3" fill="currentColor"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     again: '<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -303,6 +350,24 @@
       ".bk-act.row{flex-direction:row;flex-wrap:wrap}.bk-act.row .bk-q{flex:0 0 100%;text-align:center}.bk-act.row .bk-btn{flex:1 1 0;min-height:66px;font-size:16px;padding:8px 10px}",
       ".bk-act.side{left:46%;align-items:center}.bk-act.side .bk-q{text-align:center;font-size:14.5px;border-radius:18px}",
       ".bk-act.cov{bottom:calc(env(safe-area-inset-bottom) + 18px)}",
+      ".bk-w{cursor:pointer}.bk-w.tap{animation:bkTap .6s ease}@keyframes bkTap{30%{background:#FFD34D;color:#5A2A00;transform:scale(1.12)}}",
+      ".bk-bi{margin:6px 0 0;padding-top:6px;border-top:1.5px dashed rgba(138,90,58,.25);font-weight:700;font-style:italic;font-size:calc(14.5px * var(--bkz,1));line-height:1.45;text-align:center;color:#7A5A3A}",
+      ".bk-yt{margin-top:6px;font-weight:900;font-size:13px;color:#C2410C}",
+      ".bk-fav{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;background:#FFF0F3;color:#E7B4C0}.bk-fav svg{width:24px;height:24px}.bk-fav.on{color:#F43F5E;background:#FFE4EA}.bk-fav.on svg{animation:bkHeart .5s ease}@keyframes bkHeart{40%{transform:scale(1.35)}}",
+      ".bk-fav.big{position:static;width:auto;height:auto;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font:900 14.5px Nunito,sans-serif;color:#C2416C}.bk-fav.big.on{color:#E11D48}",
+      ".bk-cover{position:relative}",
+      ".bk-fp{margin:4px auto 10px;max-width:380px}.bk-fp b{display:block;font-weight:900;font-size:15.5px;margin-bottom:8px}.bk-fp .row{display:flex;gap:10px;justify-content:center}",
+      ".bk-fpk{flex:0 1 104px;aspect-ratio:4/5;border:none;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#FFE0B8;box-shadow:0 8px 16px -10px rgba(80,40,0,.6);transition:transform .2s}.bk-fpk span{display:block;width:100%;height:100%}.bk-fpk svg{width:100%;height:100%;display:block}",
+      ".bk-fpk.on{transform:translateY(-4px) scale(1.04);box-shadow:0 0 0 4px #FFB938,0 12px 20px -10px rgba(80,40,0,.6)}.bk-fpr{margin:10px 0 0!important;font-size:14.5px!important;color:#0B8A55}",
+      ".bk-set{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,12,30,.45)}",
+      ".bk-setp{width:100%;max-width:520px;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);border-radius:26px 26px 0 0;background:#FFF8EE;color:#3A2410;animation:bkUp .25s ease-out}@keyframes bkUp{from{transform:translateY(40px);opacity:0}}",
+      ".bk-setp .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.bk-setp .hd b{font:700 21px 'Fredoka','Nunito',sans-serif}",
+      ".bk-setp .sz{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(138,90,58,.15)}.bk-setp .sz span{flex:1;font-weight:900;font-size:15.5px}",
+      ".bk-setp .sz button{width:48px;height:44px;border-radius:14px;border:2px solid #F2C9A0;background:#fff;color:#3A2410;font-weight:900;cursor:pointer}.bk-setp .sz .z0{font-size:15px}.bk-setp .sz .z1{font-size:19px}.bk-setp .sz .z2{font-size:24px}.bk-setp .sz button.on{background:#E8590C;border-color:#E8590C;color:#fff}",
+      ".bk-sw{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:none;border-bottom:1px solid rgba(138,90,58,.15);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.bk-sw:last-child{border-bottom:none}",
+      ".bk-sw .tx{flex:1}.bk-sw b{display:block;font-weight:900;font-size:15.5px}.bk-sw small{display:block;font-weight:700;font-size:13px;opacity:.7}",
+      ".bk-sw .tg{width:52px;height:30px;border-radius:15px;background:#E2D6C8;position:relative;flex:0 0 auto;transition:background .2s}.bk-sw .tg i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}",
+      ".bk-sw[aria-pressed=true] .tg{background:#10A765}.bk-sw[aria-pressed=true] .tg i{transform:translateX(22px)}",
       ".bk-hook{margin:12px auto 0;max-width:440px;padding:10px 13px;border-radius:16px;background:#FFF0DC;color:#5A3A1E;font-weight:700;font-size:14.5px;line-height:1.45;text-align:left}.bk-hook b{display:block;font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C2410C;margin-bottom:2px}",
       ".bk-duap{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:none;cursor:pointer;padding:7px 14px;border-radius:999px;background:#10A765;color:#fff;font:900 13.5px Nunito,sans-serif}.bk-duap.on{background:#0B7A4A;box-shadow:0 0 0 4px rgba(16,167,101,.25)}",
       ".bk-lesson{margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#E8F7EF;color:#14532D;font-weight:700;font-size:15.5px;line-height:1.45}.bk-lesson b{display:block;font-weight:900;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0B8A55;margin-bottom:3px}",
@@ -342,7 +407,7 @@
       "html[data-theme='dark'] .bk-ar{background:rgba(16,167,101,.16)}html[data-theme='dark'] .bk-ar .a{color:#6EE7B7}html[data-theme='dark'] .bk-ar .m,html[data-theme='dark'] .bk-for{color:#D8C8B8}",
       "html[data-theme='dark'] .bk-w.on{color:#3A2410}html[data-theme='dark'] .bk-name{color:#6EE7B7}",
       "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
-      "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-hook{background:rgba(255,255,255,.08);color:#E8DACB}html[data-theme='dark'] .bk-hook b{color:#FFB37A}html[data-theme='dark'] .bk-lesson{background:rgba(16,167,101,.16);color:#C8F2DC}html[data-theme='dark'] .bk-lesson b{color:#6EE7B7}html[data-theme='dark'] .bk-bonus{color:#FFD9A0}html[data-theme='dark'] .bk.onsheet .bk-nav{background:linear-gradient(180deg,rgba(46,32,56,0),#2E2038 55%)}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
+      "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-bi{color:#D8C8B8;border-top-color:rgba(255,255,255,.15)}html[data-theme='dark'] .bk-yt{color:#FFB37A}html[data-theme='dark'] .bk-fav{background:rgba(255,255,255,.08);color:#8A6A80}html[data-theme='dark'] .bk-fav.on{color:#FB7185;background:rgba(244,63,94,.18)}html[data-theme='dark'] .bk-fav.big{color:#F9A8C0}html[data-theme='dark'] .bk-setp{background:#241C34;color:#FFF1E2}html[data-theme='dark'] .bk-setp .sz button{background:#2E2442;color:#FFF1E2;border-color:#4A3A60}html[data-theme='dark'] .bk-setp .sz button.on{background:#E8590C;border-color:#E8590C}html[data-theme='dark'] .bk-sw .tg{background:#4A3A60}html[data-theme='dark'] .bk-fpr{color:#6EE7B7}html[data-theme='dark'] .bk-hook{background:rgba(255,255,255,.08);color:#E8DACB}html[data-theme='dark'] .bk-hook b{color:#FFB37A}html[data-theme='dark'] .bk-lesson{background:rgba(16,167,101,.16);color:#C8F2DC}html[data-theme='dark'] .bk-lesson b{color:#6EE7B7}html[data-theme='dark'] .bk-bonus{color:#FFD9A0}html[data-theme='dark'] .bk.onsheet .bk-nav{background:linear-gradient(180deg,rgba(46,32,56,0),#2E2038 55%)}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
       "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
     ];
     /* .bk.dk (a night-time book, e.g. from Dreamtime) uses the dark-theme look in any theme */
@@ -391,7 +456,7 @@
       title: w.card ? pair(w.card.title) : ["Pesan dari cerita ini", "What this story teaches"],
       tips: w.card ? w.card.items.id.map(function (t, i) { return [t, w.card.items.en[i] || t]; }) : [], talk: talk });
     pages.push({ k: "end" });
-    var b = { web: 1, slug: w.slug, title: pair(w.title), hook: pair(w.hook), kick: w.kick, thumb: w.thumb, pages: pages, onDone: w.onDone, onClose: w.onClose, dark: w.dark, doneLabel: pair(w.doneLabel) };
+    var b = { web: 1, slug: w.slug, title: pair(w.title), hook: pair(w.hook), kick: w.kick, fav: w.fav, thumb: w.thumb, pages: pages, onDone: w.onDone, onClose: w.onClose, dark: w.dark, doneLabel: pair(w.doneLabel) };
     return start(b, "w_" + w.slug, -1, (opt && opt.page) || undefined, null);
   }
   function start(b, key, ch, page, opt) {
@@ -403,7 +468,7 @@
     else if (!b.web && c.day === today() && c.page > 0 && c.page < b.pages.length - 1) start = c.page;
     var hi = helpIndex(b);
     if (start === hi && did(b.game, b.task)) { start = hi + 1; opt = opt || { back: 1 }; }
-    R = { ch: ch, key: key, b: b, i: -1, auto: false, sound: false, z: 1, resumeAt: R0 };   // the voice starts off: a grown-up turns it on (Listen, play or the speaker)
+    R = { ch: ch, key: key, b: b, i: -1, auto: false, sound: false, z: zPref(), resumeAt: R0 };   // the voice starts off: a grown-up turns it on (Listen, play or the speaker)
     var root = D.createElement("div"); root.className = "bk" + (b.dark ? " dk" : ""); root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", T(b.title));
     root.innerHTML = '<div class="bk-blur"></div><div class="bk-stage"><div class="bk-top">' +
       '<button class="bk-ib bk-close" aria-label="' + L("Tutup buku", "Close the book") + '">' + IC.x + "</button>" +
@@ -420,7 +485,8 @@
     root.querySelector(".bk-snd").onclick = function () { R.sound = !R.sound; R.paused = null; if (!R.sound) { R.auto = false; stop(); } else narrate(); paintTop(); };
     root.querySelector(".bk-pp").onclick = function () { if (cur) pauseRead(); else playRead(); };
     root.querySelector(".bk-eqp").onclick = function () { pauseRead(); };
-    root.querySelector(".bk-sz").onclick = function () { R.z = R.z >= 1.3 ? 1 : +(R.z + 0.15).toFixed(2); root.style.setProperty("--bkz", R.z); };
+    root.querySelector(".bk-sz").onclick = function () { openSettings(); };
+    root.style.setProperty("--bkz", R.z);
     var x0 = null, y0 = 0;
     root.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
     root.addEventListener("pointerup", function (e) {
@@ -515,8 +581,9 @@
     else if (p.k === "parent") h += parentCard(p);
     else if (p.k === "end") h += endPage();
     else {
-      h += '<div class="bk-card"><p class="bk-txt" data-say="main">' + words(text(p)) + "</p>" + (p.q ? '<p class="bk-quote">' + esc(T(p.q)) + "</p>" : "") +
-        (p.du && DUAAR[p.du] ? '<div class="bk-ar' + (DUAAR[p.du].length > 60 ? " long" : "") + '"><div class="a" lang="ar" dir="rtl">' + DUAAR[p.du] + '</div><button class="bk-duap" data-d="' + p.du + '">' + IC.play.replace("<svg", '<svg style="width:16px;height:16px"') + L("Dengar doa ini", "Hear this du'a") + "</button></div>" : "") +
+      var other = biPref() && p.t ? String(en() ? p.t[0] : p.t[1] || "").replace(/\{n\},\s*/g, "").replace(/\{n\}/g, kidName() || (en() ? "kamu" : "you")) : "";
+      h += '<div class="bk-card"><p class="bk-txt" data-say="main">' + words(text(p)) + "</p>" + (other && other !== T(p.t) ? '<p class="bk-bi" lang="' + (en() ? "id" : "en") + '">' + esc(other) + "</p>" : "") + (p.q ? '<p class="bk-quote">' + esc(T(p.q)) + "</p>" : "") +
+        (p.du && DUAAR[p.du] ? '<div class="bk-ar' + (DUAAR[p.du].length > 60 ? " long" : "") + '"><div class="a" lang="ar" dir="rtl">' + DUAAR[p.du] + '</div><button class="bk-duap" data-d="' + p.du + '">' + IC.play.replace("<svg", '<svg style="width:16px;height:16px"') + L("Dengar doa ini", "Hear this du'a") + '</button><div class="bk-yt">' + L("Giliranmu! Ucapkan bersama, ya.", "Your turn! Say it together.") + "</div></div>" : "") +
         (p.ar ? '<div class="bk-ar' + (p.ar.a.length > 60 ? " long" : "") + '"><div class="a" lang="ar" dir="rtl">' + p.ar.a + '</div><div class="m">' + esc(T(p.ar.m)) + "</div></div>" : "") + "</div>";
       if (p.k === "choice") h += '<div class="bk-act row"><div class="bk-q">' + esc(T(p.choice.q)) + "</div>" + p.choice.o.map(function (o, k) { return '<button class="bk-btn w bk-opt" data-k="' + k + '">' + esc(T(o.l)) + "</button>"; }).join("") + "</div>";
       if (p.k === "chant") h += '<div class="bk-act side"><div class="bk-q">' + esc(T(p.chant)) + '</div><button class="bk-mic" aria-label="' + L("Aku sudah bilang!", "I said it!") + '">' + IC.mic + "</button></div>";
@@ -530,14 +597,15 @@
   function cover() {
     var n = kidName();
     return '<div class="bk-cover"><div class="bk-kick">' + (R.b.web ? esc(R.b.kick || L("Buku Cerita", "Storybooks")) : L("Buku Cerita Mo · Bab ", "Mo's Storybook · Chapter ") + (R.ch + 1)) + "</div>" +
-      '<div class="bk-title">' + esc(T(R.b.title)) + "</div>" +
+      (R.b.fav ? favBtn() : "") + '<div class="bk-title">' + esc(T(R.b.title)) + "</div>" +
       '<div class="bk-for">' + starSvg("#FF8A8A").replace("<svg", '<svg style="width:18px;height:18px"') + L("Dibacakan untuk ", "Read for ") + "<b>" + esc(n || L("kamu", "you")) + "</b></div>" +
       (R.b.hook ? '<div class="bk-hook"><b>' + L("Sebelum membaca, tanya si kecil:", "Before reading, ask your little one:") + "</b>" + esc(T(R.b.hook)) + "</div>" : "") + "</div>" +
       '<div class="bk-act cov">' + (R.resumeAt ? '<button class="bk-btn g bk-cont">' + IC.next.replace("<svg", '<svg style="width:22px;height:22px"') + L("Lanjutkan · halaman " + R.resumeAt, "Continue · page " + R.resumeAt) + "</button>" : "") +
       '<button class="bk-btn ' + (R.resumeAt ? "w" : "g") + ' bk-listen">' + IC.ear + L("Dengarkan cerita", "Listen to the story") + "</button>" +
       '<button class="bk-btn w bk-read">' + IC.book + L("Baca bersama", "Read together") + "</button>" +
-      '<button type="button" class="bk-autot" aria-pressed="' + autoPref() + '">' + autoLabel() + "</button></div>";
+      '<button type="button" class="bk-autot bk-setc">' + setLabel() + "</button></div>";
   }
+  function favBtn(big) { var on = R.b.fav && R.b.fav.is(); return '<button class="bk-fav' + (big ? " big" : "") + (on ? " on" : "") + '" aria-pressed="' + !!on + '" aria-label="' + L("Simpan ke Favorit", "Save to favourites") + '">' + IC.heart + (big ? "<span>" + L("Favoritku", "My favourite") + "</span>" : "") + "</button>"; }
   function helpBox() {
     var b = R.b;
     if (helped()) return '<div class="bk-act"><div class="bk-reply">' + IC.check.replace("<svg", '<svg style="width:20px;height:20px;vertical-align:-4px;color:#10A765"') + " " + L("Kamu sudah membantu Mo hari ini!", "You already helped Mo today!") + "</div></div>";
@@ -556,9 +624,17 @@
     try { var s0 = stState(); s0[R.key].page = 0; save(s0); } catch (e) {}
     return '<div class="bk-sheet"><div class="bk-end"><div class="stk thumb">' + (b.thumb || "") + '<span class="ok">' + IC.check + "</span></div><h3>" + L("Tamat!", "The End!") + "</h3>" +
       "<p>" + L("Terima kasih sudah membaca bersama Mo!", "Thanks for reading with Mo!") + "</p>" +
-      starLine(f, n, got ? 1 : 0) +
+      starLine(f, n, got ? 1 : 0) + favPick() + (b.fav ? '<div style="margin:2px 0 6px">' + favBtn(1) + "</div>" : "") +
       '<button class="bk-btn g bk-done">' + IC.check + (b.doneLabel ? esc(T(b.doneLabel)) : L("Kembali ke rak", "Back to the shelf")) + "</button>" +
       '<button class="bk-btn w bk-again">' + IC.again + L("Baca lagi", "Read again") + "</button></div></div>";
+  }
+  /* end of a shelf book: "which page did you like best?" (three page pictures) — a talk starter, no right answer */
+  function favPick() {
+    var P = R.b.pages, st = []; P.forEach(function (p, i) { if (p.k === "story" && p.svg) st.push(i); }); if (st.length < 3) return "";
+    var ks = [st[Math.floor(st.length * .2)], st[Math.floor(st.length * .55)], st[st.length - 2]];
+    return '<div class="bk-fp"><b>' + L("Halaman mana yang paling kamu suka?", "Which page did you like best?") + '</b><div class="row">' + ks.map(function (k) {
+      return '<button class="bk-fpk" aria-label="' + L("Halaman ", "Page ") + k + '"><span>' + P[k].svg.replace("<svg", '<svg preserveAspectRatio="xMidYMid slice"') + "</span></button>"; }).join("") +
+      '</div><p class="bk-fpr" hidden>' + L("Pilihan bagus! Ceritakan ke Ayah atau Bunda, kenapa kamu suka halaman itu.", "Great choice! Tell a grown-up why you like that page.") + "</p></div>";
   }
   /* the end page celebrates finishing; hidden stars are a bonus, never "0/16" */
   function starLine(f, n, plus) {
@@ -603,11 +679,14 @@
     if ((a = pg.querySelector(".bk-read"))) a.onclick = function () { R.auto = false; R.sound = false; stop(); paintTop(); go(1); };
     if ((a = pg.querySelector(".bk-cont"))) a.onclick = function () { var to = R.resumeAt; R.resumeAt = 0; go(to); };
     pg.querySelectorAll(".bk-duap").forEach(function (el) { el.onclick = function (e) { e.stopPropagation(); playDua(el.getAttribute("data-d"), el); }; });
-    if ((a = pg.querySelector(".bk-autot"))) a.onclick = function (e) {
-      e.stopPropagation(); var b = e.currentTarget, v = !autoPref();
-      try { localStorage.setItem("bm_book_auto", v ? "1" : "0"); } catch (x) {}
-      b.setAttribute("aria-pressed", v); b.innerHTML = autoLabel();
-    };
+    if ((a = pg.querySelector(".bk-setc"))) a.onclick = function (e) { e.stopPropagation(); openSettings(); };
+    pg.querySelectorAll(".bk-txt .bk-w").forEach(function (w) { w.addEventListener("click", function (e) { e.stopPropagation(); sayWord(w); }); });
+    if ((a = pg.querySelector(".bk-fav"))) a.onclick = function (e) { e.stopPropagation(); var on = R.b.fav.toggle(); sfx(on ? "star" : "tap"); pg.querySelectorAll(".bk-fav").forEach(function (f) { f.classList.toggle("on", on); f.setAttribute("aria-pressed", on); }); };
+    pg.querySelectorAll(".bk-fpk").forEach(function (b) { b.onclick = function () {
+      pg.querySelectorAll(".bk-fpk").forEach(function (x) { x.classList.toggle("on", x === b); });
+      confetti(); sfx("win"); var r = pg.querySelector(".bk-fpr"); if (r) { r.hidden = false; }
+      if (R.sound) sayOne(L("Pilihan bagus! Ceritakan ke Ayah atau Bunda, kenapa kamu suka halaman itu.", "Great choice! Tell a grown-up why you like that page."));
+    }; });
     pg.querySelectorAll(".bk-opt").forEach(function (btn) {
       btn.onclick = function () {
         var o = p.choice.o[+btn.getAttribute("data-k")], act = pg.querySelector(".bk-act"), r = act.querySelector(".bk-reply");
