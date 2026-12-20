@@ -91,3 +91,29 @@
   }, true);
   addEventListener("pagehide", function () { clearTimeout(timer); });
 })();
+
+/* Cool-down (20 Dec 2026, iPad got warm): after 20 s with no touch, and while nothing is being read
+   aloud, every looping decoration (twinkles, bobs, glows, shines) is paused — they kept the GPU
+   redrawing the screen 60 times a second while nobody was looking. Any touch, key or scroll brings
+   them back at once. Pages with their own drawing loop can check BMRest.on() and listen for
+   "bm:rest" / "bm:wake". */
+(function () {
+  "use strict";
+  if (window.BMRest) return;
+  var d = document.documentElement, last = Date.now(), IDLE = 20000;
+  var st = document.createElement("style");
+  st.textContent = "html.bm-rest *,html.bm-rest *::before,html.bm-rest *::after{animation-play-state:paused!important}";
+  (document.head || d).appendChild(st);
+  function on() { return d.classList.contains("bm-rest"); }
+  function busy() { try { return !!(window.speechSynthesis && speechSynthesis.speaking); } catch (e) { return false; } }
+  function fire(n) { try { window.dispatchEvent(new Event(n)); } catch (e) {} }
+  function wake() { last = Date.now(); if (on()) { d.classList.remove("bm-rest"); fire("bm:wake"); } }
+  ["pointerdown", "pointermove", "touchstart", "touchmove", "keydown", "wheel", "scroll"].forEach(function (e) {
+    window.addEventListener(e, wake, { passive: true, capture: true });
+  });
+  setInterval(function () {
+    if (busy()) { wake(); return; }
+    if (!on() && Date.now() - last > IDLE) { d.classList.add("bm-rest"); fire("bm:rest"); }
+  }, 2000);
+  window.BMRest = { on: on, wake: wake };
+})();

@@ -1231,9 +1231,9 @@ function initThree(){
   scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0xDDF1E6, 30, 66);
   cam = new THREE.PerspectiveCamera(66, innerWidth/innerHeight, 0.1, 200);
-  renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, preserveDrawingBuffer:true});
+  renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, preserveDrawingBuffer:false, powerPreference:'low-power'});
   renderer.setClearColor(0xBFE6F2, 1);
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setPixelRatio(islandDpr());
   renderer.setSize(innerWidth, innerHeight);
   document.body.appendChild(renderer.domElement);
   hemiLight = new THREE.HemisphereLight(0xFFF6E0, 0x5A7A55, 1.0);
@@ -1260,9 +1260,11 @@ function initThree(){
   });
   addEventListener('resize', ()=>{
     cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(islandDpr()); renderer.setSize(innerWidth, innerHeight);
   });
 }
+/* a big screen (iPad) draws at 1.5x instead of 2x: ~45% fewer pixels a frame, still sharp (was the main cause of a warm iPad) */
+function islandDpr(){ return Math.min(devicePixelRatio, innerWidth*innerHeight>600000 ? 1.5 : 2); }
 
 /* ============================================================
    MODEL VOXEL — PEMAIN (gaya petualang blocky) & TEMAN (Baby Mo)
@@ -1889,6 +1891,7 @@ function dataURLtoFile(dataURL, name){
   return new File([u8], name, {type:mime});
 }
 function buildShareCardDataURL(){
+  renderer.render(scene, cam);   /* the drawing buffer isn't kept between frames: draw one now to copy it */
   const shotCanvas = renderer.domElement;
   const W = 1080, H = 1350;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -3062,8 +3065,22 @@ function updateAnimals(dt,t){
 /* ============================================================
    LOOP
    ============================================================ */
-function tick(){
+/* frame budget: 60 fps while the child is steering, 30 when the world just idles on screen,
+   15 behind a menu / card, 8 once the screen has rested (no touch for 20 s) */
+let _tkLast=0,_tkIn=0,_tkHeld=0;
+['pointerdown','pointermove','touchstart','touchmove','keydown','wheel'].forEach(e=>addEventListener(e,()=>{_tkIn=performance.now()},{passive:true,capture:true}));
+addEventListener('pointerdown',()=>{_tkHeld++},{capture:true});
+['pointerup','pointercancel'].forEach(e=>addEventListener(e,()=>{_tkHeld=Math.max(0,_tkHeld-1)},{capture:true}));
+function tickFps(now){
+  if(window.BMRest&&BMRest.on()&&!_tkHeld) return 8;
+  if(!running) return 15;
+  return (_tkHeld||now-_tkIn<2500) ? 60 : 30;
+}
+function tick(now){
   requestAnimationFrame(tick);
+  now=now||performance.now();
+  if(now-_tkLast < 1000/tickFps(now)-3) return;
+  _tkLast=now;
   const dt = Math.min(0.05, clock.getDelta());
   const t = performance.now()/1000;
 
