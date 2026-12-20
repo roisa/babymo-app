@@ -811,6 +811,11 @@ html[data-bm-theme="classic"] .cw-cloud::before,html[data-bm-theme="classic"] .c
 html[data-bm-theme="classic"] .cw-cloud::before{box-shadow:178px -6px 0 -6px #43397F}
 html[data-bm-theme="classic"] .cw-cloud::after{box-shadow:-120px 4px 0 -10px #43397F}
 html[data-bm-theme="classic"] #s-complete .comp-title>span,html[data-bm-theme="classic"] #s-home .map-title .mt-txt{--t-hi:#FFF6C2;--t-top:#FFDD55;--t-bot:#FFB01C;--t-ext:#F29A0C;--t-glow:rgba(0,0,0,.35)}
+/* the small map title: clean solid lettering (the 3D sticker outline + extrusion looked lumpy at 20px, worst in the dark pill);
+   the big sticker style stays on the win screen */
+#s-home .map-title .mt-txt{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:currentColor!important;filter:none!important;padding:0;margin:0;color:#E8590C;font-weight:700;letter-spacing:.005em;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+html[data-bm-theme="classic"] #s-home .map-title .mt-txt{color:#FFD23F;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 html[data-bm-theme="classic"] #s-complete .comp-why,html[data-bm-theme="classic"] .cw-msg{background:rgba(255,255,255,.12);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 8px 18px -12px rgba(0,0,0,.6);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 html[data-bm-theme="classic"] .comp-why .cw-gold{color:#FFD86B}
