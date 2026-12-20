@@ -1448,6 +1448,8 @@
       text: { id: "Susun 1 kata Arab", en: "Spell 1 Arabic word" }, game: { id: "Kata Islam", en: "Islamic Words" } },
     { id: "huruf", cat: "learn", gameId: "hijaiyah-classic", task: ["lesson", "trace", "catch", "review"], url: "babymo-hijaiyah-classic.html", icon: "✍️", art: "huruf-hijaiyah",
       text: { id: "Belajar huruf hijaiyah", en: "Learn a Hijaiyah letter" }, game: { id: "Huruf Hijaiyah", en: "Hijaiyah Letters" } },
+    { id: "mo-ingat", cat: "learn", review: true, gameId: "mo-ingat", task: "review", url: "index.html?ingat=1", icon: "🧠", art: "mo-ingat",
+      text: { id: "Ingat-ingat bareng Mo", en: "Remember with Mo" }, game: { id: "Mo Ingat", en: "Mo Remembers" } },
     { id: "kata-baik", cat: "learn", gameId: "puzzle-katabaik", task: "phrase", url: "babymo-puzzle-katabaik.html", icon: "💖", art: "kata-baik",
       text: { id: "Temukan 1 kata baik", en: "Discover 1 good word" }, game: { id: "Kata Baik", en: "Good Words" } },
     { id: "memory", cat: "play", gameId: "memory-match", task: "win", url: "babymo-memory-match.html", icon: "🧠", art: "memory-match",
@@ -1577,18 +1579,40 @@
     }
     return b;
   }
+  // Is there a learned letter or du'a for Mo Ingat to ask about today?
+  // Letters: the Hijaiyah spaced-repetition record (due today or earlier).
+  // Du'as: learned in Doa Harian and not reviewed in the last 3 days.
+  function reviewDue(ds) {
+    function lj(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+    try {
+      var S = lj("babymo_hijaiyah_srs_v1"), M = lj("bm_memo_v1") || {}, H = lj("bm_doa_harian_v2"), k;
+      if (M.day === ds && M.done) return false;
+      if (S && S.L) for (k in S.L) { var r = S.L[k] || {}; if (!r.due || r.due <= ds) return true; }
+      if (H && H.learned) for (k in H.learned) {
+        if (!H.learned[k]) continue;
+        var last = M.doa && M.doa[k] && M.doa[k].last;
+        if (!last || validDay(last) && dayNum(ds) - dayNum(last) >= 3) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
   // Free version (bm-unlock.js): missions only send a child to games that are open.
   function missionOpen(m) { try { return !window.BMUnlock || !BMUnlock.lockedUrl(m.url); } catch (e) { return true; } }
   function choose(ds) {
     var n = dayNum(ds), out = [];
     MISSION_CATS.forEach(function (c) {
-      var list = MISSIONS.filter(function (m) { return m.cat === c && missionOpen(m); });
+      var list = MISSIONS.filter(function (m) { return m.cat === c && !m.review && missionOpen(m); });
       var len = list.length;
       if (!len) return;
       var cycle = Math.floor(n / len), pos = n - cycle * len;
       var k = len === 1 ? 0 : len === 2 ? (n % 2 + hashStr(c) % 2) % 2 : bagAt(c, len, cycle)[pos];
       out.push(list[k].id);
     });
+    // Mo Ingat (gentle review, bm-remember.js) takes the "learn" slot every
+    // other day while something learned is due for a look again.
+    if (ds === today() && n % 2 === 0 && reviewDue(ds)) {
+      for (var q = 0; q < out.length; q++) { var om = missionById(out[q]); if (om && om.cat === "learn") { out[q] = "mo-ingat"; break; } }
+    }
     // a category with nothing open: fill from the other open missions (still 3 a day)
     if (out.length < 3) {
       var rest = MISSIONS.filter(function (m) { return missionOpen(m) && out.indexOf(m.id) < 0; });
