@@ -1165,6 +1165,16 @@ html[data-theme="dark"] .lp-scene{background:linear-gradient(#6FA6CC,#93B6CC)}
 .cc-title{font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px;background:linear-gradient(135deg,#22C06E,#0A9488);box-shadow:0 8px 16px -8px rgba(10,148,136,.8)}
 .home-grid{margin-top:14px;padding-bottom:6px}
+.hg-title{display:flex;align-items:center;gap:9px;margin:20px 20px 0;font-size:16px;font-weight:900;color:var(--cream);letter-spacing:-.01em}
+.hg-title + .home-grid{margin-top:10px}
+.hg-ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;color:#fff;box-shadow:0 4px 10px -5px rgba(0,0,0,.45)}
+.hg-ic svg{width:16px;height:16px}
+.hg-ar{font-family:var(--font-ar);font-size:19px;line-height:1;margin-top:-4px}
+.hg-ibadah .hg-ic{background:linear-gradient(160deg,#4FC0A5,#1F7A60)}
+.hg-huruf .hg-ic{background:linear-gradient(160deg,#F2BE5C,#C07F12)}
+.hg-otak .hg-ic{background:linear-gradient(160deg,#A57BD8,#5A2D8F)}
+.hg-gerak .hg-ic{background:linear-gradient(160deg,#FF9A7A,#E04E3A)}
+@media (min-width:820px){.hg-title{margin:26px 32px 0;font-size:18px}}
 .home-grid .ai-sub{display:none}
 .home-grid .ai-badge.start{background:#22C06E;color:#fff;font-size:11px}
 html[data-theme="dark"] .mo-bub{background:#1A2236}html[data-theme="dark"] .mo-bub::before{border-right-color:#1A2236}
@@ -1816,11 +1826,8 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
         <div class="dm-all" id="dmAll" hidden><span class="dm-trophy">🏆</span><div><b id="dmAllT"></b><small id="dmAllS"></small></div></div>
       </section>
       <div id="homeCardsEnd" hidden></div>
+      <h3 class="hg-title hg-ibadah"><span class="hg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-3 4-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-3-6-6-10Z"/></svg></span><span data-i18n="grp_ibadah">Ibadah &amp; Doa</span></h3>
       <div class="icon-grid home-grid">
-        <a class="app-icon" href="./babymo-puzzle.html">
-          <div class="ai-square has-art g-puzzle"><img class="ai-art" src="./icons/games/puzzle.svg" alt="" draggable="false"><div class="ai-badge start">▶</div></div>
-          <div class="ai-label" data-i18n="feat_kenalan">Kenalan Baby Mo</div>
-        </a>
         <a class="app-icon" href="./babymo-doa-harian.html">
           <div class="ai-square has-art g-doa"><img class="ai-art" src="./icons/games/doa-harian.svg" alt="" draggable="false"><div class="ai-badge">🔊</div></div>
           <div class="ai-label" data-i18n="g_doa">Doa Harian</div>
@@ -1831,16 +1838,24 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
           <div class="ai-label">Dua Journey</div>
           <div class="ai-sub" data-i18n="g_dua_sub">Memori</div>
         </a>
-        <a class="app-icon" href="./babymo-arabic-spelling.html">
-          <div class="ai-square has-art g-kata"><img class="ai-art" src="./icons/games/kata-islam.svg" alt="" draggable="false"></div>
-          <div class="ai-label" data-i18n="g_kata">Kata Islam</div>
-          <div class="ai-sub" data-i18n="g_kata_sub">Susun</div>
+        <a class="app-icon" href="./babymo-wudhu.html">
+          <div class="ai-square has-art g-wudhu"><img class="ai-art" src="./icons/games/wudhu.svg" alt="" draggable="false"></div>
+          <div class="ai-label" data-i18n="g_wudhu">Wudhu</div>
+          <div class="ai-sub" data-i18n="g_wudhu_sub">Baru ✨</div>
         </a>
         <a class="app-icon" href="./babymo-dreamtime.html">
           <div class="ai-square has-art g-dream"><img class="ai-art" src="./icons/games/dreamtime.svg" alt="" draggable="false"></div>
           <div class="ai-label">Dreamtime</div>
           <div class="ai-sub" data-i18n="g_dream_sub">Tidur</div>
         </a>
+        <a class="app-icon" href="./babymo-puzzle-katabaik.html">
+          <div class="ai-square has-art g-kbaik"><img class="ai-art" src="./icons/games/kata-baik.svg" alt="" draggable="false"></div>
+          <div class="ai-label" data-i18n="g_kbaik">Kata Baik</div>
+          <div class="ai-sub" data-i18n="g_kbaik_sub">Akhlak</div>
+        </a>
+      </div>
+      <h3 class="hg-title hg-huruf"><span class="hg-ic" aria-hidden="true"><b class="hg-ar">ب</b></span><span data-i18n="grp_huruf">Huruf &amp; Kata</span></h3>
+      <div class="icon-grid home-grid">
         <a class="app-icon" href="./babymo-hijaiyah.html">
           <div class="ai-square has-art g-hijaiyah"><img class="ai-art" src="./icons/games/hijaiyah.svg" alt="" draggable="false"></div>
           <div class="ai-label">Pulau Hijaiyah</div>
@@ -1851,31 +1866,31 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
           <div class="ai-label" data-i18n="g_huruf">Huruf Hijaiyah</div>
           <div class="ai-sub" data-i18n="g_huruf_sub">Huruf Arab</div>
         </a>
-        <a class="app-icon" href="./babymo-puzzle-katabaik.html">
-          <div class="ai-square has-art g-kbaik"><img class="ai-art" src="./icons/games/kata-baik.svg" alt="" draggable="false"></div>
-          <div class="ai-label" data-i18n="g_kbaik">Kata Baik</div>
-          <div class="ai-sub" data-i18n="g_kbaik_sub">Akhlak</div>
+        <a class="app-icon" href="./babymo-arabic-spelling.html">
+          <div class="ai-square has-art g-kata"><img class="ai-art" src="./icons/games/kata-islam.svg" alt="" draggable="false"></div>
+          <div class="ai-label" data-i18n="g_kata">Kata Islam</div>
+          <div class="ai-sub" data-i18n="g_kata_sub">Susun</div>
         </a>
-        <a class="app-icon" href="./babymo-look-and-find.html">
-          <div class="ai-square has-art g-find"><img class="ai-art" src="./icons/games/cari-baby-mo.svg" alt="" draggable="false"></div>
-          <div class="ai-label" data-i18n="g_find">Cari Baby Mo</div>
-          <div class="ai-sub">Look &amp; Find</div>
+      </div>
+      <h3 class="hg-title hg-otak"><span class="hg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 2Zm-2.6 16h5.2v1.5A2.5 2.5 0 0 1 12 22a2.5 2.5 0 0 1-2.6-2.5V18Z"/></svg></span><span data-i18n="grp_otak">Asah Otak</span></h3>
+      <div class="icon-grid home-grid">
+        <a class="app-icon" href="./babymo-puzzle.html">
+          <div class="ai-square has-art g-puzzle"><img class="ai-art" src="./icons/games/puzzle.svg" alt="" draggable="false"><div class="ai-badge start">▶</div></div>
+          <div class="ai-label" data-i18n="feat_kenalan">Kenalan Baby Mo</div>
         </a>
         <a class="app-icon" href="./babymo-memory-match.html">
           <div class="ai-square has-art g-memory"><img class="ai-art" src="./icons/games/memory-match.svg" alt="" draggable="false"></div>
           <div class="ai-label">Memory Match</div>
           <div class="ai-sub" data-i18n="g_mem_sub">Kartu</div>
         </a>
-        <a class="app-icon" href="./babymo-sahabat-hewan.html">
-          <div class="ai-square has-art g-hewan"><img class="ai-art" src="./icons/games/sahabat-hewan.svg" alt="" draggable="false"><div class="ai-badge">✨</div></div>
-          <div class="ai-label" data-i18n="g_hewan">Sahabat Hewan</div>
-          <div class="ai-sub" data-i18n="g_hewan_sub">Hewan</div>
+        <a class="app-icon" href="./babymo-look-and-find.html">
+          <div class="ai-square has-art g-find"><img class="ai-art" src="./icons/games/cari-baby-mo.svg" alt="" draggable="false"></div>
+          <div class="ai-label" data-i18n="g_find">Cari Baby Mo</div>
+          <div class="ai-sub">Look &amp; Find</div>
         </a>
-        <a class="app-icon" href="./babymo-kebun-ais.html">
-          <div class="ai-square has-art g-kebun"><img class="ai-art" src="./icons/games/kebun-ais.svg" alt="" draggable="false"></div>
-          <div class="ai-label" data-i18n="g_kebun">Kebun Ais</div>
-          <div class="ai-sub" data-i18n="g_kebun_sub">Berkebun</div>
-        </a>
+      </div>
+      <h3 class="hg-title hg-gerak"><span class="hg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.4 1 5 2.8C13.6 6 15 5 17 5c3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21Z"/></svg></span><span data-i18n="grp_gerak">Gerak &amp; Sayang</span></h3>
+      <div class="icon-grid home-grid">
         <a class="app-icon" href="./babymo-tenis-adam.html">
           <div class="ai-square has-art g-tenis"><img class="ai-art" src="./icons/games/tenis-adam.svg" alt="" draggable="false"></div>
           <div class="ai-label" data-i18n="g_tenis">Tenis Adam</div>
@@ -1886,10 +1901,15 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
           <div class="ai-label">Forehand Beat</div>
           <div class="ai-sub" data-i18n="g_beat_sub">Ritme</div>
         </a>
-        <a class="app-icon" href="./babymo-wudhu.html">
-          <div class="ai-square has-art g-wudhu"><img class="ai-art" src="./icons/games/wudhu.svg" alt="" draggable="false"></div>
-          <div class="ai-label" data-i18n="g_wudhu">Wudhu</div>
-          <div class="ai-sub" data-i18n="g_wudhu_sub">Baru ✨</div>
+        <a class="app-icon" href="./babymo-kebun-ais.html">
+          <div class="ai-square has-art g-kebun"><img class="ai-art" src="./icons/games/kebun-ais.svg" alt="" draggable="false"></div>
+          <div class="ai-label" data-i18n="g_kebun">Kebun Ais</div>
+          <div class="ai-sub" data-i18n="g_kebun_sub">Berkebun</div>
+        </a>
+        <a class="app-icon" href="./babymo-sahabat-hewan.html">
+          <div class="ai-square has-art g-hewan"><img class="ai-art" src="./icons/games/sahabat-hewan.svg" alt="" draggable="false"><div class="ai-badge">✨</div></div>
+          <div class="ai-label" data-i18n="g_hewan">Sahabat Hewan</div>
+          <div class="ai-sub" data-i18n="g_hewan_sub">Hewan</div>
         </a>
       </div>
 
@@ -2440,7 +2460,7 @@ const I18N={
   feat_start:{id:'✨ Mulai di sini',en:'✨ Start here'},feat_kenalan:{id:'Kenalan Baby Mo',en:'Meet Baby Mo'},
   feat_kenalan_sub:{id:'Puzzle interaktif · Perkenalan',en:'Interactive puzzle · Introduction'},
   sec_semua:{id:'Semua Game',en:'All Games'},sec_count:{id:'15 game',en:'15 games'},
-  g_doa:{id:'Doa Harian',en:'Daily Dua'},g_dua_sub:{id:'Memori',en:'Memory'},
+  grp_ibadah:{id:'Ibadah & Doa',en:'Worship & Du\'a'},grp_huruf:{id:'Huruf & Kata',en:'Letters & Words'},grp_otak:{id:'Asah Otak',en:'Brain Games'},grp_gerak:{id:'Gerak & Sayang',en:'Move & Care'},g_doa:{id:'Doa Harian',en:'Daily Dua'},g_dua_sub:{id:'Memori',en:'Memory'},
   g_kata:{id:'Kata Islam',en:'Islamic Words'},g_kata_sub:{id:'Susun',en:'Spelling'},
   g_dream_sub:{id:'Tidur',en:'Sleep'},g_hij_sub:{id:'Jelajah',en:'Explore'},
   g_kbaik:{id:'Kata Baik',en:'Good Words'},g_kbaik_sub:{id:'Akhlak',en:'Character'},
