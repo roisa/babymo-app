@@ -169,7 +169,7 @@
           for (var j = 0; j < words.length; j++) words[j].classList.toggle("on", j === k);
         }, 60);
       };
-      var fin = function () { clearInterval(tick); tick = 0; for (var j = 0; j < words.length; j++) words[j].classList.remove("on"); setTimeout(next, 260); };
+      var fin = function () { for (var j = 0; j < words.length; j++) words[j].classList.remove("on"); if (cur !== me) return; clearInterval(tick); tick = 0; setTimeout(next, 260); };   // a late "interrupted" from an old reading must not stop the new one
       u.onend = fin; u.onerror = fin;
       u.onboundary = function (e) { if (e && (!e.name || e.name === "word") && e.charIndex >= 0) bd = e.charIndex + 1; };
       try { ss.speak(u); } catch (e) { fin(); }
@@ -705,7 +705,7 @@
     });
     var a;
     // "Listen": Mo reads each page and waits for the next-page tap (auto page-turn is a grown-up choice on the cover, off by default)
-    if ((a = pg.querySelector(".bk-listen"))) a.onclick = function () { R.auto = autoPref(); R.sound = true; paintTop(); sayOne(T(UI.find), function () { go(1); }); };
+    if ((a = pg.querySelector(".bk-listen"))) a.onclick = function () { R.auto = autoPref(); R.sound = true; R.paused = null; stop(); paintTop(); go(1); };   // straight to page 1: no intro line first (it felt like the reader was stuck)
     // "Read together": a grown-up reads, so Mo stays quiet (the speaker or play button reads a page)
     if ((a = pg.querySelector(".bk-read"))) a.onclick = function () { R.auto = false; R.sound = false; stop(); paintTop(); go(1); };
     if ((a = pg.querySelector(".bk-cont"))) a.onclick = function () { var to = R.resumeAt; R.resumeAt = 0; go(to); };

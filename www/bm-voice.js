@@ -209,7 +209,7 @@
       if (i >= it.urls.length) { finish(); return; }
       var url = it.urls[i++];
       clearTimeout(wd);
-      wd = setTimeout(started ? finish : fallback, 6000);       // blocked / never loads: don't hang the page
+      wd = setTimeout(started ? finish : fallback, started ? 6000 : 4000);       // blocked / never loads: don't hang the page
       a.onplaying = function () { begin(); };
       a.ontimeupdate = function () { if (!started && (a.currentTime || 0) > 0.05) begin(); };
       a.onended = function () { if (done) return; i < it.urls.length ? setTimeout(next, 140) : finish(); };
@@ -223,7 +223,7 @@
         a.volume = (u.volume >= 0 && u.volume <= 1) ? u.volume : 1;
         var p = a.play();
         if (p && p.then) p.then(function () { if (my === gen) begin(); }, function () {});
-        if (p && p.catch) p.catch(function (e) { if (done || my !== gen) return; if (e && e.name === "AbortError") return; started ? finish() : fallback(); });
+        if (p && p.catch) p.catch(function (e) { if (done || my !== gen) return; if (e && e.name === "AbortError") { if (!started && !it.retried) { it.retried = 1; setTimeout(function () { if (!done && my === gen && !progressing()) { try { var p2 = a.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e2) {} } }, 150); } return; } started ? finish() : fallback(); });   // iOS aborts a play() when the source just changed: try once more instead of waiting for the watchdog
       } catch (e) { started ? finish() : fallback(); }
     };
     next();
