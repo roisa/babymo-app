@@ -141,7 +141,7 @@
   }
   function speakSeq(items, done) {
     stop();
-    if (muted() || !ss || !W.SpeechSynthesisUtterance || !items.length) { if (done) done(); return; }
+    if ((R && !R.sound) || muted() || !ss || !W.SpeechSynthesisUtterance || !items.length) { paintPP(); if (done) done(); return; }
     var i = 0, me = {}; cur = me; seq = { items: items, done: done, at: 0 };
     function next() {
       if (cur !== me) return;
@@ -181,9 +181,10 @@
   }
   function paintPP() {
     if (!R || !R.root) return; var b = R.root.querySelector(".bk-pp"); if (!b) return;
-    var on = !!cur; b.hidden = !R.sound;
+    var on = !!cur; b.hidden = false;
     b.innerHTML = on ? IC.pause : IC.play;
-    b.setAttribute("aria-label", on ? L("Jeda", "Pause") : L("Putar", "Play"));
+    b.setAttribute("aria-label", on ? L("Jeda", "Pause") : L("Bacakan halaman ini", "Read this page aloud"));
+    R.root.classList.toggle("talking", on);
   }
   function autoPref() { try { return localStorage.getItem("bm_book_auto") === "1"; } catch (e) { return false; } }
   function autoLabel() { return L("Balik halaman otomatis: ", "Turn pages automatically: ") + "<b>" + (autoPref() ? L("Nyala", "On") : L("Mati", "Off")) + "</b>"; }
@@ -267,6 +268,13 @@
       ".bk-top{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0}",
       ".bk-ib{width:46px;height:46px;border-radius:50%;border:none;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#3A2410;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}.bk-ib svg{width:22px;height:22px}",
       ".bk-ib.off{color:#A89A8A}.bk-sp{flex:1}.bk-ib[hidden]{display:none}",
+      ".bk-eqp{display:none;align-items:center;gap:8px;border:none;cursor:pointer;padding:6px 14px 6px 11px;min-height:36px;border-radius:999px;background:rgba(0,0,0,.32);color:#fff;font:800 13.5px Nunito,sans-serif;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.bk-eqp>svg{width:18px;height:18px;flex:0 0 auto}",
+      ".bk-eq{display:flex;align-items:center;gap:3px;height:20px}.bk-eq i{width:4px;height:100%;border-radius:2px;background:#FFD34D;transform-origin:50% 50%;animation:bkEq .9s ease-in-out infinite}",
+      ".bk-eq i:nth-child(2){animation-delay:-.45s;animation-duration:.8s}.bk-eq i:nth-child(3){animation-delay:-.2s;animation-duration:1.05s}.bk-eq i:nth-child(4){animation-delay:-.65s;animation-duration:.75s}.bk-eq i:nth-child(5){animation-delay:-.3s;animation-duration:.95s}",
+      "@keyframes bkEq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}",
+      ".bk.talking .bk-dots{display:none}.bk.talking .bk-eqp{display:flex}",
+      ".bk.talking .bk-fig[data-who=mo] img{animation:bkTalk .42s ease-in-out infinite alternate}.bk.talking .bk-fig.flip[data-who=mo] img{animation-name:bkTalkF}",
+      "@keyframes bkTalk{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-1.6%) rotate(-1deg)}}@keyframes bkTalkF{0%{transform:scaleX(-1)}100%{transform:scaleX(-1) translateY(-1.6%) rotate(-1deg)}}",
       ".bk-autot{align-self:center;border:none;background:rgba(255,255,255,.88);color:#5A4632;font:800 13.5px Nunito,sans-serif;padding:8px 14px;min-height:36px;border-radius:999px;cursor:pointer;box-shadow:0 4px 12px -8px rgba(0,0,0,.5)}.bk-autot b{color:#C2410C}.bk-autot[aria-pressed=true] b{color:#0B8A55}",
       ".bk-chip{display:flex;align-items:center;gap:5px;height:46px;padding:0 14px 0 9px;border-radius:999px;background:rgba(255,255,255,.92);font-weight:900;font-size:17px;color:#7A3E00;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}.bk-chip svg{width:26px;height:26px}",
       ".bk-chip.bump{animation:bkBump .6s cubic-bezier(.3,1.6,.5,1)}@keyframes bkBump{40%{transform:scale(1.25)}}",
@@ -314,7 +322,7 @@
       "html[data-theme='dark'] .bk-w.on{color:#3A2410}html[data-theme='dark'] .bk-name{color:#6EE7B7}",
       "html[data-theme='dark'] .bk-sheet{background:linear-gradient(180deg,#241C34,#2E2038)}html[data-theme='dark'] .bk-pcard{background:#1E1830;color:#FFF1E2;border-color:#8A5A3A}",
       "html[data-theme='dark'] .bk-end{color:#FFF1E2}html[data-theme='dark'] .bk-reply,html[data-theme='dark'] .bk-btn.w{background:#2E2442;color:#FFF1E2}html[data-theme='dark'] .bk-autot{background:rgba(46,36,66,.92);color:#E8DACB}html[data-theme='dark'] .bk-autot b{color:#FFB37A}html[data-theme='dark'] .bk-autot[aria-pressed=true] b{color:#6EE7B7}",
-      "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
+      "@media (prefers-reduced-motion:reduce){.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
     ];
     /* .bk.dk (a night-time book, e.g. from Dreamtime) uses the dark-theme look in any theme */
     rules = rules.concat(rules.filter(function (r) { return r.indexOf("html[data-theme='dark'] ") === 0; }).map(function (r) {
@@ -359,7 +367,7 @@
     else if (c.day === today() && c.page > 0 && c.page < b.pages.length - 1) start = c.page;
     var hi = helpIndex(b);
     if (start === hi && did(b.game, b.task)) { start = hi + 1; opt = opt || { back: 1 }; }
-    R = { ch: ch, key: key, b: b, i: -1, auto: false, sound: !muted(), z: 1 };
+    R = { ch: ch, key: key, b: b, i: -1, auto: false, sound: false, z: 1 };   // the voice starts off: a grown-up turns it on (Listen, play or the speaker)
     var root = D.createElement("div"); root.className = "bk" + (b.dark ? " dk" : ""); root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", T(b.title));
     root.innerHTML = '<div class="bk-blur"></div><div class="bk-stage"><div class="bk-top">' +
       '<button class="bk-ib bk-close" aria-label="' + L("Tutup buku", "Close the book") + '">' + IC.x + "</button>" +
@@ -367,7 +375,7 @@
       '<button class="bk-ib bk-sz" aria-label="' + L("Ukuran huruf", "Text size") + '" style="font:900 17px Nunito,sans-serif">Aa</button>' +
       '<button class="bk-ib bk-pp" hidden></button>' +
       '<button class="bk-ib bk-snd" aria-label="' + L("Bacakan", "Read aloud") + '"></button></div>' +
-      '<div class="bk-nav"><button class="bk-arrow prev" aria-label="' + L("Halaman sebelumnya", "Previous page") + '">' + IC.prev + '</button><div class="bk-dots"></div>' +
+      '<div class="bk-nav"><button class="bk-arrow prev" aria-label="' + L("Halaman sebelumnya", "Previous page") + '">' + IC.prev + '</button><div class="bk-dots"></div><button class="bk-eqp" aria-label="' + L("Jeda", "Pause") + '">' + IC.sound + '<span class="bk-eq"><i></i><i></i><i></i><i></i><i></i></span><b>' + L("Mo membaca", "Mo is reading") + '</b></button>' +
       '<button class="bk-arrow next" aria-label="' + L("Halaman berikutnya", "Next page") + '">' + IC.next + "</button></div></div>";
     D.body.appendChild(root); R.root = root;
     root.querySelector(".bk-close").onclick = close;
@@ -375,6 +383,7 @@
     root.querySelector(".bk-arrow.next").onclick = function () { go(R.i + 1); };
     root.querySelector(".bk-snd").onclick = function () { R.sound = !R.sound; R.paused = null; if (!R.sound) { R.auto = false; stop(); } else narrate(); paintTop(); };
     root.querySelector(".bk-pp").onclick = function () { if (cur) pauseRead(); else playRead(); };
+    root.querySelector(".bk-eqp").onclick = function () { pauseRead(); };
     root.querySelector(".bk-sz").onclick = function () { R.z = R.z >= 1.3 ? 1 : +(R.z + 0.15).toFixed(2); root.style.setProperty("--bkz", R.z); };
     var x0 = null, y0 = 0;
     root.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
