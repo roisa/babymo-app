@@ -1690,6 +1690,49 @@ html[data-theme="dark"] #prayerHub .ph-card,html[data-theme="dark"] #prayerHub .
 #pane-doa .pd-now::after,#pane-doa .pd-dod::after,#prayerHub .ph-card::after{content:'';position:absolute;left:0;right:0;top:0;height:42%;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0))}
 html[data-theme="dark"] #pane-doa .pd-now::after,html[data-theme="dark"] #pane-doa .pd-dod::after,html[data-theme="dark"] #prayerHub .ph-card::after{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0))}
 #pane-doa .pd-dod{position:relative}
+/* Find a du'a (20 Dec 2026): a search bar on the Duas tab opens a sheet with every du'a, a search box and time filters */
+.pd-find{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin:0 0 14px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.9);
+  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 18px -12px rgba(40,60,120,.45);font:700 16px/1 'Nunito',sans-serif;color:#5B6788;cursor:pointer;text-align:left}
+.pd-find svg{width:22px;height:22px;flex:none;fill:none;stroke:#7B61FF;stroke-width:2.6;stroke-linecap:round}
+.pd-find span{flex:1}.pd-find b{font-size:13px;color:#7B61FF;background:#EFEBFF;border-radius:999px;padding:5px 10px}
+.pd-find:active{transform:scale(.98)}
+html[data-theme="dark"] .pd-find{background:rgba(26,38,72,.88);border-color:rgba(255,255,255,.14);color:#A9BBDA}
+html[data-theme="dark"] .pd-find b{background:rgba(123,97,255,.25);color:#CFC4FF}html[data-theme="dark"] .pd-find svg{stroke:#B7A8FF}
+#pdFs{position:fixed;inset:0;z-index:9000;display:none;background:rgba(15,20,45,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#pdFs.on{display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){#pdFs.on{align-items:center}}
+.pfs-c{width:100%;max-width:620px;height:min(88dvh,820px);display:flex;flex-direction:column;background:var(--bg-elev,#fff);border-radius:28px 28px 0 0;
+  padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px -10px rgba(0,0,0,.35);animation:pfsUp .28s cubic-bezier(.2,.9,.3,1)}
+@media (min-width:700px){.pfs-c{border-radius:28px;height:min(84dvh,820px)}}
+@keyframes pfsUp{from{transform:translateY(40px);opacity:0}}
+.pfs-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pfs-h h3{flex:1;margin:0;font:700 22px/1.1 'Fredoka','Nunito',sans-serif;color:var(--text-1,#1d2340)}
+.pfs-x{width:42px;height:42px;border-radius:50%;border:none;background:var(--fill,#EEF0F6);color:var(--text-1,#1d2340);font:800 18px/1 'Nunito',sans-serif;cursor:pointer}
+.pfs-in{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:50px;border-radius:16px;background:var(--fill,#F1F3F9);border:2px solid transparent}
+.pfs-in:focus-within{border-color:#7B61FF}
+.pfs-in svg{width:20px;height:20px;flex:none;fill:none;stroke:#7B61FF;stroke-width:2.6;stroke-linecap:round}
+.pfs-in input{flex:1;min-width:0;border:none;outline:none;background:none;font:700 17px/1.2 'Nunito',sans-serif;color:var(--text-1,#1d2340)}
+.pfs-in input::-webkit-search-cancel-button,.pfs-in input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.pfs-in input::placeholder{color:var(--text-3,#8A93AE)}
+.pfs-in button{border:none;background:none;font:800 15px 'Nunito',sans-serif;color:var(--text-3,#8A93AE);cursor:pointer;padding:6px}
+.pfs-f{display:flex;gap:8px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}.pfs-f::-webkit-scrollbar{display:none}
+.pfs-f button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--hairline,#E3E6EF);background:none;font:800 14px 'Nunito',sans-serif;color:var(--text-2,#4C567A);cursor:pointer}
+.pfs-f button.on{background:#7B61FF;border-color:#7B61FF;color:#fff}
+.pfs-l{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -6px;padding:0 6px}
+.pfs-g{font:800 12px/1 'Nunito',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3,#8A93AE);margin:14px 4px 6px}
+.pfs-r{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 10px;margin:0 0 6px;border-radius:18px;border:none;background:var(--fill,#F6F7FB);text-align:left;cursor:pointer;color:inherit;text-decoration:none}
+.pfs-r:active{transform:scale(.985)}
+.pfs-r .pfs-ic{width:46px;height:46px;flex:none;display:grid;place-items:center}.pfs-r .pfs-ic>*{width:46px!important;height:46px!important;margin:0!important}
+.pfs-r .pfs-t{flex:1;min-width:0}.pfs-r b{display:block;font:700 16px/1.2 'Fredoka','Nunito',sans-serif;color:var(--text-1,#1d2340)}
+.pfs-r small{display:block;margin-top:3px;font:700 13px/1.2 'Nunito',sans-serif;color:var(--text-3,#8A93AE);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfs-r .pfs-go{flex:none;width:30px;height:30px;fill:none;stroke:#7B61FF;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pfs-r .pfs-lk{flex:none;width:22px;height:22px;fill:#A3A9BF}
+.pfs-r mark{background:rgba(255,210,63,.55);color:inherit;border-radius:4px;padding:0 1px}
+.pfs-e{text-align:center;padding:40px 10px;font:700 16px/1.4 'Nunito',sans-serif;color:var(--text-3,#8A93AE)}
+html[data-theme="dark"] .pfs-c{background:#141C36}html[data-theme="dark"] .pfs-r,html[data-theme="dark"] .pfs-in,html[data-theme="dark"] .pfs-x{background:#1E2A4C}
+html[data-theme="dark"] .pfs-h h3,html[data-theme="dark"] .pfs-r b,html[data-theme="dark"] .pfs-in input,html[data-theme="dark"] .pfs-x{color:#EAF0FF}
+html[data-theme="dark"] .pfs-f button{border-color:rgba(255,255,255,.16);color:#C7D3F0}html[data-theme="dark"] .pfs-r mark{background:rgba(255,210,63,.35)}
+
 #prayerHub .ph-card > *{position:relative;z-index:1}
 /* inner tiles: lighter frosted glass */
 #prayerHub .ph-cell,#prayerHub .ph-streak div,#prayerHub .ph-check[disabled]{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -1989,6 +2032,7 @@ html[data-theme="dark"] #prayerHub .ph-cell.current,html[data-theme="dark"] #pra
       </div>
 
       <div class="pd">
+        <button type="button" class="pd-find" id="pdFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><span id="pdFindT">Cari doa…</span><b id="pdFindN"></b></button>
         <a class="pd-now t-pagi" id="pdNow" href="./babymo-doa-harian.html?waktu=pagi">
           <img class="pd-mo" id="pdNowMo" src="baby-mo-poses/baby-mo-pose-41.webp" alt="" draggable="false">
           <div class="pd-now-tx">
@@ -3250,6 +3294,7 @@ document.addEventListener('DOMContentLoaded',function(){
       var hd=DOAS.filter(function(x){ return x[1]===k; }).every(function(x){ return P.readToday(x[0]); });
       if(hd) $('hmS').textContent=en?'MashaAllah, all done today! ✓':'MasyaAllah, sudah semua hari ini! ✓';
       var hp=$('hmNow').querySelector('.hm-play'); if(hp) hp.innerHTML=hd?'<svg viewBox="0 0 24 24"><path d="M9.5 16.6 5.4 12.5l-1.6 1.6 5.7 5.7L20.6 8.7 19 7.1z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7.5 4.6v14.8L19.6 12z"/></svg>'; }
+    if(window.pdFindLabel) pdFindLabel();
     /* 2 · Doa Hari Ini */
     var d=dodDua(), dod=$('pdDod');
     dod.href='./babymo-doa-harian.html?doa='+d[0];
@@ -3269,6 +3314,62 @@ document.addEventListener('DOMContentLoaded',function(){
   window.addEventListener('pageshow',function(e){ if(e.persisted) render(); });
   window.pdRender=render;
   window.BM_DOA_PICK={DOAS:DOAS,icon:doaIcon};
+
+  /* ── Find a du'a: search bar → sheet with every du'a (search in both languages, filter by time of day) ── */
+  (function(){
+    var btn=$('pdFind'); if(!btn) return;
+    var KEY={bathroom_in:'toilet wc kamar mandi',bathroom_out:'toilet wc',vehicle:'mobil motor bus kereta pesawat car train plane safar travel',
+      study:'sekolah ilmu school learn ilmu',eating:'makan food meal',after_eat:'makan kenyang food meal full',parents:'ayah ibu abi umi bapak mama papa mother father',
+      sleep:'bed malam night',bedtime_tasbih:'tidur sleep',wakeup:'pagi morning',leave_home:'pergi go out keluar',enter_home:'pulang',rain:'hujan',after_rain:'pelangi rainbow',
+      sneeze:'alhamdulillah yarhamukallah',angry:'emosi kesal mad',afraid:'takut scared night gelap dark',visit_sick:'sakit sick',salam:'assalamualaikum hello',
+      thanks:'jazakallah terima kasih',mashaallah:'masya allah indah',istighfar:'maaf sorry salah',rabbana:'akhirat dunia',morning_dhikr:'zikir',evening_dhikr:'zikir'};
+    var WT={pagi:['Pagi','Morning'],siang:['Siang','Daytime'],sore:['Sore','Evening'],malam:['Malam','Night']}, filt='all', sheet=null, inp=null, list=null;
+    function en(){ return (localStorage.getItem('bm_lang')||'id')==='en'; }
+    function norm(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'`ʼ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(); }
+    var STOP={doa:1,dua:1,duas:1,doas:1,the:1,for:1,a:1,untuk:1};
+    function hay(d){ return norm(d[2]+' '+d[3]+' '+d[4]+' '+d[5]+' '+(KEY[d[0]]||'')+' '+WT[d[1]][0]+' '+WT[d[1]][1]); }
+    function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function hi(t,toks){ var h=esc(t); toks.forEach(function(k){ if(k.length<2) return; h=h.replace(new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'); }); return h; }
+    function label(){ var e=en(); $('pdFindT').textContent=e?"Find a du'a…":'Cari doa…'; $('pdFindN').textContent=DOAS.length+(e?" du'as":' doa'); btn.setAttribute('aria-label',e?"Find a du'a":'Cari doa'); }
+    label();
+    function build(){
+      sheet=document.createElement('div'); sheet.id='pdFs'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true');
+      sheet.innerHTML='<div class="pfs-c"><div class="pfs-h"><h3></h3><button type="button" class="pfs-x">✕</button></div>'
+        +'<label class="pfs-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" class="pfs-clr" hidden>✕</button></label>'
+        +'<div class="pfs-f"></div><div class="pfs-l"></div></div>';
+      document.body.appendChild(sheet); inp=sheet.querySelector('input'); list=sheet.querySelector('.pfs-l');
+      sheet.addEventListener('click',function(e){ if(e.target===sheet) close(); });
+      sheet.querySelector('.pfs-x').addEventListener('click',close);
+      sheet.querySelector('.pfs-clr').addEventListener('click',function(){ inp.value=''; draw(); inp.focus(); });
+      inp.addEventListener('input',draw);
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sheet.classList.contains('on')) close(); });
+    }
+    function chips(){ var e=en(), f=sheet.querySelector('.pfs-f'), opts=[['all',e?'All':'Semua']].concat(['pagi','siang','sore','malam'].map(function(k){ return [k,WT[k][e?1:0]]; }));
+      f.innerHTML=opts.map(function(o){ return '<button type="button" data-f="'+o[0]+'" class="'+(filt===o[0]?'on':'')+'">'+o[1]+'</button>'; }).join('');
+      f.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ filt=b.dataset.f; chips(); draw(); }); }); }
+    var LOCK='<svg class="pfs-lk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0z"/></svg>';
+    var GO='<svg class="pfs-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    function draw(){
+      var e=en(), q=norm(inp.value), toks=q.split(' ').filter(function(t){ return t&&!STOP[t]; });
+      sheet.querySelector('.pfs-clr').hidden=!inp.value;
+      var rows=DOAS.filter(function(d){ if(filt!=='all'&&d[1]!==filt) return false; var h=' '+hay(d); return toks.every(function(t){ return h.indexOf(' '+t)>=0; });   /* word starts: "car" ≠ scared, "rain" ≠ train */ });
+      if(!rows.length){ list.innerHTML='<div class="pfs-e">'+(e?"No du'a found. Try another word, like “eat” or “sleep”.":'Doa tidak ditemukan. Coba kata lain, misalnya “makan” atau “tidur”.')+'</div>'; return; }
+      var groups=toks.length?[['',rows]]:['pagi','siang','sore','malam'].map(function(k){ return [WT[k][e?1:0],rows.filter(function(d){ return d[1]===k; })]; }).filter(function(g){ return g[1].length; });
+      list.innerHTML=groups.map(function(g){ return (g[0]?'<div class="pfs-g">'+g[0]+'</div>':'')+g[1].map(function(d){
+        var locked=window.BMUnlock&&!BMUnlock.duaFree(d[0]);
+        return '<a class="pfs-r" href="./babymo-doa-harian.html?doa='+d[0]+'"><span class="pfs-ic">'+doaIcon(d)+'</span><span class="pfs-t"><b>'+hi(e?d[3]:d[2],toks)+'</b><small>'+hi(e?d[2]:d[3],toks)+'</small></span>'+(locked?LOCK:GO)+'</a>'; }).join(''); }).join('');
+    }
+    function open(){
+      if(!sheet) build();
+      var e=en(); sheet.querySelector('h3').textContent=e?"Find a Du'a":'Cari Doa'; sheet.querySelector('.pfs-x').setAttribute('aria-label',e?'Close':'Tutup');
+      inp.placeholder=e?"Eat, sleep, rain, parents…":'Makan, tidur, hujan, orang tua…'; inp.setAttribute('aria-label',e?"Search du'as":'Cari doa');
+      chips(); draw(); sheet.classList.add('on'); document.documentElement.style.overflow='hidden';
+      if(matchMedia('(hover:hover)').matches) setTimeout(function(){ try{ inp.focus(); }catch(er){} },60);
+    }
+    function close(){ sheet.classList.remove('on'); document.documentElement.style.overflow=''; }
+    btn.addEventListener('click',open);
+    window.pdFindLabel=label;
+  })();
   if(window.BMRemember) BMRemember.refresh();
 })();
 </script>
