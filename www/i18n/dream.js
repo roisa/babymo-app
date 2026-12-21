@@ -20,7 +20,7 @@
   "Kumur-kumur, lalu buang airnya.": "Swish, swish, then spit the water out.",
   "Gigi bersih!": "Clean teeth!", "Alhamdulillah, gigi bersih dan putih": "Alhamdulillah, clean and white teeth",
   "Alhamdulillah, gigi bersih dan putih!": "Alhamdulillah, clean and white teeth!",
-  "Sikat gigi": "Toothbrush", "Pasta gigi": "Toothpaste", "Tahan untuk menekan": "Hold to squeeze", "Pas, sebesar kacang!": "Just right, pea-sized!",
+  "Sikat gigi": "Toothbrush", "Pasta gigi": "Toothpaste", "Tahan untuk menekan": "Hold to squeeze", "Pas, sebesar kacang!": "Just right, pea-sized!", "Tekan dan tahan pasta giginya": "Press and hold the toothpaste", "Tahan sampai pastanya keluar": "Hold until the paste comes out",
   "Atas – bawah": "Up – down", "Kiri – kanan": "Left – right", "Kumur!": "Swish!", "Buang airnya": "Spit it out",
   "Gigi bersih & putih! ✨": "Clean & white teeth! ✨", "Gigi bersih &amp; putih! ✨": "Clean & white teeth! ✨",
   "Baby Mo Dreamtime — Rutinitas & Doa Sebelum Tidur Anak | Baby Mo": "Baby Mo Dreamtime — Bedtime Routine & Du'a for Kids | Baby Mo",
