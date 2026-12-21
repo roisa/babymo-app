@@ -3523,7 +3523,11 @@ document.addEventListener('DOMContentLoaded',function(){
     var R=lj('bm_room_v1')||{}, own=R.own||{}; out.room=Object.keys(own).length;
     var K=lj('bm_rak_v1')||{}, lg=(K.log||[]).filter(function(x){ return x&&x.d>=from; }), seen={}; lg.forEach(function(x){ seen[x.s]=1; });
     out.books=Object.keys(seen).length; out.lastBook=lg.length?lg[lg.length-1].t:null; out.favs=Object.keys(K.fav||{}).length;
+    var DM=lj('bm_dream_v1')||{}, tk={}; out.nights=(DM.nights||[]).filter(function(x){ return x>=from; }).length;
+    (DM.thanks||[]).forEach(function(x){ if(x&&x.d>=from) (x.k||[]).forEach(function(k){ tk[k]=(tk[k]||0)+1; }); });
+    out.thanks=Object.keys(tk).sort(function(a,b){ return tk[b]-tk[a]; });
     return out; }
+  var THX={keluarga:['keluarga','family'],makanan:['makanan','food'],bermain:['bermain','playing'],teman:['teman','friends'],rumah:['rumah','home'],sehat:['badan sehat','good health']};
   function render(){
     var el=document.getElementById('weekCard'); if(!el) return; var w=week(), E=en();
     var wd=E?['Su','Mo','Tu','We','Th','Fr','Sa']:['Min','Sen','Sel','Rab','Kam','Jum','Sab'], n=w.played.filter(function(x){return x.on;}).length;
@@ -3535,6 +3539,7 @@ document.addEventListener('DOMContentLoaded',function(){
       row('✍️',L(w.letters+' huruf hijaiyah dilatih',w.letters+' Hijaiyah letters practised'),L('Huruf yang sulit muncul lagi di "Mo Ingat!"','Tricky letters come back in "Mo Remembers!"'))+
       row('📚',L(w.books+' buku cerita selesai dibaca',w.books+(w.books===1?' storybook':' storybooks')+' finished'),w.lastBook?L('Terakhir: '+w.lastBook[0],'Last: '+w.lastBook[1])+(w.favs?L(' · '+w.favs+' favorit',' · '+w.favs+(w.favs===1?' favourite':' favourites')):''):L('Buka "Buku Cerita" di grup Huruf & Kata','Open "Storybooks" in the Letters & Words group'))+
       row('🎯',L(w.missions+' misi harian selesai',w.missions+' daily missions done'),fav?L('Paling sering dimainkan: '+fav,'Played most: '+fav):L('Belum ada game minggu ini','No games yet this week'))+
+      row('🌙',L(w.nights+' malam rutinitas tidur (Dreamtime)',w.nights+(w.nights===1?' bedtime routine':' bedtime routines')+' (Dreamtime)'),w.thanks.length?L('Bersyukur untuk: ','Thankful for: ')+w.thanks.slice(0,3).map(function(k){ return (THX[k]||[k,k])[E?1:0]; }).join(', '):L('Si kecil memilih hal yang disyukuri sebelum berdoa','Your child picks something to be thankful for before the du\'a'))+
       row('📖',L('Cerita Mo: '+Math.min(7,w.story)+' dari 7 bab selesai',"Mo's Story: "+Math.min(7,w.story)+' of 7 chapters done'),(w.weeks?L('Sudah tamat '+w.weeks+'× · ','Finished '+w.weeks+'× · '):'')+L(w.room+' barang di Kamar Mo',w.room+" things in Mo's Room"))+
       '<div class="wk-note">'+L('Hanya tersimpan di perangkat ini. Tidak ada data yang dikirim.','Saved on this device only. Nothing is sent anywhere.')+'</div>';
   }
