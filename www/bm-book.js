@@ -838,6 +838,8 @@
     var box = pg.getBoundingClientRect(); if (!box.height) return;
     var strict = true, hit = function () { var r = st.getBoundingClientRect(), bad = false;
       pg.querySelectorAll(strict ? ".bk-card,.bk-act,.bk-turn,.bk-fig" : ".bk-card,.bk-act,.bk-turn").forEach(function (el) { var q = el.getBoundingClientRect(); if (r.right > q.left - 6 && r.left < q.right + 6 && r.bottom > q.top - 6 && r.top < q.bottom + 6) bad = true; });
+      // shelf-book characters: keep the star off their faces (the top third of each figure)
+      if (strict) pg.querySelectorAll(".bk-art svg [data-who]").forEach(function (g) { var q = figBox(g); if (!q.width) return; var fb = q.top + q.height * .36; if (r.right > q.left && r.left < q.right && r.bottom > q.top - 6 && r.top < fb) bad = true; });
       var nav = R.root.querySelector(".bk-nav").getBoundingClientRect(); if (r.bottom > nav.top - 8) bad = true; return bad; };
     if (!hit()) return;
     // try a few spots below the text card, left and right of the middle
