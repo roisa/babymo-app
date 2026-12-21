@@ -408,6 +408,31 @@
       ".bk.open{opacity:1}.bk-blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.55);transform:scale(1.1)}",
       ".bk-stage{position:relative;height:100%;width:min(100vw,66vh);overflow:hidden;perspective:1400px;background:#2A2040}",
       ".bk-pg{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden}",
+      ".bk-artc{position:absolute;inset:0;overflow:hidden}",
+      /* ── the spread (landscape): picture = left page, words = right page, a spine down the middle ── */
+      ".bk.sp{background:radial-gradient(ellipse at 50% 35%,#6B4A30,#3A2616 60%,#24160C);align-items:center}.bk.sp .bk-blur{display:none}",
+      ".bk.sp .bk-stage{width:min(calc(100vw - 28px),calc((100vh - 24px) * 1.62));height:calc(100% - 24px);max-height:calc(100% - 24px);border-radius:18px;background:#FFF8EC;box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.15),6px 6px 0 -2px #F3E6CF,8px 8px 0 -2px #E6D3B3}",
+      ".bk.sp .bk-stage::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:70px;margin-left:-35px;pointer-events:none;z-index:7;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(70,40,10,.10) 38%,rgba(50,28,5,.34) 50%,rgba(70,40,10,.12) 60%,rgba(255,255,255,0))}",
+      ".bk.sp.onend .bk-stage::after,.bk.sp.onsheet .bk-stage::after{display:none}",
+      ".bk.sp .bk-pg{background:linear-gradient(90deg,transparent 50%,#FFF8EC 50%,#FBF0DC 97%,#F1E2C6)}",
+      ".bk.sp .bk-pg.cv{background:linear-gradient(165deg,#FFB067,#F07A2E 55%,#C4500F)}",
+      ".bk.sp .bk-pg.out{animation:bkSpOut .42s ease-in both}.bk.sp .bk-pg.in{animation:none}.bk.sp .bk-pg.turning{animation:none;transform-origin:50% 50%;z-index:3}.bk.sp .bk-pg.bk-leaf{z-index:4;pointer-events:none;backface-visibility:hidden}",
+      "@keyframes bkSpOut{to{opacity:0}}@keyframes bkSpIn{from{opacity:0}to{opacity:1}}",
+      ".bk.sp .bk-artc{right:50%;border-radius:18px 0 0 18px}",
+      ".bk.sp .bk-card{left:calc(50% + 5.5%);right:5.5%;top:calc(env(safe-area-inset-top) + 74px);bottom:calc(env(safe-area-inset-bottom) + 188px);display:flex;flex-direction:column;justify-content:center;overflow:auto;padding:6px 4px;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}",
+      ".bk.sp .bk-pg.hact .bk-card{bottom:calc(env(safe-area-inset-bottom) + 250px)}",
+      ".bk.sp .bk-card>*{flex:0 0 auto}.bk.sp .bk-txt{font-size:calc(23px * var(--bkz,1));line-height:1.55}",
+      ".bk.sp .bk-act,.bk.sp .bk-act.side{left:calc(50% + 5.5%);right:5.5%}.bk.sp .bk-turn{left:calc(50% + 5%);right:5%;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 92px)!important}",
+      ".bk.sp .bk-nav{left:50%;padding-left:22px}",
+      ".bk.sp .bk-cvw{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:11%;row-gap:14px;padding:calc(env(safe-area-inset-top) + 70px) 4% calc(env(safe-area-inset-bottom) + 22px)}",
+      ".bk.sp .bk-cvw>.bk-art{grid-column:1;grid-row:1/5;min-height:0}.bk.sp .bk-cvw>.bk-cover{grid-column:2;grid-row:2}.bk.sp .bk-cvw>.bk-act{grid-column:2;grid-row:3}",
+      ".bk.sp .bk-sheet{padding-left:max(6%,calc(50% - 320px));padding-right:max(6%,calc(50% - 320px))}",
+      "html[data-theme='dark'] .bk.sp .bk-stage,.bk.dk.sp .bk-stage{background:#231C33;box-shadow:0 30px 60px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06),6px 6px 0 -2px #2E2642,8px 8px 0 -2px #1A1426}",
+      "html[data-theme='dark'] .bk.sp .bk-pg,.bk.dk.sp .bk-pg{background:linear-gradient(90deg,transparent 50%,#241D35 50%,#211A30)}",
+      "html[data-theme='dark'] .bk.sp .bk-pg.cv,.bk.dk.sp .bk-pg.cv{background:linear-gradient(165deg,#3B2A58,#241A38 60%,#170F26)}",
+      "html[data-theme='dark'] .bk.sp,.bk.dk.sp{background:radial-gradient(ellipse at 50% 35%,#2A2140,#130E1E)}",
+      "html[data-theme='dark'] .bk.sp .bk-card,.bk.dk.sp .bk-card{background:none;color:#FFF1E2}",
+      "@media (max-height:560px){.bk.sp .bk-card{top:calc(env(safe-area-inset-top) + 60px);bottom:calc(env(safe-area-inset-bottom) + 84px)}.bk.sp .bk-pg.hact .bk-card{bottom:calc(env(safe-area-inset-bottom) + 170px)}.bk.sp .bk-txt{font-size:calc(17px * var(--bkz,1))}.bk.sp .bk-cvw{padding-top:calc(env(safe-area-inset-top) + 60px)}}",
       ".bk-pg.in{animation:bkIn .55s cubic-bezier(.2,.9,.3,1) both}.bk-pg.in.back{animation-name:bkInB}",
       ".bk-pg.out{animation:bkOut .5s cubic-bezier(.5,0,.7,.4) both;z-index:3}.bk-pg.out.back{animation-name:bkOutB}",
       "@keyframes bkIn{from{transform:translateX(18%);opacity:.2}to{transform:none;opacity:1}}@keyframes bkInB{from{transform:translateX(-18%);opacity:.2}to{transform:none;opacity:1}}",
@@ -615,6 +640,37 @@
     try { if (W.BMBookVoice) BMBookVoice.use(w.slug); } catch (e) {}   // a downloaded story voice plays instead of the phone's
     return r;
   }
+  /* a wide screen (landscape iPad, a phone on its side) shows a two-page spread like a real book: the picture
+     on the left page, the words on the right page; nothing is shown twice (no blurred copy of the picture) */
+  function spread() { try { return !!(R && R.root && R.root.classList.contains("sp")); } catch (e) { return false; } }
+  function wantSpread() { try { return W.matchMedia("(min-aspect-ratio: 6/5) and (min-width: 900px) and (min-height: 600px)").matches; } catch (e) { return false; } }
+  /* a real page turn in a spread: the right page lifts at the spine and folds over (its back is the next picture);
+     going back, the left page folds the other way. Two short-lived copies of the pages do the folding. */
+  function pageTurn(stage, old, pg, back) {
+    var T = 330, top = R.root.querySelector(".bk-top"), ang = back ? 90 : -90;
+    var half = function (el, side) { var c = side === "L" ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)"; el.style.clipPath = c; el.style.webkitClipPath = c; };
+    old.classList.add("out", "turning"); old.style.pointerEvents = "none"; half(old, back ? "R" : "L");
+    var a = old.cloneNode(true), b = pg.cloneNode(true);
+    [a, b].forEach(function (x) { x.classList.add("out", "turning", "bk-leaf"); x.classList.remove("in"); x.setAttribute("aria-hidden", "true"); });
+    half(a, back ? "L" : "R"); half(b, back ? "R" : "L"); b.style.visibility = "hidden";
+    stage.insertBefore(a, top); stage.insertBefore(b, top);
+    var done = function () { a.remove(); b.remove(); old.remove(); };
+    if (!a.animate) { done(); return; }
+    var fa = a.animate([{ transform: "rotateY(0deg)", filter: "brightness(1)" }, { transform: "rotateY(" + ang + "deg)", filter: "brightness(.72)" }], { duration: T, easing: "cubic-bezier(.45,0,.8,.5)", fill: "forwards" });
+    fa.onfinish = function () {
+      a.remove(); b.style.visibility = "";
+      var fb = b.animate([{ transform: "rotateY(" + (-ang) + "deg)", filter: "brightness(.72)" }, { transform: "rotateY(0deg)", filter: "brightness(1)" }], { duration: T, easing: "cubic-bezier(.2,.5,.55,1)", fill: "forwards" });
+      fb.onfinish = done; fb.oncancel = done;
+    };
+    fa.oncancel = done;
+  }
+  function onResize() {
+    if (!R || !R.root) return; var s = wantSpread();
+    if (s === spread()) return;
+    R.root.classList.toggle("sp", s); var k = R.i; R.i = -1;
+    [].forEach.call(R.root.querySelectorAll(".bk-pg"), function (x) { x.remove(); });   // no page turn for a rotation
+    go(k);   // rebuild this page in the new layout
+  }
   function start(b, key, ch, page, opt) {
     css(); stop(); var R0 = 0;
     markGuide();
@@ -635,7 +691,7 @@
       '<div class="bk-nav"><button class="bk-arrow prev" aria-label="' + L("Halaman sebelumnya", "Previous page") + '">' + IC.prev + '</button><div class="bk-dots"></div><button class="bk-eqp" aria-label="' + L("Jeda", "Pause") + '">' + IC.sound + '<span class="bk-eq"><i></i><i></i><i></i><i></i><i></i></span><b>' + L("Mo membaca", "Mo is reading") + '</b></button>' +
       '<button class="bk-arrow next" aria-label="' + L("Halaman berikutnya", "Next page") + '">' + IC.next + "</button></div></div>";
     try { R.turns = ch >= 0 && CHTURN[ch] ? CHTURN[ch] : turnsOf(b); } catch (e) { R.turns = {}; }
-    D.body.appendChild(root); R.root = root;
+    D.body.appendChild(root); R.root = root; root.classList.toggle("sp", wantSpread()); W.addEventListener("resize", onResize);
     root.querySelector(".bk-close").onclick = close;
     root.querySelector(".bk-arrow.prev").onclick = function () { go(R.i - 1); };
     root.querySelector(".bk-arrow.next").onclick = function () { go(R.i + 1); };
@@ -662,7 +718,7 @@
     try { if (W.BMBookVoice) BMBookVoice.release(); } catch (e) {}
     var root = R.root, bk = R.b; R = null; root.classList.remove("open");
     if (bk.onClose) setTimeout(function () { try { bk.onClose(); } catch (e) {} }, 0);
-    D.removeEventListener("keydown", onKey); D.documentElement.style.overflow = "";
+    D.removeEventListener("keydown", onKey); W.removeEventListener("resize", onResize); D.documentElement.style.overflow = "";
     setTimeout(function () { root.remove(); }, 300);
     try { W.BMStory && BMStory.refresh && BMStory.refresh(); } catch (e) {}
   }
@@ -696,7 +752,8 @@
     stop(); recFree(); R.paused = null; R.want = null; R.i = i; savePos(); sfx("tap");
     var pg = build(P[i], i); pg.classList.add("in"); if (back) pg.classList.add("back");
     stage.insertBefore(pg, R.root.querySelector(".bk-top"));
-    if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
+    if (old && spread()) pageTurn(stage, old, pg, back);
+    else if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
     var p = P[i];
     R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v" + (BGV[p.bg] || 2) + ".webp)" : p.blur ? "url(" + p.blur + ")" : "none";
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
@@ -760,7 +817,7 @@
       });
       if (!u) { cam = cam === "close" ? "low" : "push"; art.style.setProperty("--cx", "50%"); art.style.setProperty("--cy", "75%"); art.style.setProperty("--s", "1.1"); }
       else {
-        var card = pg.querySelector(".bk-card"), cb = card ? card.getBoundingClientRect().bottom + 8 : a.top + a.height * .2;
+        var card = pg.querySelector(".bk-card"), crc = card && card.getBoundingClientRect(), cb = crc && !(crc.left > a.right - 20 || crc.right < a.left + 20) ? crc.bottom + 8 : a.top + a.height * (card ? .06 : .2);
         var feet = Math.min(u.b, a.bottom - a.height * .04), cx = (u.l + u.r) / 2;
         var s = Math.min(1.26, (a.width * .94) / Math.max(1, u.r - u.l), feet - u.t > 0 ? (feet - cb) / (feet - u.t) : 1.2);
         if (cam === "push") s = Math.min(s, 1.1);
@@ -781,7 +838,7 @@
   /* a long grown-up quote (hadith / ayah) on a small screen folds to two lines; a tap opens it.
      The child's story line and any Arabic du'a stay as they are. */
   function foldQuote(pg) {
-    var q = pg.querySelector(".bk-card .bk-quote"), card = pg.querySelector(".bk-card"), art = pg.querySelector(".bk-art"); if (!q || !card || !art) return;
+    var q = pg.querySelector(".bk-card .bk-quote"), card = pg.querySelector(".bk-card"), art = pg.querySelector(".bk-art"); if (!q || !card || !art || spread()) return;
     if (card.offsetHeight < art.offsetHeight * .34 || q.offsetHeight < 60) return;
     q.classList.add("fold"); q.setAttribute("role", "button"); q.setAttribute("aria-expanded", "false"); q.setAttribute("title", L("Ketuk untuk membaca semuanya", "Tap to read it all"));
     q.addEventListener("click", function (e) { e.stopPropagation(); var o = q.classList.toggle("open"); q.setAttribute("aria-expanded", o ? "true" : "false"); });
@@ -793,7 +850,8 @@
   function reframe(pg, p) {
     if (!p || !p.svg || p.k === "cover") return;
     var svg = pg.querySelector(".bk-svgw svg"), art = pg.querySelector(".bk-art"), card = pg.querySelector(".bk-card"); if (!svg || !art || !card) return;
-    var a = art.getBoundingClientRect(), cb = card.getBoundingClientRect().bottom + 6, figs = [];
+    var a = art.getBoundingClientRect(), cr = card.getBoundingClientRect(), cb = cr.bottom + 6, figs = [];
+    if (cr.left > a.right - 20 || cr.right < a.left + 20) return;   // a spread: the text is on the other page
     [].forEach.call(svg.querySelectorAll("[data-who]"), function (g) { var r = figBox(g); if (r.height > a.height * .08 && r.right > a.left && r.left < a.right) figs.push(r); });
     if (!figs.length) return;
     var top = Math.min.apply(null, figs.map(function (r) { return r.top; })), need = cb - top; if (need <= 2) return;
@@ -812,8 +870,9 @@
   }
   /* how far the camera may zoom about (50%, oy) before someone's head goes under the text card */
   function headCap(art, oy) {
-    var pg = art.parentNode, card = pg && pg.querySelector(".bk-card"); if (!card) return 9;
-    var a = art.getBoundingClientRect(), cb = card.getBoundingClientRect().bottom + 6 - a.top, O = a.height * oy, t = 1e9;
+    var pg = art.closest(".bk-pg"), card = pg && pg.querySelector(".bk-card"); if (!card) return 9;
+    var a = art.getBoundingClientRect(), cr = card.getBoundingClientRect(); if (cr.left > a.right - 20 || cr.right < a.left + 20) return 9;
+    var cb = cr.bottom + 6 - a.top, O = a.height * oy, t = 1e9;
     [].forEach.call(art.querySelectorAll(".bk-fig,svg [data-who]"), function (el) { var r = figBox(el); if (r.height > a.height * .08) t = Math.min(t, r.top - a.top); });
     if (t >= O || t > 1e8) return 9;
     return Math.max(1, (O - cb) / (O - t));
@@ -843,10 +902,13 @@
       var nav = R.root.querySelector(".bk-nav").getBoundingClientRect(); if (r.bottom > nav.top - 8) bad = true; return bad; };
     if (!hit()) return;
     // try a few spots below the text card, left and right of the middle
-    var card = pg.querySelector(".bk-card"), top0 = card ? (card.getBoundingClientRect().bottom - box.top) / box.height * 100 + 7 : 30;
+    var card = pg.querySelector(".bk-card"), ac = pg.querySelector(".bk-artc") || pg, ar = ac.getBoundingClientRect();
+    var top0 = card && !spread() ? (card.getBoundingClientRect().bottom - box.top) / box.height * 100 + 7 : 30;
     var xs = [12, 88, 24, 76, 50], ys = [top0, top0 + 8, top0 + 16];
+    // spots are % of the picture (a spread's picture is only the left page), set as % of the page
+    var put = function (x, y) { st.style.left = ((ar.left - box.left + x / 100 * ar.width) / box.width * 100).toFixed(2) + "%"; st.style.top = ((ar.top - box.top + y / 100 * ar.height) / box.height * 100).toFixed(2) + "%"; };
     for (var pass = 0; pass < 2; pass++, strict = false)
-      for (var a = 0; a < ys.length; a++) for (var b = 0; b < xs.length; b++) { st.style.left = xs[b] + "%"; st.style.top = Math.min(80, ys[a]) + "%"; if (!hit()) return; }
+      for (var a = 0; a < ys.length; a++) for (var b = 0; b < xs.length; b++) { put(xs[b], Math.min(80, ys[a])); if (!hit()) return; }
     // no free spot (a very full page on a small phone): tuck it on the text card's top corner
     if (card) { var c = card.getBoundingClientRect(); st.style.left = ((c.right - box.left) / box.width * 100 - 3) + "%"; st.style.top = ((c.top - box.top) / box.height * 100 + 1) + "%"; }
   }
@@ -878,6 +940,7 @@
     h += front;
     (p.props || []).forEach(function (q) { if (q[7]) h += prop(q, p); });
     h = '<div class="bk-art">' + h + "</div>";
+    if (p.k !== "cover") h = '<div class="bk-artc">' + h + "</div>";   // clips the camera's zoom (in a spread the text page sits beside it)
     if (p.k === "cover") { var cv = cover(); h = '<div class="bk-cvw">' + cv[0] + h + cv[1] + "</div>"; pg.classList.add("cv"); }
     else if (p.k === "parent") h += parentCard(p);
     else if (p.k === "end") h += endPage();
@@ -890,8 +953,9 @@
       if (p.k === "chant") h += '<div class="bk-act side"><div class="bk-q">' + esc(T(p.chant)) + '</div><button class="bk-mic" aria-label="' + L("Aku sudah bilang!", "I said it!") + '">' + IC.mic + "</button></div>";
       if (p.k === "help") h += helpBox();
     }
-    if (p.star && found().indexOf(i) < 0) h += '<button class="bk-star" style="left:' + p.star[0] + "%;top:" + p.star[1] + '%" aria-label="' + L("Bintang tersembunyi", "Hidden star") + '">' + starSvg() + "</button>";
+    if (p.star && found().indexOf(i) < 0) h += '<button class="bk-star" style="left:' + (spread() ? p.star[0] * .5 : p.star[0]) + "%;top:" + p.star[1] + '%" aria-label="' + L("Bintang tersembunyi", "Hidden star") + '">' + starSvg() + "</button>";
     pg.innerHTML = h;
+    if (pg.querySelector(".bk-act")) pg.classList.add("hact");
     wire(pg, p, i);
     return pg;
   }
@@ -1091,7 +1155,7 @@
     pg.appendChild(box); sfx("star"); R.want = target;
     // the bubble sits at the bottom or just under the text card, wherever it hides less of the characters' faces
     // (top 45% of each figure); it never covers what the child has to find
-    (function () {
+    if (!spread()) (function () {
       var pr = pg.getBoundingClientRect(), cd = pg.querySelector(".bk-card"), h = box.offsetHeight, y0 = box.offsetTop;   /* offsetTop: the layout spot, not the slide-in animation */
       var yt = cd ? cd.getBoundingClientRect().bottom - pr.top + 10 : 80;
       function cost(y) { var c = 0;
