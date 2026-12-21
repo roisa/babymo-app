@@ -117,10 +117,11 @@ const PAGES = {
     }
   },
   'babymo-dreamtime': {
-    g: 'Dreamtime', lits: ['PH', 'STORIES'],
+    g: 'Dreamtime', lits: ['PH', 'STORIES', 'DTSAY'],
     fn: (M, X) => {
       const a = [];
       X.PH.forEach(p => a.push([p.say, 'id', 'sikat gigi / brushing']));                    // speakMom(): always id-ID (bm-i18n translates)
+      X.DTSAY.forEach(t => a.push([t, 'id', 'rutinitas tidur / bedtime routine']));       // 21 Dec 2026: rinse, brush-along, thanks, bed ritual, du'a mic
       X.STORIES.forEach(st => [st.t[M === 'en' ? 1 : 0] + '.'].concat(M === 'en' ? st.en : st.id).forEach(t => a.push([t, M, 'cerita / story: ' + st.t[0]])));
       return a;
     }

@@ -1373,7 +1373,7 @@ function speakAr(txt,cb){
 
 /* ── LULLABY ── */
 var LUL=(function(){
-  var ctx,gain,on=false,tm,ni=0,nt=0;
+  var ctx,gain,on=false,tm,ni=0,nt=0,gen=0;
   var N=[[196,.8],[220,.8],[247,.6],[196,.2],[220,.9],[294,.8],[330,.6],[294,.2],[220,.8],[196,.6],[247,.4],[196,.2],[165,1.4],[0,.5],[196,.7],[220,.7],[247,.5],[294,.7],[330,.9],[294,.6],[247,.6],[220,.6],[196,1.7],[0,.9]];
   function note(f,s,d){
     if(!f||!gain)return;
@@ -1394,15 +1394,17 @@ var LUL=(function(){
     start:function(){
       if(on)return;
       try{
-        ctx=new(window.AudioContext||window.webkitAudioContext)();
-        gain=ctx.createGain();
+        if(!ctx){ ctx=new(window.AudioContext||window.webkitAudioContext)(); gain=ctx.createGain(); gain.connect(ctx.destination); }
+        if(ctx.state==='suspended'&&ctx.resume) ctx.resume();
+        gain.gain.cancelScheduledValues(ctx.currentTime);
         gain.gain.setValueAtTime(0,ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(.2,ctx.currentTime+7);
-        gain.connect(ctx.destination);
-        nt=ctx.currentTime+1.2;ni=0;on=true;tick();
+        gain.gain.linearRampToValueAtTime(.2,ctx.currentTime+(arguments[0]||7));
+        nt=ctx.currentTime+.6;ni=0;on=true;gen++;tick();
       }catch(e){}
     },
-    stop:function(){on=false;clearTimeout(tm);}
+    stop:function(){on=false;clearTimeout(tm);},
+    fade:function(sec){ if(!ctx||!on) return; try{ gain.gain.cancelScheduledValues(ctx.currentTime); gain.gain.setValueAtTime(gain.gain.value,ctx.currentTime); gain.gain.linearRampToValueAtTime(0,ctx.currentTime+sec); }catch(e){}
+      var me=this, g0=gen; setTimeout(function(){ if(gen===g0) me.stop(); },sec*1000+100); }
   };
 })();
 
@@ -1411,6 +1413,7 @@ function show(id){
   document.body.classList.toggle('dt-hidecheer', id==='steps');
   document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on');});
   document.getElementById('s-'+id).classList.add('on');
+  if(id!=='sleep'&&window.SleepSnd) SleepSnd.stop();
 }
 
 document.getElementById('btn-start').addEventListener('click',function(){vib(60);show('steps');runStep(0);});
@@ -1448,6 +1451,30 @@ function splashDrops(btn){
   }
   ['wd-ring','wd-ring r2'].forEach(function(c,k){ var g=btn.querySelectorAll('.wd-ring')[k]; if(!g)return; g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); });
 }
+/* A pointing hand that shows little ones what to do (21 Dec 2026): tap (press + ring), drag (from → to, carrying a
+   ghost of the thing) or swipe (back and forth). One hand on screen at a time; it hides on any touch and the
+   caller brings it back after a pause with Hand.later(). Fingertip = the point. */
+var Hand=(function(){
+  var el=null, tm=0, cur=null;
+  var SVG='<svg viewBox="-24 -4 64 66" width="64" height="66" aria-hidden="true"><g transform="rotate(-16)">'
+    +'<path d="M-6 30V6A6 6 0 0 1 6 6V22C6 17 16 17 16 23C16 19 25 19 25 25C25 22 33 22 33 28V40C33 52 24 58 12 58H4C-6 58-12 50-14 42L-20 31C-22 25-15 22-11 27L-6 33Z" fill="#fff" stroke="#4B44A8" stroke-width="2.6" stroke-linejoin="round"/>'
+    +'<path d="M16 23V31M25 25V32M-2.5 4.5Q0 2.5 2.5 4.5" fill="none" stroke="#4B44A8" stroke-width="2" stroke-linecap="round" opacity=".7"/></g></svg>';
+  function pt(t,fx,fy){ var r=t.getBoundingClientRect(); return [r.left+r.width*(fx==null?.5:fx), r.top+r.height*(fy==null?.5:fy)]; }
+  function make(){ if(!el){ el=document.createElement('div'); el.className='thand'; el.innerHTML='<i class="th-ring"></i><i class="th-ghost"></i><b class="th-h">'+SVG+'</b>'; document.body.appendChild(el); } return el; }
+  function hide(){ clearTimeout(tm); cur=null; if(el){ el.className='thand'; } }
+  function show(o){
+    clearTimeout(tm); if(!o||!o.el||!o.el.isConnected){ hide(); return; } cur=o; make();
+    var a=pt(o.el,o.fx,o.fy), b=o.to?pt(o.to,o.tx,o.ty):a;
+    el.style.left=a[0]+'px'; el.style.top=a[1]+'px';
+    el.style.setProperty('--dx',(o.mode==='swipe'?(o.dx||0):(b[0]-a[0]))+'px'); el.style.setProperty('--dy',(o.mode==='swipe'?(o.dy||0):(b[1]-a[1]))+'px');
+    el.querySelector('.th-ghost').innerHTML=o.ghost||'';
+    el.className='thand on '+(o.mode||'tap')+(o.ghost?' gh':'');
+  }
+  function later(o,ms){ clearTimeout(tm); tm=setTimeout(function(){ show(o); },ms==null?3500:ms); }
+  window.addEventListener('resize',function(){ if(cur) show(cur); });
+  document.addEventListener('pointerdown',function(){ if(el&&cur){ var c=cur; el.className='thand'; cur=null; Hand._last=c; } },true);
+  return {show:show,hide:hide,later:later};
+})();
 function brushTrail(zone, br){
   if(RM||!zone||!br) return;
   var zr=zone.getBoundingClientRect(), b=br.getBoundingClientRect();
@@ -1475,7 +1502,86 @@ function aamBurst(btn){
     k.style.animationDelay=(i*30)+'ms'; document.body.appendChild(k); setTimeout(function(x){return function(){x.remove();};}(k),1300); }
 }
 
+/* every line Mo says in the 21 Dec 2026 additions (speakMom, id-ID; bm-i18n gives the English): read by tools/voice/build-lines-clips.js */
+var DTSAY=["Ayo naik ke kasur. Tarik selimutnya ke atas, ya.", "Ucapkan selamat tidur untuk keluarga.", "Selamat tidur, Umi!", "Selamat tidur, Abi!", "Selamat tidur, Ais!", "Selamat tidur, Kak Adam!", "Sekarang matikan lampunya.", "Tidur miring ke kanan, ya. Selamat tidur!", "Bismillah. Kibas kasurnya tiga kali, ya.", "Masya Allah, bagus sekali! Kamu sudah bisa berdoa sendiri.", "Sikat gigi atas dulu, ya.", "Sekarang gigi atas sisi yang lain.", "Sekarang gigi bawah.", "Gigi bawah sisi yang lain.", "Sedikit lagi!", "Hebat! Gigimu sudah disikat dua menit penuh.", "Ambil sikat gigimu, ya. Kita sikat gigi bareng dua menit.", "Hari ini kamu bersyukur untuk apa?", "Alhamdulillah untuk keluarga!", "Alhamdulillah untuk makanan yang enak!", "Alhamdulillah, hari ini bisa bermain!", "Alhamdulillah untuk teman-teman!", "Alhamdulillah untuk rumah yang nyaman!", "Alhamdulillah, badanku sehat!"];
+var MICSVG='<svg viewBox="0 0 24 24"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 var BUILDERS=[buildBrush,buildPajamas,buildDoa,buildBlanket];
+
+/* ══════════════════════════════════════════
+   SIKAT GIGI SUNGGUHAN (21 Dec 2026): an optional 2-minute brush-along for the child's real teeth.
+   Four 30-second parts (top, top other side, bottom, bottom other side) shown on a mirror-style mouth,
+   Mo brushing along, a soft tune, a ring that fills. Pause / close any time. Count kept in bm_dream_v1.brush2.
+══════════════════════════════════════════ */
+var RealBrush=(function(){
+  var el=null, t=0, run=false, iv=0, fr=0, part=-1, last=0, tune=null, warned=false, TOTAL=120;
+  var PARTS=[{n:'Gigi atas',s:'Sikat gigi atas dulu, ya.',f:['brush-up','brush-left','brush-right']},
+    {n:'Gigi atas sisi lain',s:'Sekarang gigi atas sisi yang lain.',f:['brush-up','brush-right','brush-left']},
+    {n:'Gigi bawah',s:'Sekarang gigi bawah.',f:['brush-down','brush-left','brush-right']},
+    {n:'Gigi bawah sisi lain',s:'Gigi bawah sisi yang lain.',f:['brush-down','brush-right','brush-left']}];
+  var M=function(n){ return 'mo-dream/mo5-'+n+'.webp'; };
+  function mouth(){
+    function q(i,d){ return '<path class="rbq" data-q="'+i+'" d="'+d+'"/>'; }
+    var teeth=''; for(var i=0;i<6;i++){ var x=27+i*21; teeth+='<rect x="'+x+'" y="22" width="19" height="22" rx="6" fill="#fff"/><rect x="'+x+'" y="50" width="19" height="20" rx="6" fill="#fff"/>'; }
+    return '<svg viewBox="0 0 180 92" aria-hidden="true"><path d="M14 18Q90 -2 166 18Q182 46 166 74Q90 96 14 74Q-2 46 14 18Z" fill="#FF9FB3"/>'
+      +'<path d="M22 24Q90 8 158 24Q170 46 158 68Q90 84 22 68Q10 46 22 24Z" fill="#8E2B52"/>'
+      +q(0,'M22 24Q56 16 90 15V46H14Q14 32 22 24Z')+q(1,'M90 15Q124 16 158 24Q166 32 166 46H90Z')+q(2,'M14 46H90V77Q56 76 22 68Q14 60 14 46Z')+q(3,'M90 46H166Q166 60 158 68Q124 76 90 77Z')
+      +teeth+'<path d="M90 12v68" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"/></svg>';
+  }
+  function build(){
+    el=document.createElement('div'); el.className='rb'; el.id='rb'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true');
+    el.innerHTML='<div class="rb-card"><button type="button" class="rb-x" id="rbX" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>'
+      +'<div class="rb-t">Sikat Gigi Bareng Mo</div><div class="rb-s" id="rbS">Ambil sikat gigimu, ya!</div>'
+      +'<div class="rb-ring" id="rbRing"><div class="rb-in"><img id="rbMo" src="'+M('brush-left')+'" alt="Baby Mo"></div></div>'
+      +'<div class="rb-row"><div class="rb-mouth" id="rbMouth">'+mouth()+'</div><div class="rb-time" id="rbTime">2:00</div></div>'
+      +'<button type="button" class="rb-go" id="rbGo"><span class="pa-ic"><svg viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18.6 12z" fill="currentColor"/></svg></span><span class="rb-gt">Mulai · 2 menit</span></button>'
+      +'<div class="rb-tip">Pakai pasta sebesar kacang. Orang tua bantu sikat ulang, ya.</div></div>';
+    document.body.appendChild(el);
+    el.querySelector('#rbX').addEventListener('click',close);
+    el.querySelector('#rbGo').addEventListener('click',function(){ if(t>=TOTAL){ close(); return; } run?pause():start(); });
+    ['brush-up','brush-down','brush-left','brush-right','rinse-clean'].forEach(function(n){ var i=new Image(); i.src=M(n); });
+  }
+  function fmt(x){ x=Math.max(0,Math.ceil(x)); return Math.floor(x/60)+':'+String(x%60).padStart(2,'0'); }
+  function paint(){
+    var r=document.getElementById('rbRing'); if(r) r.style.setProperty('--p',(t/TOTAL*360).toFixed(1)+'deg');
+    var tm=document.getElementById('rbTime'); if(tm) tm.textContent=fmt(TOTAL-t);
+    var pi=Math.min(3,Math.floor(t/30));
+    if(pi!==part&&run){ part=pi; var p=PARTS[pi]; document.getElementById('rbS').textContent=p.n;
+      el.querySelectorAll('.rbq').forEach(function(q){ q.classList.toggle('on',+q.dataset.q===pi); q.classList.toggle('ok',+q.dataset.q<pi); });
+      if(pi>0) sparkleSound(); speakMom(p.s); }
+    if(run&&!warned&&TOTAL-t<=10){ warned=true; speakMom('Sedikit lagi!'); }
+  }
+  function tick(){
+    var now=performance.now(); t=Math.min(TOTAL,t+(now-last)/1000); last=now; paint();
+    if(++fr%2===0){ var p=PARTS[Math.max(0,part)], im=document.getElementById('rbMo'); if(im) im.src=M(p.f[(fr/2)%p.f.length]); }
+    if(t>=TOTAL) finish();
+  }
+  function start(){ run=true; last=performance.now(); el.classList.add('run'); setGo('pause'); if(t===0){ part=-1; warned=false; } tuneOn(); clearInterval(iv); iv=setInterval(tick,250); paint(); }
+  function pause(){ run=false; clearInterval(iv); el.classList.remove('run'); setGo('play'); tuneOff(); try{ speechSynthesis.cancel(); }catch(e){} }
+  function setGo(m){ var g=document.getElementById('rbGo'); if(!g) return;
+    g.querySelector('.pa-ic').innerHTML=m==='pause'?'<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>'
+      :m==='done'?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18.6 12z" fill="currentColor"/></svg>';
+    g.querySelector('.rb-gt').textContent=m==='pause'?'Jeda':m==='done'?'Lanjut':(t>0?'Lanjutkan':'Mulai · 2 menit'); }
+  function finish(){
+    run=false; clearInterval(iv); tuneOff(); el.classList.remove('run'); el.classList.add('fin'); setGo('done');
+    document.getElementById('rbS').textContent='Hebat! Dua menit penuh!'; document.getElementById('rbMo').src=M('rinse-clean');
+    el.querySelectorAll('.rbq').forEach(function(q){ q.classList.remove('on'); q.classList.add('ok'); });
+    sparkleSound(); vib([60,40,120]); speakMom('Hebat! Gigimu sudah disikat dua menit penuh.');
+    try{ var d=JSON.parse(localStorage.getItem('bm_dream_v1')||'{}'); if(d&&d.v===1){ d.brush2=(d.brush2||0)+1; localStorage.setItem('bm_dream_v1',JSON.stringify(d)); } }catch(e){}
+  }
+  /* a soft, bouncy brushing tune (Web Audio, no files) */
+  function tuneOn(){ var ctx=getACtx(); if(!ctx) return; tuneOff(); var N=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587], i=0, nt=ctx.currentTime+.1;
+    tune=setInterval(function(){ try{ while(nt<ctx.currentTime+.6){ var o=ctx.createOscillator(), g=ctx.createGain(); o.type='triangle'; o.frequency.value=N[i%N.length]*(i%32<16?1:.75);
+      g.gain.setValueAtTime(.0001,nt); g.gain.exponentialRampToValueAtTime(.045,nt+.02); g.gain.exponentialRampToValueAtTime(.0001,nt+.28); o.connect(g); g.connect(ctx.destination); o.start(nt); o.stop(nt+.3); nt+=.3; i++; } }catch(e){} },200); }
+  function tuneOff(){ clearInterval(tune); tune=null; }
+  function open(){ if(!el) build(); t=0; part=-1; fr=0; el.classList.remove('fin','run'); setGo('play'); paint(); document.getElementById('rbS').textContent='Ambil sikat gigimu, ya!';
+    el.querySelectorAll('.rbq').forEach(function(q){ q.classList.remove('on','ok'); }); document.getElementById('rbMo').src=M('brush-left');
+    el.classList.add('show'); speakMom('Ambil sikat gigimu, ya. Kita sikat gigi bareng dua menit.'); }
+  function close(){ pause(); if(el) el.classList.remove('show'); try{ speechSynthesis.cancel(); }catch(e){} }
+  return {open:open,close:close};
+})();
+/* night-light colours: a new one with every full moon (7 bedtimes in a row) */
+var NIGHTLIGHT=[{a:'#FFD98A',b:'#FFB86B',n:['Kuning hangat','Warm yellow']},{a:'#FFC2DC',b:'#FF8CBF',n:['Merah muda','Pink']},{a:'#B8F5E8',b:'#5ED6C4',n:['Hijau mint','Mint green']},
+  {a:'#C4DEFF',b:'#7FB2FF',n:['Biru langit','Sky blue']},{a:'#E2CCFF',b:'#B48CFF',n:['Ungu lembut','Soft lilac']}];
 /* 22 Nov 2026: bright rooms for the lit steps (bathroom, bedroom); the du'a and the bed stay in the night sky */
 var ROOMS=['bath','bedroom','dua','bed'];
 function roomSVG(k){
@@ -1651,6 +1757,7 @@ function veilIn(col,cb){ var v=document.getElementById('dtVeil'); if(!v||RM){ cb
 function veilOut(slow){ var v=document.getElementById('dtVeil'); if(!v) return;
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ v.style.transition='opacity '+(slow?'1.1s':'.6s')+' ease'; v.style.opacity='0'; v.style.pointerEvents='none'; }); }); }
 function runStep(idx){
+  Hand.hide();
   var bm=document.getElementById('bm-mo'); if(bm) bm.classList.remove('show');
   setP(idx);
   var sc=document.getElementById('s-steps'), rm=document.getElementById('room'), k=ROOMS[idx]||'';
@@ -1685,6 +1792,17 @@ function bubbleSound(){
     g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.12,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
     o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.08);}}catch(e){}
 }
+function popSound(){
+  var ctx=getACtx();if(!ctx)return;
+  try{var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='sine';o.frequency.setValueAtTime(380,t);o.frequency.exponentialRampToValueAtTime(1400,t+.09);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+.13);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.14);}catch(e){}
+}
+function waterSound(len){
+  var ctx=getACtx();if(!ctx)return;
+  try{var n=Math.floor(ctx.sampleRate*len),buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+    var src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime;src.buffer=buf;f.type='bandpass';f.frequency.value=900;f.Q.value=.8;
+    g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(0.0001,t+len);src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(t);}catch(e){}
+}
 function sparkleSound(){
   var ctx=getACtx();if(!ctx)return;
   try{[1047,1319,1568,2093].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*0.09;
@@ -1695,9 +1813,9 @@ function buildBrush(wrap,done){
   var PH=[
     {pose:'tools-ready', t:'Siapkan alatnya',      h:'Ketuk sikat gigi dan pasta gigi',            say:'Siapkan sikat gigi dan pasta gigi, ya.'},
     {pose:'tools-both',  t:'Pasta sebesar kacang', h:'Tekan dan tahan pasta giginya',      say:'Tekan pasta gigi, sebesar biji kacang saja.'},
-    {pose:'brush-left',  t:'Sikat kiri – kanan',   h:'Geser kiri ← → kanan untuk menyikat',        say:'Bismillah. Sikat ke kiri dan ke kanan.'},
-    {pose:'brush-up',    t:'Sikat atas – bawah',   h:'Geser ke atas ↑ ↓ ke bawah',                 say:'Sekarang sikat ke atas dan ke bawah.'},
-    {pose:'brush-done',  t:'Kumur-kumur',          h:'Ketuk gelasnya 3 kali untuk berkumur',       say:'Kumur-kumur, lalu buang airnya.'},
+    {pose:'brush-left',  t:'Sikat kiri – kanan',   h:'Usir kuman gula! Geser kiri ← → kanan',        say:'Bismillah. Sikat ke kiri dan ke kanan.'},
+    {pose:'brush-up',    t:'Sikat atas – bawah',   h:'Usir kuman gula! Geser atas ↑ ↓ bawah',              say:'Sekarang sikat ke atas dan ke bawah.'},
+    {pose:'brush-done',  t:'Kumur-kumur',          h:'Minum, kumur-kumur, lalu buang airnya',       say:'Kumur-kumur, lalu buang airnya.'},
     {pose:'rinse-clean', t:'Gigi bersih!',         h:'Alhamdulillah, gigi bersih dan putih',       say:'Alhamdulillah, gigi bersih dan putih!'}
   ];
   var cur=-1, finished=false;
@@ -1750,7 +1868,9 @@ function buildBrush(wrap,done){
   /* 1 — tap the brush and the toothpaste */
   function phTools(){
     var got={b:0,p:0};
-    play.innerHTML='<div class="btools"><button class="btool" data-k="b">'+ic('brush')+'Sikat gigi</button><button class="btool" data-k="p">'+ic('paste')+'Pasta gigi</button></div>';
+    play.innerHTML='<div class="btools"><button class="btool" data-k="b">'+ic('brush')+'Sikat gigi</button><button class="btool" data-k="p">'+ic('paste')+'Pasta gigi</button></div>'
+      +'<button type="button" class="rb-open" id="rbOpen">'+ic('brush')+'<span>Sikat gigi sungguhan · 2 menit</span></button>';
+    document.getElementById('rbOpen').addEventListener('click',function(){ RealBrush.open(); });
     play.querySelectorAll('.btool').forEach(function(btn){
       btn.addEventListener('click',function(e){
         if(got[btn.dataset.k])return; got[btn.dataset.k]=1; btn.classList.add('ok'); vib(30); bubbleSound(); addRipple(btn,e,'rgba(62,207,184,.3)');
@@ -1856,63 +1976,126 @@ function buildBrush(wrap,done){
     tap.addEventListener('contextmenu',function(e){e.preventDefault();});
     t0=performance.now(); kick();
   }
-  /* 3 & 4 — swipe strokes (horizontal, then vertical) */
+  /* 3 & 4 — swipe strokes over a big smile: little sugar bugs sit on the teeth and pop off as the brush passes
+     (horizontal strokes, then vertical). Every stroke clears at least one, so 6 strokes always finish. */
+  function mouthSVG(bugs){
+    var t='', i, x;
+    for(i=0;i<6;i++){ x=48+i*34.5;
+      t+='<rect class="tooth" x="'+x+'" y="'+(i===0||i===5?27:23)+'" width="31" height="'+(i===0||i===5?30:35)+'" rx="9" fill="url(#mtTooth)"/>'
+        +'<rect x="'+(x+5)+'" y="'+(i===0||i===5?31:27)+'" width="6" height="14" rx="3" fill="#fff" opacity=".9"/>'
+        +'<rect class="tooth" x="'+x+'" y="75" width="31" height="'+(i===0||i===5?27:31)+'" rx="9" fill="url(#mtTooth)"/>'
+        +'<rect x="'+(x+5)+'" y="79" width="6" height="12" rx="3" fill="#fff" opacity=".9"/>'; }
+    var b=bugs.map(function(q,k){
+      var col=['#8EDB5C','#B48CFF','#FF9EC4','#6FD3F5'][k%4];
+      return '<g class="sbug" data-k="'+k+'" transform="translate('+q[0]+' '+q[1]+')"><g class="sbw" style="animation-delay:-'+(k*.37).toFixed(2)+'s">'
+        +'<path d="M-6-8Q-9-15-12-15M6-8Q9-15 12-15" stroke="'+col+'" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-15" r="2.4" fill="'+col+'"/><circle cx="12" cy="-15" r="2.4" fill="'+col+'"/>'
+        +'<ellipse rx="11.5" ry="10" fill="'+col+'" stroke="#fff" stroke-width="1.6"/><ellipse cx="-4" cy="-5" rx="3.5" ry="2.2" fill="#fff" opacity=".55"/>'
+        +'<circle cx="-4" cy="-1" r="3" fill="#fff"/><circle cx="4" cy="-1" r="3" fill="#fff"/><circle cx="-3.4" cy="-.6" r="1.6" fill="#2A1C5C"/><circle cx="4.6" cy="-.6" r="1.6" fill="#2A1C5C"/>'
+        +'<path d="M-3 4Q0 6.5 3 4" stroke="#2A1C5C" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></g>'; }).join('');
+    return '<svg class="mouth" viewBox="0 0 300 126" preserveAspectRatio="none" aria-hidden="true"><defs>'
+      +'<linearGradient id="mtTooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0FF"/></linearGradient>'
+      +'<linearGradient id="mtIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A2346"/><stop offset="1" stop-color="#A83A5E"/></linearGradient></defs>'
+      +'<path d="M22 20Q150 -4 278 20Q300 63 278 106Q150 130 22 106Q0 63 22 20Z" fill="#FF9FB3"/>'
+      +'<path d="M36 30Q150 12 264 30Q280 63 264 96Q150 114 36 96Q20 63 36 30Z" fill="url(#mtIn)"/>'
+      +'<ellipse cx="150" cy="80" rx="58" ry="14" fill="#E3647F"/><path d="M150 70v14" stroke="#C94C69" stroke-width="2" stroke-linecap="round"/>'
+      +t+'<path d="M38 22Q150 4 262 22" stroke="#FFC2CF" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      +'<g class="sbugs">'+b+'</g></svg>';
+  }
   function swipePhase(axis){
-    var NEED=6, count=0, pdown=false, ref=0, lastDir=null, pos=50;
+    var NEED=6, count=0, pdown=false, ref=0, lastDir=null, pos=50, posX=50;
     var vert=axis==='y';
-    play.innerHTML='<div class="bzone '+(vert?'v':'h')+'" id="bzone"><div class="btrack"></div><div class="bbr" id="bbr">'+IC.brush+'</div>'
+    /* bug spots on the teeth (viewBox 300×126): the horizontal round has them spread left→right, the vertical round mixes rows */
+    var BUGS=vert?[[81,44],[185,40],[236,88],[64,90],[150,86],[116,42]]:[[64,42],[118,90],[168,40],[220,90],[254,44],[98,46]];
+    play.innerHTML='<div class="bzone mz '+(vert?'v':'h')+'" id="bzone">'+mouthSVG(BUGS)+'<div class="bbr" id="bbr">'+IC.brush+'</div>'
       +'<div class="barr">'+(vert?ic('chev','','transform:rotate(-90deg)')+ic('chev','','transform:rotate(90deg)'):ic('chev','','transform:rotate(180deg)')+ic('chev'))+'</div></div>'+meter(vert?'Atas – bawah':'Kiri – kanan');
     setMeter(0,'0/'+NEED);
-    var zone=document.getElementById('bzone'), br=document.getElementById('bbr');
-    function place(){ if(vert){ br.style.top=pos+'%'; br.style.transform='translate(-50%,-50%) rotate('+(pos>50?110:70)+'deg)'; } else { br.style.left=pos+'%'; br.style.transform='translate(-50%,-50%) rotate('+(pos>50?-26:26)+'deg)'; } }
+    var zone=document.getElementById('bzone'), br=document.getElementById('bbr'), left=BUGS.map(function(q,k){return k;});
+    function place(){
+      br.style.left=(vert?posX:pos)+'%'; br.style.top=(vert?pos:50)+'%';
+      br.style.transform=vert?'translate(-50%,-50%) rotate('+(pos>50?110:70)+'deg)':'translate(-50%,-50%) rotate('+(pos>50?-26:26)+'deg)';
+    }
+    function popBug(k){
+      var i=left.indexOf(k); if(i<0) return; left.splice(i,1);
+      var g=zone.querySelector('.sbug[data-k="'+k+'"]'); if(!g) return; g.classList.add('pop');
+      if(!RM){ var zr=zone.getBoundingClientRect(), x=zr.left+zr.width*BUGS[k][0]/300, y=zr.top+zr.height*BUGS[k][1]/126;
+        for(var j=0;j<6;j++){ var sp=document.createElement('i'); sp.className='bug-sp'; var a=j/6*Math.PI*2;
+          sp.style.left=x+'px'; sp.style.top=y+'px'; sp.style.setProperty('--x',(Math.cos(a)*26).toFixed(0)+'px'); sp.style.setProperty('--y',(Math.sin(a)*26).toFixed(0)+'px');
+          document.body.appendChild(sp); setTimeout(function(e){return function(){e.remove();};}(sp),700); } }
+      popSound();
+    }
+    /* the bugs under the brush pop; if the stroke missed them all, the nearest one goes anyway */
+    function sweep(){
+      var bx=(vert?posX:pos)*3, by=(vert?pos:50)*1.26, hit=[], best=-1, bd=1e9;
+      left.forEach(function(k){ var dx=BUGS[k][0]-bx, dy=vert?(BUGS[k][1]-by)*.6:0, d=Math.hypot(dx,dy); if(d<(vert?44:40)) hit.push(k); if(d<bd){bd=d;best=k;} });
+      if(!hit.length&&best>=0) hit=[best];
+      hit.slice(0,2).forEach(popBug);
+      if(count>=NEED) left.slice().forEach(popBug);
+    }
     function stroke(dir){
       if(dir===lastDir||count>=NEED)return; lastDir=dir; count++;
       vib(28); playBrushSound(); foam(); foam(); brushTrail(zone, br);
       frame(vert?(dir==='A'?'brush-up':'brush-down'):(count===3?'brush-back':(dir==='A'?'brush-left':'brush-right')));
       nudge(vert?(dir==='A'?'wu':'wd'):(dir==='A'?'wl':'wr'));
       setMeter(count/NEED, count+'/'+NEED);
+      sweep();
       document.getElementById('bglow').style.opacity=(0.25+0.5*count/NEED);
-      if(count>=NEED){ vib(80); sparkleSound(); zone.classList.add('ok'); setTimeout(next,700); }
+      if(count>=NEED){ vib(80); sparkleSound(); zone.classList.add('ok'); setTimeout(next,800); }
     }
-    zone.addEventListener('pointerdown',function(e){ pdown=true; ref=vert?e.clientY:e.clientX; zone.setPointerCapture(e.pointerId); });
+    zone.addEventListener('pointerdown',function(e){ pdown=true; zone.classList.add('go'); ref=vert?e.clientY:e.clientX; zone.setPointerCapture(e.pointerId); });
     zone.addEventListener('pointermove',function(e){
       if(!pdown)return; var c=vert?e.clientY:e.clientX, size=vert?zone.clientHeight:zone.clientWidth;
-      var r=zone.getBoundingClientRect(); pos=Math.max(12,Math.min(88, ((c-(vert?r.top:r.left))/size)*100 )); place();
+      var r=zone.getBoundingClientRect(); pos=Math.max(12,Math.min(88, ((c-(vert?r.top:r.left))/size)*100 ));
+      if(vert) posX=Math.max(12,Math.min(88,(e.clientX-r.left)/r.width*100));
+      place();
       var tot=c-ref, th=vert?26:38;
       if(tot>th){ stroke('B'); ref=c; } else if(tot<-th){ stroke('A'); ref=c; }
     });
-    function end(){ pdown=false; if(count<NEED){ pos=50; place(); } }
+    var hT=0; function hint(ms){ clearTimeout(hT); hT=setTimeout(function(){ if(count<NEED&&!pdown&&zone.isConnected) Hand.show({el:zone,mode:'swipe',fx:vert?.7:.38,fy:vert?.28:.62,dx:vert?0:90,dy:vert?60:0}); },ms); }
+    function end(){ pdown=false; if(count<NEED){ pos=50; place(); hint(3500); } }
     zone.addEventListener('pointerup',end); zone.addEventListener('pointercancel',end);
-    place();
+    place(); hint(1200);
   }
   function phLR(){ swipePhase('x'); }
   function phUD(){ swipePhase('y'); }
-  /* 5 — swish: tap the water drop three times; it fills up and splashes */
+  /* 5 — rinse like for real: sip from the cup → swish the bubbles → spit into the sink.
+     A pointing hand shows each move; Mo's frames follow (sip, gargle, wipe). */
   function phRinse(){
-    var n=0;
-    play.innerHTML='<div class="wdrop-wrap"><button class="wdrop" id="bcup" type="button" aria-label="Kumur">'
-      +'<span class="wd-ring"></span><span class="wd-ring r2"></span>'
-      +'<svg class="wd-svg" viewBox="0 0 120 150" aria-hidden="true"><defs>'
-      +'<clipPath id="wdClip"><path d="M60 8C60 8 16 66 16 98a44 44 0 0 0 88 0C104 66 60 8 60 8Z"/></clipPath>'
-      +'<radialGradient id="wdGlass" cx=".38" cy=".38" r=".75"><stop offset="0" stop-color="#E8FBFF" stop-opacity=".55"/><stop offset=".6" stop-color="#9FE3F7" stop-opacity=".28"/><stop offset="1" stop-color="#5BB8E8" stop-opacity=".45"/></radialGradient>'
-      +'<linearGradient id="wdWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EE8F8"/><stop offset="1" stop-color="#2E8FE0"/></linearGradient></defs>'
-      +'<path d="M60 8C60 8 16 66 16 98a44 44 0 0 0 88 0C104 66 60 8 60 8Z" fill="url(#wdGlass)"/>'
-      +'<g clip-path="url(#wdClip)"><g class="wd-level" id="wdLevel" style="transform:translateY(64px)">'
-      +'<path class="wd-wave" d="M-60 86Q-45 80 -30 86T0 86T30 86T60 86T90 86T120 86T150 86T180 86V160H-60Z" fill="url(#wdWater)"/>'
-      +'<path class="wd-wave w2" d="M-60 90Q-45 85 -30 90T0 90T30 90T60 90T90 90T120 90T150 90T180 90V160H-60Z" fill="#2477C9" opacity=".35"/>'
-      +'<g class="wd-bub"><circle cx="44" cy="128" r="3"/><circle cx="70" cy="134" r="2.2"/><circle cx="58" cy="140" r="1.6"/></g></g></g>'
-      +'<path d="M60 8C60 8 16 66 16 98a44 44 0 0 0 88 0C104 66 60 8 60 8Z" fill="none" stroke="#DFF8FF" stroke-width="3" opacity=".9"/>'
-      +'<path d="M36 92C34 74 44 56 54 42" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>'
-      +'<circle cx="34" cy="106" r="4.5" fill="#fff" opacity=".8"/><ellipse cx="80" cy="120" rx="10" ry="4" fill="#fff" opacity=".25" transform="rotate(-30 80 120)"/>'
-      +'</svg></button><b class="bhl wd-lbl" id="wdLbl">Kumur!</b></div>';
-    var cup=document.getElementById('bcup'), lvl=document.getElementById('wdLevel'), lbl=document.getElementById('wdLbl');
-    cup.addEventListener('click',function(e){
-      if(n>=3)return; n++; vib(30); bubbleSound(); setPose(['rinse-sip','rinse-gargle','rinse-wipe'][n-1]);
-      cup.classList.remove('boing'); void cup.offsetWidth; cup.classList.add('boing');
-      lvl.style.transform='translateY('+(64-n*24)+'px)';
-      splashDrops(cup);
-      if(n>=3){ cup.classList.add('ok'); lbl.textContent='Buang airnya'; sparkleSound(); setTimeout(next,1100); }
-    });
+    var st=0, blubs=0, NEED=4;
+    play.innerHTML='<div class="rz" id="rz">'
+      +'<button type="button" class="rz-cup" id="rzCup" aria-label="Minum airnya"><svg viewBox="0 0 90 110" aria-hidden="true"><defs>'
+      +'<clipPath id="rzIn"><path d="M14 14h62l-7 82a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6Z"/></clipPath>'
+      +'<linearGradient id="rzW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FEAFB"/><stop offset="1" stop-color="#2E8FE0"/></linearGradient></defs>'
+      +'<ellipse cx="45" cy="106" rx="30" ry="4" fill="#000" opacity=".14"/>'
+      +'<path d="M14 14h62l-7 82a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6Z" fill="#E9F9FF" opacity=".8"/>'
+      +'<g clip-path="url(#rzIn)"><g id="rzLvl" class="rz-lvl"><path d="M0 40Q12 36 24 40T48 40T72 40T96 40V120H0Z" fill="url(#rzW)"/></g></g>'
+      +'<path d="M14 14h62l-7 82a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6Z" fill="none" stroke="#9ADFF5" stroke-width="3"/>'
+      +'<ellipse cx="45" cy="14" rx="31" ry="5" fill="none" stroke="#C6F2FF" stroke-width="3"/>'
+      +'<path d="M24 24l5 62" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/></svg></button>'
+      +'<button type="button" class="rz-blub" id="rzBlub" aria-label="Kumur-kumur"><i></i><i></i><i></i><i></i><i></i><b>Blub!</b></button>'
+      +'<button type="button" class="rz-sink" id="rzSink" aria-label="Buang airnya"><svg viewBox="0 0 130 110" aria-hidden="true"><defs>'
+      +'<linearGradient id="rzChr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F7FF"/><stop offset=".5" stop-color="#A9B4D6"/><stop offset="1" stop-color="#E4E9FA"/></linearGradient>'
+      +'<radialGradient id="rzBas" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCE3F7"/></radialGradient></defs>'
+      +'<path d="M88 20V10a6 6 0 0 0-6-6H62a6 6 0 0 0-6 6v4" fill="none" stroke="url(#rzChr)" stroke-width="8" stroke-linecap="round"/><rect x="84" y="16" width="16" height="10" rx="4" fill="url(#rzChr)"/>'
+      +'<path d="M6 46h118q-4 52-59 54Q10 98 6 46Z" fill="url(#rzBas)" stroke="#C7D0EE" stroke-width="3"/>'
+      +'<ellipse cx="65" cy="46" rx="59" ry="11" fill="#F7F9FF" stroke="#C7D0EE" stroke-width="3"/>'
+      +'<ellipse cx="65" cy="49" rx="46" ry="6" fill="#DCE3F7"/><ellipse cx="65" cy="50" rx="6" ry="2.4" fill="#8E98C2"/>'
+      +'<g id="rzSwirl" class="rz-swirl"><path d="M45 49q20-7 40 0" stroke="#7FD6F5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 51q13 4 26 0" stroke="#45B5EA" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>'
+      +'</svg></button>'
+      +'<b class="bhl rz-lbl" id="rzLbl">Minum airnya</b></div>';
+    var cup=document.getElementById('rzCup'), blub=document.getElementById('rzBlub'), sink=document.getElementById('rzSink'), lbl=document.getElementById('rzLbl'), rz=document.getElementById('rz');
+    function stage(n){ st=n; rz.className='rz s'+n;
+      var t=[cup,blub,sink][n]; lbl.textContent=['Minum airnya','Kumur-kumur!','Buang airnya'][n];
+      var o={el:t,mode:'tap',fy:n===2?.45:.5}; setTimeout(function(){ if(st===n&&n<3) Hand.show(o); },n?500:900); }
+    var hT=0; function again(){ clearTimeout(hT); hT=setTimeout(function(){ if(st<3&&rz.isConnected) Hand.show({el:[cup,blub,sink][st],mode:'tap',fy:st===2?.45:.5}); },3500); }
+    cup.addEventListener('click',function(){ if(st!==0) return; vib(30); waterSound(.25); setPose('rinse-sip'); cup.classList.add('sip');
+      document.getElementById('rzLvl').classList.add('low'); setTimeout(function(){ cup.classList.remove('sip'); stage(1); },900); });
+    blub.addEventListener('click',function(e){ if(st!==1) return; blubs++; vib(22); bubbleSound(); frame('rinse-gargle'); nudge(blubs%2?'wl':'wr');
+      blub.classList.remove('b'); void blub.offsetWidth; blub.classList.add('b');
+      if(blubs>=NEED){ setTimeout(function(){ stage(2); },350); } else again(); });
+    sink.addEventListener('click',function(){ if(st!==2) return; st=3; Hand.hide(); vib(40); waterSound(.5); splashDrops(sink); setPose('rinse-wipe');
+      sink.classList.add('ok'); rz.className='rz s3'; lbl.textContent='Bersih!'; setTimeout(function(){ sparkleSound(); next(); },1100); });
+    [cup,blub,sink].forEach(function(b){ b.addEventListener('pointerup',again); });
+    stage(0);
   }
   /* 6 — clean and done */
   function phDone(){
@@ -1949,7 +2132,7 @@ function buildPajamas(wrap,done){
   var has={}, count=0, finished=false;
 
   wrap.innerHTML=
-    '<div class="shead"><div class="snum">Langkah 2 dari 4</div><div class="stitle">'+ic('shirt')+'Ganti Baju</div><div class="shint">Pilih piyama untuk Baby Mo!</div></div>'
+    '<div class="shead"><div class="snum">Langkah 2 dari 4</div><div class="stitle">'+ic('shirt')+'Ganti Baju</div><div class="shint">Ketuk atau seret bajunya ke Baby Mo!</div></div>'
     +'<div class="pjstage" id="pjstage"><div class="pjglow"></div>'
     +'<div class="pjmo" id="pjmo"><div class="pjspot"></div><img id="pjimg" src="'+BASE+'" alt="Baby Mo">'
     +'<div class="pjcap" id="pjcap">'+IC.cap+'</div><div class="pjted" id="pjted">'+IC.teddy+'</div><div class="pjfx" id="pjfx"></div></div>'
@@ -2007,7 +2190,13 @@ function buildPajamas(wrap,done){
   }
   function center(el){ var r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height*.38]; }
   /* the next piece glows, so little ones always know what comes next */
-  function markNext(){ var n=null; document.querySelectorAll('.pjit').forEach(function(b){ b.classList.remove('next'); if(!n&&!b.classList.contains('used')) n=b; }); if(n) n.classList.add('next'); }
+  function markNext(){ var n=null; document.querySelectorAll('.pjit').forEach(function(b){ b.classList.remove('next'); if(!n&&!b.classList.contains('used')) n=b; }); if(n) n.classList.add('next'); hintLater(n?2600:-1); }
+  /* the hand drags the next piece onto Mo (shows again after a quiet moment) */
+  var hT=0;
+  function hintLater(ms){ clearTimeout(hT); if(ms<0||finished) return; hT=setTimeout(function(){
+    var n=document.querySelector('.pjit.next'); if(!n||!n.isConnected||finished) return; var it=items[+n.dataset.i];
+    Hand.show({el:n,fy:.4,mode:'drag',to:mo,tx:it.at[0]/100,ty:it.at[1]/100,ghost:IC[it.icon]}); },ms); }
+  document.getElementById('pjgrid').addEventListener('pointerup',function(){ hintLater(4500); });
 
   document.querySelectorAll('.pjit').forEach(function(btn){
     var i=+btn.dataset.i, st=null;
@@ -2016,10 +2205,12 @@ function buildPajamas(wrap,done){
     btn.addEventListener('pointermove',function(e){
       if(!st)return;
       if(!st.drag&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>8){ st.drag=true; st.el=document.createElement('div'); st.el.className='pjfly'; st.el.innerHTML=IC[items[i].icon]; document.body.appendChild(st.el); btn.querySelector('.art').style.opacity='.25'; }
-      if(st.drag) st.el.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) scale(1.15)';
+      if(st.drag){ st.el.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) scale(1.15)';
+        var mr=mo.getBoundingClientRect(); mo.classList.add('dropme'); mo.classList.toggle('near',e.clientX>mr.left-30&&e.clientX<mr.right+30&&e.clientY>mr.top-30&&e.clientY<mr.bottom+30); }
     });
     function up(e){
       if(!st)return; var s=st; st=null;
+      mo.classList.remove('dropme','near');
       if(!s.drag){ var c=center(btn); use(c[0],c[1]); return; }
       btn.querySelector('.art').style.opacity='';
       var r=mo.getBoundingClientRect(), pad=30;
@@ -2042,7 +2233,41 @@ function buildPajamas(wrap,done){
    FIX: safety timeout so anyPlaying never gets stuck
    FIX: combined card badge flows inside scroll
 ══════════════════════════════════════════ */
+/* ══════════════════════════════════════════
+   STEP 3a — BERSYUKUR (21 Dec 2026): before the du'a, the child picks what they are thankful for today
+   (one or more); Mo says "Alhamdulillah untuk …". Kept on this device only (bm_dream_v1.thanks, last 30),
+   shown to parents in the hub's weekly card.
+══════════════════════════════════════════ */
+var THANKS=[
+  {k:'keluarga',n:'Keluarga',s:'Alhamdulillah untuk keluarga!',svg:'<svg viewBox="0 0 48 48"><path d="M24 41C10 32 5 24 5 17a9.5 9.5 0 0 1 19-3 9.5 9.5 0 0 1 19 3c0 7-5 15-19 24Z" fill="url(#dgPink)"/><ellipse cx="15" cy="15" rx="4" ry="2.6" fill="#fff" opacity=".6" transform="rotate(-30 15 15)"/></svg>'},
+  {k:'makanan',n:'Makanan',s:'Alhamdulillah untuk makanan yang enak!',svg:'<svg viewBox="0 0 48 48"><path d="M8 13c4-4 6 0 9-3s5 1 8-2 6 1 9-1 5 2 6 6" fill="none" stroke="#7EE8DC" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M5 22h38a19 17 0 0 1-38 0Z" fill="url(#dgBlue)"/><path d="M8 24h32" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><ellipse cx="17" cy="20" rx="6" ry="3" fill="#FFD36B"/><ellipse cx="29" cy="19.5" rx="7" ry="3.2" fill="#FF9EB8"/><circle cx="23" cy="18" r="3" fill="#8EDB5C"/></svg>'},
+  {k:'bermain',n:'Bermain',s:'Alhamdulillah, hari ini bisa bermain!',svg:'<svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="17" fill="url(#dgGold)"/><path d="M8 22q16-9 32 0M10 33q14 7 28 0M24 8v34" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><ellipse cx="17" cy="16" rx="4.5" ry="2.8" fill="#fff" opacity=".6" transform="rotate(-30 17 16)"/></svg>'},
+  {k:'teman',n:'Teman',s:'Alhamdulillah untuk teman-teman!',svg:'<svg viewBox="0 0 48 48"><circle cx="16" cy="17" r="7" fill="#FFC9A8"/><circle cx="32" cy="17" r="7" fill="#F0B48E"/><path d="M4 41a12 12 0 0 1 24 0Z" fill="url(#dgBlue)"/><path d="M20 41a12 12 0 0 1 24 0Z" fill="url(#dgPink)"/><path d="M10 13q6-6 12 0" stroke="#3B2A20" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M26 13q6-6 12 0" stroke="#3B2A20" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>'},
+  {k:'rumah',n:'Rumah',s:'Alhamdulillah untuk rumah yang nyaman!',svg:'<svg viewBox="0 0 48 48"><path d="M6 23 24 8l18 15" fill="none" stroke="url(#dgPink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 21v19h26V21L24 11Z" fill="url(#dgLav)"/><rect x="20" y="28" width="9" height="12" rx="2.5" fill="url(#dgGold)"/><rect x="14" y="24" width="6" height="6" rx="1.5" fill="#fff" opacity=".85"/></svg>'},
+  {k:'sehat',n:'Badan sehat',s:'Alhamdulillah, badanku sehat!',svg:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="url(#dgGold)"/><g stroke="#FFC94D" stroke-width="3.4" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M10 10l3.5 3.5M34.5 34.5 38 38M38 10l-3.5 3.5M13.5 34.5 10 38"/></g><path d="M19.5 26q4.5 4 9 0" stroke="#A05A10" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20.5" cy="21.5" r="1.6" fill="#A05A10"/><circle cx="27.5" cy="21.5" r="1.6" fill="#A05A10"/></svg>'}
+];
 function buildDoa(wrap,done){
+  var picked={}, n=0;
+  wrap.innerHTML='<div class="shead"><div class="snum">Langkah 3 dari 4</div><div class="stitle">'+ic('heart')+'Bersyukur</div><div class="shint">Hari ini aku bersyukur untuk…</div></div>'
+    +'<div class="tk"><div class="tk-mo"><img src="mo-dream/mo5-dua-start.webp" alt="Baby Mo"></div>'
+    +'<div class="tk-grid">'+THANKS.map(function(t,i){ return '<button type="button" class="tkc" data-i="'+i+'"><span class="tk-a">'+t.svg+'</span><b>'+t.n+'</b><i class="tk-ok">'+IC.check+'</i></button>'; }).join('')+'</div>'
+    +'<button type="button" class="tk-go" id="tkGo" disabled><span>Alhamdulillah · Lanjut berdoa</span></button></div>';
+  speakMom('Hari ini kamu bersyukur untuk apa?');
+  var go=document.getElementById('tkGo');
+  wrap.querySelectorAll('.tkc').forEach(function(b){ b.addEventListener('click',function(){
+    var t=THANKS[+b.dataset.i]; b.classList.remove('hi'); void b.offsetWidth; b.classList.add('hi');
+    if(!picked[t.k]){ picked[t.k]=1; n++; b.classList.add('on'); }
+    vib(30); sparkleSound(); speakMom(t.s); go.disabled=false; go.classList.add('ready');
+  }); });
+  setTimeout(function(){ var b=wrap.querySelector('.tkc'); if(b&&!n&&b.isConnected) Hand.show({el:b,mode:'tap'}); },2600);
+  go.addEventListener('click',function(){
+    if(!n) return; Hand.hide();
+    try{ var d=JSON.parse(localStorage.getItem('bm_dream_v1')||'null')||{v:1,nights:[]}; if(d.v===1){ var day=(window.BM_DREAM&&BM_DREAM.night)?BM_DREAM.night():new Date().toISOString().slice(0,10);
+      d.thanks=(d.thanks||[]).filter(function(x){ return x.d!==day; }); d.thanks.push({d:day,k:Object.keys(picked)}); d.thanks=d.thanks.slice(-30); localStorage.setItem('bm_dream_v1',JSON.stringify(d)); } }catch(e){}
+    wrap.style.opacity='0'; setTimeout(function(){ wrap.style.opacity=''; buildDoaMain(wrap,done); },220);
+  });
+}
+function buildDoaMain(wrap,done){
 
   var PARTS=[
     {ar:'بِاسْمِكَ اللَّهُمَّ أَحْيَا', lat:'Bismika Allāhumma aḥyā', mean:'Dengan nama-Mu ya Allah aku hidup', sAr:'باسمك اللهم أحيا', sId:'Bismika Allāhumma ahyā', clip:'doa-voice/d-sleep-1.mp3?v=algenib2', wt:[0.15,0.48,1.30], lw:[0,1,2]},
@@ -2085,6 +2310,8 @@ function buildDoa(wrap,done){
 
       /* Play-all */
       +'<button id="playAll" class="pa" type="button">'+paHTML('idle')+'</button>'
+      /* 21 Dec 2026: "Giliranmu!" — after hearing it, the child says the du'a into the mic and hears their own voice (memory only) */
+      +'<button id="doaMic" class="dmic" type="button" hidden><span class="dm-ic">'+MICSVG+'</span><span class="dm-t">Giliranmu! Ucapkan doanya</span><span class="dm-wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>'
 
       /* Continue */
       +'<button id="doaLanjut" class="aam" disabled style="flex-shrink:0;width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-lt));border:none;border-radius:16px;padding:14px;font-family:inherit;font-size:16px;font-weight:900;color:#3A2A10;cursor:pointer;box-shadow:0 8px 24px -6px rgba(200,144,64,.5);opacity:.38;transition:opacity .35s;">'+ic('hands','','width:24px;height:24px;margin-right:6px;vertical-align:-6px')+'<span class="aam-t">Aamiin — Lanjut Tidur</span><span class="aam-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span><span class="aam-st" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>'
@@ -2183,6 +2410,7 @@ function buildDoa(wrap,done){
         pa.disabled=false; pa.classList.remove('playing'); pa.classList.add('again'); pa.innerHTML=paHTML('again');
         var lj=document.getElementById('doaLanjut');
         if(lj){lj.disabled=false; lj.style.opacity='1'; lj.classList.add('unlocked'); aamBurst(lj);}
+        var dm=document.getElementById('doaMic'); if(dm&&dm.hidden){ dm.hidden=false; fitDua(); setTimeout(function(){ if(dm.isConnected&&mic.s==='idle') Hand.show({el:dm,mode:'tap',fx:.18}); },700); }
         return;
       }
       for(var k=0;k<3;k++){ if(k<i) dot(k,'done'); else if(k===i) dot(k,'active'); else dot(k,''); }
@@ -2194,9 +2422,55 @@ function buildDoa(wrap,done){
   }
   document.getElementById('playAll').addEventListener('click',runAll);
 
+  /* ── your turn: record ≤ 8 s, play it back, cheer. Never saved or sent; freed when the step ends. ── */
+  var mic={s:'idle',url:null,st:null,mr:null,t:0,ac:null,raf:0,a:null};
+  var SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  function micSet(st,txt){ var b=document.getElementById('doaMic'); if(!b) return; mic.s=st; b.className='dmic '+st;
+    b.querySelector('.dm-t').textContent=txt; b.querySelector('.dm-ic').innerHTML=st==='rec'?'<svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></svg>':st==='said'?'<svg viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18.6 12z" fill="currentColor"/></svg>':MICSVG; }
+  function micFree(){ clearTimeout(mic.t); cancelAnimationFrame(mic.raf); try{ if(mic.mr&&mic.mr.state!=='inactive') mic.mr.stop(); }catch(e){}
+    if(mic.st){ mic.st.getTracks().forEach(function(t){t.stop();}); mic.st=null; } try{ if(mic.ac&&mic.ac.close) mic.ac.close(); }catch(e){} mic.ac=null;
+    try{ if(mic.a) mic.a.pause(); }catch(e){} if(mic.url){ URL.revokeObjectURL(mic.url); mic.url=null; } }
+  function micBars(st){ var b=document.getElementById('doaMic'); if(!b||!mic.ac) return; var bars=b.querySelectorAll('.dm-wv i');
+    try{ var an=mic.ac.createAnalyser(); an.fftSize=512; mic.ac.createMediaStreamSource(st).connect(an); var buf=new Uint8Array(512), lv=0;
+      (function loop(){ an.getByteTimeDomainData(buf); var sum=0; for(var k=0;k<buf.length;k++){ var v=(buf[k]-128)/128; sum+=v*v; }
+        var tg=Math.min(1,Math.sqrt(sum/buf.length)*5); lv+=(tg-lv)*(tg>lv?.6:.2);
+        for(var j=0;j<bars.length;j++) bars[j].style.transform='scaleY('+(.25+.75*lv*(.6+.4*Math.sin(Date.now()/150+j))).toFixed(2)+')';
+        mic.raf=requestAnimationFrame(loop); })(); }catch(e){} }
+  function micCheer(){
+    micSet('said',mic.url?'Dengar suaramu':'Masya Allah!'); moDua('dua-amin'); sparkleSound(); vib([40,30,80]);
+    var b=document.getElementById('doaMic'); if(b) aamBurst(b);
+    speakMom('Masya Allah, bagus sekali! Kamu sudah bisa berdoa sendiri.');
+  }
+  function micPlay(){ if(!mic.url){ micCheer(); return; } micSet('play','Ini suaramu!');
+    var a=mic.a||new Audio(), fin=false, end=function(){ if(fin) return; fin=true; clearTimeout(mic.t); micCheer(); };
+    mic.a=a; a.onended=end; a.src=mic.url; mic.t=setTimeout(end,9500); var pr=a.play(); if(pr&&pr.catch) pr.catch(end); }
+  function micStop(){ clearTimeout(mic.t); try{ if(mic.mr&&mic.mr.state!=='inactive') mic.mr.stop(); else micPlay(); }catch(e){ micPlay(); } }
+  document.getElementById('doaMic').addEventListener('click',function(){
+    if(mic.s==='rec'){ micStop(); return; }
+    if(mic.s==='play') return;
+    if(mic.s==='said'&&mic.url){ try{ speechSynthesis.cancel(); }catch(e){} var a=mic.a||new Audio(); mic.a=a; a.onended=null; a.src=mic.url; a.play().catch(function(){}); return; }
+    if(playing) return;
+    var ok=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+    if(!ok){ micCheer(); return; }
+    micFree(); try{ speechSynthesis.cancel(); au.pause(); }catch(e){}
+    try{ mic.a=new Audio(SILENT); mic.a.play().catch(function(){}); }catch(e){}                 // unlock playback inside the tap (iOS)
+    try{ var AC=window.AudioContext||window.webkitAudioContext; if(AC) mic.ac=new AC(); }catch(e){}
+    micSet('wait','Mo mendengarkan…');
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+      if(!document.getElementById('doaMic')){ st.getTracks().forEach(function(t){t.stop();}); return; }
+      var chunks=[], mr; mic.st=st; try{ mr=new MediaRecorder(st); }catch(e){ micFree(); micCheer(); return; }
+      mic.mr=mr; mr.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      mr.onstop=function(){ cancelAnimationFrame(mic.raf); if(mic.st){ mic.st.getTracks().forEach(function(t){t.stop();}); mic.st=null; }
+        try{ if(mic.ac&&mic.ac.close) mic.ac.close(); }catch(e){} mic.ac=null;
+        if(chunks.length){ if(mic.url) URL.revokeObjectURL(mic.url); mic.url=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||'audio/mp4'})); }
+        setTimeout(micPlay,150); };
+      mr.start(); moDua('dua-read'); micSet('rec','Sekarang kamu! Ketuk kalau sudah'); micBars(st); mic.t=setTimeout(micStop,8000);
+    }).catch(function(){ micFree(); micCheer(); });
+  });
+
   document.getElementById('doaLanjut').addEventListener('click',function(){
     if(!doneAll)return;
-    speechSynthesis.cancel(); try{au.pause();}catch(e){}
+    speechSynthesis.cancel(); try{au.pause();}catch(e){} micFree(); Hand.hide();
     wrap.innerHTML=
       '<div class="amin-scr" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 18px 18px;text-align:center;">'
       +'<img class="amin-mo" src="mo-dream/mo5-dua-amin.webp" alt="Baby Mo">'
@@ -2223,6 +2497,9 @@ function buildBlanket(wrap,done){
   var W=300, H=390, Y0=308, Y1=198, BOT=386;           // quilt top edge: down by his knees → tucked up to the shoulders
   var p=0, v=0, target=0, dragging=false, finished=false, settled=true, raf=0, last=0;
   var fx=150, bulge=0, phase=0, startY=0, startP=0, pxPerUnit=1, lastMoveT=0, lastMoveP=0, fling=0;
+  /* 21 Dec 2026: the bed step is a little bedtime ritual — dust the bed 3× (sunnah) → Mo hops in → blanket →
+     goodnight to the family → lights off (ceiling stars glow, one new star a night) → sleep on the right side */
+  var stage='dust', dusts=0, dx0=0, dusting=false, lightsOff=false, famDone={}, hT=0;
 
   function twinkle(x,y,r,d){ return '<g class="twk" style="animation-delay:'+d+'s">'+IC.star5(x,y,r,'#FFE7A3')+'</g>'; }
   var room=
@@ -2264,6 +2541,39 @@ function buildBlanket(wrap,done){
     +'<path id="qPipe" fill="none" stroke="#FFD36B" stroke-width="2.2" stroke-dasharray="1 6" stroke-linecap="round"/>'
     +'<path id="qShine" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>'
     +'</svg>';
+  var FAM=[{k:'umi',n:'Umi'},{k:'abi',n:'Abi'},{k:'ais',n:'Ais'},{k:'adam',n:'Kak Adam'}];
+  FAM.forEach(function(f){ var i=new Image(); i.src='mo-dream/fam/'+f.k+'.webp'; });
+  var DR=(window.BM_DREAM&&BM_DREAM.load)?BM_DREAM.load():{nights:[]};
+  var tonightNew=!(window.BM_DREAM&&DR.last===BM_DREAM.night());
+  var have=Math.min(40, DR.total!=null?DR.total:(DR.nights||[]).length);
+  /* glow-in-the-dark stars on the wall above the bed: one for every bedtime finished (up to 40), the newest one
+     pops in tonight. They live in the band between the step title and the headboard (outside the scene's soft top
+     fade), never over the window or the lamp. */
+  function ceilStars(bw,bh,ex){
+    var out='', seed=7, n=Math.min(41,have+(tonightNew?1:0)), placed=[], gx=Math.max(4.4,2400/Math.max(bw,1)*.9/10), gy=Math.max(5,1400/Math.max(bh,1)/10);
+    function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+    function bad(x,y){ return ex.some(function(r){ return x>r[0]&&x<r[2]&&y>r[1]&&y<r[3]; })||placed.some(function(q){return Math.abs(q[0]-x)<gx&&Math.abs(q[1]-y)<gy;}); }
+    for(var i=0;i<n;i++){
+      var x,y,t=0; do{ x=3+rnd()*94; y=6+rnd()*86; t++; } while(t<90&&bad(x,y));
+      placed.push([x,y]); var z=(1.2+rnd()*1.3).toFixed(2), nw=tonightNew&&i===n-1;
+      out+='<i class="cs'+(nw?' nw':'')+'" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;--z:'+z+';animation-delay:-'+(rnd()*3).toFixed(2)+'s">'+IC.star+'</i>';
+    }
+    return out;
+  }
+  function placeCeil(){
+    var cl=document.getElementById('ceil'), hd=document.getElementById('blh'); if(!cl||!hd||!sc.isConnected) return;
+    var wr=wrap.getBoundingClientRect(), r=sc.getBoundingClientRect(), hb=hd.getBoundingClientRect();
+    var top=hb.bottom-wr.top+4, bot=r.top-wr.top+r.height*.15, h=Math.max(30,bot-top);
+    cl.style.cssText='left:'+(r.left-wr.left)+'px;top:'+top+'px;width:'+r.width+'px;height:'+h+'px';
+    var yOf=function(sy){ return ((r.top-wr.top+r.height*sy/390)-top)/h*100; };
+    var key=Math.round(r.width)+'x'+Math.round(h); if(cl.dataset.k===key) return; cl.dataset.k=key;
+    var nw=cl.querySelector('.cs.nw.pop');
+    cl.innerHTML=ceilStars(r.width,h,[[66,yOf(10),97,200],[4,yOf(26),26,200],[30,yOf(48),70,200]]);
+    if(nw){ var n2=cl.querySelector('.cs.nw'); if(n2) n2.classList.add('pop'); }
+  }
+  /* the night-light colour grows with full moons (7 nights in a row each) */
+  (function(){ var c=NIGHTLIGHT[Math.min(NIGHTLIGHT.length-1, DR.moons||0)], g=document.getElementById('bgLamp'); if(!g) return;
+    var st=g.querySelectorAll('stop'); st[0].setAttribute('stop-color',c.a); st[1].setAttribute('stop-color',c.b); st[2].setAttribute('stop-color',c.b); })();
   var fxl=
     '<svg class="bedfx" viewBox="0 0 300 390" aria-hidden="true"><rect id="bedDim" width="300" height="390" fill="#05031C" opacity="0"/></svg>';
 
@@ -2280,8 +2590,13 @@ function buildBlanket(wrap,done){
     +'<path d="M26 262Q90 248 150 254Q210 248 274 262" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".55"/></svg>'
     +quilt+fxl
     +'<div class="bedzz"><b>z</b><b>z</b><b>Z</b></div>'
-    +'<div class="bedhint" id="bhn"><i class="ar">'+IC.chev.replace('<svg','<svg style="transform:rotate(-90deg)"')+'</i><i class="hh">'+IC.hand+'</i></div>'
+    +'<div class="bedhint off" id="bhn"><i class="ar">'+IC.chev.replace('<svg','<svg style="transform:rotate(-90deg)"')+'</i><i class="hh">'+IC.hand+'</i></div>'
+    +'<div class="bdust" id="bdust" aria-hidden="true"></div><b class="bdc" id="bdc" aria-hidden="true"></b>'
+    +'<button type="button" class="blamp" id="blamp" aria-label="Matikan lampu"></button>'
+    +'<div class="bfam" id="bfam">'+FAM.map(function(f){ return '<button type="button" class="bfm" data-k="'+f.k+'" aria-label="'+f.n+'"><span class="bfm-p"><img src="mo-dream/fam/'+f.k+'.webp" alt="" draggable="false"></span><b>'+f.n+'</b><i class="bfm-h">'+IC.heart+'</i></button>'; }).join('')+'</div>'
     +'</div></div>';
+  var sc0=document.getElementById('bsc'); if(sc0) sc0.classList.add('empty');
+  var ceil=document.createElement('div'); ceil.className='ceil'; ceil.id='ceil'; ceil.setAttribute('aria-hidden','true'); wrap.style.position='relative'; wrap.appendChild(ceil);
 
   var sc=document.getElementById('bsc'), dz=document.getElementById('dz'), hint=document.getElementById('bhn');
   var E={body:document.getElementById('qBody'),shade:document.getElementById('qShade'),cuff:document.getElementById('qCuff'),cuffSh:document.getElementById('qCuffSh'),
@@ -2293,6 +2608,7 @@ function buildBlanket(wrap,done){
     var full=document.getElementById('s-steps').classList.contains('bedstep'); if(full){ aw=r.width; ah=r.height; }
     var w=Math.max(200,Math.min(aw, ah*W/H, full?2000:520)); sc.style.width=w+'px'; sc.style.height=(w*H/W)+'px';
     pxPerUnit=(Y0-Y1)*(w/W);
+    setTimeout(placeCeil,0);
   }
   /* the scalloped, finger-bulged, rumpled top edge as a smooth path */
   function edge(Y,off){
@@ -2331,10 +2647,10 @@ function buildBlanket(wrap,done){
     });
     var hy=(Y+8)*(sc.clientHeight/H)-112; hint.style.top=hy+'px';
     var cov=Math.max(0,Math.min(1,p));
-    E.dim.setAttribute('opacity',finished?'.5':(cov*.12).toFixed(3));
+    E.dim.setAttribute('opacity',lightsOff?'.55':(cov*.12).toFixed(3));
     dz.setAttribute('aria-valuenow',Math.round(cov*100));
-    sc.classList.toggle('asleep',finished||p>.62);
-    sc.classList.toggle('half',!finished&&p>.28&&p<=.62);
+    sc.classList.toggle('asleep',lightsOff);
+    sc.classList.toggle('half',!lightsOff&&p>.28&&stage!=='family');
   }
   function step(ts){
     var dt=last?Math.min(.034,(ts-last)/1000):1/60; last=ts;
@@ -2348,7 +2664,7 @@ function buildBlanket(wrap,done){
     draw();
     if(!dragging&&Math.abs(target-p)<.002&&Math.abs(v)<.01&&bulge<.2&&fling<.05){
       p=target; v=0; draw(); raf=0;
-      if(target===1&&!finished) finish();
+      if(target===1&&!finished) startFamily();
       if(target===0&&!finished) hint.classList.remove('off');
       return;
     }
@@ -2356,16 +2672,64 @@ function buildBlanket(wrap,done){
   }
   function kick(){ if(!raf){ last=0; raf=requestAnimationFrame(step); } }
 
+  function head(t,h,ic0){ var a=document.getElementById('blt'), b=document.getElementById('blh'); if(a) a.innerHTML=ic(ic0||'moon')+'<span>'+t+'</span>'; if(b) b.textContent=h; }
+  function handLater(ms){ clearTimeout(hT); hT=setTimeout(function(){ if(!sc.isConnected||finished) return;
+    if(stage==='dust') Hand.show({el:sc,mode:'swipe',fx:.28,fy:.6,dx:Math.min(160,sc.clientWidth*.42),dy:0});
+    else if(stage==='family'){ var b=document.querySelector('.bfm:not(.ok)'); if(b) Hand.show({el:b,mode:'tap',fy:.42}); else Hand.show({el:document.getElementById('blamp'),mode:'tap'}); }
+    else if(stage==='lamp') Hand.show({el:document.getElementById('blamp'),mode:'tap'}); },ms==null?3500:ms); }
+  function whoosh(){ var ctx=getACtx(); if(!ctx) return;
+    try{ var n=Math.floor(ctx.sampleRate*.45), buf=ctx.createBuffer(1,n,ctx.sampleRate), d=buf.getChannelData(0); for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
+      var src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(), t=ctx.currentTime; src.buffer=buf; f.type='bandpass'; f.Q.value=1.2;
+      f.frequency.setValueAtTime(400,t); f.frequency.exponentialRampToValueAtTime(1800,t+.4); g.gain.value=.35; src.connect(f); f.connect(g); g.connect(ctx.destination); src.start(t); }catch(e){} }
+  function dust(dir){
+    if(stage!=='dust'||dusts>=3) return; dusts++; vib(35); whoosh();
+    sc.classList.remove('kibas','kl','kr'); void sc.offsetWidth; sc.classList.add('kibas',dir<0?'kl':'kr');
+    var fxb=document.getElementById('bdust');
+    if(!RM) for(var i=0;i<10;i++){ var k=document.createElement('i'); k.style.left=(22+Math.random()*56)+'%'; k.style.top=(52+Math.random()*22)+'%';
+      k.style.setProperty('--x',((dir<0?-1:1)*(20+Math.random()*60)).toFixed(0)+'px'); k.style.setProperty('--y',(-30-Math.random()*70).toFixed(0)+'px'); k.style.animationDelay=(i*25)+'ms';
+      fxb.appendChild(k); setTimeout(function(x){return function(){x.remove();};}(k),1100); }
+    var c=document.getElementById('bdc'); c.textContent=dusts; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
+    if(dusts>=3) setTimeout(hopIn,750); else handLater(3500);
+  }
+  function hopIn(){
+    stage='quilt'; Hand.hide(); sc.classList.remove('empty'); sc.classList.add('hop'); bubbleSound(); vib(40);
+    head('Tarik Selimut','Seret selimut ke atas untuk tidur!'); speakMom('Ayo naik ke kasur. Tarik selimutnya ke atas, ya.');
+    setTimeout(function(){ hint.classList.remove('off'); },700);
+  }
+  function startFamily(){
+    if(stage!=='quilt') return; stage='family'; hint.classList.add('off'); sc.classList.add('fam'); draw();
+    head('Pamit Tidur','Ketuk untuk bilang selamat tidur','heart'); speakMom('Ucapkan selamat tidur untuk keluarga.');
+    handLater(1800);
+  }
+  function sayNight(b){
+    var k=b.dataset.k, f=FAM.filter(function(x){return x.k===k;})[0]; if(!f) return;
+    b.classList.remove('hi'); void b.offsetWidth; b.classList.add('hi','ok'); vib(30); bubbleSound();
+    speakMom('Selamat tidur, '+f.n+'!');
+    if(!famDone[k]){ famDone[k]=1; if(Object.keys(famDone).length>=FAM.length) setTimeout(function(){ if(stage==='family') startLamp(); },1400); else handLater(3000); }
+  }
+  function startLamp(){
+    if(stage!=='family') return; stage='lamp'; sc.classList.add('lampq'); draw();
+    head('Matikan Lampu','Ketuk lampunya','moon'); speakMom('Sekarang matikan lampunya.'); handLater(1600);
+  }
+  function lightsOut(){
+    if(lightsOff||(stage!=='lamp'&&stage!=='family')) return; lightsOff=true; stage='done'; Hand.hide(); clearTimeout(hT);
+    var ctx=getACtx(); if(ctx){ try{ var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime; o.type='square'; o.frequency.setValueAtTime(1800,t); o.frequency.exponentialRampToValueAtTime(600,t+.03);
+      g.gain.setValueAtTime(.06,t); g.gain.exponentialRampToValueAtTime(.0001,t+.05); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.06); }catch(e){} }
+    sc.classList.remove('fam','lampq'); sc.classList.add('dark'); draw(); finish();
+  }
   function finish(){
     if(finished)return; finished=true; vib([80,40,120]); sparkleSound();
     hint.classList.add('off'); sc.classList.add('asleep'); document.getElementById('pfill').style.width='100%';
     E.dim.setAttribute('opacity','.5'); E.lamp.style.opacity='.12';
     document.getElementById('bmo').classList.add('breathe');
-    var t=document.getElementById('blt'); if(t) t.innerHTML=ic('zzz')+'<span>Selamat Tidur!</span>';
-    var h=document.getElementById('blh'); if(h) h.textContent='Baby Mo sudah tidur...';
-    setTimeout(done,2300);
+    head('Selamat Tidur!','Tidur miring ke kanan, ya','zzz');
+    var cl=document.getElementById('ceil'); if(cl) cl.classList.add('dark');
+    if(tonightNew){ var nw=document.querySelector('#ceil .cs.nw'); if(nw) setTimeout(function(){ nw.classList.add('pop'); sparkleSound(); },900); }
+    setTimeout(function(){ speakMom('Tidur miring ke kanan, ya. Selamat tidur!'); },500);
+    setTimeout(done,tonightNew?4200:3400);
   }
   function release(){
+    if(dusting){ dusting=false; if(stage==='dust') handLater(3500); }
     if(!dragging)return; dragging=false;
     var vel=(lastMoveP-startP)/Math.max(.05,(performance.now()-lastMoveT)/1000);   // not used for direction alone
     target=(p>.5||v>2.2)?1:0;
@@ -2374,12 +2738,15 @@ function buildBlanket(wrap,done){
   }
   dz.addEventListener('pointerdown',function(e){
     if(finished)return; e.preventDefault();
+    if(stage==='dust'){ dusting=true; dx0=e.clientX; try{dz.setPointerCapture(e.pointerId);}catch(_){} return; }
+    if(stage!=='quilt') return;
     dragging=true; startY=e.clientY; startP=p; target=p; hint.classList.add('off'); fit();
     var r=sc.getBoundingClientRect(); fx=Math.max(30,Math.min(270,(e.clientX-r.left)/r.width*W));
     try{dz.setPointerCapture(e.pointerId);}catch(_){}
     lastMoveT=performance.now(); lastMoveP=p; kick();
   });
   dz.addEventListener('pointermove',function(e){
+    if(dusting&&stage==='dust'){ var ddx=e.clientX-dx0; if(Math.abs(ddx)>Math.min(70,sc.clientWidth*.18)){ dust(ddx); dx0=e.clientX; } return; }
     if(!dragging||finished)return;
     var t=startP+(startY-e.clientY)/pxPerUnit;
     if(t>1) t=1+(t-1)*.25; if(t<0) t*=.25;                               // rubber band past the ends
@@ -2390,16 +2757,82 @@ function buildBlanket(wrap,done){
   dz.addEventListener('pointerup',release); dz.addEventListener('pointercancel',release); dz.addEventListener('lostpointercapture',release);
   dz.addEventListener('keydown',function(e){
     if(finished)return;
+    if(stage==='dust'&&(e.key===' '||e.key==='Enter'||e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); dust(e.key==='ArrowLeft'?-1:1); return; }
+    if(stage!=='quilt') return;
     if(e.key==='ArrowUp'||e.key===' '||e.key==='Enter'){ e.preventDefault(); hint.classList.add('off'); target=1; fling=4; kick(); }
   });
   window.addEventListener('resize',function(){ if(document.body.contains(sc)){ fit(); draw(); } });
+  document.querySelectorAll('.bfm').forEach(function(b){ b.addEventListener('pointerdown',function(e){ e.stopPropagation(); }); b.addEventListener('click',function(){ if(stage==='family') sayNight(b); }); });
+  var lb=document.getElementById('blamp'); lb.addEventListener('pointerdown',function(e){ e.stopPropagation(); }); lb.addEventListener('click',lightsOut);
+  head('Kibas Kasur','Kibas kasurnya 3 kali. Bismillah!');
+  setTimeout(function(){ if(stage==='dust') speakMom('Bismillah. Kibas kasurnya tiga kali, ya.'); },500);
+  handLater(1400);
   fit(); draw();
   requestAnimationFrame(function(){ fit(); draw(); });
 }
 
+
+/* ══════════════════════════════════════════
+   SLEEP SOUNDS (21 Dec 2026): lullaby, rain or sea on the sleep screen, with a 10 / 20 / 30 minute timer that
+   fades the sound out. Rain and sea are made live with Web Audio (no files). The choice is remembered.
+══════════════════════════════════════════ */
+var SleepSnd=(function(){
+  var KEY='bm_dream_snd', cur='off', nodes=null, tmr=0, endAt=0, iv=0;
+  function pref(){ try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}'); return {s:o.s||'lagu',m:o.m||20}; }catch(e){ return {s:'lagu',m:20}; } }
+  function savePref(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  function noise(ctx,kind){
+    var len=ctx.sampleRate*6, buf=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var ch=0;ch<2;ch++){ var d=buf.getChannelData(ch), last=0, b=[0,0,0];
+      for(var i=0;i<len;i++){ var w=Math.random()*2-1;
+        if(kind==='sea'){ last=(last+.02*w)/1.02; d[i]=last*3.2; }                       // brown noise: deep surf
+        else { b[0]=.99765*b[0]+w*.099; b[1]=.963*b[1]+w*.2965; b[2]=.57*b[2]+w*1.0526; d[i]=(b[0]+b[1]+b[2]+w*.1848)*.12; } }  // pink noise: rain
+      var f=Math.floor(ctx.sampleRate*.5); for(var j=0;j<f;j++){ var k=j/f; d[len-f+j]=d[len-f+j]*(1-k)+d[j]*k; } }   // seamless loop
+    return buf;
+  }
+  function stopNoise(sec){ if(!nodes) return; var n=nodes; nodes=null; try{ var t=n.ctx.currentTime; n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value,t); n.g.gain.linearRampToValueAtTime(0,t+(sec||.8)); }catch(e){}
+    setTimeout(function(){ try{ n.src.stop(); if(n.lfo) n.lfo.stop(); }catch(e){} },(sec||.8)*1000+120); }
+  function startNoise(kind){
+    var ctx=getACtx(); if(!ctx) return; if(ctx.state==='suspended'&&ctx.resume) ctx.resume();
+    var src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(), t=ctx.currentTime, lfo=null;
+    src.buffer=noise(ctx,kind); src.loop=true; f.type='lowpass'; f.frequency.value=kind==='sea'?520:2600;
+    src.connect(f); f.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(kind==='sea'?.5:.32,t+3);
+    if(kind==='sea'){ lfo=ctx.createOscillator(); var lg=ctx.createGain(); lfo.frequency.value=1/9; lg.gain.value=.28; lfo.connect(lg); lg.connect(g.gain); lfo.start(); }
+    src.start(); nodes={ctx:ctx,src:src,g:g,lfo:lfo};
+  }
+  function set(s,fadeIn){
+    if(s===cur) return; if(cur==='lagu') LUL.fade(.8); stopNoise(); cur=s;
+    if(s==='lagu') LUL.start(fadeIn||2); else if(s==='rain'||s==='sea') startNoise(s);
+    paint();
+  }
+  function timer(m){ clearTimeout(tmr); clearInterval(iv); endAt=Date.now()+m*60000;
+    tmr=setTimeout(function(){ if(cur==='lagu') LUL.fade(30); else stopNoise(30); cur='off'; endAt=0; paint();
+      var dim=document.getElementById('sleepdim'); if(dim) dim.style.opacity='.94'; },m*60000);
+    iv=setInterval(paint,30000); paint(); }
+  function paint(){
+    var b=document.getElementById('sndBox'); if(!b) return; var p=pref();
+    b.querySelectorAll('[data-s]').forEach(function(x){ x.classList.toggle('on',x.dataset.s===cur); x.setAttribute('aria-pressed',x.dataset.s===cur); });
+    b.querySelectorAll('[data-m]').forEach(function(x){ x.classList.toggle('on',+x.dataset.m===p.m&&cur!=='off'); });
+    var l=document.getElementById('sndLeft'); if(l) l.textContent=cur!=='off'&&endAt?Math.max(1,Math.round((endAt-Date.now())/60000))+' menit lagi':'';
+  }
+  function ui(){
+    var S=[['lagu','Lagu','<path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="7" cy="17" r="2.6" fill="currentColor"/><circle cx="17" cy="15" r="2.6" fill="currentColor"/>'],
+      ['rain','Hujan','<path d="M7 13a4 4 0 0 1 .6-8A5.5 5.5 0 0 1 18 7a3 3 0 0 1-.5 6Z" fill="currentColor"/><path d="M8 16l-1 3M12 16l-1 3M16 16l-1 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+      ['sea','Ombak','<path d="M3 10q3-3 6 0t6 0 6 0M3 15q3-3 6 0t6 0 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'],
+      ['off','Senyap','<path d="M4 9h4l5-4v14l-5-4H4Z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>']];
+    return '<div class="snd" id="sndBox"><div class="snd-r">'+S.map(function(x){ return '<button type="button" class="snd-c" data-s="'+x[0]+'" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">'+x[2]+'</svg><span>'+x[1]+'</span></button>'; }).join('')+'</div>'
+      +'<div class="snd-r snd-t">'+[10,20,30].map(function(m){ return '<button type="button" class="snd-m" data-m="'+m+'">'+m+' menit</button>'; }).join('')+'<small id="sndLeft"></small></div></div>';
+  }
+  function mount(box){
+    box.insertAdjacentHTML('beforeend',ui()); var p=pref();
+    box.querySelectorAll('[data-s]').forEach(function(x){ x.addEventListener('click',function(){ var q=pref(); q.s=x.dataset.s; savePref(q); set(q.s); if(q.s!=='off') timer(q.m); else { clearTimeout(tmr); endAt=0; paint(); } }); });
+    box.querySelectorAll('[data-m]').forEach(function(x){ x.addEventListener('click',function(){ var q=pref(); q.m=+x.dataset.m; savePref(q); if(cur==='off'){ set(q.s==='off'?'lagu':q.s); } timer(q.m); }); });
+    set(p.s,7); if(p.s!=='off') timer(p.m); else paint();
+  }
+  function stopAll(){ clearTimeout(tmr); clearInterval(iv); LUL.stop(); stopNoise(.3); cur='off'; }
+  return {mount:mount,stop:stopAll};
+})();
 /* ── SLEEP MODE ── */
 function startSleep(){
-  LUL.start();
   try{ window.BabyMo&&BabyMo.daily&&BabyMo.daily.mark('dreamtime','sleep'); }catch(e){}
   var viz=document.getElementById('viz');
   [2,3,5,4,7,5,4,3,5,7].forEach(function(h,i){
@@ -2447,6 +2880,7 @@ function startSleep(){
     if (d.last === n) return res;
     d.count = (d.last === shift(n, -1)) ? d.count + 1 : 1;
     d.last = n; d.best = Math.max(d.best || 0, d.count); d.nights.push(n);
+    d.total = (d.total != null ? d.total + 1 : d.nights.length);
     res.isNew = true;
     if (d.count % 7 === 0) {
       d.moons = (d.moons || 0) + 1; res.full = true;
@@ -2602,11 +3036,12 @@ function startSleep(){
   startSleep = function(){
     _startSleep();
     var res = recordNight(), d = load(), box = document.getElementById('sleepExtra');
-    box.innerHTML = (res.full ? '<div class="fullmoon">'+ic('fullmoon','dt-inl')+' '+L('Bulan purnama! 7 malam berturut-turut · +3', 'Full moon! 7 nights in a row · +3')+ic('star','dt-inl')+'</div>' : '')
+    box.innerHTML = (res.full ? '<div class="fullmoon">'+ic('fullmoon','dt-inl')+' '+L('Bulan purnama! 7 malam berturut-turut · +3', 'Full moon! 7 nights in a row · +3')+ic('star','dt-inl')+'</div>'+(function(){ var nl=NIGHTLIGHT[Math.min(NIGHTLIGHT.length-1,res.d.moons||0)]; return '<div class="nlnew"><i style="background:radial-gradient(circle,'+nl.a+','+nl.b+')"></i>'+L('Lampu tidur baru: ','New night-light: ')+nl.n[EN?1:0]+'!</div>'; })() : '')
       + '<button class="moonbox" type="button" id="sleepMoon">'+moonHtml(d, true)+'</button>'
       + '<button class="storychip" type="button" id="sleepStory" style="margin:0">'+ic('book','','width:22px;height:22px')+'<span>'+L('Dengar cerita malam ini', "Hear tonight's story")+'</span></button>';
     document.getElementById('sleepMoon').addEventListener('click', openStory);
     document.getElementById('sleepStory').addEventListener('click', openStory);
+    SleepSnd.mount(box);
     renderHome();
   };
   // a page left open past midnight: refresh when it comes back
@@ -2659,6 +3094,196 @@ html[data-bm-theme="classic"] #doaLanjut.aam:disabled .aam-lock{background:#2E32
   #s-home .dh-go .gbtn{min-height:68px}
   #s-steps.bedstep .bedwrap{align-items:flex-end!important;padding-bottom:8vh!important;background:linear-gradient(180deg,transparent calc(100% - 8vh - 40px),#1A1550 calc(100% - 8vh - 2px))}
 }
+</style>
+<style id="dt-1221">
+/* 21 Dec 2026 — brushing: a big smile with sugar bugs that pop off the teeth */
+#s-steps .bzone.mz{height:auto!important;max-width:min(330px,86vw)!important;aspect-ratio:300/126;padding:0;background:#FFE3EA!important;border:3px solid #FFC7D4!important;overflow:visible}
+#s-steps .bzone.mz.v{max-width:min(330px,86vw)!important}
+#s-steps .bzone.mz .mouth{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:19px}
+#s-steps .bzone.mz .barr{z-index:2;color:#C9496B!important;padding:0 2px}
+#s-steps .bzone.mz.v .barr{padding:0;left:auto;right:-4px;width:30px;justify-content:space-between}
+#s-steps .bzone.mz.go .barr{opacity:0;transition:opacity .3s}
+#s-steps .bzone.mz .bbr{z-index:3;width:70px;height:70px;filter:drop-shadow(0 4px 8px rgba(40,30,120,.35))}
+#s-steps .bzone.mz.ok{border-color:#2FBF71!important;background:#E8FFF2!important}
+.sbug .sbw{animation:sbWig 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes sbWig{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-2px)}}
+.sbug.pop .sbw{animation:sbPop .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes sbPop{40%{transform:scale(1.35)}100%{transform:scale(0) rotate(40deg);opacity:0}}
+.bug-sp{position:fixed;z-index:90;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0 30%,#BDF5EC 60%,transparent 70%);animation:bugSp .65s ease-out forwards}
+@keyframes bugSp{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@media (max-height:700px){#s-steps .bzone.mz{max-width:min(270px,80vw)!important}}
+@media (prefers-reduced-motion:reduce){.sbug .sbw{animation:none}}
+/* the teaching hand */
+.thand{position:fixed;left:0;top:0;z-index:75;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s}
+.thand.on{opacity:1}
+.thand .th-h{position:absolute;left:-24px;top:-4px;display:block;filter:drop-shadow(0 4px 6px rgba(40,30,120,.35))}
+.thand .th-ring{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;border:4px solid #7B61FF;background:rgba(123,97,255,.16);opacity:0}
+.thand .th-ghost{position:absolute;left:-30px;top:-46px;width:60px;height:60px;opacity:0}
+.thand .th-ghost .dic,.thand .th-ghost svg{width:100%;height:100%}
+.thand.on.tap .th-h{animation:thTap 1.5s ease-in-out infinite}
+.thand.on.tap .th-ring{animation:thRing 1.5s ease-out infinite}
+@keyframes thTap{0%,100%{transform:translate(8px,12px)}35%{transform:translate(0,0)}45%{transform:translate(0,0) scale(.86)}60%{transform:translate(0,0)}}
+@keyframes thRing{0%,40%{opacity:0;transform:scale(.4)}46%{opacity:1;transform:scale(.6)}85%,100%{opacity:0;transform:scale(1.5)}}
+.thand.on.drag .th-h,.thand.on.drag .th-ghost{animation:thDrag 2.6s cubic-bezier(.45,0,.35,1) infinite}
+.thand.on.drag .th-ghost{opacity:.9}
+@keyframes thDrag{0%{transform:translate(0,0);opacity:0}12%{transform:translate(0,0);opacity:1}22%{transform:translate(0,0) scale(.9);opacity:1}72%{transform:translate(var(--dx),var(--dy)) scale(.9);opacity:1}84%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.thand.on.swipe .th-h{animation:thSwipe 1.8s ease-in-out infinite}
+@keyframes thSwipe{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--dx),var(--dy))}}
+@media (prefers-reduced-motion:reduce){.thand.on .th-h,.thand.on .th-ring,.thand.on .th-ghost{animation:none!important}}
+
+/* pajamas: Mo glows as a drop target while a piece is dragged */
+.pjmo .pjspot{transition:opacity .25s,transform .25s}
+.pjmo.dropme::after{content:"";position:absolute;inset:6% 14%;border-radius:50%;border:4px dashed rgba(255,226,140,.75);pointer-events:none;animation:pjRing 1.4s linear infinite}
+.pjmo.near::after{border-style:solid;border-color:#FFE28C;box-shadow:0 0 30px rgba(255,226,140,.6),inset 0 0 30px rgba(255,226,140,.35)}
+@keyframes pjRing{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pjmo.dropme::after{animation:none}}
+
+/* bed step ritual: dust the bed → blanket → goodnight family → lights off */
+.bedscene{container-type:inline-size}
+.bedscene.empty .bedmo{opacity:0;transform:translateY(8%) scale(.92)}
+.bedscene .bedmo{transition:opacity .45s ease,transform .55s cubic-bezier(.3,1.5,.5,1)}
+.bedscene.hop .bedmo{animation:bedHop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bedHop{0%{transform:translateY(10%) scale(.9)}55%{transform:translateY(-4%) scale(1.03)}100%{transform:none}}
+.bedscene.kibas .bedsheet{animation:kibas .6s ease-out;transform-origin:50% 70%}
+.bedscene.kibas.kl .bedsheet{animation-name:kibasL}
+@keyframes kibas{25%{transform:skewX(-7deg) translateX(3%)}55%{transform:skewX(4deg) translateX(-1.5%)}}
+@keyframes kibasL{25%{transform:skewX(7deg) translateX(-3%)}55%{transform:skewX(-4deg) translateX(1.5%)}}
+.bdust{position:absolute;inset:0;pointer-events:none}
+.bdust i{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#FFF8DA 0 35%,rgba(255,231,163,.6) 60%,transparent 72%);animation:dustUp 1s ease-out forwards}
+@keyframes dustUp{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+.bdc{position:absolute;left:50%;top:44%;width:19cqw;height:19cqw;margin:-9.5cqw 0 0 -9.5cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font:900 11cqw/1 'Fredoka','Nunito',sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#B9A8FF,#6A55E8);box-shadow:0 0 0 1cqw rgba(255,255,255,.35),0 10px 24px -8px rgba(30,20,100,.7);opacity:0;pointer-events:none}
+.bdc.on{animation:bdc 1s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes bdc{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9) translateY(-20%)}}
+.ceil{position:absolute;pointer-events:none;z-index:1}
+.ceil .cs{position:absolute;width:calc(var(--z)*4px + 6px);height:calc(var(--z)*4px + 6px);margin:-6px 0 0 -6px;opacity:.2;filter:saturate(.3);transition:opacity 1.2s,filter 1.2s}
+.ceil .cs .dic{width:100%;height:100%}
+.ceil .cs.nw{opacity:0;transform:scale(0)}
+.ceil.dark .cs{opacity:1;filter:drop-shadow(0 0 5px rgba(255,236,160,.95)) drop-shadow(0 0 12px rgba(255,214,110,.6));animation:csTw 3s ease-in-out infinite}
+.ceil.dark .cs.nw{opacity:0}
+.ceil.dark .cs.nw.pop{animation:csNew 1.1s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes csTw{0%,100%{transform:scale(1)}50%{transform:scale(.82)}}
+@keyframes csNew{0%{opacity:0;transform:scale(0) rotate(-60deg)}60%{opacity:1;transform:scale(2.2) rotate(10deg)}100%{opacity:1;transform:scale(1.25)}}
+.blamp{position:absolute;left:3%;top:6%;width:22%;height:16%;border:0;background:transparent;border-radius:50%;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bedscene.lampq .blamp{box-shadow:0 0 0 3px rgba(255,231,163,.7),0 0 26px 6px rgba(255,214,110,.45);animation:lampQ 1.6s ease-in-out infinite}
+@keyframes lampQ{50%{box-shadow:0 0 0 6px rgba(255,231,163,.25),0 0 34px 10px rgba(255,214,110,.25)}}
+.bedscene.dark #bedLamp{opacity:0!important;transition:opacity .25s}
+.bfam{position:absolute;left:3%;right:3%;bottom:4%;display:flex;justify-content:center;gap:2.4%;opacity:0;transform:translateY(18%);transition:opacity .45s,transform .55s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.bedscene.fam .bfam,.bedscene.lampq .bfam{opacity:1;transform:none;pointer-events:auto}
+.bfm{position:relative;flex:0 0 22.5%;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1cqw;-webkit-tap-highlight-color:transparent}
+.bfm-p{display:block;width:100%;aspect-ratio:1;border-radius:26%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#F4EEFF,#C9BCFF 70%,#9F8CF0);
+  box-shadow:0 0 0 .9cqw #fff,0 1.6cqw 3.4cqw -1cqw rgba(20,12,60,.65);transition:transform .25s}
+.bfm-p img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(4%)}
+.bfm b{font:900 3.6cqw/1.1 'Nunito',sans-serif;color:#fff;text-shadow:0 1px 4px rgba(20,12,60,.8);white-space:nowrap}
+.bfm.ok .bfm-p{box-shadow:0 0 0 .9cqw #FFE28C,0 0 3cqw rgba(255,226,140,.6),0 1.6cqw 3.4cqw -1cqw rgba(20,12,60,.65)}
+.bfm.hi .bfm-p{animation:bfmHi .6s cubic-bezier(.3,1.7,.5,1)}
+.bfm.hi .bfm-p img{animation:bfmWave .9s ease-in-out}
+@keyframes bfmHi{40%{transform:scale(1.14) rotate(-4deg)}70%{transform:scale(.97) rotate(2deg)}}
+@keyframes bfmWave{30%{transform:translateY(-2%) rotate(-5deg)}60%{transform:translateY(3%) rotate(4deg)}}
+.bfm-h{position:absolute;left:50%;top:0;width:9cqw;height:9cqw;margin-left:-4.5cqw;opacity:0;pointer-events:none}
+.bfm-h .dic{width:100%;height:100%}
+.bfm.hi .bfm-h{animation:bfmH 1.2s ease-out}
+@keyframes bfmH{0%{opacity:0;transform:translateY(0) scale(.4)}25%{opacity:1;transform:translateY(-40%) scale(1.1)}100%{opacity:0;transform:translateY(-160%) scale(.9)}}
+.nlnew{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px auto 8px;font-size:14px;font-weight:800;color:#FFE7A3}
+.nlnew i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 12px currentColor}
+@media (prefers-reduced-motion:reduce){.ceil.dark .cs,.bedscene.lampq .blamp,.bedscene.hop .bedmo,.bedscene.kibas .bedsheet{animation:none!important}.ceil.dark .cs.nw.pop{opacity:1}}
+
+/* du'a: "Giliranmu!" mic button */
+.dmic{flex-shrink:0;width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;border:2px dashed #F0A8C8;background:#FFF2F8;color:#B0306A;font:900 15px Nunito,sans-serif;cursor:pointer;position:relative}
+.dmic[hidden]{display:none}
+.dmic .dm-ic{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF7DB0,#E0457F);color:#fff;box-shadow:0 4px 10px -4px rgba(224,69,127,.7)}
+.dmic .dm-ic svg{width:20px;height:20px}
+.dmic .dm-t{flex:1;text-align:left}
+.dmic .dm-wv{display:none;align-items:center;gap:3px;height:24px}
+.dmic .dm-wv i{width:4px;height:100%;border-radius:2px;background:#E0457F;transform:scaleY(.25);transition:transform .08s}
+.dmic.rec,.dmic.play{border-style:solid;border-color:#E0457F;background:#FFE3EF}
+.dmic.rec .dm-wv,.dmic.play .dm-wv{display:flex}
+.dmic.play .dm-wv i{animation:dmB .5s ease-in-out infinite alternate}.dmic.play .dm-wv i:nth-child(2n){animation-delay:-.25s}
+@keyframes dmB{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.dmic.rec .dm-ic{animation:dmP 1.2s ease-in-out infinite}
+@keyframes dmP{50%{box-shadow:0 0 0 8px rgba(224,69,127,.18)}}
+.dmic.said{border-style:solid;border-color:#2FBF71;background:#E8FFF2;color:#16824B}.dmic.said .dm-ic{background:linear-gradient(135deg,#3ED68A,#16A362)}
+
+/* real 2-minute brush-along */
+.rb-open{display:flex;align-items:center;gap:8px;margin:12px auto 0;padding:8px 14px;border-radius:999px;border:2px solid #DCD7FF;background:#fff;color:#3A2FB0;font:800 13px Nunito,sans-serif;cursor:pointer;box-shadow:0 6px 14px -10px rgba(60,50,160,.5)}
+.rb-open .ic{width:22px;height:22px}
+.rb{position:fixed;inset:0;z-index:85;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(30,24,90,.55)}
+.rb.show{display:flex}
+.rb-card{position:relative;width:min(400px,100%);max-height:100%;overflow:auto;border-radius:30px;padding:18px 18px 16px;text-align:center;background:linear-gradient(180deg,#EEF1FF,#DCE3FF);box-shadow:0 24px 60px -20px rgba(10,6,40,.7);color:#2A247A}
+.rb-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#5A50C8;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px -6px rgba(60,50,160,.6)}
+.rb-x svg{width:18px;height:18px}
+.rb-t{font:900 19px 'Fredoka','Nunito',sans-serif;color:#3A2FB0;margin:4px 40px 2px}
+.rb-s{font:800 16px Nunito,sans-serif;color:#E0457F;min-height:22px}
+.rb-ring{--p:0deg;position:relative;width:min(56vw,220px,32vh);aspect-ratio:1;margin:10px auto 8px;border-radius:50%;padding:9px;background:conic-gradient(#2FBF71 var(--p),#CFD6FA var(--p))}
+.rb-in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#E4E8FF)}
+.rb-in img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.25) translateY(10%)}
+.rb.run .rb-in img{animation:rbBob .5s ease-in-out infinite alternate}
+@keyframes rbBob{to{transform:scale(1.25) translateY(8.5%) rotate(1.2deg)}}
+.rb-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.rb-mouth{width:130px}.rb-mouth svg{width:100%;display:block}
+.rbq{fill:transparent;transition:fill .3s}.rbq.ok{fill:rgba(47,191,113,.45)}.rbq.on{fill:rgba(255,214,90,.75);animation:rbQ 1s ease-in-out infinite}
+@keyframes rbQ{50%{fill:rgba(255,214,90,.35)}}
+.rb-time{font:900 34px 'Fredoka','Nunito',sans-serif;color:#3A2FB0;min-width:86px;font-variant-numeric:tabular-nums}
+.rb-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:18px;cursor:pointer;color:#fff;font:900 18px Nunito,sans-serif;background:linear-gradient(120deg,#16B46A,#0A9C8C 52%,#0A84B8)}
+.rb-go .pa-ic{width:34px;height:34px;border-radius:50%;background:#fff;color:#0A9C8C;display:flex;align-items:center;justify-content:center}.rb-go .pa-ic svg{width:20px;height:20px}
+.rb-tip{margin-top:10px;font:700 12.5px Nunito,sans-serif;color:#6B64B8}
+.rb.fin .rb-ring{background:conic-gradient(#2FBF71 360deg,#2FBF71 0);box-shadow:0 0 0 6px rgba(47,191,113,.2)}
+@media (prefers-reduced-motion:reduce){.rb.run .rb-in img,.rbq.on{animation:none}}
+
+/* step 3a: gratitude cards */
+.tk{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 16px 16px}
+.tk-mo{height:min(24vh,190px);flex:0 1 auto;min-height:90px}.tk-mo img{height:100%;width:auto;display:block;filter:drop-shadow(0 8px 14px rgba(60,50,160,.25))}
+.tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:420px}
+.tkc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 9px;border-radius:20px;border:3px solid #DCD7FF;background:#fff;color:#2A247A;font:900 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 10px 22px -16px rgba(60,50,160,.6);-webkit-tap-highlight-color:transparent}
+.tkc .tk-a{width:min(13vw,58px);height:min(13vw,58px)}.tkc .tk-a svg{width:100%;height:100%;display:block}
+.tkc .tk-ok{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:#2FBF71;display:none;padding:3px;box-shadow:0 0 0 3px #fff}
+.tkc .tk-ok svg{width:100%;height:100%;display:block}
+.tkc.on{border-color:#2FBF71;background:#E8FFF2}.tkc.on .tk-ok{display:block}
+.tkc.hi{animation:tkHi .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes tkHi{40%{transform:scale(1.1) rotate(-3deg)}}
+.tk-go{margin-top:auto;width:100%;max-width:420px;min-height:56px;border:0;border-radius:18px;font:900 17px Nunito,sans-serif;color:#3A2A10;background:linear-gradient(135deg,#F7C96B,#FFE29A);opacity:.45;cursor:pointer;transition:opacity .3s}
+.tk-go.ready{opacity:1;box-shadow:0 10px 22px -12px rgba(200,140,40,.8)}
+@media (max-height:700px){.tk-mo{height:19vh}.tkc{padding:7px 3px 6px;font-size:13px}.tkc .tk-a{width:44px;height:44px}.tk{gap:8px}}
+
+/* sleep screen: sounds + timer */
+.snd{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px;width:100%;max-width:340px}
+.snd-r{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center}
+.snd-c{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;padding:8px 0 6px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C9C3F2;font:800 12px Nunito,sans-serif;cursor:pointer}
+.snd-c svg{width:24px;height:24px}
+.snd-c.on{background:rgba(255,231,163,.16);border-color:rgba(255,231,163,.55);color:#FFE7A3}
+.snd-m{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#A9A2DE;font:800 12px Nunito,sans-serif;cursor:pointer}
+.snd-m.on{border-color:rgba(255,231,163,.5);color:#FFE7A3}
+.snd-t small{font:700 11.5px Nunito,sans-serif;color:#8C85C6;min-width:70px}
+@media (max-height:700px){.snd{margin-top:6px;gap:6px}.snd-c{width:56px;padding:6px 0 4px}}
+
+#sleepcontent{overflow-y:auto;-webkit-overflow-scrolling:touch;justify-content:safe center!important}
+@media (max-height:780px){#sleepcontent>div:first-child img{width:150px!important;height:150px!important}#sleepcontent>div:nth-child(2){display:none!important}#sleepcontent{gap:8px!important;padding-top:24px!important;padding-bottom:24px!important}}
+@media (max-height:600px){#sleepcontent>div:first-child img{width:110px!important;height:110px!important}#sleepcontent .moonbox{padding:8px 12px;margin-bottom:8px}}
+/* rinse: cup → bubbles → sink */
+.rz{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%;max-width:360px;margin:0 auto;position:relative;padding-bottom:26px}
+.rz button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .3s,transform .3s,filter .3s}
+.rz-cup{width:82px;height:100px;transform-origin:50% 90%}.rz-cup svg,.rz-sink svg{width:100%;height:100%;display:block;overflow:visible}
+.rz-sink{width:128px;height:108px}
+.rz-blub{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9F6FF 45%,#8EDCF7)!important;box-shadow:inset 0 -6px 14px rgba(46,143,224,.3),0 8px 18px -8px rgba(46,143,224,.6);align-self:center}
+.rz-blub b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 19px Nunito,sans-serif;color:#1C78C9}
+.rz-blub i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(160,225,250,.5));border:1.5px solid rgba(255,255,255,.9);opacity:0}
+.rz-blub i:nth-child(1){width:22px;height:22px;left:8px;top:6px}.rz-blub i:nth-child(2){width:16px;height:16px;right:10px;top:2px}.rz-blub i:nth-child(3){width:26px;height:26px;right:-4px;top:40px}
+.rz-blub i:nth-child(4){width:14px;height:14px;left:-2px;top:52px}.rz-blub i:nth-child(5){width:18px;height:18px;left:40px;top:-12px}
+.rz-blub.b{animation:rzB .45s cubic-bezier(.3,1.7,.5,1)}.rz-blub.b i{animation:rzBi .7s ease-out}
+@keyframes rzB{40%{transform:scale(1.15,.9)}70%{transform:scale(.94,1.06)}}
+@keyframes rzBi{0%{opacity:0;transform:translateY(8px) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.1)}}
+.rz:not(.s1) .rz-blub{opacity:.35;filter:saturate(.4);transform:scale(.82)}
+.rz.s1 .rz-cup,.rz.s1 .rz-sink,.rz.s0 .rz-sink,.rz.s2 .rz-cup{opacity:.45;filter:saturate(.5)}
+.rz.s3 .rz-cup,.rz.s3 .rz-blub{opacity:.45;filter:saturate(.5)}
+.rz-cup.sip{animation:rzSip .9s ease-in-out}
+@keyframes rzSip{40%,60%{transform:translate(18px,-26px) rotate(-38deg)}}
+.rz-lvl{transition:transform .6s ease}.rz-lvl.low{transform:translateY(34px)}
+.rz-swirl{opacity:0;transform-box:fill-box;transform-origin:50% 50%}.rz-sink.ok .rz-swirl{animation:rzSw 1s ease-out}
+@keyframes rzSw{0%{opacity:1;transform:rotate(0) scale(1)}100%{opacity:0;transform:rotate(240deg) scale(.3)}}
+.rz-lbl{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:17px!important}
+#s-steps.lit .rz-lbl{color:#3A2FB0}
+@media (max-height:700px){.rz{transform:scale(.86);transform-origin:50% 100%;margin-top:-10px}}
+
 </style>
 </body>
 </html>
