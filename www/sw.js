@@ -10,7 +10,7 @@
      - same-origin static → cache-first (fast), refreshed in background.
      - cross-origin (fonts) → opportunistic cache.
    ============================================================ */
-const CACHE = "babymo-games-v483";
+const CACHE = "babymo-games-v484";
 
 const SHELL = [
   "/mo-jingle/babymo-v1.mp3", "/mo-jingle/bismillah-v1.mp3",
@@ -30,10 +30,10 @@ const SHELL = [
   "/rak/shelf.json",
   "/rak/story-art.css",
   "/icons/games/buku-cerita.svg",
-  "/book/bg/bedroom-v1.webp",
-  "/book/bg/house-v1.webp",
-  "/book/bg/kitchen-v1.webp",
-  "/book/bg/living-v1.webp",
+  "/book/bg/bedroom-v2.webp",
+  "/book/bg/house-v2.webp",
+  "/book/bg/kitchen-v2.webp",
+  "/book/bg/living-v2.webp",
   "/book/fig/mo-idea.webp",
   "/book/fig/mo-ok.webp",
   "/book/fig/mo-pj.webp",
@@ -53,9 +53,9 @@ const SHELL = [
   "/book/fig/umi-think.webp",
   "/book/fig/umi-wave.webp",
   "/book/fig/umi-welcome.webp",
-  "/book/bg/bathroom-v1.webp",
-  "/book/bg/mosque-v1.webp",
-  "/book/bg/playroom-v1.webp",
+  "/book/bg/bathroom-v2.webp",
+  "/book/bg/mosque-v2.webp",
+  "/book/bg/playroom-v2.webp",
   "/book/fig/abi-arms-open-welcome.webp",
   "/book/fig/abi-dua-mat-kneel.webp",
   "/book/fig/abi-idea-point-stand.webp",
@@ -85,9 +85,11 @@ const SHELL = [
   "/book/fig/ais-watering-can.webp",
   "/book/fig/ais-wave-hello.webp",
   "/book/fig/mo-takbir-mat.webp",
-  "/book/fig/mo-w01-niat.webp",
-  "/book/fig/mo-w05-wajah.webp",
-  "/book/fig/mo-w10-doa.webp",
+  "/book/fig/mo-w01-niat-c.webp",
+  "/book/fig/mo-w05-wajah-c.webp",
+  "/book/fig/mo-w10-doa-c.webp",
+  "/book/fig/mo-wake-sit.webp",
+  "/book/fig/mo-sleep-lie.webp",
   "/book/fig/umi-hold-quran.webp",
   "/bm-hd.js",
   "/bm-emoji.js",

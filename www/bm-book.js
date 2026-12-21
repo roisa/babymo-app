@@ -35,6 +35,17 @@
             k: "cover" | "story" | "choice" | "chant" | "help" | "parent" | "end", ...}
      Heights keep the family's sizes: Mo 27% of the page, Umi 45% (adult). {n} = the child's name. */
   var FIG = "book/fig/", BGP = "book/bg/";
+  // scene "lens" per background (page.bz / page.by override): the street-view house picture is zoomed in so the
+  // lawn fills the bottom of the page and the family stands on grass in front of the house, not on the fence
+  var SCN = { house: { z: 1.55, y: 47 } };
+  var BGAR = { bathroom: 1.778, bedroom: 1.778, kitchen: 1.778, living: 1.826, mosque: 1.581, playroom: 1.745, house: 1.783 };
+  // page.bgx: the x of its cast and props is given in % of the background picture (so Mo stays at the sink on every screen shape)
+  function bgX(p, x) {
+    if (!p.bgx || !R || !R.root) return x;
+    var r = R.root.getBoundingClientRect(), Wd = r.width || 1, Ht = r.height || 1, zc = SCN[p.bg] || {}, bz = p.bz || zc.z || 1;
+    var bw = Math.max(Wd, bz * Ht * (BGAR[p.bg] || 1.778)), off = (p.fx || 50) / 100 * (bw - Wd);
+    return +((x / 100 * bw - off) / Wd * 100).toFixed(1);
+  }
   // shelf-book pages that quote a du'a word-for-word like Doa Harian: show that du'a's exact Arabic
   // (copied from babymo-doa-harian.html) and play its recorded clip. Only exact matches are listed.
   var WEBDUA = { "ayam-jago-paling-pagi": { 12: "wakeup" }, "petani-cilik-di-ruang-main": { 14: "after_eat" }, "bandara-di-ruang-main": { 5: "vehicle" },
@@ -44,7 +55,7 @@
   // figure shapes (width/height of book/fig/*.webp): Safari sizes a height-only box from the
   // image's natural width, which stretched the figures on iPad. A new figure without an entry
   // keeps its shape too (object-fit + the size is read when it loads).
-  var FIGAR = {"abi-arms-open-welcome":"458/640","abi-dua-mat-kneel":"426/507","abi-idea-point-stand":"334/639","abi-kneel-arms-open":"390/436","abi-thumbs-up-stand":"216/587","abi-tie-shoes":"223/436","abi-wave-hello":"295/619","adam-clap-cheer":"402/640","adam-crouch-pat":"466/597","adam-give-ball":"274/619","adam-high-five-mo":"571/601","adam-kneel-talk":"452/597","adam-offer":"350/640","adam-proud-hands-hips":"352/640","adam-tennis-hit-forehand":"534/587","adam-tennis-hold-ball":"325/640","adam-tennis-win-fist":"405/606","ais-cheer-fist":"347/625","ais-heart-hands-smile":"299/613","ais-hug-cat":"372/489","ais-hug-kitten":"295/451","ais-idea-point":"349/640","ais-jump-joy":"388/557","ais-sad-tears":"278/500","ais-surprised":"320/640","ais-think-question":"315/582","ais-watering-can":"328/498","ais-wave-hello":"402/601","mo-idea":"313/601","mo-ok":"312/609","mo-pj":"189/360","mo-pose03":"308/596","mo-pose12":"308/479","mo-pose24":"319/600","mo-takbir-mat":"552/504","mo-thanks":"316/606","mo-w01-niat":"469/640","mo-w05-wajah":"475/640","mo-w10-doa":"469/640","mo-wave":"310/602","mo-wow":"281/605","mo-yes":"390/613","mo-yeyy":"401/590","umi-cheer":"240/596","umi-dua":"203/595","umi-explain":"311/600","umi-hold-quran":"197/593","umi-hug-mo":"279/352","umi-offer":"202/587","umi-think":"252/607","umi-wave":"222/585","umi-welcome":"244/594"};
+  var FIGAR = {"abi-arms-open-welcome":"458/640","abi-dua-mat-kneel":"426/507","abi-idea-point-stand":"334/639","abi-kneel-arms-open":"390/436","abi-thumbs-up-stand":"216/587","abi-tie-shoes":"223/436","abi-wave-hello":"295/619","adam-clap-cheer":"402/640","adam-crouch-pat":"466/597","adam-give-ball":"274/619","adam-high-five-mo":"571/601","adam-kneel-talk":"452/597","adam-offer":"350/640","adam-proud-hands-hips":"352/640","adam-tennis-hit-forehand":"534/587","adam-tennis-hold-ball":"325/640","adam-tennis-win-fist":"405/606","ais-cheer-fist":"347/625","ais-heart-hands-smile":"299/613","ais-hug-cat":"372/489","ais-hug-kitten":"295/451","ais-idea-point":"349/640","ais-jump-joy":"388/557","ais-sad-tears":"278/500","ais-surprised":"320/640","ais-think-question":"315/582","ais-watering-can":"328/498","ais-wave-hello":"402/601","mo-idea":"313/601","mo-ok":"312/609","mo-pj":"189/360","mo-pose03":"308/596","mo-pose12":"308/479","mo-pose24":"319/600","mo-takbir-mat":"552/504","mo-thanks":"316/606","mo-w01-niat-c":"263/590","mo-w05-wajah-c":"262/590","mo-w10-doa-c":"263/590","mo-wake-sit":"401/502","mo-sleep-lie":"344/415","mo-wave":"310/602","mo-wow":"281/605","mo-yes":"390/613","mo-yeyy":"401/590","umi-cheer":"240/596","umi-dua":"203/595","umi-explain":"311/600","umi-hold-quran":"197/593","umi-hug-mo":"279/352","umi-offer":"202/587","umi-think":"252/607","umi-wave":"222/585","umi-welcome":"244/594"};
   var BOOKS = {
     0: {
       id: "pagi", title: ["Selamat Pagi, Mo!", "Good Morning, Mo!"], game: "doa-harian", task: "read", url: "babymo-doa-harian.html",
@@ -52,7 +63,7 @@
       sticker: { id: "pagi-ceria", name: ["Pagi Ceria", "Happy Morning"], c1: "#FFD34D", c2: "#FF8A3D" },
       pages: [
         { k: "cover", bg: "bedroom", fx: 56, floor: 76, cast: [["mo-pj", 50, 30, "mo"]] },
-        { k: "story", bg: "bedroom", fx: 40, floor: 92, cast: [["mo-pj", 58, 24, "mo"]], star: [16, 52],
+        { k: "story", bg: "bedroom", fx: 40, floor: 86, cast: [["mo-wake-sit", 52, 25, "mo"]], star: [16, 52], props: [["bedBack", 50, 12, 31], ["bedFront", 50, 7.5, 19.3, 0, "#FF9EC4", 0, 1]],
           t: ["Kukuruyuk! Matahari mengintip dari jendela kamar. Baby Mo membuka mata pelan-pelan.", "Cock-a-doodle-doo! The sun peeks in through the window. Baby Mo slowly opens his eyes."],
           s: ["Kukuruyuk! Mo bangun.", "Cock-a-doodle-doo! Mo wakes up."] },
         { k: "chant", bg: "bedroom", fx: 62, floor: 90, cast: [["mo-pj", 24, 24, "mo"]], star: [86, 86],
@@ -99,24 +110,62 @@
 
   if (W.BM_BOOKS) Object.keys(W.BM_BOOKS).forEach(function (k) { BOOKS[k] = W.BM_BOOKS[k]; });
 
+  function soil(w, h) { return '<defs><linearGradient id="slG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A6238"/><stop offset="1" stop-color="#5E3A1E"/></linearGradient></defs>' +
+    '<ellipse cx="' + w / 2 + '" cy="' + (h - 8) + '" rx="' + (w / 2 - 2) + '" ry="7" fill="#1F4A1A" opacity=".25"/><path d="M6 ' + (h - 10) + "Q" + w / 2 + " " + (h - 38) + " " + (w - 6) + " " + (h - 10) + "Q" + w / 2 + " " + (h - 2) + " 6 " + (h - 10) + 'Z" fill="url(#slG)"/>' +
+    '<path d="M24 ' + (h - 18) + "Q" + w / 2 + " " + (h - 34) + " " + (w - 24) + " " + (h - 18) + '" fill="none" stroke="#B57A48" stroke-width="3" opacity=".6" stroke-linecap="round"/>'; }
+  function leaf(x, y, rx, ry, rot, c1, c2) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + c1 + '" transform="rotate(' + rot + " " + x + " " + y + ')"/><path d="M' + (x - rx * .8) + " " + y + "H" + (x + rx * .8) + '" stroke="' + c2 + '" stroke-width="1.4" transform="rotate(' + rot + " " + x + " " + y + ')"/>'; }
   /* drawn scenery props: [kind, x%, bottom%, height%, rotate°, arg]; viewBox → width from aspect-ratio */
   var PROPS = {
-    bedWilt: [200, 90, function () { var h = '<ellipse cx="100" cy="78" rx="96" ry="12" fill="#7A4A26"/><path d="M6 76q94-26 188 0v8H6z" fill="#8F5A30"/>';
-      [30, 62, 100, 138, 170].forEach(function (x, i) { h += '<path d="M' + x + ' 72q2-26 14-30t16 14" fill="none" stroke="#9AA25A" stroke-width="5" stroke-linecap="round"/><ellipse cx="' + (x + 30) + '" cy="58" rx="9" ry="5" fill="#B9B26A" transform="rotate(50 ' + (x + 30) + ' 58)"/><ellipse cx="' + (x + 8) + '" cy="56" rx="8" ry="4.5" fill="#A8A85E" transform="rotate(-30 ' + (x + 8) + ' 56)"/>'; }); return h; }],
-    bedBloom: [200, 110, function () { var h = '<ellipse cx="100" cy="98" rx="96" ry="12" fill="#7A4A26"/><path d="M6 96q94-26 188 0v8H6z" fill="#8F5A30"/>', c = ["#FF6FA3", "#FFD34D", "#A57BD8", "#FF8A3D", "#FF6FA3"];
-      [30, 62, 100, 138, 170].forEach(function (x, i) { var y = 26 + (i % 2) * 10; h += '<path d="M' + x + ' 92V' + (y + 8) + '" stroke="#3FA34D" stroke-width="5" stroke-linecap="round"/><ellipse cx="' + (x - 9) + '" cy="' + (y + 40) + '" rx="11" ry="5.5" fill="#4CBF5A" transform="rotate(-30 ' + (x - 9) + " " + (y + 40) + ')"/><ellipse cx="' + (x + 9) + '" cy="' + (y + 30) + '" rx="11" ry="5.5" fill="#4CBF5A" transform="rotate(30 ' + (x + 9) + " " + (y + 30) + ')"/>';
-        for (var k = 0; k < 6; k++) { var an = k * Math.PI / 3; h += '<circle cx="' + (x + Math.cos(an) * 8).toFixed(1) + '" cy="' + (y + Math.sin(an) * 8).toFixed(1) + '" r="7" fill="' + c[i] + '"/>'; }
-        h += '<circle cx="' + x + '" cy="' + y + '" r="6" fill="#FFF3B0"/>'; }); return h; }],
-    net: [300, 80, function () { var h = '<rect x="4" y="6" width="8" height="74" rx="3" fill="#E8E8EE"/><rect x="288" y="6" width="8" height="74" rx="3" fill="#E8E8EE"/>';
-      for (var x = 16; x < 288; x += 12) h += '<path d="M' + x + ' 14V72" stroke="#fff" stroke-width="1.2" opacity=".7"/>'; for (var y = 22; y < 72; y += 10) h += '<path d="M12 ' + y + 'H288" stroke="#fff" stroke-width="1.2" opacity=".7"/>';
-      return h + '<rect x="10" y="10" width="280" height="7" rx="3" fill="#fff"/><path d="M12 72H288" stroke="#fff" stroke-width="3"/>'; }],
-    ball: [40, 40, function () { return '<circle cx="20" cy="20" r="17" fill="#D8F04A" stroke="#B5CF2A" stroke-width="2"/><path d="M6 12q10 8 0 18M34 10q-10 10 0 20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'; }],
-    bowl: [90, 46, function () { return '<ellipse cx="45" cy="14" rx="40" ry="9" fill="#F2A14A"/><circle cx="33" cy="11" r="5" fill="#C9772E"/><circle cx="48" cy="9" r="5" fill="#D8873A"/><circle cx="58" cy="13" r="5" fill="#C9772E"/>' +
-      '<path d="M5 14q4 30 40 30t40-30z" fill="#4C9BE8"/><path d="M12 22q33 14 66 0" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>'; }],
-    drops: [80, 60, function () { var h = ""; [[14, 20], [40, 8], [64, 26], [30, 44], [56, 50]].forEach(function (d) { h += '<path d="M' + d[0] + " " + d[1] + 'q8 10 0 16q-8-6 0-16z" fill="#6EC6FF" opacity=".9"/>'; }); return h; }],
+    // flower beds (Kebun Ais): a soil mound with five plants; bedWilt droops, bedBloom flowers
+    bedWilt: [200, 96, function () { var h = soil(200, 96);
+      [30, 64, 100, 136, 170].forEach(function (x, i) { var t = 54 + (i % 2) * 6;
+        h += '<path d="M' + x + ' 82Q' + (x + 2) + " " + t + " " + (x + 14) + " " + (t - 4) + '" fill="none" stroke="#8E9A4C" stroke-width="4.5" stroke-linecap="round"/>' +
+          leaf(x + 16, t + 4, 13, 6, 70, "#B8B25E", "#8E8A3E") + leaf(x - 6, t + 14, 12, 5.5, -40, "#A9A657", "#85803A") + leaf(x + 6, t + 20, 11, 5, 120, "#B3AD5A", "#8E8A3E"); });
+      return h; }],
+    bedBloom: [200, 116, function () { var h = soil(200, 116), c = [["#FF8DB8", "#E9447F"], ["#FFE27A", "#F2B21B"], ["#C3A2F0", "#8C62D6"], ["#FFB17A", "#F07A2A"], ["#FF8DB8", "#E9447F"]];
+      [30, 64, 100, 136, 170].forEach(function (x, i) { var y = 30 + (i % 2) * 10, g = "fl" + i;
+        h += '<path d="M' + x + ' 100V' + (y + 8) + '" stroke="#3E9E4A" stroke-width="4.5" stroke-linecap="round"/>' + leaf(x - 10, y + 44, 13, 6, -30, "#5CCB66", "#2F9A41") + leaf(x + 10, y + 34, 13, 6, 30, "#5CCB66", "#2F9A41") +
+          '<defs><radialGradient id="' + g + '" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="' + c[i][0] + '"/><stop offset="1" stop-color="' + c[i][1] + '"/></radialGradient></defs>';
+        for (var k = 0; k < 6; k++) { var an = k * Math.PI / 3 + i * .3; h += '<ellipse cx="' + (x + Math.cos(an) * 8).toFixed(1) + '" cy="' + (y + Math.sin(an) * 8).toFixed(1) + '" rx="7.5" ry="6.5" transform="rotate(' + (an * 57.3).toFixed(0) + " " + (x + Math.cos(an) * 8).toFixed(1) + " " + (y + Math.sin(an) * 8).toFixed(1) + ')" fill="url(#' + g + ')"/>'; }
+        h += '<circle cx="' + x + '" cy="' + y + '" r="6" fill="#FFD84D"/><circle cx="' + (x - 1.6) + '" cy="' + (y - 1.8) + '" r="2.2" fill="#FFF6C0"/>'; });
+      return h; }],
+    // a kids' tennis net: round posts, a sagging mesh and a white band
+    net: [300, 96, function () { var h = '<defs><linearGradient id="ntP" x1="0" x2="1"><stop offset="0" stop-color="#B9BFCC"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9DA4B4"/></linearGradient><clipPath id="ntC"><path d="M14 16Q150 24 286 16V80H14Z"/></clipPath></defs>' +
+        '<ellipse cx="150" cy="88" rx="146" ry="7" fill="#1F4A1A" opacity=".22"/><g clip-path="url(#ntC)"><rect x="14" y="14" width="272" height="68" fill="#2A3A4A" opacity=".18"/>';
+      for (var x = 20; x < 286; x += 9) h += '<path d="M' + x + ' 14V82" stroke="#F4F6FA" stroke-width="1.3" opacity=".75"/>';
+      for (var y = 26; y < 82; y += 8) h += '<path d="M14 ' + y + "Q150 " + (y + 6) + " 286 " + y + '" fill="none" stroke="#F4F6FA" stroke-width="1.3" opacity=".75"/>';
+      return h + '</g><path d="M14 16Q150 24 286 16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M14 18Q150 26 286 18" fill="none" stroke="#C9CFDA" stroke-width="2"/>' +
+        '<rect x="6" y="8" width="11" height="80" rx="5.5" fill="url(#ntP)"/><rect x="283" y="8" width="11" height="80" rx="5.5" fill="url(#ntP)"/><circle cx="11.5" cy="8" r="6.5" fill="#FF8A3D"/><circle cx="288.5" cy="8" r="6.5" fill="#FF8A3D"/><circle cx="9.5" cy="6" r="2" fill="#FFD2B0"/><circle cx="286.5" cy="6" r="2" fill="#FFD2B0"/>'; }],
+    ball: [40, 40, function () { return '<defs><radialGradient id="tbB" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#F4FF8A"/><stop offset=".65" stop-color="#C9E43A"/><stop offset="1" stop-color="#94B01C"/></radialGradient></defs>' +
+      '<circle cx="20" cy="20" r="17" fill="url(#tbB)"/><path d="M7 9Q19 20 7 31M33 9Q21 20 33 31" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".95"/><ellipse cx="14" cy="12" rx="5" ry="3" fill="#fff" opacity=".45" transform="rotate(-30 14 12)"/>'; }],
+    bowl: [100, 54, function () { return '<defs><linearGradient id="pbB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DBBF5"/><stop offset="1" stop-color="#3D82D6"/></linearGradient><radialGradient id="pbK" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#E9A35C"/><stop offset="1" stop-color="#A9652A"/></radialGradient></defs>' +
+      '<ellipse cx="50" cy="48" rx="46" ry="6" fill="#1F4A1A" opacity=".22"/><path d="M6 18Q8 46 50 46T94 18Z" fill="url(#pbB)"/><ellipse cx="50" cy="18" rx="44" ry="10" fill="#5FA3EC"/><ellipse cx="50" cy="19" rx="38" ry="7.5" fill="#2F6FBF"/>' +
+      [[36, 17], [46, 14], [56, 17], [64, 15], [42, 20], [52, 20], [60, 20], [30, 19]].map(function (d) { return '<ellipse cx="' + d[0] + '" cy="' + d[1] + '" rx="5" ry="3.6" fill="url(#pbK)"/>'; }).join("") +
+      '<path d="M14 30Q50 42 86 30" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/><path d="M42 33l3 3 6-6" fill="none" stroke="#fff" stroke-width="0"/>'; }],
+    drops: [80, 60, function () { var h = '<defs><radialGradient id="wdG" cx=".35" cy=".55" r=".7"><stop offset="0" stop-color="#E6F7FF"/><stop offset=".5" stop-color="#8FD6FF"/><stop offset="1" stop-color="#3FA7F0"/></radialGradient></defs>';
+      [[14, 20, 1], [40, 8, .8], [64, 26, 1.1], [30, 44, .9], [56, 50, .7]].forEach(function (d) { h += '<g transform="translate(' + d[0] + " " + d[1] + ") scale(" + d[2] + ')"><path d="M0 -8Q7 2 6 7A6 6 0 0 1 -6 7Q-7 2 0 -8Z" fill="url(#wdG)"/><ellipse cx="-2" cy="4" rx="1.6" ry="2.4" fill="#fff" opacity=".85"/></g>'; }); return h; }],
+    // a toddler bed in two layers: bedBack (headboard, mattress, pillow) goes behind the figure, bedFront (the quilt) in front (prop flag 1)
+    bedBack: [300, 190, function () { return '<defs><linearGradient id="bbH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD3F7"/><stop offset="1" stop-color="#5E9FD6"/></linearGradient>' +
+      '<linearGradient id="bbM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5F2"/></linearGradient><radialGradient id="bbP" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F1F4FA"/><stop offset="1" stop-color="#D5DDEA"/></radialGradient></defs>' +
+      '<path d="M44 128V44Q44 8 150 8T256 44V128Z" fill="url(#bbH)"/><path d="M62 124V52Q62 26 150 26T238 52V124Z" fill="#B9E0FA" opacity=".7"/><path d="M150 38l6 12 13 2-9.5 9 2.3 13-11.8-6.2-11.8 6.2 2.3-13-9.5-9 13-2z" fill="#FFE27A"/>' +
+      '<path d="M54 22Q150 -2 246 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>' +
+      '<rect x="14" y="104" width="272" height="66" rx="22" fill="url(#bbM)"/><path d="M26 112Q150 98 274 112" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>' +
+      '<path d="M96 116Q90 84 118 80Q150 74 184 80Q212 84 206 116Q150 126 96 116Z" fill="url(#bbP)"/><path d="M112 88Q150 82 190 88" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="22" y="160" width="12" height="28" rx="5" fill="#C98A55"/><rect x="266" y="160" width="12" height="28" rx="5" fill="#C98A55"/>'; }],
+    bedFront: [300, 118, function (c) { c = c || "#FF9EC4"; var dots = "", id = "bfQ" + c.replace(/\W/g, "");
+      for (var i = 0; i < 9; i++) for (var j = 0; j < 3; j++) dots += '<path transform="translate(' + (30 + i * 30 + (j % 2) * 15) + " " + (32 + j * 24) + ') scale(.9)" d="M0-6l1.8 3.7 4 .6-2.9 2.8.7 4L0 3.2-3.6 5.1l.7-4-2.9-2.8 4-.6z" fill="#fff" opacity=".8"/>';
+      return '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c + '"/><stop offset="1" stop-color="' + c + '" stop-opacity=".82"/></linearGradient><linearGradient id="bfS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3A1A40" stop-opacity=".28"/></linearGradient></defs>' +
+        '<path d="M6 22Q40 8 80 16T150 14T220 16T294 22L298 100Q150 116 2 100Z" fill="url(#' + id + ')"/>' + dots +
+        '<path d="M6 22Q40 8 80 16T150 14T220 16T294 22L296 34Q150 22 4 34Z" fill="#fff" opacity=".92"/><path d="M40 42Q150 54 262 42" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>' +
+        '<path d="M2 60L298 60L298 100Q150 116 2 100Z" fill="url(#bfS)"/><rect x="0" y="98" width="300" height="18" rx="8" fill="#C98A55"/><rect x="0" y="98" width="300" height="5" rx="2.5" fill="#E2A673"/>'; }],
+    // the little step stool a child stands on at the sink
+    stool: [120, 70, function () { return '<defs><linearGradient id="stT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E7EF"/></linearGradient></defs>' +
+      '<path d="M8 24L14 68H34L38 34H82L86 68H106L112 24Z" fill="#F4F6FA"/><path d="M38 34H82L86 68" fill="none" stroke="#C9D0DC" stroke-width="3"/>' +
+      '<rect x="2" y="8" width="116" height="20" rx="9" fill="url(#stT)"/><path d="M60 12l3.5 7 7.7 1.1-5.6 5.4 1.3 7.7L60 29.6l-6.9 3.6 1.3-7.7-5.6-5.4 7.7-1.1z" fill="#FFC93C" transform="translate(0 -6) scale(1 .75)"/>'; }],
     card: [60, 74, function (l, c) { return '<rect x="3" y="3" width="54" height="68" rx="10" fill="#fff" stroke="' + (c || "#17A86B") + '" stroke-width="4"/><text x="30" y="52" text-anchor="middle" font-size="40" fill="' + (c || "#17A86B") + '" font-family="Scheherazade New,Amiri,serif">' + l + "</text>"; }]
   };
-  function prop(q) {
+  function prop(q, p) {
+    if (p && p.bgx) { q = q.slice(); q[1] = bgX(p, q[1]); }
     if (q[0] === "icon") return '<img class="bk-prop" src="' + q[5] + '" alt="" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:1;transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)">';
     var P = PROPS[q[0]]; if (!P) return "";
     return '<div class="bk-prop" data-k="' + q[0] + '" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
@@ -338,7 +387,7 @@
       ".bk-prop{position:absolute;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}.bk-prop svg{width:100%;height:100%;display:block;overflow:visible}",
       ".bk-night{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,70,.72),rgba(30,26,90,.5) 60%,rgba(20,16,60,.55));pointer-events:none}",
       ".bk-sky{position:absolute;left:0;top:0;width:100%;height:46%;pointer-events:none}.bk-sky circle{animation:bkTw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}",
-      ".bk-pg.night .bk-fig{filter:drop-shadow(0 10px 10px rgba(0,0,0,.35)) brightness(.9) saturate(.92)}",
+      ".bk-pg.night .bk-prop{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3)) brightness(.8) saturate(.9)}.bk-pg.night .bk-fig{filter:drop-shadow(0 10px 10px rgba(0,0,0,.35)) brightness(.9) saturate(.92)}",
       ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}",
       ".bk-fig img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
       ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
@@ -452,6 +501,8 @@
       "html[data-theme='dark'] .bk-turn{background:#2E2442;color:#FFF1E2}",
       /* the picture layer; the "camera" (camera()) frames it per page */
       ".bk-art{position:absolute;inset:0;overflow:hidden;transform-origin:var(--cx,50%) var(--cy,80%)}",
+      // picture-book light: a soft vignette pulls the eye to the middle, a warm wash from the top joins figures and room
+      ".bk-art::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 90% at 50% 46%,rgba(0,0,0,0) 58%,rgba(40,18,60,.2) 100%),linear-gradient(180deg,rgba(255,226,170,.1),rgba(255,226,170,0) 45%)}.bk-pg.night .bk-art::after{background:radial-gradient(110% 85% at 50% 50%,rgba(0,0,0,0) 50%,rgba(8,6,30,.38) 100%)}",
       ".bk-art.cam-est{animation:bkEst 1.6s cubic-bezier(.2,.8,.3,1) both}@keyframes bkEst{from{transform:scale(1.14)}to{transform:none}}",
       ".bk-art.cam-close{animation:bkClose 1.1s cubic-bezier(.3,.8,.3,1) .15s both}@keyframes bkClose{from{transform:none}to{transform:scale(var(--s,1.2))}}",
       ".bk-art.cam-push{animation:bkPush 9s ease-out both}@keyframes bkPush{from{transform:none}to{transform:scale(var(--s,1.1))}}",
@@ -611,11 +662,11 @@
     stage.insertBefore(pg, R.root.querySelector(".bk-top"));
     if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
     var p = P[i];
-    R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v1.webp)" : p.blur ? "url(" + p.blur + ")" : "none";
+    R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v2.webp)" : p.blur ? "url(" + p.blur + ")" : "none";
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
-    requestAnimationFrame(function () { if (!R) return; placeStar(pg); camera(pg, i); });
+    requestAnimationFrame(function () { if (!R) return; frameCast(pg, R.b.pages[i]); placeStar(pg); camera(pg, i); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
     if (R.turns && R.turns[i]) setTimeout(function () { if (R && R.i === i && !cur && !(ss && ss.speaking)) showTurn(i, function () { autoNext(i); }); }, 1600);   // voice off (or nothing being read): the moment comes on its own
   }
@@ -626,6 +677,22 @@
      sad / scared / hugging pages get a close-up. */
   function sceneOf(p) { if (!p) return ""; if (p.bg) return p.bg; var m = p.svg && /story-bg-([\w-]+)\.webp/.exec(p.svg); return m ? m[1] : p.svg ? "drawn" : ""; }
   var FEEL = /\b(sedih|menangis|nangis|takut|kaget|peluk|memeluk|cemas|khawatir|malu|marah|sad|cry|cried|crying|tears|scared|afraid|frightened|hug|hugged|worried|shy|angry|upset)\b/i;
+  /* keep everyone inside the picture on narrow phones: a crowded group shrinks a little (the family keeps its
+     height ratios), then anyone poking out of a side is moved in. Pages anchored to the background (bgx) stay put. */
+  function frameCast(pg, p) {
+    var art = pg.querySelector(".bk-art"); if (!art || !p || p.bgx || p.k === "cover") return;
+    var W = art.offsetWidth; if (!W) return;   // layout sizes (offsetWidth), not the pop-in animation's
+    var figs = [].slice.call(art.querySelectorAll(".bk-fig")); if (!figs.length) return;
+    var sum = 0; figs.forEach(function (f) { sum += f.offsetWidth; });
+    var sc = Math.min(1, (W * .98) / (sum * .8 || 1));
+    figs.forEach(function (f) {
+      var sh = f.previousElementSibling && f.previousElementSibling.classList.contains("bk-shadow") ? f.previousElementSibling : null;
+      if (sc < 1) { f.style.height = (parseFloat(f.style.height) * sc).toFixed(2) + "%"; if (sh) sh.style.width = (parseFloat(sh.style.width) * sc).toFixed(2) + "%"; }
+      var w = f.offsetWidth, cx = parseFloat(f.style.left) / 100 * W, m = W * .02, dx = 0;
+      if (cx - w / 2 < m) dx = m - (cx - w / 2); else if (cx + w / 2 > W - m) dx = (W - m) - (cx + w / 2);
+      if (dx) { var x = ((cx + dx) / W * 100).toFixed(1) + "%"; f.style.left = x; if (sh) sh.style.left = x; }
+    });
+  }
   function camera(pg, i) {
     var P = R.b.pages, p = P[i], art = pg.querySelector(".bk-art");
     if (!art || !p || /^(cover|parent|end)$/.test(p.k || "")) return;
@@ -678,15 +745,16 @@
     var pg = D.createElement("div"); pg.className = "bk-pg";
     var h = "";   // the picture goes in .bk-art (the "camera" frames it; on the cover it is the window between title and buttons)
     if (p.svg) h += '<div class="bk-svgw">' + p.svg.replace("<svg", '<svg preserveAspectRatio="xMidYMax slice"') + "</div>";
-    if (p.bg) h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v1.webp);background-position:' + (p.fx || 50) + '% 50%"></div>';
+    if (p.bg) { var zc = (p.k !== "cover" && SCN[p.bg]) || {}, bz = p.bz || zc.z || 1, by = p.by != null ? p.by : (zc.y != null ? zc.y : 50);
+      h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v2.webp);background-position:' + (p.fx || 50) + "% " + by + "%" + (bz > 1 ? ";background-size:auto " + (bz * 100).toFixed(0) + "%" : "") + '"></div>'; }
     if (p.night) { h += nightSky(); pg.classList.add("night"); }
-    (p.props || []).forEach(function (q) { if (!q[7]) h += prop(q); });
+    (p.props || []).forEach(function (q) { if (!q[7]) h += prop(q, p); });
     (p.cast || []).forEach(function (c, j) {
-      var floor = p.floor || 92;
+      var floor = p.floor || 92; c = c.slice(); c[1] = bgX(p, c[1]);
       h += '<div class="bk-shadow" style="left:' + c[1] + '%;top:' + (floor - 1.2) + '%;width:' + (c[2] * 0.62) + '%"></div>' +
         '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '></div>';
     });
-    (p.props || []).forEach(function (q) { if (q[7]) h += prop(q); });
+    (p.props || []).forEach(function (q) { if (q[7]) h += prop(q, p); });
     h = '<div class="bk-art">' + h + "</div>";
     if (p.k === "cover") { var cv = cover(); h = '<div class="bk-cvw">' + cv[0] + h + cv[1] + "</div>"; pg.classList.add("cv"); }
     else if (p.k === "parent") h += parentCard(p);
@@ -899,10 +967,20 @@
     box.innerHTML = '<img src="baby-mo-poses/baby-mo-yes.webp" alt=""><div class="tx"><b>' + L("Giliranmu!", "Your turn!") + "</b><span>" + esc(T(t.say)) + "</span></div>" +
       (t.k === "copy" ? '<button class="bk-btn g bk-did">' + IC.check + L("Sudah!", "I did it!") + "</button>" : "");
     pg.appendChild(box); sfx("star"); R.want = target;
-    if (target) {   // the bubble never covers what the child has to find: move it up under the text card
-      var tr = target.getBoundingClientRect(), br = box.getBoundingClientRect(), pr = pg.getBoundingClientRect();
-      if (tr.bottom - pr.top > box.offsetTop - 8) {   /* offsetTop: the layout spot, not the slide-in animation */ var cd = pg.querySelector(".bk-card"), top = cd ? cd.getBoundingClientRect().bottom - pr.top + 10 : 80; box.style.bottom = "auto"; box.style.top = top + "px"; }
-    }
+    // the bubble sits at the bottom or just under the text card, wherever it hides less of the characters' faces
+    // (top 45% of each figure); it never covers what the child has to find
+    (function () {
+      var pr = pg.getBoundingClientRect(), cd = pg.querySelector(".bk-card"), h = box.offsetHeight, y0 = box.offsetTop;   /* offsetTop: the layout spot, not the slide-in animation */
+      var yt = cd ? cd.getBoundingClientRect().bottom - pr.top + 10 : 80;
+      function cost(y) { var c = 0;
+        pg.querySelectorAll(".bk-art .bk-fig").forEach(function (f) { var r = f.getBoundingClientRect(); if (!r.width) return; var ft = r.top - pr.top, fb = ft + r.height * .45;
+          var ov = function (a, b) { return Math.max(0, Math.min(b, y + h) - Math.max(a, y)); };
+          c += (ov(ft, fb) * 3 + ov(fb, r.bottom - pr.top)) * (f === target ? 1000 : 1) * (f.getAttribute("data-who") === "mo" ? 1.5 : 1); });
+        pg.querySelectorAll(".bk-art .bk-prop").forEach(function (q) { var r = q.getBoundingClientRect(); c += Math.max(0, Math.min(r.bottom - pr.top, y + h) - Math.max(r.top - pr.top, y)) * .5; });
+        if (target) { var tr = target.getBoundingClientRect(), tt = tr.top - pr.top, tb = tr.bottom - pr.top; if (Math.min(tb, y + h) > Math.max(tt, y)) c += 1e6; }
+        return c; }
+      if (yt + h < y0 - 8 && cost(yt) < cost(y0)) { box.style.bottom = "auto"; box.style.top = yt + "px"; }
+    })();
     if (R.sound) sayOne(T(t.say));
     var done = false, hint = 0, idle = setTimeout(function () { if (!done && then) { var t2 = then; then = null; t2(); } }, 15000);   // never hold up auto page turns for long
     function ok() {
