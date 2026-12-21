@@ -1978,35 +1978,52 @@ function buildBrush(wrap,done){
   }
   /* 3 & 4 — swipe strokes over a big smile: little sugar bugs sit on the teeth and pop off as the brush passes
      (horizontal strokes, then vertical). Every stroke clears at least one, so 6 strokes always finish. */
-  function mouthSVG(bugs){
-    var t='', i, x;
-    for(i=0;i<6;i++){ x=48+i*34.5;
-      t+='<rect class="tooth" x="'+x+'" y="'+(i===0||i===5?27:23)+'" width="31" height="'+(i===0||i===5?30:35)+'" rx="9" fill="url(#mtTooth)"/>'
-        +'<rect x="'+(x+5)+'" y="'+(i===0||i===5?31:27)+'" width="6" height="14" rx="3" fill="#fff" opacity=".9"/>'
-        +'<rect class="tooth" x="'+x+'" y="75" width="31" height="'+(i===0||i===5?27:31)+'" rx="9" fill="url(#mtTooth)"/>'
-        +'<rect x="'+(x+5)+'" y="79" width="6" height="12" rx="3" fill="#fff" opacity=".9"/>'; }
+  /* a soft, friendly smile (21 Dec 2026, v2): light pink inside instead of a dark mouth, round "tooth friends" with
+     little faces. A tooth with a sugar bug on it looks worried; once the bug pops it smiles and sparkles. */
+  var TX=function(c){ return 47+c*35; };
+  function mouthSVG(bugs,teeth){
+    var t='', i, r;
+    for(r=0;r<2;r++) for(i=0;i<6;i++){
+      var x=TX(i), up=r===0, edge=i===0||i===5, y=up?(edge?26:22):72, h=edge?29:33, cx=x+16, fy=up?y+13:y+12, id=(up?'u':'l')+i, wor=teeth.indexOf(id)>=0;
+      t+='<g class="tth'+(wor?' wor':'')+'" data-t="'+id+'">'
+        +'<path d="M'+(x+2)+' '+y+'h28a2 2 0 0 1 2 2v'+(h-12)+'q0 12 -16 12q-16 0 -16 -12v-'+(h-12)+'a2 2 0 0 1 2 -2Z" transform="'+(up?'':'translate(0 '+(2*y+h)+') scale(1 -1)')+'" fill="url(#mtTooth)" stroke="#E4E2F7" stroke-width="1.4"/>'
+        +'<rect x="'+(x+6)+'" y="'+(up?y+4:y+h-16)+'" width="5" height="12" rx="2.5" fill="#fff"/>'
+        +'<circle cx="'+(cx-5.5)+'" cy="'+fy+'" r="2.3" fill="#4A3F7A"/><circle cx="'+(cx+5.5)+'" cy="'+fy+'" r="2.3" fill="#4A3F7A"/>'
+        +'<circle cx="'+(cx-4.8)+'" cy="'+(fy-.8)+'" r=".8" fill="#fff"/><circle cx="'+(cx+6.2)+'" cy="'+(fy-.8)+'" r=".8" fill="#fff"/>'
+        +'<ellipse cx="'+(cx-9)+'" cy="'+(fy+4.5)+'" rx="3" ry="1.8" fill="#FFB8C8" opacity=".8"/><ellipse cx="'+(cx+9)+'" cy="'+(fy+4.5)+'" rx="3" ry="1.8" fill="#FFB8C8" opacity=".8"/>'
+        +'<path class="m-s" d="M'+(cx-4)+' '+(fy+5)+'q4 4 8 0" stroke="#4A3F7A" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+        +'<ellipse class="m-o" cx="'+cx+'" cy="'+(fy+6)+'" rx="1.9" ry="2.3" fill="#4A3F7A"/>'
+        +'<g class="tsp"><path d="M'+(x+29)+' '+(up?y+2:y+h-10)+'l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#FFE07A"/></g></g>';
+    }
     var b=bugs.map(function(q,k){
-      var col=['#8EDB5C','#B48CFF','#FF9EC4','#6FD3F5'][k%4];
-      return '<g class="sbug" data-k="'+k+'" transform="translate('+q[0]+' '+q[1]+')"><g class="sbw" style="animation-delay:-'+(k*.37).toFixed(2)+'s">'
-        +'<path d="M-6-8Q-9-15-12-15M6-8Q9-15 12-15" stroke="'+col+'" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-12" cy="-15" r="2.4" fill="'+col+'"/><circle cx="12" cy="-15" r="2.4" fill="'+col+'"/>'
-        +'<ellipse rx="11.5" ry="10" fill="'+col+'" stroke="#fff" stroke-width="1.6"/><ellipse cx="-4" cy="-5" rx="3.5" ry="2.2" fill="#fff" opacity=".55"/>'
-        +'<circle cx="-4" cy="-1" r="3" fill="#fff"/><circle cx="4" cy="-1" r="3" fill="#fff"/><circle cx="-3.4" cy="-.6" r="1.6" fill="#2A1C5C"/><circle cx="4.6" cy="-.6" r="1.6" fill="#2A1C5C"/>'
-        +'<path d="M-3 4Q0 6.5 3 4" stroke="#2A1C5C" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></g>'; }).join('');
-    return '<svg class="mouth" viewBox="0 0 300 126" preserveAspectRatio="none" aria-hidden="true"><defs>'
-      +'<linearGradient id="mtTooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEF0FF"/></linearGradient>'
-      +'<linearGradient id="mtIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A2346"/><stop offset="1" stop-color="#A83A5E"/></linearGradient></defs>'
-      +'<path d="M22 20Q150 -4 278 20Q300 63 278 106Q150 130 22 106Q0 63 22 20Z" fill="#FF9FB3"/>'
-      +'<path d="M36 30Q150 12 264 30Q280 63 264 96Q150 114 36 96Q20 63 36 30Z" fill="url(#mtIn)"/>'
-      +'<ellipse cx="150" cy="80" rx="58" ry="14" fill="#E3647F"/><path d="M150 70v14" stroke="#C94C69" stroke-width="2" stroke-linecap="round"/>'
-      +t+'<path d="M38 22Q150 4 262 22" stroke="#FFC2CF" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      var col=['#9BE07A','#C3A6FF','#FFB0CF','#8FDDF7'][k%4];
+      return '<g class="sbug" data-k="'+k+'" transform="translate('+q[0]+' '+q[1]+') scale(.92)"><g class="sbw" style="animation-delay:-'+(k*.37).toFixed(2)+'s">'
+        +'<path d="M-5-8Q-7-14-10-14M5-8Q7-14 10-14" stroke="'+col+'" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="-14.5" r="2.6" fill="'+col+'"/><circle cx="10" cy="-14.5" r="2.6" fill="'+col+'"/>'
+        +'<circle r="11" fill="'+col+'" stroke="#fff" stroke-width="1.8"/><ellipse cx="-4" cy="-6" rx="3.6" ry="2.2" fill="#fff" opacity=".6"/>'
+        +'<circle cx="-4" cy="-.5" r="3.2" fill="#fff"/><circle cx="4" cy="-.5" r="3.2" fill="#fff"/><circle cx="-3.6" cy="0" r="1.8" fill="#3A2F6A"/><circle cx="4.4" cy="0" r="1.8" fill="#3A2F6A"/>'
+        +'<circle cx="-3" cy="-.8" r=".7" fill="#fff"/><circle cx="5" cy="-.8" r=".7" fill="#fff"/>'
+        +'<ellipse cx="-7.5" cy="4" rx="2.2" ry="1.4" fill="#FF8FB1" opacity=".7"/><ellipse cx="7.5" cy="4" rx="2.2" ry="1.4" fill="#FF8FB1" opacity=".7"/>'
+        +'<path d="M-2.5 4.2Q0 6.6 2.5 4.2" stroke="#3A2F6A" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></g>'; }).join('');
+    return '<svg class="mouth" viewBox="0 0 300 126" aria-hidden="true"><defs>'
+      +'<linearGradient id="mtTooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2F1FF"/></linearGradient>'
+      +'<linearGradient id="mtLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB8C8"/><stop offset="1" stop-color="#FF9DB3"/></linearGradient>'
+      +'<clipPath id="mtIn"><path d="M150 11C224 11 284 19 284 42C284 84 220 115 150 115C80 115 16 84 16 42C16 19 76 11 150 11Z"/></clipPath></defs>'
+      +'<path d="M150 3C232 3 294 12 294 40C294 90 224 124 150 124C76 124 6 90 6 40C6 12 68 3 150 3Z" fill="url(#mtLip)"/>'
+      +'<path d="M150 11C224 11 284 19 284 42C284 84 220 115 150 115C80 115 16 84 16 42C16 19 76 11 150 11Z" fill="#FFE4EA"/>'
+      +'<g clip-path="url(#mtIn)"><path d="M10 10H290V30C230 14 70 14 10 30Z" fill="#FFC2D0"/><path d="M10 116H290V100C230 118 70 118 10 100Z" fill="#FFC2D0"/>'
+      +'<ellipse cx="150" cy="66" rx="80" ry="4.5" fill="#FFD0DA"/>'+t+'</g>'
+      +'<path d="M70 7C120 4.5 180 4.5 230 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>'
+      +
       +'<g class="sbugs">'+b+'</g></svg>';
   }
   function swipePhase(axis){
     var NEED=6, count=0, pdown=false, ref=0, lastDir=null, pos=50, posX=50;
     var vert=axis==='y';
     /* bug spots on the teeth (viewBox 300×126): the horizontal round has them spread left→right, the vertical round mixes rows */
-    var BUGS=vert?[[81,44],[185,40],[236,88],[64,90],[150,86],[116,42]]:[[64,42],[118,90],[168,40],[220,90],[254,44],[98,46]];
-    play.innerHTML='<div class="bzone mz '+(vert?'v':'h')+'" id="bzone">'+mouthSVG(BUGS)+'<div class="bbr" id="bbr">'+IC.brush+'</div>'
+    /* each bug sits on the top corner of one tooth friend (that tooth looks worried until the bug pops) */
+    var ON=vert?['u1','u3','l5','l0','l2','u4']:['u0','l1','u2','l3','u5','l4'];
+    var BUGS=ON.map(function(id){ var c=+id[1]; return [TX(c)+(c<3?27:5), id[0]==='u'?27:79]; });
+    play.innerHTML='<div class="bzone mz '+(vert?'v':'h')+'" id="bzone">'+mouthSVG(BUGS,ON)+'<div class="bbr" id="bbr">'+IC.brush+'</div>'
       +'<div class="barr">'+(vert?ic('chev','','transform:rotate(-90deg)')+ic('chev','','transform:rotate(90deg)'):ic('chev','','transform:rotate(180deg)')+ic('chev'))+'</div></div>'+meter(vert?'Atas – bawah':'Kiri – kanan');
     setMeter(0,'0/'+NEED);
     var zone=document.getElementById('bzone'), br=document.getElementById('bbr'), left=BUGS.map(function(q,k){return k;});
@@ -2017,6 +2034,7 @@ function buildBrush(wrap,done){
     function popBug(k){
       var i=left.indexOf(k); if(i<0) return; left.splice(i,1);
       var g=zone.querySelector('.sbug[data-k="'+k+'"]'); if(!g) return; g.classList.add('pop');
+      var th=zone.querySelector('.tth[data-t="'+ON[k]+'"]'); if(th){ th.classList.remove('wor'); th.classList.add('yay'); }
       if(!RM){ var zr=zone.getBoundingClientRect(), x=zr.left+zr.width*BUGS[k][0]/300, y=zr.top+zr.height*BUGS[k][1]/126;
         for(var j=0;j<6;j++){ var sp=document.createElement('i'); sp.className='bug-sp'; var a=j/6*Math.PI*2;
           sp.style.left=x+'px'; sp.style.top=y+'px'; sp.style.setProperty('--x',(Math.cos(a)*26).toFixed(0)+'px'); sp.style.setProperty('--y',(Math.sin(a)*26).toFixed(0)+'px');
@@ -3113,6 +3131,17 @@ html[data-bm-theme="classic"] #doaLanjut.aam:disabled .aam-lock{background:#2E32
 @keyframes bugSp{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
 @media (max-height:700px){#s-steps .bzone.mz{max-width:min(270px,80vw)!important}}
 @media (prefers-reduced-motion:reduce){.sbug .sbw{animation:none}}
+.tth .m-o{display:none}.tth.wor .m-o{display:block}.tth.wor .m-s{display:none}
+.tth .tsp{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.tth.yay .tsp{animation:tthSp 1.1s ease-out forwards}
+@keyframes tthSp{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.4) rotate(45deg)}100%{opacity:.9;transform:scale(1) rotate(90deg)}}
+.tth.yay .m-s{stroke-width:2}
+#s-steps .bzone.mz{background:transparent!important;border:0!important;box-shadow:none!important}
+#s-steps .bzone.mz .mouth{filter:drop-shadow(0 8px 12px rgba(200,90,130,.22))}
+#s-steps .bzone.mz.ok{background:transparent!important}#s-steps .bzone.mz.ok .mouth{filter:drop-shadow(0 0 10px rgba(47,191,113,.55))}
+#s-steps .bzone.mz .mouth{border-radius:0}
+@media (prefers-reduced-motion:reduce){.tth.yay .tsp{animation:none;opacity:.9}}
+
 /* the teaching hand */
 .thand{position:fixed;left:0;top:0;z-index:75;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s}
 .thand.on{opacity:1}
