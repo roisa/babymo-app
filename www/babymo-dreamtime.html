@@ -313,8 +313,26 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 .dt-zz{position:absolute;width:30px;height:30px;opacity:.75;animation:zzFloat 2.8s .3s ease-in-out infinite}
 .topmoon{width:26px;height:26px}
 .btool .ic,.bcup .ic,.bhold .ic{width:44px;height:44px;font-size:0}
+/* paste (21 Dec 2026): the tube itself is the hold target — it pinches under the thumb, paste flows out,
+   and a pointing hand shows "press and hold" until the child tries (comes back after 3.5 s of nothing) */
+.ptap{position:relative;display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.ptap .bpastesvg{display:block;margin:0 auto}
+.phl{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:var(--cream);font-weight:900;font-size:15px;text-align:center}
+.phl .ic{width:22px;height:22px}
+.phl.ok{background:rgba(62,207,184,.2);color:#7EE8DC}
+#s-steps.lit .phl{background:#fff;color:#3A2FB0;box-shadow:0 6px 14px -10px rgba(60,50,160,.5)}
+#s-steps.lit .phl.ok{background:#E8FFF2;color:#13804B}
+.phint{opacity:0;pointer-events:none}
+.ptap.hint .phint{opacity:1}
+.phand{opacity:0}
+.ptap.hint .phand{animation:phMove 2.8s ease-in-out infinite}
+.ptap.hint .pring{animation:phRing 2.8s linear infinite}
+@keyframes phMove{0%{opacity:0;transform:translate(30px,40px)}14%{opacity:1;transform:translate(0,0)}22%{opacity:1;transform:scale(.88)}66%{opacity:1;transform:scale(.88)}76%{opacity:1;transform:translate(3px,5px)}90%,100%{opacity:0;transform:translate(22px,32px)}}
+@keyframes phRing{0%,20%{opacity:0;stroke-dashoffset:100}24%{opacity:1;stroke-dashoffset:100}66%{opacity:1;stroke-dashoffset:0}76%,100%{opacity:0;stroke-dashoffset:0}}
+.tube.up{transform:translate(-8px,-14px) rotate(-6deg);opacity:.9}
+@media (prefers-reduced-motion:reduce){.ptap.hint .phand{animation:none;opacity:1}.ptap.hint .pring{animation:none}}
 /* paste: brush + tube + pea blob */
-.bpastesvg{width:min(78vw,260px,32vh);height:auto;overflow:visible}
+.bpastesvg{width:min(80vw,290px,40vh);height:auto;overflow:visible}
 .tube{transform-box:fill-box;transform-origin:50% 0;transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
 .tube.sq{transform:scale(1.07,.9)}
 .tube.up{transform:translate(6px,-16px) rotate(10deg);opacity:.85}
@@ -689,7 +707,7 @@ html[lang="id"] .dh-title .t2,html:not([lang="en"]) .dh-title .t2{font-size:clam
   #s-steps.lit .btool .ic{width:46px;height:46px}
   #s-steps.lit .bstage{min-height:118px}
   #s-steps.lit .bplay{gap:6px}
-  #s-steps.lit .bpastesvg{max-height:74px}
+  #s-steps.lit .bpastesvg{max-height:150px;width:auto}
   #s-steps.lit .bhold{min-height:62px!important}
   #s-steps.lit .bzone.v{height:104px}
   #s-steps.lit .bzone.h{height:80px}
@@ -1676,7 +1694,7 @@ function sparkleSound(){
 function buildBrush(wrap,done){
   var PH=[
     {pose:'tools-ready', t:'Siapkan alatnya',      h:'Ketuk sikat gigi dan pasta gigi',            say:'Siapkan sikat gigi dan pasta gigi, ya.'},
-    {pose:'tools-both',  t:'Pasta sebesar kacang', h:'Tahan tombol untuk menekan pasta gigi',      say:'Tekan pasta gigi, sebesar biji kacang saja.'},
+    {pose:'tools-both',  t:'Pasta sebesar kacang', h:'Tekan dan tahan pasta giginya',      say:'Tekan pasta gigi, sebesar biji kacang saja.'},
     {pose:'brush-left',  t:'Sikat kiri – kanan',   h:'Geser kiri ← → kanan untuk menyikat',        say:'Bismillah. Sikat ke kiri dan ke kanan.'},
     {pose:'brush-up',    t:'Sikat atas – bawah',   h:'Geser ke atas ↑ ↓ ke bawah',                 say:'Sekarang sikat ke atas dan ke bawah.'},
     {pose:'brush-done',  t:'Kumur-kumur',          h:'Ketuk gelasnya 3 kali untuk berkumur',       say:'Kumur-kumur, lalu buang airnya.'},
@@ -1745,14 +1763,23 @@ function buildBrush(wrap,done){
      The meter still fills to 100%; the blob grows with a springy squash & stretch and stops at pea size. */
   function phPaste(){
     var v=0, holding=false, raf=null, last=0, sc=0, sv=0, done2=false;
-    play.innerHTML='<div class="bpaste"><svg viewBox="0 0 240 120" class="bpastesvg" aria-hidden="true">'
-      +'<ellipse cx="120" cy="108" rx="96" ry="6" fill="#000" opacity=".22"/>'
+    var pq=0, pqv=0, fl=0, idleT=0, t0=0;       // pinch of the tube (spring), paste ribbon flow, hint timer
+    var GX=181, GY=41, ANG=-38;                 // nozzle tip above the bristles; the tube leans back up-left
+    /* the pressed spot on the tube (local 0,-60) in picture coordinates, for the pointing hand */
+    var ra=ANG*Math.PI/180, HX=Math.round((GX+60*Math.sin(ra))*10)/10, HY=Math.round((GY-60*Math.cos(ra))*10)/10;
+    play.innerHTML='<div class="bpaste"><button type="button" class="ptap hint" id="ptap" aria-label="Tekan dan tahan pasta giginya">'
+      +'<svg viewBox="4 -58 232 172" class="bpastesvg" aria-hidden="true" data-bm-move="1">'
+      +'<defs><linearGradient id="ptG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BFFA"/><stop offset=".32" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#EEEAFF"/><stop offset="1" stop-color="#B3A6F2"/></linearGradient>'
+      +'<clipPath id="ptClip"><path id="pclip"/></clipPath></defs>'
+      +'<ellipse cx="120" cy="108" rx="96" ry="6" fill="#000" opacity=".2"/>'
       /* brush: handle + head + bristles */
       +'<rect x="14" y="84" width="140" height="15" rx="7.5" fill="url(#dgBlue)"/><rect x="22" y="86.5" width="118" height="4" rx="2" fill="#fff" opacity=".55"/>'
       +'<rect x="140" y="80" width="80" height="20" rx="9" fill="url(#dgBlue)"/><rect x="148" y="82.5" width="62" height="4" rx="2" fill="#fff" opacity=".5"/>'
       +'<rect x="146" y="62" width="70" height="20" rx="5" fill="url(#dgBristle)"/>'
       +'<path d="M154 64v16M163 64v16M172 64v16M181 64v16M190 64v16M199 64v16M208 64v16" stroke="#7EE8DC" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>'
       +'<rect x="149" y="63" width="64" height="4" rx="2" fill="#fff" opacity=".9"/>'
+      /* the paste ribbon from the nozzle down to the blob */
+      +'<rect id="pribbon" x="'+(GX-3.5)+'" y="'+(GY+2)+'" width="7" height="0" rx="3.5" fill="url(#dgPaste)" stroke="#7EE8DC" stroke-width="1.2"/>'
       /* the pea blob sits on the bristles; origin at its base */
       +'<g transform="translate(181 64)"><g class="pjig"><g id="pblob" transform="scale(0)">'
       +'<path d="M-14 0C-15.5-8-9-15.5 0-15.5S15.5-8 14 0Z" fill="url(#dgPaste)" stroke="#7EE8DC" stroke-width="1.6"/>'
@@ -1760,34 +1787,74 @@ function buildBrush(wrap,done){
       +'<path d="M0-15.5Q3-21 7-19" fill="none" stroke="url(#dgPaste)" stroke-width="5" stroke-linecap="round"/>'
       +'<ellipse cx="-6" cy="-10" rx="3.4" ry="2.2" fill="#fff" transform="rotate(-25 -6 -10)"/></g></g>'
       +'<g transform="translate(28 -26)"><g class="pcheck" id="pcheck"><circle r="14" fill="#2FBF71" stroke="#fff" stroke-width="3"/><path d="M-6 .3l4 4 8-8.3" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>'
-      /* tube, upside-down, nozzle over the bristles */
-      +'<g transform="translate(181 6)"><g class="tube" id="ptube">'
-      +'<path d="M-17 0H17L14.5 34Q0 37-14.5 34Z" fill="url(#dgWhite)"/><rect x="-19" y="-4" width="38" height="7" rx="2.5" fill="url(#dgLav)"/>'
-      +'<path d="M-15.6 12H15.6L14.8 23Q0 25.5-14.8 23Z" fill="url(#dgMint)"/><rect x="-12" y="3" width="3.6" height="28" rx="1.8" fill="#fff" opacity=".9"/>'
-      +'<rect x="-5" y="34" width="10" height="7" rx="2" fill="#D8D2FF"/><rect x="-3.6" y="40" width="7.2" height="4" rx="1.6" fill="#BDB2F7"/></g></g>'
-      +'</svg>'
-      +'<button class="bhold" id="bhold">'+ic('paste')+'<b class="bhl">Tahan untuk menekan</b></button></div>';
-    var hold=document.getElementById('bhold'), blob=document.getElementById('pblob'), tube=document.getElementById('ptube');
+      /* the tube: nozzle down over the bristles, body leaning back; its middle pinches in while held */
+      +'<g transform="translate('+GX+' '+GY+') rotate('+ANG+')"><g class="tube" id="ptube">'
+      +'<rect x="-4.6" y="-9" width="9.2" height="11" rx="2.4" fill="#D8D2FF" stroke="#A99CF0" stroke-width="1.2"/>'
+      +'<path d="M-18 -17Q-16 -9 -7 -7H7Q16 -9 18 -17Z" fill="url(#ptG)" stroke="#A99CF0" stroke-width="1.4" stroke-linejoin="round"/>'
+      +'<path id="pbody" fill="url(#ptG)" stroke="#A99CF0" stroke-width="1.6" stroke-linejoin="round"/>'
+      +'<g clip-path="url(#ptClip)"><rect x="-30" y="-78" width="60" height="30" fill="url(#dgMint)"/>'
+      +'<path d="M0 -70l2.6 5.3 5.8.8-4.2 4.1 1 5.8L0 -56.8l-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z" fill="#fff" opacity=".95"/>'
+      +'<path d="M-12 -24V-96" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".75"/></g>'
+      +'<path id="pdent" fill="none" stroke="#8E80E6" stroke-width="1.8" stroke-linecap="round" opacity="0"/>'
+      +'<rect x="-25" y="-115" width="50" height="13" rx="2.5" fill="url(#dgLav)" stroke="#A99CF0" stroke-width="1.2"/>'
+      +'<path d="M-21 -111.5H21M-21 -108H21M-21 -104.5H21" stroke="#fff" stroke-width="1.2" opacity=".55"/></g></g>'
+      /* the teaching hand: glides in, presses, holds (ring fills), lets go */
+      +'<g class="phint" transform="translate('+HX+' '+HY+')"><circle class="pring" r="17" pathLength="100" fill="rgba(123,97,255,.14)" stroke="#7B61FF" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)"/>'
+      +'<g class="phand"><g transform="rotate(-16)">'
+      +'<path d="M-6 30V6A6 6 0 0 1 6 6V22C6 17 16 17 16 23C16 19 25 19 25 25C25 22 33 22 33 28V40C33 52 24 58 12 58H4C-6 58-12 50-14 42L-20 31C-22 25-15 22-11 27L-6 33Z" fill="#fff" stroke="#4B44A8" stroke-width="2.6" stroke-linejoin="round"/>'
+      +'<path d="M16 23V31M25 25V32M-2.5 4.5Q0 2.5 2.5 4.5" fill="none" stroke="#4B44A8" stroke-width="2" stroke-linecap="round" opacity=".7"/></g></g></g>'
+      +'</svg></button>'
+      +'<div class="phl" id="phl">Tahan sampai pastanya keluar</div></div>';
+    var tap=document.getElementById('ptap'), blob=document.getElementById('pblob'), tube=document.getElementById('ptube'),
+        body=document.getElementById('pbody'), clip=document.getElementById('pclip'), dent=document.getElementById('pdent'),
+        rib=document.getElementById('pribbon'), lab=document.getElementById('phl');
     var PEA=1;                                   // full pea size (scale 1 = ~28px wide on the bristles)
-    function draw(t){
+    /* smooth outline through points (Catmull-Rom → cubic Bézier) */
+    function cr(P){ var d=''; for(var i=0;i<P.length-1;i++){ var a=P[i-1]||P[i], b=P[i], c=P[i+1], e=P[i+2]||c;
+      d+='C'+(b[0]+(c[0]-a[0])/6).toFixed(2)+' '+(b[1]+(c[1]-a[1])/6).toFixed(2)+' '+(c[0]-(e[0]-b[0])/6).toFixed(2)+' '+(c[1]-(e[1]-b[1])/6).toFixed(2)+' '+c[0].toFixed(2)+' '+c[1].toFixed(2); } return d; }
+    function shape(p){                           // p 0..1: how hard the thumb presses the middle
+      var R=[[17,-17],[20.5+2.5*p,-36],[21-10*p,-60],[21.5,-84],[23,-102]];
+      var L=R.slice().reverse().map(function(q){ return [-q[0],q[1]]; });
+      var d='M17 -17'+cr(R)+'L-23 -102'+cr(L)+'Z';
+      body.setAttribute('d',d); clip.setAttribute('d',d);
+      var x=21-10*p;
+      dent.setAttribute('d','M'+(x+4)+' -69Q'+(x-1)+' -60 '+(x+4)+' -51M'+(-x-4)+' -69Q'+(-x+1)+' -60 '+(-x-4)+' -51');
+      dent.setAttribute('opacity',Math.min(1,p*1.6).toFixed(2));
+    }
+    shape(0);
+    function draw(ts){
       var target=Math.min(PEA, v*1.15);          // grows a little ahead of the meter, then holds at pea size
       if(RM){ sc=target; sv=0; }
       else { var dt=1/60, k=260, c=14; sv+=(k*(target-sc)-c*sv)*dt; sc+=sv*dt; }
       var s=Math.max(0,sc), wob=RM?0:Math.max(-.18,Math.min(.18,sv*.05));
       blob.setAttribute('transform','scale('+(s*(1+wob)).toFixed(3)+' '+(s*(1-wob)).toFixed(3)+')');
+      /* the tube: pressed while held; while the hand is teaching, a gentle demo press in time with it */
+      var want=holding?1:0;
+      if(!holding&&!done2&&tap.classList.contains('hint')&&!RM){ var ph=((ts-t0)%2800)/2800; want=(ph>.2&&ph<.7)?.45:0; }
+      if(RM){ pq=want; } else { pqv+=(320*(want-pq)-18*pqv)/60; pq+=pqv/60; }
+      shape(Math.max(0,Math.min(1.15,pq)));
+      /* paste ribbon: flows while held, slips away when let go */
+      fl+=((holding&&!done2?1:0)-fl)*(holding?.25:.35);
+      var top=GY+2, bot=64-15.5*s*.92, h=Math.max(0,(bot-top)*fl);
+      rib.setAttribute('height',h.toFixed(1)); rib.setAttribute('y',(holding?top:bot-h).toFixed(1));
     }
     function loop(ts){
       if(holding){ if(!last)last=ts; var dt=Math.min(.05,(ts-last)/1000); last=ts; v=Math.min(1,v+dt/1.3); }
       draw(ts);
-      if(v>=1&&!done2){ done2=true; holding=false; setPose('tools-set'); tube.classList.remove('sq'); tube.classList.add('up'); hold.classList.add('ok'); hold.innerHTML=ic('check')+'<b class="bhl">Pas, sebesar kacang!</b>'; vib(60); sparkleSound();
+      if(v>=1&&!done2){ done2=true; holding=false; setPose('tools-set'); tap.classList.remove('hint','press'); tube.classList.add('up'); tap.classList.add('ok');
+        lab.innerHTML=ic('check')+'<b>Pas, sebesar kacang!</b>'; lab.classList.add('ok'); vib(60); sparkleSound();
         setTimeout(function(){ if(!RM) blob.parentNode.classList.add('blobdone'); var ck=document.getElementById('pcheck'); if(ck) ck.classList.add('on'); },250); setTimeout(next,1300); }
-      if(holding||Math.abs(sv)>.002||Math.abs(sc-Math.min(PEA,v*1.15))>.002) raf=requestAnimationFrame(loop); else raf=null;
+      var hint=tap.classList.contains('hint')&&!done2&&!RM;
+      if(hint||holding||Math.abs(sv)>.002||Math.abs(sc-Math.min(PEA,v*1.15))>.002||Math.abs(pq)>.003||Math.abs(pqv)>.003||fl>.01) raf=requestAnimationFrame(loop); else raf=null;
     }
     function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
-    function down(e){ if(v>=1)return; e.preventDefault(); holding=true; last=0; hold.classList.add('press'); tube.classList.add('sq'); frame('tools-squeeze'); kick(); }
-    function up(){ holding=false; hold.classList.remove('press'); tube.classList.remove('sq'); if(v<1) frame('tools-both'); }
-    hold.addEventListener('pointerdown',down); hold.addEventListener('pointerup',up); hold.addEventListener('pointerleave',up); hold.addEventListener('pointercancel',up);
-    hold.addEventListener('contextmenu',function(e){e.preventDefault();});
+    function showHint(){ if(v<1&&!holding&&tap.isConnected){ tap.classList.add('hint'); t0=performance.now(); kick(); } }
+    function down(e){ if(v>=1)return; e.preventDefault(); clearTimeout(idleT); tap.classList.remove('hint'); holding=true; last=0; tap.classList.add('press'); frame('tools-squeeze'); kick();
+      try{ tap.setPointerCapture(e.pointerId); }catch(x){} }
+    function up(){ if(!holding)return; holding=false; tap.classList.remove('press'); if(v<1){ frame('tools-both'); clearTimeout(idleT); idleT=setTimeout(showHint,3500); } kick(); }
+    tap.addEventListener('pointerdown',down); tap.addEventListener('pointerup',up); tap.addEventListener('pointercancel',up); tap.addEventListener('lostpointercapture',up);
+    tap.addEventListener('contextmenu',function(e){e.preventDefault();});
+    t0=performance.now(); kick();
   }
   /* 3 & 4 — swipe strokes (horizontal, then vertical) */
   function swipePhase(axis){
