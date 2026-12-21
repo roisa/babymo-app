@@ -7,5 +7,6 @@ cd "$(dirname "$0")/../.."
 APP="$PWD"; WEB="${WEB:-$APP/../babymo-web}"; STAGE="$(mktemp -d)"
 (cd "$WEB" && npx tsx --tsconfig scripts/tsconfig.export.json scripts/export-app-books.tsx "$STAGE")
 python3 tools/rak/finish-rak.py "$STAGE" "$WEB/public" "$APP/www/rak"
+python3 tools/rak/pose-box.py
 rm -rf "$STAGE"
 echo "Now bump babymo-games-vNNN in www/sw.js."
