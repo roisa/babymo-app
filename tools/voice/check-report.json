@@ -25299,5 +25299,4765 @@
   ],
   "ok": true,
   "file": "www/voice/lines-b0667360.mp3"
+ },
+ {
+  "text": "Ayo naik ke kasur. Tarik selimutnya ke atas, ya.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e8e37851.mp3"
+ },
+ {
+  "text": "Ucapkan selamat tidur untuk keluarga.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "ucapkan selamat tidur untuk keluarga"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-6c632adf.mp3"
+ },
+ {
+  "text": "Selamat tidur, Umi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "Selamat tidur Umi",
+   "selamat tidur",
+   "Selamat tidur Ummi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-50d553a7.mp3"
+ },
+ {
+  "text": "Selamat tidur, Abi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "Selamat tidur Abi",
+   "Selamat tidur Aby",
+   "Selamat tidur abis"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d79e5044.mp3"
+ },
+ {
+  "text": "Selamat tidur, Ais!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "tidur",
+   "tiduran"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9832df9f.mp3"
+ },
+ {
+  "text": "Selamat tidur, Kak Adam!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "selamat tidur",
+   "tidur",
+   "selamat tidur ya"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2b5368d1.mp3"
+ },
+ {
+  "text": "Sekarang matikan lampunya.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "matikan lampunya"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f163d4ce.mp3"
+ },
+ {
+  "text": "Tidur miring ke kanan, ya. Selamat tidur!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "tidur miring kekanan ya selamat tidur",
+   "tidur miring ke kanan ya selamat tidur",
+   "tidur miring ke kanan selamat tidur"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-46543dec.mp3"
+ },
+ {
+  "text": "Bismillah. Kibas kasurnya tiga kali, ya.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "akibat jatuhnya 3 kali",
+   "gibas dapurnya 3 kali",
+   "kibas dapurnya 3 *"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-30f36cde.mp3"
+ },
+ {
+  "text": "Masya Allah, bagus sekali! Kamu sudah bisa berdoa sendiri.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "kamu sudah bisa berdoa sendiri",
+   "kamu tidak bisa berdoa sendiri",
+   "kamu sudah bisa berdua sendiri"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4344cd7f.mp3"
+ },
+ {
+  "text": "Sikat gigi atas dulu, ya.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "sikat gigi atas dulu ya",
+   "gigi atas dulu ya"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-73a2a199.mp3"
+ },
+ {
+  "text": "Sekarang gigi atas sisi yang lain.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "sekarang"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ab6bf2c8.mp3"
+ },
+ {
+  "text": "Sekarang gigi bawah.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-6f1cbc56.mp3"
+ },
+ {
+  "text": "Gigi bawah sisi yang lain.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "gigi yang lain",
+   "yang lain",
+   "gigi bawah yang lain"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ab06cfcf.mp3"
+ },
+ {
+  "text": "Hebat! Gigimu sudah disikat dua menit penuh.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-c3be9224.mp3"
+ },
+ {
+  "text": "Ambil sikat gigimu, ya. Kita sikat gigi bareng dua menit.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "sikat gigi sikat gigi Bareng 2 menit",
+   "sikat gigi sikat gigi bareng dua menit",
+   "gigi-gigi Bareng 2 menit"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-8a714956.mp3"
+ },
+ {
+  "text": "Hari ini kamu bersyukur untuk apa?",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "kamu bersyukur untuk apa"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-81fbc5bf.mp3"
+ },
+ {
+  "text": "Alhamdulillah untuk keluarga!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "Alhamdulillah",
+   "Alhamdulillah untuk",
+   "alhamdulilah"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-cc2f874b.mp3"
+ },
+ {
+  "text": "Alhamdulillah untuk makanan yang enak!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "Alhamdulillah",
+   "Alhamdulillah untuk",
+   "Alhamdulilah untuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b963d863.mp3"
+ },
+ {
+  "text": "Alhamdulillah, hari ini bisa bermain!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-1ba2e21e.mp3"
+ },
+ {
+  "text": "Alhamdulillah untuk teman-teman!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-26975146.mp3"
+ },
+ {
+  "text": "Alhamdulillah untuk rumah yang nyaman!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "Alhamdulillah",
+   "Alhamdulillah ya",
+   "alhamdulilah"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-21d78a11.mp3"
+ },
+ {
+  "text": "Alhamdulillah, badanku sehat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-964a8c09.mp3"
+ },
+ {
+  "text": "Hop into bed. Pull the blanket up.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "hop into bed",
+   "happen to bed",
+   "happened to bed",
+   " pull the blanket up",
+   " pull the blanket oop",
+   " pull the blanket Upp"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-426961d6.mp3"
+ },
+ {
+  "text": "Say good night to your family.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "say good night to your family",
+   "say good night to your Familly",
+   "say good night to EUR family"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8e89a84a.mp3"
+ },
+ {
+  "text": "Good night, Umi!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "good night Omi",
+   "good night ohmy",
+   "good night Omie"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-ae61cb0e.mp3"
+ },
+ {
+  "text": "Good night, Abi!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "good night Abby",
+   "good night Abbey",
+   "good night Abi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7ee33fef.mp3"
+ },
+ {
+  "text": "Good night, Ais!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "good night Ace",
+   "Good Nite Ace",
+   "good knight Ace"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-4de76966.mp3"
+ },
+ {
+  "text": "Good night, Kak Adam!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "good night CAC Adam",
+   "good night CAC atom",
+   "Good Nite CAC Adam"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-84d1f7b4.mp3"
+ },
+ {
+  "text": "Now turn off the light.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "now turn off the light",
+   "now turn off the Lite",
+   "now turn off the Lyte"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b3858f31.mp3"
+ },
+ {
+  "text": "Sleep on your right side. Good night!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "sleep on your right side good night",
+   "sleep on your right side good knight",
+   "sleep on your right side Good Nite"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-efe7a1f0.mp3"
+ },
+ {
+  "text": "Bismillah. Dust the bed three times.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "Bismillah dust the bed 3 times",
+   "Bismillah Dost the bed 3 times",
+   "Bismillah dust' the bed 3 times"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-ef4c2c64.mp3"
+ },
+ {
+  "text": "Masha Allah, well done! You can say the du'a by yourself.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "Masha Allah well done you can say the Dua by yourself",
+   "Masha Allah well done you can say the dewa by yourself",
+   "Masha Allah well done you can say the dooa by yourself"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-55f083b0.mp3"
+ },
+ {
+  "text": "Start with your top teeth.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "start with your top teeth",
+   "start witht your top teeth",
+   "start width your top teeth"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0b189a25.mp3"
+ },
+ {
+  "text": "Now the other side of your top teeth.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "now the other side of your top teeth",
+   "now the other side of yore top teeth",
+   "now the other side of your Topp teeth"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-6b92a6f0.mp3"
+ },
+ {
+  "text": "Now your bottom teeth.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "now your bottom teeth",
+   "now youre bottom teeth",
+   "now yor bottom teeth"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e4595667.mp3"
+ },
+ {
+  "text": "Now the other side of your bottom teeth.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "now the other side of your bottom teeth",
+   "now the other side of yore bottom teeth",
+   "now the other side of yor bottom teeth"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e6e043f1.mp3"
+ },
+ {
+  "text": "Almost done!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "almost done",
+   "almost Doan",
+   "almost Doane"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-def8359f.mp3"
+ },
+ {
+  "text": "Great job! You brushed for two whole minutes.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "great job you brushed for 2 whole minutes",
+   "great job you brushed for 2 hole minutes",
+   "great job you brush'd for 2 whole minutes"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-12e2f6b9.mp3"
+ },
+ {
+  "text": "Get your toothbrush. Let's brush together for two minutes.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "get your toothbrush let's brush together for 2 minutes",
+   "gett your toothbrush let's brush together for 2 minutes",
+   "get your toothbrush let's brush toghether for 2 minutes"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-6ee08fa8.mp3"
+ },
+ {
+  "text": "What are you thankful for today?",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "what are you thankful for today",
+   "wWhat are you thankful for today",
+   "Wht are you thankful for today"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-03408e5d.mp3"
+ },
+ {
+  "text": "Alhamdulillah for my family!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "alhamdulillah",
+   " for my family",
+   " for my Familly",
+   " for my famili"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9e876b84.mp3"
+ },
+ {
+  "text": "Alhamdulillah for yummy food!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "alhamdulillah for yummy food",
+   "alhamdulillah for Yummie food",
+   "alhamdulillah for yummi food"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-332be974.mp3"
+ },
+ {
+  "text": "Alhamdulillah, I got to play today!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "alhamdulillah I got to play today",
+   "alhamdulillah I Gott to play today",
+   "alhamdulillah I gaht to play today"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-06afad7a.mp3"
+ },
+ {
+  "text": "Alhamdulillah for my friends!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "alhamdulillah for my friends",
+   "alhamdulillah from my friends",
+   "alhamdulillah for my friendz"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a1a84415.mp3"
+ },
+ {
+  "text": "Alhamdulillah for my cosy home!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "alhamdulillah for my cozy home",
+   "alhamdulillah for my cosy home",
+   "alhamdulillah for my Cozi home"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b0e42f5a.mp3"
+ },
+ {
+  "text": "Alhamdulillah, my body is healthy!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "rutinitas tidur / bedtime routine",
+  "heard": [
+   "alhamdulillah my body is healthy",
+   "alhamdulillah my body is healthie",
+   "alhamdulillah my body is healthi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-edf57909.mp3"
+ },
+ {
+  "text": "Bangun, yuk! Regangkan badanmu tinggi-tinggi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · giliranmu / your turn",
+  "heard": [
+   "yuk",
+   "tinggi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ceb08215.mp3"
+ },
+ {
+  "text": "Pura-pura makan dengan tangan kanan… Nyam, nyam!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · giliranmu / your turn",
+  "heard": [
+   "pura-pura makan dengan tangan kanan",
+   "kura-kura makan dengan tangan kanan",
+   "Bura Bura makan dengan tangan kanan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3cabae50.mp3"
+ },
+ {
+  "text": "Pura-pura menyiram bunga, yuk! Ciprat, ciprat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 2 · giliranmu / your turn",
+  "heard": [
+   "pura-pura",
+   "kura-kura"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a8fa1a5b.mp3"
+ },
+ {
+  "text": "Mana Baby Ais? Ketuk Baby Ais!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 2 · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-60aa7194.mp3"
+ },
+ {
+  "text": "Mana Abi? Ketuk Abi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 3 · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-23c2e099.mp3"
+ },
+ {
+  "text": "Peluk dirimu erat-erat, seperti Mo memeluk Abi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 3 · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-1b8dda0b.mp3"
+ },
+ {
+  "text": "Cari bolanya! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · giliranmu / your turn",
+  "heard": [
+   "ketuk",
+   "getuk",
+   "ketuk ketuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e249a397.mp3"
+ },
+ {
+  "text": "Mana Kak Adam? Ketuk Kak Adam!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-59de97ec.mp3"
+ },
+ {
+  "text": "Tepuk tangan bersama Mo, yuk! Prok, prok, prok!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · giliranmu / your turn",
+  "heard": [
+   "tepuk tangan bersama",
+   "tepuk tangan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-5ff1f96e.mp3"
+ },
+ {
+  "text": "Tiup seperti angin… Fuuuh!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · giliranmu / your turn",
+  "heard": [
+   "seperti angin",
+   "angin",
+   "amin"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8d62a8be.mp3"
+ },
+ {
+  "text": "Hore! Tepuk tangan, yuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-d2a9bd86.mp3"
+ },
+ {
+  "text": "Tirukan suara anak kucing, yuk… Meong, meong!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · giliranmu / your turn",
+  "heard": [
+   "tirukan suara anak kucing",
+   "tirukan suara kucing",
+   "tirukan suara"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-dd70ba96.mp3"
+ },
+ {
+  "text": "Mana Umi? Ketuk Umi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · giliranmu / your turn",
+  "heard": [
+   "ketuk",
+   "getuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-748d4948.mp3"
+ },
+ {
+  "text": "Pejamkan matamu sebentar… Selamat tidur!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · giliranmu / your turn",
+  "heard": [
+   "Pejamkan matamu sebentar tidur",
+   "Pejamkan Mata mu sebentar tidur"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-a48221fd.mp3"
+ },
+ {
+  "text": "Ketemu! Hebat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · giliranmu berhasil / your turn done",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-5183eb63.mp3"
+ },
+ {
+  "text": "Hebat sekali!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · giliranmu berhasil / your turn done",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-23de1007.mp3"
+ },
+ {
+  "text": "Gosok-gosok tanganmu, seperti pakai sabun!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "gosok gosok tangan seperti pakai sabun",
+   "gosok-gosok tangan seperti pakai sabun"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-ba4e1e2b.mp3"
+ },
+ {
+  "text": "Mana Baby Mo? Ketuk Baby Mo!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-c91c269b.mp3"
+ },
+ {
+  "text": "Cari bulan! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-086f4fee.mp3"
+ },
+ {
+  "text": "Pura-pura tidur, yuk… Zzz…",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "pura-pura tidur",
+   "pura-pura tidur yuk",
+   "pura-pura tidur ya"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2523a499.mp3"
+ },
+ {
+  "text": "Cari boneka beruang! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "boneka beruang",
+   "boneka beruang ketuk",
+   "boneka beruang ketuk-ketuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-eb06b38a.mp3"
+ },
+ {
+  "text": "Cari lampu! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-87ce284f.mp3"
+ },
+ {
+  "text": "Pura-pura gosok gigi, yuk! Sikat, sikat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · siapa-yang-tidur-duluan · giliranmu / your turn",
+  "heard": [
+   "pura-pura gosok gigi",
+   "kura-kura gosok gigi",
+   "pura-pura gigi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0eda00d9.mp3"
+ },
+ {
+  "text": "Cari semut! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · siapa-yang-tidur-duluan · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-75076727.mp3"
+ },
+ {
+  "text": "Cari jerapah! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · siapa-yang-tidur-duluan · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-57759ad1.mp3"
+ },
+ {
+  "text": "Lompat di tempat, yuk! Satu, dua, tiga!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kasur-baru-baby-mo · giliranmu / your turn",
+  "heard": [
+   "23",
+   "yuk 23",
+   "2/3"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-2a4f9d08.mp3"
+ },
+ {
+  "text": "Ayo meregang! Tangan ke atas, tinggi-tinggi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kasur-baru-baby-mo · giliranmu / your turn",
+  "heard": [
+   "tinggi-tinggi",
+   "tinggi tinggi",
+   "tinggi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8c948960.mp3"
+ },
+ {
+  "text": "Peluk dirimu sendiri erat-erat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ke-mana-kita-saat-tidur · giliranmu / your turn",
+  "heard": [
+   "peluk dirimu sendiri",
+   "peluk dirimu sendiri Arab",
+   "peluk dirimu sendiri adalah"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3fc03805.mp3"
+ },
+ {
+  "text": "Cari matahari! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ke-mana-kita-saat-tidur · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-9d29ada7.mp3"
+ },
+ {
+  "text": "Cari jam! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ais-dan-kamar-yang-gelap · giliranmu / your turn",
+  "heard": [
+   "ketuk",
+   "ketuk ketuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b0602112.mp3"
+ },
+ {
+  "text": "Tunjukkan senyummu yang paling lebar!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ais-dan-kamar-yang-gelap · giliranmu / your turn",
+  "heard": [
+   "Tunjukkan senyummu yang",
+   "Tunjukkan",
+   "Tunjukkan senyummu"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4d5459c6.mp3"
+ },
+ {
+  "text": "Cari kelinci! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ais-dan-kamar-yang-gelap · giliranmu / your turn",
+  "heard": [
+   "ketuk ketuk",
+   "ketuk-ketuk",
+   "getuk getuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1e4228b6.mp3"
+ },
+ {
+  "text": "Cari teropong! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · saat-lampu-padam-bintang-menyala · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-f8ca8e31.mp3"
+ },
+ {
+  "text": "Ssst… bisikkan \"halo\" pelan-pelan.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · satu-selimut-untuk-berdua · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b24f512f.mp3"
+ },
+ {
+  "text": "Cari pohon! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · bintang-bintang-rasa-syukur · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-3b0512b0.mp3"
+ },
+ {
+  "text": "Cari paus! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · lagu-paus-untuk-bayinya · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-83bd159d.mp3"
+ },
+ {
+  "text": "Cari terumbu karang! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · lagu-paus-untuk-bayinya · giliranmu / your turn",
+  "heard": [
+   "cari terumbu karang ketuk-ketuk",
+   "cari terumbu karang ketuk ketuk",
+   "cari terumbu karang ketug"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-847d5b99.mp3"
+ },
+ {
+  "text": "Cari ikan-ikan! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · lagu-paus-untuk-bayinya · giliranmu / your turn",
+  "heard": [
+   "ketuk ketuk",
+   "tutup ketuk",
+   "tutup"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-613baae2.mp3"
+ },
+ {
+  "text": "Cari tikar! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · permintaan-pada-bintang-jatuh · giliranmu / your turn",
+  "heard": [
+   "ketuk ketuk",
+   "cari tikar ketuk-ketuk",
+   "ketuk-ketuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9dafc743.mp3"
+ },
+ {
+  "text": "Cari sikat gigi! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · gigi-mo-dan-kuman-nakal · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-d71e69b1.mp3"
+ },
+ {
+  "text": "Cari cermin! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · gigi-mo-dan-kuman-nakal · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b9e85c2b.mp3"
+ },
+ {
+  "text": "Cari ikan badut! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · jingga-ikan-badut-mencari-rumah · giliranmu / your turn",
+  "heard": [
+   "ikan badut",
+   "carikan badut",
+   "jadikan badut"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3dd5d238.mp3"
+ },
+ {
+  "text": "Cari rumput laut! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · jingga-ikan-badut-mencari-rumah · giliranmu / your turn",
+  "heard": [
+   "ketuk",
+   "getuk",
+   "Gethuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d2898582.mp3"
+ },
+ {
+  "text": "Cari anemon! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · jingga-ikan-badut-mencari-rumah · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-2069103b.mp3"
+ },
+ {
+  "text": "Cari lampu kemah! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kemah-di-halaman-belakang · giliranmu / your turn",
+  "heard": [
+   "ketuk ketuk",
+   "ketuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0c1e7ba7.mp3"
+ },
+ {
+  "text": "Cari bulan sabit! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kemah-di-halaman-belakang · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-019fe424.mp3"
+ },
+ {
+  "text": "Cari tenda! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kemah-di-halaman-belakang · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b58467e6.mp3"
+ },
+ {
+  "text": "Cari kardus! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · apakah-allah-melihatku · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e1be8c1e.mp3"
+ },
+ {
+  "text": "Cari kue! Ketuk, ketuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · apakah-allah-melihatku · giliranmu / your turn",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-696b3b1a.mp3"
+ },
+ {
+  "text": "Halo, gurita!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: octopuswave",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-f280eeaa.mp3"
+ },
+ {
+  "text": "Ciluk… ba! Gurita!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: octopushide",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-5a20fb5a.mp3"
+ },
+ {
+  "text": "Penyu!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: turtle",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e65a7fd5.mp3"
+ },
+ {
+  "text": "Tukik!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hatchling",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-c75f995d.mp3"
+ },
+ {
+  "text": "Tukik-tukik!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hatchlings",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-c746e432.mp3"
+ },
+ {
+  "text": "Ikan badut!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: clownfish",
+  "heard": [
+   "ikan badut",
+   "ikan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-10630cc7.mp3"
+ },
+ {
+  "text": "Anemon!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: anemone",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-1748d8a7.mp3"
+ },
+ {
+  "text": "Ubur-ubur!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: jellyfish",
+  "heard": [
+   "ubur-ubur",
+   "Ubur Ubur"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c9059363.mp3"
+ },
+ {
+  "text": "Kuda laut!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: seahorse",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-71156ca4.mp3"
+ },
+ {
+  "text": "Ikan-ikan!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: fishschool",
+  "heard": [
+   "ikan-ikan",
+   "ikan ikan",
+   "ikan hiu ikan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7c905348.mp3"
+ },
+ {
+  "text": "Kepiting! Kres-kres!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: crab",
+  "heard": [
+   "kepiting",
+   "fitting"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f553d440.mp3"
+ },
+ {
+  "text": "Orangutan!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: orangutan",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-539e1db2.mp3"
+ },
+ {
+  "text": "Wiii! Orangutan!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: orangutanswing",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-559a2a04.mp3"
+ },
+ {
+  "text": "Lebah! Bzzz!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bee",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-3c78fbf1.mp3"
+ },
+ {
+  "text": "Sarang lebah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hive",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-eb58580f.mp3"
+ },
+ {
+  "text": "Rumah lebah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: beebox",
+  "heard": [
+   "rumah lebah",
+   "rumah"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ab7fde5b.mp3"
+ },
+ {
+  "text": "Katak! Kwok!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: frog",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-67bba03e.mp3"
+ },
+ {
+  "text": "Meong!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: kitten",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-5ce2b934.mp3"
+ },
+ {
+  "text": "Sapi! Mooo!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cow",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-3a48a50c.mp3"
+ },
+ {
+  "text": "Burung! Cuit-cuit!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bird",
+  "heard": [
+   "bulu",
+   "buluk"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-560a8131.mp3"
+ },
+ {
+  "text": "Guk-guk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: dog",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-d234995f.mp3"
+ },
+ {
+  "text": "Kukuruyuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: rooster",
+  "heard": [
+   "kukuruyuk",
+   "kuku kukuruyuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9d73b38c.mp3"
+ },
+ {
+  "text": "Matahari!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sun",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-df5669c5.mp3"
+ },
+ {
+  "text": "Bola tenis!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tennisball",
+  "heard": [
+   "bola tenis",
+   "bola"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2877fc7a.mp3"
+ },
+ {
+  "text": "Raket!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: racket",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-374c4ab9.mp3"
+ },
+ {
+  "text": "Boneka beruang!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: teddy",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-4b68cafb.mp3"
+ },
+ {
+  "text": "Mobil! Brum-brum!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: car",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-2f765903.mp3"
+ },
+ {
+  "text": "Sepeda! Kring-kring!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bicycle",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-52d36dbf.mp3"
+ },
+ {
+  "text": "Pesawat! Ngeeeng!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: plane",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-19c4da42.mp3"
+ },
+ {
+  "text": "Sayang!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: heart",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-add58f2b.mp3"
+ },
+ {
+  "text": "Bunga mekar!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bloom",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e468634a.mp3"
+ },
+ {
+  "text": "Lampu!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: lamp",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-dcaa3c37.mp3"
+ },
+ {
+  "text": "Pohon!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tree",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-130bbc3a.mp3"
+ },
+ {
+  "text": "Tikar!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: mat",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-edf8a2c2.mp3"
+ },
+ {
+  "text": "Kardus!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: box",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-ba3f392f.mp3"
+ },
+ {
+  "text": "Sup hangat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: soup",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-3b82a445.mp3"
+ },
+ {
+  "text": "Genangan air! Ciprat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: puddle",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-43e622c1.mp3"
+ },
+ {
+  "text": "Kue! Nyam!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cookies",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-d826c258.mp3"
+ },
+ {
+  "text": "Jam! Tik-tok!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: clock",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-1b695d04.mp3"
+ },
+ {
+  "text": "Gambar!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: drawing",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-832e44b4.mp3"
+ },
+ {
+  "text": "Balok!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: blocks",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e26d284b.mp3"
+ },
+ {
+  "text": "Menara balok!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: blockstall",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-26896e7f.mp3"
+ },
+ {
+  "text": "Gubrak!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: blocksfall",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-c87492de.mp3"
+ },
+ {
+  "text": "Handuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: towel",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-67086495.mp3"
+ },
+ {
+  "text": "Mangkuk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bowl",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-c69b4499.mp3"
+ },
+ {
+  "text": "Semak!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bush",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-168e02d2.mp3"
+ },
+ {
+  "text": "Istana pasir!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sandcastle",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-4e2af5f3.mp3"
+ },
+ {
+  "text": "Sayur!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: veggies",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-30650255.mp3"
+ },
+ {
+  "text": "Air!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: water",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-540a5c10.mp3"
+ },
+ {
+  "text": "Pot!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: pot",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-a79874aa.mp3"
+ },
+ {
+  "text": "Bangku!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bench",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-fa70b81b.mp3"
+ },
+ {
+  "text": "Koin! Cring!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: coins",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-c3b7bf99.mp3"
+ },
+ {
+  "text": "Buah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: fruit",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-469972fa.mp3"
+ },
+ {
+  "text": "Tablet!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tablet",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-74ac50df.mp3"
+ },
+ {
+  "text": "Piala!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: trophy",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-cdb84fea.mp3"
+ },
+ {
+  "text": "Bola merah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ballred",
+  "heard": [
+   "bola merah"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8bf49af3.mp3"
+ },
+ {
+  "text": "Bola! Duk-duk!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ballbounce",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-25c4d31c.mp3"
+ },
+ {
+  "text": "Bola menggelinding!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ballroll",
+  "heard": [
+   "bola menggelinding"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4ff5ccf2.mp3"
+ },
+ {
+  "text": "Tunas!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: seedling",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-47518612.mp3"
+ },
+ {
+  "text": "Biji!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: seed",
+  "heard": [
+   "biji",
+   "Beijing",
+   "Beji"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-fd9802dc.mp3"
+ },
+ {
+  "text": "Net!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tennisnet",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-0789c32e.mp3"
+ },
+ {
+  "text": "Ayunan bayi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cradle",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-1cfe5061.mp3"
+ },
+ {
+  "text": "Cermin!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: mirror",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-8388d92b.mp3"
+ },
+ {
+  "text": "Jam pasir!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hourglass",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-7e16300b.mp3"
+ },
+ {
+  "text": "Keran! Byur!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: faucet",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-1158cf7f.mp3"
+ },
+ {
+  "text": "Menara masjid!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: minaret",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b4b812a0.mp3"
+ },
+ {
+  "text": "Pelangi kecil!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: minirainbow",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-c0bee631.mp3"
+ },
+ {
+  "text": "Robot! Bip-bip!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: robot",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-3e5294aa.mp3"
+ },
+ {
+  "text": "Nasi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: rice",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-59ebbe23.mp3"
+ },
+ {
+  "text": "Spons!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sponge",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-fdea1ab4.mp3"
+ },
+ {
+  "text": "Kartu!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: card",
+  "heard": [
+   "ketua",
+   "kedua",
+   "ketuk"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-de745b83.mp3"
+ },
+ {
+  "text": "Benteng selimut!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: fort",
+  "heard": [
+   "benteng",
+   "benteng selimut",
+   "banteng"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-34030f72.mp3"
+ },
+ {
+  "text": "Kantong sampah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: trashbag",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-83dc3506.mp3"
+ },
+ {
+  "text": "Sampah! Ayo dibuang!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: litter",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e65e02f3.mp3"
+ },
+ {
+  "text": "Gerobak es krim!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: icecreamcart",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-0e5f9e55.mp3"
+ },
+ {
+  "text": "Paket!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: parcel",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-9112452b.mp3"
+ },
+ {
+  "text": "Sapu!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: brooms",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-46ce024f.mp3"
+ },
+ {
+  "text": "Sepatu!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: shoes",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b97b58a1.mp3"
+ },
+ {
+  "text": "Telepon!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: phone",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-cad3b38d.mp3"
+ },
+ {
+  "text": "Keranjang bola!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ballbasket",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-9b56a1ad.mp3"
+ },
+ {
+  "text": "Pelampung!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: swimring",
+  "heard": [
+   "Lampung",
+   "kampung"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4f8b5693.mp3"
+ },
+ {
+  "text": "Rumput laut!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: seaweed",
+  "heard": [
+   "rumput",
+   "rumput laut"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-520a8530.mp3"
+ },
+ {
+  "text": "Terumbu karang!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: coral",
+  "heard": [
+   "terumbu karang"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-fb3e02c2.mp3"
+ },
+ {
+  "text": "Kaos!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: shirt",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-f064d928.mp3"
+ },
+ {
+  "text": "Laptop!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: laptop",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e3cd9df0.mp3"
+ },
+ {
+  "text": "Ketupat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ketupat",
+  "heard": [
+   "ketupat",
+   "ketuk"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f577917d.mp3"
+ },
+ {
+  "text": "Tenda!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tent",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-0c48ea2a.mp3"
+ },
+ {
+  "text": "Lampu kemah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: camplight",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-90998965.mp3"
+ },
+ {
+  "text": "Kotak surat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: mailbox",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-ee592f89.mp3"
+ },
+ {
+  "text": "Surat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: envelope",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-85236654.mp3"
+ },
+ {
+  "text": "Toples kue!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cookiejar",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-5b40d967.mp3"
+ },
+ {
+  "text": "Toples!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: jar",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b9f78f41.mp3"
+ },
+ {
+  "text": "Tiga toples!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: jars3",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-2ac5025a.mp3"
+ },
+ {
+  "text": "Peluit! Priiit!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: whistle",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-e22d1fec.mp3"
+ },
+ {
+  "text": "Penyiram! Siram-siram!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: wateringcan",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-181b4a31.mp3"
+ },
+ {
+  "text": "Es loli!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: popsicle",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-3ec9ab1c.mp3"
+ },
+ {
+  "text": "Botol minum!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sportbottle",
+  "heard": [
+   "botol minum"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-74741391.mp3"
+ },
+ {
+  "text": "Sawah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: paddy",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-625e68ec.mp3"
+ },
+ {
+  "text": "Lampion!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: fanous",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-7f2ea04c.mp3"
+ },
+ {
+  "text": "Becak!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: becak",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-40fd8959.mp3"
+ },
+ {
+  "text": "Termometer!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: thermometer",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-5ec3d575.mp3"
+ },
+ {
+  "text": "Bulan sabit!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: crescent",
+  "heard": [
+   "bulan sabit",
+   "bulan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0410ea86.mp3"
+ },
+ {
+  "text": "Kerucut!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cone",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-ab2f2ef0.mp3"
+ },
+ {
+  "text": "Lilin!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: candle",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b68b01fa.mp3"
+ },
+ {
+  "text": "Papan skor!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: scoreboard",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-91e908ef.mp3"
+ },
+ {
+  "text": "Tepung!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: flour",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-daf2f963.mp3"
+ },
+ {
+  "text": "Meja!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: table",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-19da6f00.mp3"
+ },
+ {
+  "text": "Oven!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: oven",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-fc03ce3f.mp3"
+ },
+ {
+  "text": "Hiasan!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: garland",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-b005be60.mp3"
+ },
+ {
+  "text": "Selang! Ciprat!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hose",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-25f703bd.mp3"
+ },
+ {
+  "text": "Ayunan! Wiii!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: swing",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-971103f8.mp3"
+ },
+ {
+  "text": "Tangga!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ladder",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-6f52273c.mp3"
+ },
+ {
+  "text": "Kambing! Mbeee!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: goat",
+  "heard": [
+   "kambing",
+   "Bing"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-33294fed.mp3"
+ },
+ {
+  "text": "Besek!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: besek",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-859f35ee.mp3"
+ },
+ {
+  "text": "Timbangan!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: dacin",
+  "heard": [
+   "timbangan",
+   "Limbangan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-751393d9.mp3"
+ },
+ {
+  "text": "Siwak!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: siwak",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-64cfc71b.mp3"
+ },
+ {
+  "text": "Cincin!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ring",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-843d2104.mp3"
+ },
+ {
+  "text": "Huruf hijaiyah!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hijaiyah",
+  "heard": [
+   "huruf hijaiyah"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-aff3be87.mp3"
+ },
+ {
+  "text": "Kue nastar!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: nastar",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-97a2a848.mp3"
+ },
+ {
+  "text": "Tas raket!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: racketbag",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-37bd2835.mp3"
+ },
+ {
+  "text": "Tunggul kayu!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: stump",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-16051952.mp3"
+ },
+ {
+  "text": "Jejak kaki!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: footprints",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-249c74e6.mp3"
+ },
+ {
+  "text": "Sstt… sedang tidur.",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sleeper",
+  "heard": [
+   "tidur",
+   "yang tidur"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-32159845.mp3"
+ },
+ {
+  "text": "Mobil bersih! Kinclong!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: carshiny",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-dcdfc254.mp3"
+ },
+ {
+  "text": "Mobil kotor!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: carmud",
+  "heard": [
+   "mobil kotor",
+   "mobil"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-af0baf8a.mp3"
+ },
+ {
+  "text": "Hai, aku Baby Mo!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: mo",
+  "heard": [
+   "aku",
+   "aku baby"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7d1f74d4.mp3"
+ },
+ {
+  "text": "Hai, aku Baby Ais!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ais",
+  "heard": [
+   "aku",
+   "aku baby"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0251f4f6.mp3"
+ },
+ {
+  "text": "Kak Adam!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: adam",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-0d8984f6.mp3"
+ },
+ {
+  "text": "Abi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ayah",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-f0627658.mp3"
+ },
+ {
+  "text": "Umi!",
+  "lang": "id",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: umi",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-02a6a738.mp3"
+ },
+ {
+  "text": "Wake up! Stretch up high, like Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · giliranmu / your turn",
+  "heard": [
+   "wake up stretch up high like MO",
+   "wake up stretch up high like Moe",
+   "wake up stretch up high like mow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e7b81202.mp3"
+ },
+ {
+  "text": "Pretend to eat with your right hand… Yum, yum!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 1 · giliranmu / your turn",
+  "heard": [
+   "pretend to eat with your right hand yum yum",
+   "pretend to eat with your right hand Yumm Yumm",
+   "pretend to eat with your right hand Yom Yom"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-59f6b1d3.mp3"
+ },
+ {
+  "text": "Pretend to water the flowers! Splish, splash!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 2 · giliranmu / your turn",
+  "heard": [
+   "pretend to water the flowers Splish Splash",
+   "pretend to water the flours Splish Splash",
+   "pretende to water the flowers Splish Splash"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-831b01e3.mp3"
+ },
+ {
+  "text": "Where's Baby Ais? Tap Baby Ais!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 2 · giliranmu / your turn",
+  "heard": [
+   "where's baby eyes tap baby eyes",
+   "where is baby eyes tap baby eyes",
+   "whereas baby eyes tap baby eyes"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-007ed3cc.mp3"
+ },
+ {
+  "text": "Where's Abi? Tap Abi!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 3 · giliranmu / your turn",
+  "heard": [
+   "where's Abby tap Abbey",
+   "where's Abbey tap Abbey",
+   "where's Abby tap Abby"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-f2a0ee50.mp3"
+ },
+ {
+  "text": "Give yourself a big hug, like Mo hugs Abi!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 3 · giliranmu / your turn",
+  "heard": [
+   "give yourself a big hug like Mo hugs Abbey",
+   "give yourself a big hug like Mo hugs Abby",
+   "give yourself a big hug like Moe hugs Abbey"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-b6ba5771.mp3"
+ },
+ {
+  "text": "Find the ball! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · giliranmu / your turn",
+  "heard": [
+   "find the Ball tap tap",
+   "find the Bal tap tap",
+   "find the Baal tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8746efec.mp3"
+ },
+ {
+  "text": "Where's Kak Adam? Tap Kak Adam!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · giliranmu / your turn",
+  "heard": [
+   "where's CAC atom",
+   "whereas CAC atom",
+   "where's CAC Adam",
+   " tap CAC atom",
+   " Tapp CAC atom",
+   " tap CAC atem"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-912e81aa.mp3"
+ },
+ {
+  "text": "Clap along with Mo! Clap, clap, clap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 4 · giliranmu / your turn",
+  "heard": [
+   "clap along with Mo clap clap clap",
+   "clap along with Moe clap clap clap",
+   "clap along with mow clap clap clap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-bdb38a3f.mp3"
+ },
+ {
+  "text": "Blow like the wind… Whooosh!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · giliranmu / your turn",
+  "heard": [
+   "blow like the wind bush",
+   "blow like the wind Busch",
+   "blo like the wind bush"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-735ba736.mp3"
+ },
+ {
+  "text": "Hooray! Let's clap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 5 · giliranmu / your turn",
+  "heard": [
+   "hooray let's clap",
+   "hurray let's clap",
+   "hoorae let's clap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-bd54280f.mp3"
+ },
+ {
+  "text": "Make a little kitten sound… Meow, meow!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 6 · giliranmu / your turn",
+  "heard": [
+   "make a little kitten sound meow meow",
+   "make a little kitten sound meow miao",
+   "make a little kitten sound miao miao"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1a5a00bc.mp3"
+ },
+ {
+  "text": "Where's Umi? Tap Umi!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · giliranmu / your turn",
+  "heard": [
+   "where's Umi",
+   "whereas Umi",
+   "where's oomi",
+   " tapoi",
+   " tap Umi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-efda81ff.mp3"
+ },
+ {
+  "text": "Close your eyes for a moment… Good night!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita Mo bab 7 · giliranmu / your turn",
+  "heard": [
+   "Close Your Eyes For a Moment good night",
+   "Close Your Eyes For a Moment good knight",
+   "Close Your Eyes For a Moment Good Nite"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-45ce324b.mp3"
+ },
+ {
+  "text": "You found it! Great job!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · giliranmu berhasil / your turn done",
+  "heard": [
+   "you found it great job",
+   "you found it great Jobe",
+   "yowu found it great job"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8c64abb9.mp3"
+ },
+ {
+  "text": "Rub your hands, like washing with soap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "rub your hands like washing with soap",
+   "rub your hands liked washing with soap",
+   "rubb your hands like washing with soap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2885d460.mp3"
+ },
+ {
+  "text": "Where's Baby Mo? Tap Baby Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "where's Baby Mo tap Baby Mo",
+   "where's baby Moe tap Baby Mo",
+   "where's baby mow tap Baby Mo"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d4cfb717.mp3"
+ },
+ {
+  "text": "Find the moon! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "find the moon tap tap",
+   "find the moon Tapp Tapp",
+   "find the muun tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-631ed6e5.mp3"
+ },
+ {
+  "text": "Pretend to sleep… Zzz…",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "pretend to sleep Zyzz",
+   "pretend to sleep xyzzy",
+   "pretend to sleep ziz"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-c45fb224.mp3"
+ },
+ {
+  "text": "Find the teddy bear! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "find the teddy bear tap tap",
+   "find the teddy bear Tapp Tapp",
+   "find the teddy bare tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e794a9f3.mp3"
+ },
+ {
+  "text": "Find the lamp! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · selamat-tidur-sayang · giliranmu / your turn",
+  "heard": [
+   "find the lamp tap tap",
+   "find the lamp Tapp Tapp",
+   "find the Lampe tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3e7dedbd.mp3"
+ },
+ {
+  "text": "Pretend to brush your teeth! Brush, brush!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · siapa-yang-tidur-duluan · giliranmu / your turn",
+  "heard": [
+   "pretend to brush your teeth brush brush",
+   "Pretender brush your teeth brush brush",
+   "pretende to brush your teeth brush brush"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f16b8bbf.mp3"
+ },
+ {
+  "text": "Find the ants! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · siapa-yang-tidur-duluan · giliranmu / your turn",
+  "heard": [
+   "find me ants tap tap",
+   "find me aunts tap tap",
+   "find me Antz tap tap"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-13e3a3c0.mp3"
+ },
+ {
+  "text": "Find the giraffe! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · siapa-yang-tidur-duluan · giliranmu / your turn",
+  "heard": [
+   "find the giraffe tap tap",
+   "find the giraffe Tapp Tapp",
+   "fined the giraffe tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-481a193e.mp3"
+ },
+ {
+  "text": "Jump on the spot! One, two, three!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kasur-baru-baby-mo · giliranmu / your turn",
+  "heard": [
+   "jump on the Spot 1 2",
+   " 3"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-37b158c0.mp3"
+ },
+ {
+  "text": "Let's stretch! Arms up, up high!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kasur-baru-baby-mo · giliranmu / your turn",
+  "heard": [
+   "let's stretch arms up up high",
+   "let's stretch arms up up hi",
+   "let's stretch arms up up Hai"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-15ac75e5.mp3"
+ },
+ {
+  "text": "Give yourself a big, tight hug!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ke-mana-kita-saat-tidur · giliranmu / your turn",
+  "heard": [
+   "give yourself a big tight hug",
+   "give yourself a big tight Huger",
+   "give yourself a big tight hewg"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-860ef89a.mp3"
+ },
+ {
+  "text": "Find the sun! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ke-mana-kita-saat-tidur · giliranmu / your turn",
+  "heard": [
+   "find the sun tap tap",
+   "find the son tap tap",
+   "find the sun Tapp Tapp"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-96014b1d.mp3"
+ },
+ {
+  "text": "Find the clock! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ais-dan-kamar-yang-gelap · giliranmu / your turn",
+  "heard": [
+   "find the clock tap tap",
+   "find the clock Tapp Tapp",
+   "find the clach tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1654f24e.mp3"
+ },
+ {
+  "text": "Show me your biggest smile!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ais-dan-kamar-yang-gelap · giliranmu / your turn",
+  "heard": [
+   "show me your biggest smile",
+   "show me your biggest smyal",
+   "show me your biggest smyle"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7dd060fc.mp3"
+ },
+ {
+  "text": "Find the bunny! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · ais-dan-kamar-yang-gelap · giliranmu / your turn",
+  "heard": [
+   "find the bunny tap tap",
+   "find the bunny Tapp Tapp",
+   "find the bunnie tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4e03d95a.mp3"
+ },
+ {
+  "text": "Find the telescope! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · saat-lampu-padam-bintang-menyala · giliranmu / your turn",
+  "heard": [
+   "find the telescope tap tap",
+   "find the telescope Tapp Tapp",
+   "fined the telescope tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3b7f634b.mp3"
+ },
+ {
+  "text": "Shh… whisper \"hello\" very softly.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · satu-selimut-untuk-berdua · giliranmu / your turn",
+  "heard": [
+   "whisper hello very Softly",
+   "Whisperer hello very Softly",
+   "Wisper hello very Softly"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a562814f.mp3"
+ },
+ {
+  "text": "Find the tree! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · bintang-bintang-rasa-syukur · giliranmu / your turn",
+  "heard": [
+   "find the tree tap tap",
+   "find the tri tap tap",
+   "find the trie tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9023611d.mp3"
+ },
+ {
+  "text": "Find the whale! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · lagu-paus-untuk-bayinya · giliranmu / your turn",
+  "heard": [
+   "find the whale tap tap",
+   "find the wail tap tap",
+   "find the Wale tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3461ccba.mp3"
+ },
+ {
+  "text": "Find the coral! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · lagu-paus-untuk-bayinya · giliranmu / your turn",
+  "heard": [
+   "find the coral tap tap",
+   "find the choral tap tap",
+   "find the correl tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-dba12e19.mp3"
+ },
+ {
+  "text": "Find the fish! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · lagu-paus-untuk-bayinya · giliranmu / your turn",
+  "heard": [
+   "find the fish tap tap",
+   "find the Phish tap tap",
+   "find the fish Tapp Tapp"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-57e70f12.mp3"
+ },
+ {
+  "text": "Find the mat! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · permintaan-pada-bintang-jatuh · giliranmu / your turn",
+  "heard": [
+   "find the mat tap tap",
+   "find the Matt tap tap",
+   "find the matte tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-54d4f9cb.mp3"
+ },
+ {
+  "text": "Find the toothbrush! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · gigi-mo-dan-kuman-nakal · giliranmu / your turn",
+  "heard": [
+   "find the toothbrush tap tap",
+   "find the toothbrush Tapp Tapp",
+   "fined the toothbrush tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f103682f.mp3"
+ },
+ {
+  "text": "Find the mirror! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · gigi-mo-dan-kuman-nakal · giliranmu / your turn",
+  "heard": [
+   "find the mirror tap tap",
+   "find the mirror Tapp Tapp",
+   "fined the mirror tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-03bcd95d.mp3"
+ },
+ {
+  "text": "Find the clownfish! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · jingga-ikan-badut-mencari-rumah · giliranmu / your turn",
+  "heard": [
+   "find the clownfish tap tap",
+   "find the clownish tap tap",
+   "find the clown fish tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-dc5a35b3.mp3"
+ },
+ {
+  "text": "Find the seaweed! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · jingga-ikan-badut-mencari-rumah · giliranmu / your turn",
+  "heard": [
+   "find the seaweed tap tap",
+   "find the seaweed Tapp Tapp",
+   "fined the seaweed tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a22bc5a5.mp3"
+ },
+ {
+  "text": "Find the anemone! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · jingga-ikan-badut-mencari-rumah · giliranmu / your turn",
+  "heard": [
+   "find the anemone tap tap",
+   "find the anemone Tapp Tapp",
+   "fined the anemone tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-bd5055b7.mp3"
+ },
+ {
+  "text": "Find the camp light! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kemah-di-halaman-belakang · giliranmu / your turn",
+  "heard": [
+   "find the camp light tap tap",
+   "find the camp Lite tap tap",
+   "find the Kamp light tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7a4b73da.mp3"
+ },
+ {
+  "text": "Find the crescent moon! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kemah-di-halaman-belakang · giliranmu / your turn",
+  "heard": [
+   "find the Crescent Moon tap tap",
+   "find the Crescent Moon Tapp Tapp",
+   "fined the Crescent Moon tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3cda7481.mp3"
+ },
+ {
+  "text": "Find the tent! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · kemah-di-halaman-belakang · giliranmu / your turn",
+  "heard": [
+   "find the tent tap tap",
+   "find the tenth tap tap",
+   "find the tent Tapp Tapp"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ebb01d01.mp3"
+ },
+ {
+  "text": "Find the box! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · apakah-allah-melihatku · giliranmu / your turn",
+  "heard": [
+   "find the Box tap tap",
+   "find the Box Tapp Tapp",
+   "find the Boxx tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0fbb5e94.mp3"
+ },
+ {
+  "text": "Find the cookies! Tap, tap!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · malam / bedtime · apakah-allah-melihatku · giliranmu / your turn",
+  "heard": [
+   "find the cookies tap tap",
+   "find the cookies Tapp Tapp",
+   "find the kookies tap tap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-461e805f.mp3"
+ },
+ {
+  "text": "Hello, octopus!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: octopuswave",
+  "heard": [
+   "hello octopus",
+   "hellow octopus",
+   "hellooooo octopus"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f6ae5a4c.mp3"
+ },
+ {
+  "text": "Peek-a-boo! Octopus!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: octopushide",
+  "heard": [
+   "peekaboo octopus",
+   "picabo octopus",
+   "picaboo octopus"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-726506f8.mp3"
+ },
+ {
+  "text": "Baby turtle!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hatchling",
+  "heard": [
+   "baby turtle",
+   "babie turtle",
+   "babyyyyy turtle"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1f5fabcd.mp3"
+ },
+ {
+  "text": "Baby turtles!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hatchlings",
+  "heard": [
+   "baby turtles",
+   "babie Turtles",
+   "babyyyyy Turtles"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-82097604.mp3"
+ },
+ {
+  "text": "Clownfish!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: clownfish",
+  "heard": [
+   "clownfish",
+   "clown fish",
+   "clownish"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a928a797.mp3"
+ },
+ {
+  "text": "Anemone!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: anemone",
+  "heard": [
+   "anemone",
+   "anemoni"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-14838ff9.mp3"
+ },
+ {
+  "text": "Jellyfish!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: jellyfish",
+  "heard": [
+   "jellyfish",
+   "jelliefish",
+   "gellyfish"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ac7681d2.mp3"
+ },
+ {
+  "text": "Seahorse!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: seahorse",
+  "heard": [
+   "seahorse",
+   "seehorse",
+   "sea-horse"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-80fea55d.mp3"
+ },
+ {
+  "text": "Crab! Scuttle!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: crab",
+  "heard": [
+   "crab scuttle",
+   "crab skuttle",
+   "Krab scuttle"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2d87bba6.mp3"
+ },
+ {
+  "text": "Orangutan!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: orangutan",
+  "heard": [
+   "orangutan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a2f9ab6b.mp3"
+ },
+ {
+  "text": "Wheee! Orangutan!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: orangutanswing",
+  "heard": [
+   "we",
+   "lwe",
+   "awwe",
+   " orangutan"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-75c409be.mp3"
+ },
+ {
+  "text": "Bee! Bzzz!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bee",
+  "heard": [
+   "B bzzzz",
+   "b b z z z",
+   "B bzzz"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-25879ea6.mp3"
+ },
+ {
+  "text": "Beehive!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hive",
+  "heard": [
+   "beehive",
+   "bhyve",
+   "bhive"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9c75a8d7.mp3"
+ },
+ {
+  "text": "Bee box!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: beebox",
+  "heard": [
+   "bbox",
+   "beebox",
+   "bboxx"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-11169535.mp3"
+ },
+ {
+  "text": "Ladybird!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ladybug",
+  "heard": [
+   "ladybird",
+   "ladybyrd",
+   "ladyburd"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-af1ae03b.mp3"
+ },
+ {
+  "text": "Frog! Ribbit!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: frog",
+  "heard": [
+   "frog ribbit",
+   "frog ribbet",
+   "frog ribet"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ac4991b4.mp3"
+ },
+ {
+  "text": "Meow!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: kitten",
+  "heard": [
+   "meow",
+   "miaou",
+   "miao"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-34dc0557.mp3"
+ },
+ {
+  "text": "Cow! Moo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cow",
+  "heard": [
+   "cow",
+   " moo",
+   " MO",
+   " mo'o"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d781f03c.mp3"
+ },
+ {
+  "text": "Bird! Tweet!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bird",
+  "heard": [
+   "bird tweet",
+   "Byrd tweet",
+   "bird thweatt"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d9ca3bc1.mp3"
+ },
+ {
+  "text": "Bunny!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bunny",
+  "heard": [
+   "bunny",
+   "bunni",
+   "bunnie"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f4fb4698.mp3"
+ },
+ {
+  "text": "Woof!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: dog",
+  "heard": [
+   "wolf",
+   "woof",
+   "wwoof"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f3b6257e.mp3"
+ },
+ {
+  "text": "Cock-a-doodle-doo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: rooster",
+  "heard": [
+   "cockadoodle do",
+   "cockadoodle doo",
+   "cockadoodle dough"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-26f30f31.mp3"
+ },
+ {
+  "text": "Ants!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ants",
+  "heard": [
+   ""
+  ],
+  "ok": false,
+  "file": "www/voice/lines-6fe6d29c.mp3"
+ },
+ {
+  "text": "A star!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: goldstar",
+  "heard": [
+   "a star",
+   "a Starr",
+   "ah star"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-effe2af2.mp3"
+ },
+ {
+  "text": "The moon!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: moon",
+  "heard": [
+   "the Moon",
+   "the moong",
+   "the muun"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ca4cb0f8.mp3"
+ },
+ {
+  "text": "The sun!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sun",
+  "heard": [
+   "the Sun",
+   "the son",
+   "the sunn"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c1926e2e.mp3"
+ },
+ {
+  "text": "Tennis ball!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tennisball",
+  "heard": [
+   "tennis ball",
+   "tennis Baal",
+   "tennis Bal"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f9da4408.mp3"
+ },
+ {
+  "text": "Racket!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: racket",
+  "heard": [
+   "bracket",
+   "racket",
+   "Brackett"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d1b5f9b3.mp3"
+ },
+ {
+  "text": "Teddy bear!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: teddy",
+  "heard": [
+   "teddy bear",
+   "Teddy bare",
+   "tedi bear"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f8daedf7.mp3"
+ },
+ {
+  "text": "Car! Vroom!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: car",
+  "heard": [
+   "car room",
+   "car vroom",
+   "Carr room"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ab892b60.mp3"
+ },
+ {
+  "text": "Bike! Ring-ring!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bicycle",
+  "heard": [
+   "bike ring ring",
+   "biked ring ring",
+   "buyk ring ring"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-de9ce329.mp3"
+ },
+ {
+  "text": "Plane! Whoosh!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: plane",
+  "heard": [
+   "plain whoosh",
+   "plane whoosh",
+   "plain woosh"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-666a8c2c.mp3"
+ },
+ {
+  "text": "Love!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: heart",
+  "heard": [
+   "love",
+   "loved",
+   "Luv"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-39fc0ff6.mp3"
+ },
+ {
+  "text": "Flowers!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: flowers",
+  "heard": [
+   "flowers",
+   "flowerz",
+   "flours"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b228c12f.mp3"
+ },
+ {
+  "text": "A flower!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bloom",
+  "heard": [
+   "a flower",
+   "a flour",
+   "ah flower"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3d374b1f.mp3"
+ },
+ {
+  "text": "Lamp!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: lamp",
+  "heard": [
+   "lamp",
+   "Lampe",
+   "lampp"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9d4ae499.mp3"
+ },
+ {
+  "text": "Tree!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tree",
+  "heard": [
+   "tree",
+   "Tri",
+   "trie"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c26fdcf0.mp3"
+ },
+ {
+  "text": "A box!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: box",
+  "heard": [
+   "a box",
+   "ah box",
+   "Au box"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-53849158.mp3"
+ },
+ {
+  "text": "Warm soup!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: soup",
+  "heard": [
+   "warm soup",
+   "warm soop",
+   "warm soupe"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4963edd7.mp3"
+ },
+ {
+  "text": "Puddle! Splash!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: puddle",
+  "heard": [
+   "puddle splash",
+   "puddle splashh",
+   "puddle splashe"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b92e79d9.mp3"
+ },
+ {
+  "text": "Books!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: books",
+  "heard": [
+   "books",
+   "ebooks",
+   "bookzz"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9003b054.mp3"
+ },
+ {
+  "text": "Cookies! Yum!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cookies",
+  "heard": [
+   "cookies yum",
+   "cookies Yom",
+   "cookies Yumm"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0e6ca6d3.mp3"
+ },
+ {
+  "text": "Clock! Tick-tock!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: clock",
+  "heard": [
+   "clock tick tock",
+   "clock Tik tock",
+   "klok tick tock"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9850f296.mp3"
+ },
+ {
+  "text": "A drawing!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: drawing",
+  "heard": [
+   "but drawing",
+   "butt drawing",
+   "a drawing"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-312b3c7b.mp3"
+ },
+ {
+  "text": "Blocks!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: blocks",
+  "heard": [
+   "blocks",
+   "Blox",
+   "Bloks"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ea8db351.mp3"
+ },
+ {
+  "text": "A block tower!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: blockstall",
+  "heard": [
+   "a block tower",
+   "ah block tower",
+   "a Bloc Tower"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-cb972a60.mp3"
+ },
+ {
+  "text": "Crash!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: blocksfall",
+  "heard": [
+   "crash",
+   "krash",
+   "crache"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7f856c0d.mp3"
+ },
+ {
+  "text": "Towel!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: towel",
+  "heard": [
+   "towel",
+   "Towell",
+   "tauil"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7fd00cd6.mp3"
+ },
+ {
+  "text": "Bowl!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bowl",
+  "heard": [
+   "Bowl",
+   "Bol",
+   "Bole"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-99c5a33b.mp3"
+ },
+ {
+  "text": "Bush!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bush",
+  "heard": [
+   "bush",
+   "Busch",
+   "busche"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ac3d6d02.mp3"
+ },
+ {
+  "text": "Sandcastle!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sandcastle",
+  "heard": [
+   "sandcastle",
+   "sand castle",
+   "sand Cassel"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8bcd6f71.mp3"
+ },
+ {
+  "text": "Vegetables!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: veggies",
+  "heard": [
+   "vegetables",
+   "vegitables",
+   "vegetable's"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-6a1109b8.mp3"
+ },
+ {
+  "text": "Water!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: water",
+  "heard": [
+   "water",
+   "watter",
+   "wotter"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-fcb29491.mp3"
+ },
+ {
+  "text": "Flower pot!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: pot",
+  "heard": [
+   "flower pot",
+   "flour pot",
+   "flower Pott"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-5c02131d.mp3"
+ },
+ {
+  "text": "Bench!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: bench",
+  "heard": [
+   "bench",
+   "bensch",
+   "benc"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c5691528.mp3"
+ },
+ {
+  "text": "Coins! Clink!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: coins",
+  "heard": [
+   "coins clink",
+   "coinz clink",
+   "koins clink"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-64ada717.mp3"
+ },
+ {
+  "text": "Fruit!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: fruit",
+  "heard": [
+   "fruit",
+   "Froot",
+   "frut"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4a0cabc8.mp3"
+ },
+ {
+  "text": "Tablet!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tablet",
+  "heard": [
+   "tablet",
+   "tablete",
+   "tablette"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f6157b9a.mp3"
+ },
+ {
+  "text": "Trophy!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: trophy",
+  "heard": [
+   "trophy",
+   "trofie",
+   "trophie"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-936d9b21.mp3"
+ },
+ {
+  "text": "Red ball!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ballred",
+  "heard": [
+   "red ball",
+   "Red Bar",
+   "read ball"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-01e9a4c8.mp3"
+ },
+ {
+  "text": "Ball! Boing!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ballbounce",
+  "heard": [
+   "ball Boeing",
+   "Bal Boeing",
+   "ball bowing"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-3f272b29.mp3"
+ },
+ {
+  "text": "Rolling ball!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ballroll",
+  "heard": [
+   "rolling ball",
+   "Rollin ball",
+   "Rowling ball"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1a031e63.mp3"
+ },
+ {
+  "text": "The Qur'an!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: quran",
+  "heard": [
+   "the Quran",
+   "Tha Quran"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d2d5eca0.mp3"
+ },
+ {
+  "text": "A little sprout!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: seedling",
+  "heard": [
+   "a little sprout",
+   "a little sproutt",
+   "ah little sprout"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4f0b27dd.mp3"
+ },
+ {
+  "text": "A seed!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: seed",
+  "heard": [
+   "a seed",
+   "ah seed",
+   "a seid"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-32fa42d9.mp3"
+ },
+ {
+  "text": "The net!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tennisnet",
+  "heard": [
+   "the net",
+   "the nett",
+   "the nette"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b9ce3af9.mp3"
+ },
+ {
+  "text": "Cradle!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cradle",
+  "heard": [
+   "cradle",
+   "kradle",
+   "credle"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9bb6492f.mp3"
+ },
+ {
+  "text": "Mirror!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: mirror",
+  "heard": [
+   "mirror",
+   "mere",
+   "Mir"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c99cf9ea.mp3"
+ },
+ {
+  "text": "Hourglass!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hourglass",
+  "heard": [
+   "hourglass"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-08607abd.mp3"
+ },
+ {
+  "text": "Tap! Splash!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: faucet",
+  "heard": [
+   "tap splash",
+   "Tapp splash",
+   "tappe splash"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-371dcba4.mp3"
+ },
+ {
+  "text": "Minaret!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: minaret",
+  "heard": [
+   "minorette",
+   "Minette",
+   "minou"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-7f76a0e8.mp3"
+ },
+ {
+  "text": "A little rainbow!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: minirainbow",
+  "heard": [
+   "a little Rainbow",
+   "a litle rainbow",
+   "ah little rainbow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-1a3a7399.mp3"
+ },
+ {
+  "text": "Robot! Beep-beep!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: robot",
+  "heard": [
+   "robot beep",
+   "robot be beep",
+   "robot bee beep"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-3ae3b5f0.mp3"
+ },
+ {
+  "text": "Rice!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: rice",
+  "heard": [
+   "rice",
+   "right",
+   "alright"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0329a01a.mp3"
+ },
+ {
+  "text": "Sponge!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sponge",
+  "heard": [
+   "sponge",
+   "spunge",
+   "spunj"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e51d21b8.mp3"
+ },
+ {
+  "text": "A card!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: card",
+  "heard": [
+   "a card",
+   "a carrd",
+   "ah card"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-be44d72f.mp3"
+ },
+ {
+  "text": "Blanket fort!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: fort",
+  "heard": [
+   "blanket fort",
+   "blanket foret",
+   "blanket fortt"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e0f72c7e.mp3"
+ },
+ {
+  "text": "Rubbish bag!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: trashbag",
+  "heard": [
+   "rubbish bag",
+   "rubbish bagged",
+   "rubbish bagg"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-13d08d59.mp3"
+ },
+ {
+  "text": "Litter! Into the bin!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: litter",
+  "heard": [
+   "litter into the bin",
+   "litor into the bin",
+   "litter into the Binh"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-6d5b5aa9.mp3"
+ },
+ {
+  "text": "Ice cream cart!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: icecreamcart",
+  "heard": [
+   "ice cream cart",
+   "ice cream Kart",
+   "ice cream carte"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-8962d937.mp3"
+ },
+ {
+  "text": "Magnifying glass!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: magnifier",
+  "heard": [
+   "magnifying glass",
+   "magnifying glace"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b3228340.mp3"
+ },
+ {
+  "text": "A parcel!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: parcel",
+  "heard": [
+   "a parcel",
+   "ah parcel",
+   "a parsell"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c00473d6.mp3"
+ },
+ {
+  "text": "Torch!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: flashlight",
+  "heard": [
+   "torch",
+   "torche",
+   "tourch"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4df3e73a.mp3"
+ },
+ {
+  "text": "Toothbrush!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: toothbrush",
+  "heard": [
+   "toothbrush"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7caf6207.mp3"
+ },
+ {
+  "text": "Brooms!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: brooms",
+  "heard": [
+   "brooms",
+   "brumes",
+   "bruhms"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0ead9d9b.mp3"
+ },
+ {
+  "text": "Shoes!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: shoes",
+  "heard": [
+   "shoes",
+   "Shooz",
+   "shuz"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-a991c33f.mp3"
+ },
+ {
+  "text": "Phone!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: phone",
+  "heard": [
+   "phone",
+   "phon",
+   "Fone"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-30a9310d.mp3"
+ },
+ {
+  "text": "Ball basket!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ballbasket",
+  "heard": [
+   "ball basket",
+   "Bal basket",
+   "Baal basket"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9c757c2f.mp3"
+ },
+ {
+  "text": "Swim ring!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: swimring",
+  "heard": [
+   "swimming",
+   "swiming",
+   "swim ring"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-033366c9.mp3"
+ },
+ {
+  "text": "Seaweed!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: seaweed",
+  "heard": [
+   "seaweed",
+   "cweed"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-5af61a1d.mp3"
+ },
+ {
+  "text": "Coral!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: coral",
+  "heard": [
+   "Coral",
+   "choral",
+   "Koral"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4e29eeee.mp3"
+ },
+ {
+  "text": "T-shirt!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: shirt",
+  "heard": [
+   "t-shirt"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-695e64c3.mp3"
+ },
+ {
+  "text": "Laptop!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: laptop",
+  "heard": [
+   "laptop",
+   "lap-top",
+   "laptop'"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-021087b1.mp3"
+ },
+ {
+  "text": "Ketupat!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ketupat",
+  "heard": [
+   "Kat",
+   "kupat",
+   "a Tupac"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-80889842.mp3"
+ },
+ {
+  "text": "Pictures!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: pictures",
+  "heard": [
+   "pictures",
+   "piktures",
+   "picturs"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e4f8f053.mp3"
+ },
+ {
+  "text": "Tent!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: tent",
+  "heard": [],
+  "ok": false,
+  "file": "www/voice/lines-9800f36d.mp3"
+ },
+ {
+  "text": "Camp light!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: camplight",
+  "heard": [
+   "camp light",
+   "Camp Lite",
+   "Kamp light"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-538a90b9.mp3"
+ },
+ {
+  "text": "Mailbox!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: mailbox",
+  "heard": [
+   "mailbox",
+   "malebox"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-dcb16a02.mp3"
+ },
+ {
+  "text": "A letter!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: envelope",
+  "heard": [
+   "a letter",
+   "ah letter",
+   "Au letter"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e5f0b5f2.mp3"
+ },
+ {
+  "text": "Cookie jar!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cookiejar",
+  "heard": [
+   "cookie jar",
+   "cookie Jarre",
+   "cookie jaar"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-996c4d3a.mp3"
+ },
+ {
+  "text": "Jar!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: jar",
+  "heard": [
+   "jar",
+   "jarr",
+   "jaar"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-bbe26515.mp3"
+ },
+ {
+  "text": "Three jars!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: jars3",
+  "heard": [
+   "3 jars",
+   "3 jarce",
+   "3 jarse"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-824990c8.mp3"
+ },
+ {
+  "text": "Whistle! Peep!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: whistle",
+  "heard": [
+   "whistle peep",
+   "whistle",
+   "whistle peap"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4f87184a.mp3"
+ },
+ {
+  "text": "Watering can!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: wateringcan",
+  "heard": [
+   "watering can",
+   "watering kin",
+   "waterring can"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-19d1bdbd.mp3"
+ },
+ {
+  "text": "Ice lolly!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: popsicle",
+  "heard": [
+   "ice Lolly",
+   "iced Lolly",
+   "ice Lolli"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-689aae05.mp3"
+ },
+ {
+  "text": "Water bottle!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sportbottle",
+  "heard": [
+   "water bottle",
+   "watter bottle",
+   "water botle"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2408afe6.mp3"
+ },
+ {
+  "text": "Rice field!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: paddy",
+  "heard": [
+   "Ricefield",
+   "reisfield",
+   "racefield"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4f1c5f4c.mp3"
+ },
+ {
+  "text": "Becak!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: becak",
+  "heard": [
+   "big cock",
+   "Big Hawk",
+   "big kok"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-7de1bc00.mp3"
+ },
+ {
+  "text": "Thermometer!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: thermometer",
+  "heard": [
+   "thermometer",
+   "thermometre"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ae94e23b.mp3"
+ },
+ {
+  "text": "Crescent moon!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: crescent",
+  "heard": [
+   "Crescent Moon",
+   "Crescent moong",
+   "Crescent Moone"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-9ae2a9d2.mp3"
+ },
+ {
+  "text": "Cone!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: cone",
+  "heard": [
+   "cone",
+   "khon",
+   "Cohn"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f5905094.mp3"
+ },
+ {
+  "text": "Candle!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: candle",
+  "heard": [
+   "candle",
+   "kandel",
+   "candel"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f27bef1c.mp3"
+ },
+ {
+  "text": "Scoreboard!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: scoreboard",
+  "heard": [
+   "scoreboard"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e1a562c3.mp3"
+ },
+ {
+  "text": "Flour!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: flour",
+  "heard": [
+   "flower",
+   "flour",
+   "floer"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d0074ca5.mp3"
+ },
+ {
+  "text": "Table!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: table",
+  "heard": [
+   "table",
+   "tabel",
+   "teibel"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-da24c89e.mp3"
+ },
+ {
+  "text": "Oven!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: oven",
+  "heard": [
+   "oven",
+   "ovan",
+   "ovin"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-73ffba4c.mp3"
+ },
+ {
+  "text": "Decorations!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: garland",
+  "heard": [
+   "decorations"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0d2a8b4b.mp3"
+ },
+ {
+  "text": "Hose! Splash!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hose",
+  "heard": [
+   "hose splash",
+   "hose splashh",
+   "hose splashe"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-0c14cdb2.mp3"
+ },
+ {
+  "text": "Swing! Wheee!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: swing",
+  "heard": [
+   "swing we",
+   "swing lwe",
+   "swing awwe"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-88dede9f.mp3"
+ },
+ {
+  "text": "Ladder!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ladder",
+  "heard": [
+   "ladder",
+   "bladder",
+   "ladar"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-5763172d.mp3"
+ },
+ {
+  "text": "Goat! Maa!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: goat",
+  "heard": [
+   "goat mom",
+   "goat",
+   "goat mam"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-2c5d2056.mp3"
+ },
+ {
+  "text": "Basket box!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: besek",
+  "heard": [
+   "basketballs",
+   "basketball",
+   "basketball box"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-7258d2f6.mp3"
+ },
+ {
+  "text": "Scale!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: dacin",
+  "heard": [
+   "scale",
+   "skale",
+   "skael"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-d5e7df9a.mp3"
+ },
+ {
+  "text": "Siwak!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: siwak",
+  "heard": [
+   "siwak",
+   "sewak",
+   "sew"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-f924b323.mp3"
+ },
+ {
+  "text": "Ring!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ring",
+  "heard": [
+   "ring",
+   "wring",
+   "ringed"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-4699f255.mp3"
+ },
+ {
+  "text": "Arabic letters!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: hijaiyah",
+  "heard": [
+   "Arabic letters",
+   "Arabic letterz",
+   "Arabic lletres"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-c6a0c594.mp3"
+ },
+ {
+  "text": "Pineapple tarts!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: nastar",
+  "heard": [
+   "pineapple tarts",
+   "pineapple tartes",
+   "pinapple tarts"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-bce15a3e.mp3"
+ },
+ {
+  "text": "Racket bag!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: racketbag",
+  "heard": [
+   "racket bag",
+   "racquet bag",
+   "raquette bag"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-638c5b1d.mp3"
+ },
+ {
+  "text": "Tree stump!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: stump",
+  "heard": [
+   "tree stump",
+   "Tri stump",
+   "tree stumped"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-7521caef.mp3"
+ },
+ {
+  "text": "Footprints!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: footprints",
+  "heard": [
+   "footprints",
+   "footprintz"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-930e498d.mp3"
+ },
+ {
+  "text": "Shh… sleeping.",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: sleeper",
+  "heard": [
+   "sleeping",
+   "sleepping",
+   "sleeping'"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-02e267ab.mp3"
+ },
+ {
+  "text": "Shiny car!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: carshiny",
+  "heard": [
+   "shiny car",
+   "shiny Carr",
+   "shiny Kaur"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-ded57b0d.mp3"
+ },
+ {
+  "text": "Muddy car!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: carmud",
+  "heard": [
+   "muddy car",
+   "muddy Carr",
+   "muddy Kaur"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-fdfbb179.mp3"
+ },
+ {
+  "text": "Hi, I'm Baby Mo!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: mo",
+  "heard": [
+   "hi I'm Baby Mo",
+   "hi I'm baby Moe",
+   "hi I'm baby mow"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-b85b4945.mp3"
+ },
+ {
+  "text": "Hi, I'm Baby Ais!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ais",
+  "heard": [
+   "hi I'm Baby A's",
+   "hi I'm baby aze",
+   "hi I'm baby Ace"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-99ed3ddf.mp3"
+ },
+ {
+  "text": "Kak Adam!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: adam",
+  "heard": [
+   "Black Adam",
+   "Adam",
+   "back Adam"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-21dd1f36.mp3"
+ },
+ {
+  "text": "Abi!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: ayah",
+  "heard": [
+   "Abby",
+   "Abbey",
+   "hubby"
+  ],
+  "ok": false,
+  "file": "www/voice/lines-bd58b605.mp3"
+ },
+ {
+  "text": "Umi!",
+  "lang": "en",
+  "sec": "lines",
+  "hint": "Buku Cerita · nama benda yang diketuk / tapped thing: umi",
+  "heard": [
+   "Boomie",
+   "Umi",
+   "boomi"
+  ],
+  "ok": true,
+  "file": "www/voice/lines-e7fc31f9.mp3"
  }
 ]
