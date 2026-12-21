@@ -55,6 +55,11 @@
   // figure shapes (width/height of book/fig/*.webp): Safari sizes a height-only box from the
   // image's natural width, which stretched the figures on iPad. A new figure without an entry
   // keeps its shape too (object-fit + the size is read when it loads).
+  /* where each figure meets the ground, as fractions of its picture width: [planted-foot centre, width, both-feet centre, width]
+     (measured from the alpha of the bottom 2.5% / 8% of each cutout). AIR lifts a mid-jump pose off the floor (fraction of its
+     height) with a lighter shadow below; NOSH figures sit in bed and cast no floor shadow. */
+  var FOOT = {"abi-arms-open-welcome":[0.48,0.47,0.48,0.47],"abi-dua-mat-kneel":[0.52,0.58,0.53,0.92],"abi-idea-point-stand":[0.53,0.69,0.53,0.69],"abi-kneel-arms-open":[0.48,0.54,0.49,0.59],"abi-thumbs-up-stand":[0.44,0.88,0.44,0.88],"abi-tie-shoes":[0.53,0.7,0.58,0.81],"abi-wave-hello":[0.47,0.76,0.47,0.76],"adam-clap-cheer":[0.5,0.54,0.5,0.56],"adam-crouch-pat":[0.38,0.57,0.38,0.58],"adam-give-ball":[0.46,0.87,0.46,0.87],"adam-high-five-mo":[0.47,0.87,0.47,0.87],"adam-kneel-talk":[0.4,0.26,0.34,0.69],"adam-offer":[0.56,0.69,0.56,0.69],"adam-proud-hands-hips":[0.57,0.84,0.57,0.84],"adam-tennis-hit-forehand":[0.41,0.82,0.41,0.83],"adam-tennis-hold-ball":[0.51,0.9,0.48,0.96],"adam-tennis-win-fist":[0.41,0.3,0.41,0.3],"ais-cheer-fist":[0.45,0.77,0.45,0.77],"ais-heart-hands-smile":[0.59,0.61,0.59,0.61],"ais-hug-cat":[0.46,0.71,0.45,0.76],"ais-hug-kitten":[0.5,0.69,0.51,0.89],"ais-idea-point":[0.49,0.65,0.49,0.65],"ais-jump-joy":[0.42,0.15,0.53,0.41],"ais-sad-tears":[0.64,0.65,0.58,0.8],"ais-surprised":[0.5,0.58,0.5,0.58],"ais-think-question":[0.53,0.77,0.53,0.77],"ais-watering-can":[0.8,0.26,0.48,0.95],"ais-wave-hello":[0.48,0.62,0.48,0.62],"mo-idea":[0.45,0.64,0.45,0.64],"mo-ok":[0.51,0.64,0.51,0.64],"mo-pj":[0.54,0.63,0.54,0.63],"mo-pose03":[0.54,0.32,0.6,0.44],"mo-pose12":[0.51,0.56,0.51,0.73],"mo-pose24":[0.52,0.51,0.52,0.51],"mo-sleep-lie":[0.89,0.12,0.84,0.18],"mo-takbir-mat":[0.51,0.95,0.5,1.0],"mo-thanks":[0.58,0.63,0.58,0.63],"mo-w01-niat-c":[0.49,0.35,0.58,0.6],"mo-w05-wajah-c":[0.52,0.35,0.62,0.64],"mo-w10-doa-c":[0.49,0.35,0.58,0.6],"mo-wake-sit":[0.63,0.14,0.54,0.9],"mo-wave":[0.41,0.7,0.41,0.7],"mo-wow":[0.43,0.77,0.43,0.77],"mo-yes":[0.43,0.51,0.43,0.51],"mo-yeyy":[0.56,0.33,0.53,0.4],"umi-cheer":[0.48,0.5,0.47,0.52],"umi-dua":[0.5,0.54,0.51,0.72],"umi-explain":[0.35,0.61,0.35,0.61],"umi-hold-quran":[0.47,0.56,0.49,0.6],"umi-hug-mo":[0.48,0.97,0.49,0.97],"umi-offer":[0.52,0.51,0.49,0.59],"umi-think":[0.45,0.64,0.52,0.79],"umi-wave":[0.55,0.47,0.5,0.58],"umi-welcome":[0.49,0.49,0.47,0.55]};
+  var AIR = {"ais-jump-joy": .06}, NOSH = {"mo-sleep-lie": 1, "mo-wake-sit": 1};
   var FIGAR = {"abi-arms-open-welcome":"458/640","abi-dua-mat-kneel":"426/507","abi-idea-point-stand":"334/639","abi-kneel-arms-open":"390/436","abi-thumbs-up-stand":"216/587","abi-tie-shoes":"223/436","abi-wave-hello":"295/619","adam-clap-cheer":"402/640","adam-crouch-pat":"466/597","adam-give-ball":"274/619","adam-high-five-mo":"571/601","adam-kneel-talk":"452/597","adam-offer":"350/640","adam-proud-hands-hips":"352/640","adam-tennis-hit-forehand":"534/587","adam-tennis-hold-ball":"325/640","adam-tennis-win-fist":"405/606","ais-cheer-fist":"347/625","ais-heart-hands-smile":"299/613","ais-hug-cat":"372/489","ais-hug-kitten":"295/451","ais-idea-point":"349/640","ais-jump-joy":"388/557","ais-sad-tears":"278/500","ais-surprised":"320/640","ais-think-question":"315/582","ais-watering-can":"328/498","ais-wave-hello":"402/601","mo-idea":"313/601","mo-ok":"312/609","mo-pj":"189/360","mo-pose03":"308/596","mo-pose12":"308/479","mo-pose24":"319/600","mo-takbir-mat":"552/504","mo-thanks":"316/606","mo-w01-niat-c":"263/590","mo-w05-wajah-c":"262/590","mo-w10-doa-c":"263/590","mo-wake-sit":"401/502","mo-sleep-lie":"344/415","mo-wave":"310/602","mo-wow":"281/605","mo-yes":"390/613","mo-yeyy":"401/590","umi-cheer":"240/596","umi-dua":"203/595","umi-explain":"311/600","umi-hold-quran":"197/593","umi-hug-mo":"279/352","umi-offer":"202/587","umi-think":"252/607","umi-wave":"222/585","umi-welcome":"244/594"};
   var BOOKS = {
     0: {
@@ -93,7 +98,7 @@
         { k: "story", bg: "kitchen", fx: 36, floor: 94, cast: [["mo-pose24", 54, 27, "mo"]], star: [12, 56],
           t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
           s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
-        { k: "story", bg: "house", fx: 50, floor: 80, cast: [["umi-cheer", 32, 45, "umi"], ["mo-yeyy", 68, 30, "mo"]], star: [84, 34],
+        { k: "story", bg: "house", fx: 50, floor: 88, cast: [["umi-cheer", 32, 45, "umi"], ["mo-yeyy", 68, 30, "mo"]], star: [84, 34],
           t: ["“Setiap pagi adalah hadiah dari Allah,” kata Umi. “Terima kasih, ya Allah, untuk pagi yang indah!” seru Mo.", "“Every morning is a gift from Allah,” says Umi. “Thank you, Allah, for this beautiful morning!” Mo cheers."],
           s: ["“Terima kasih, ya Allah!” seru Mo.", "“Thank you, Allah!” Mo cheers."] },
         { k: "parent", title: ["Pagi Bersama Doa", "Mornings with Du'a"],
@@ -382,20 +387,21 @@
       ".bk-quote{margin:8px 0 0;padding:8px 10px;border-radius:14px;background:rgba(16,167,101,.09);font-weight:700;font-style:italic;font-size:calc(14.5px * var(--bkz,1));line-height:1.45;text-align:center;color:#5A4A3A}",
       ".bk-end .stk.thumb{position:relative;width:150px;height:188px;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(60,30,0,.6)}.bk-end .stk.thumb .ok{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:#10A765;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}.bk-end .stk.thumb .ok svg{width:24px;height:24px}",
       "html[data-theme='dark'] .bk-quote{background:rgba(16,167,101,.16);color:#D8C8B8}",
-      ".bk-bg{position:absolute;inset:0;background-size:cover;animation:bkKen 16s ease-in-out infinite alternate}",
+      ".bk-bg{position:absolute;inset:0;background-size:cover;transform-origin:50% 86%;animation:bkKen 16s ease-in-out infinite alternate}",
       "@keyframes bkKen{from{transform:scale(1.02)}to{transform:scale(1.08)}}",
       ".bk-prop{position:absolute;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}.bk-prop svg{width:100%;height:100%;display:block;overflow:visible}",
       ".bk-night{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,70,.72),rgba(30,26,90,.5) 60%,rgba(20,16,60,.55));pointer-events:none}",
       ".bk-sky{position:absolute;left:0;top:0;width:100%;height:46%;pointer-events:none}.bk-sky circle{animation:bkTw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}",
-      ".bk-pg.night .bk-prop{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3)) brightness(.8) saturate(.9)}.bk-pg.night .bk-fig{filter:drop-shadow(0 10px 10px rgba(0,0,0,.35)) brightness(.9) saturate(.92)}",
-      ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 10px 10px rgba(0,0,0,.28))}",
+      ".bk-pg.night .bk-prop{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3)) brightness(.8) saturate(.9)}.bk-pg.night .bk-fig{filter:drop-shadow(0 2px 3px rgba(0,0,0,.3)) brightness(.9) saturate(.92)}",
+      ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}",
       ".bk-fig img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
       ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
       ".bk-pg.in .bk-fig{animation:bkPop .7s cubic-bezier(.3,1.5,.5,1) both}.bk-pg.in .bk-fig:nth-of-type(2){animation-delay:.12s}",
       "@keyframes bkPop{from{opacity:0;transform:translateX(-50%) translateY(14%) scale(.9)}to{opacity:1;transform:translateX(-50%)}}",
       "@keyframes bkBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}@keyframes bkBreathF{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) scaleY(1.018)}}",
       ".bk-fig.hop{animation:bkHop .6s cubic-bezier(.3,1.6,.5,1)!important}@keyframes bkHop{0%{transform:translateX(-50%)}40%{transform:translateX(-50%) translateY(-9%) scale(1.04)}100%{transform:translateX(-50%)}}",
-      ".bk-shadow{position:absolute;transform:translateX(-50%);height:2.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,0,.32),transparent)}",
+      ".bk-shadow{position:absolute;transform:translate(-50%,-50%);height:2.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,22,5,.26),rgba(40,22,5,.1) 60%,transparent);pointer-events:none}",
+      ".bk-shadow i{position:absolute;top:22%;height:56%;border-radius:50%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(30,15,0,.5),rgba(30,15,0,.22) 55%,transparent)}.bk-shadow.air{opacity:.55}.bk-pg.night .bk-shadow{opacity:.8}",
       ".bk-card{position:absolute;left:4%;right:4%;top:calc(env(safe-area-inset-top) + 66px);padding:14px 16px 15px;border-radius:24px;background:rgba(255,251,242,.94);color:#3A2410;box-shadow:0 12px 30px -14px rgba(60,30,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}",
       ".bk-txt{font-weight:800;font-size:calc(19px * var(--bkz,1));line-height:1.5;text-align:center;margin:0}",
       ".bk-w{border-radius:7px;padding:0 1px;transition:background .15s,color .15s}.bk-w.on{background:#FFD34D;color:#5A2A00;box-shadow:0 0 0 2px #FFD34D}",
@@ -666,7 +672,7 @@
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
-    requestAnimationFrame(function () { if (!R) return; frameCast(pg, R.b.pages[i]); placeStar(pg); camera(pg, i); });
+    requestAnimationFrame(function () { if (!R) return; frameCast(pg, R.b.pages[i]); ground(pg); placeStar(pg); camera(pg, i); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
     if (R.turns && R.turns[i]) setTimeout(function () { if (R && R.i === i && !cur && !(ss && ss.speaking)) showTurn(i, function () { autoNext(i); }); }, 1600);   // voice off (or nothing being read): the moment comes on its own
   }
@@ -686,11 +692,24 @@
     var sum = 0; figs.forEach(function (f) { sum += f.offsetWidth; });
     var sc = Math.min(1, (W * .98) / (sum * .8 || 1));
     figs.forEach(function (f) {
-      var sh = f.previousElementSibling && f.previousElementSibling.classList.contains("bk-shadow") ? f.previousElementSibling : null;
-      if (sc < 1) { f.style.height = (parseFloat(f.style.height) * sc).toFixed(2) + "%"; if (sh) sh.style.width = (parseFloat(sh.style.width) * sc).toFixed(2) + "%"; }
+      if (sc < 1) f.style.height = (parseFloat(f.style.height) * sc).toFixed(2) + "%";
       var w = f.offsetWidth, cx = parseFloat(f.style.left) / 100 * W, m = W * .02, dx = 0;
       if (cx - w / 2 < m) dx = m - (cx - w / 2); else if (cx + w / 2 > W - m) dx = (W - m) - (cx + w / 2);
-      if (dx) { var x = ((cx + dx) / W * 100).toFixed(1) + "%"; f.style.left = x; if (sh) sh.style.left = x; }
+      if (dx) f.style.left = ((cx + dx) / W * 100).toFixed(1) + "%";
+    });
+  }
+  /* contact shadows under the feet, placed from the laid-out figure (after frameCast), so they follow flips, bgx pages and
+     phone reframing: a soft pool under both feet plus a darker core where the weight is (FOOT). */
+  function ground(pg) {
+    var art = pg.querySelector(".bk-art"); if (!art) return; var W = art.offsetWidth, H = art.offsetHeight; if (!W || !H) return;
+    [].forEach.call(art.querySelectorAll(".bk-shadow"), function (sh) {
+      var f = sh.nextElementSibling; if (!f || !f.classList.contains("bk-fig")) return;
+      var ft = FOOT[sh.getAttribute("data-f")] || [.5, .5, .5, .6], fl = f.classList.contains("flip"), fw = f.offsetWidth, x0 = f.offsetLeft - fw / 2;
+      var c1 = fl ? 1 - ft[0] : ft[0], c2 = fl ? 1 - ft[2] : ft[2], air = sh.classList.contains("air");
+      var w = Math.max(ft[3], ft[1]) * fw * (air ? .75 : 1.18), cx = x0 + c2 * fw;
+      sh.style.left = (cx / W * 100).toFixed(2) + "%"; sh.style.width = (w / W * 100).toFixed(2) + "%";
+      sh.style.height = (Math.max(6, Math.min(w * .2, fw * .12)) / H * 100).toFixed(2) + "%";
+      var i = sh.firstChild; if (i) { i.style.width = Math.min(92, ft[1] * fw * 1.05 / w * 100).toFixed(1) + "%"; i.style.left = (50 + (c1 - c2) * fw / w * 100).toFixed(1) + "%"; }
     });
   }
   function camera(pg, i) {
@@ -751,8 +770,9 @@
     (p.props || []).forEach(function (q) { if (!q[7]) h += prop(q, p); });
     (p.cast || []).forEach(function (c, j) {
       var floor = p.floor || 92; c = c.slice(); c[1] = bgX(p, c[1]);
-      h += '<div class="bk-shadow" style="left:' + c[1] + '%;top:' + (floor - 1.2) + '%;width:' + (c[2] * 0.62) + '%"></div>' +
-        '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '></div>';
+      var air = AIR[c[0]] || 0;
+      h += (NOSH[c[0]] ? "" : '<div class="bk-shadow' + (air ? " air" : "") + '" data-f="' + c[0] + '" style="left:' + c[1] + '%;top:' + floor + '%;width:' + (c[2] * 0.4) + '%"><i style="left:50%;width:60%"></i></div>') +
+        '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor + air * c[2]).toFixed(2) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '></div>';
     });
     (p.props || []).forEach(function (q) { if (q[7]) h += prop(q, p); });
     h = '<div class="bk-art">' + h + "</div>";
