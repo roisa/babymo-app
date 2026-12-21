@@ -40,6 +40,22 @@
   var SCN = { house: { z: 1.55, y: 47, fs: .88 } };
   // picture versions (a replaced picture gets a new name); house v3 = depth of field baked in (far house soft, lawn sharp)
   var BGV = { house: 3 };
+  /* where each shelf-book figure really is inside its square pose picture (tools/rak/pose-box.py): a kneeling or
+     hugging pose has lots of empty space above the head, so the picture's box is not the figure */
+  var PB = null; try { fetch("rak/pose-box.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { PB = j; }, function () {}); } catch (e) {}
+  function figBox(el) {
+    if (!el.closest || !el.closest("svg")) { var im0 = el.querySelector && el.querySelector("img"); return (im0 || el).getBoundingClientRect(); }
+    var ims = el.tagName.toLowerCase() === "image" ? [el] : [].slice.call(el.querySelectorAll("image")), u = null;
+    ims.forEach(function (im) {
+      var href = im.getAttribute("href") || im.getAttribute("xlink:href") || ""; if (/story-bg/.test(href)) return;
+      var r = im.getBoundingClientRect(); if (!r.width) return;
+      var b = PB && PB[href.split("/").pop()] || [.2, 0, .8, 1], l = Math.min(b[0], 1 - b[2]), rr = Math.max(b[2], 1 - b[0]);
+      var q = { left: r.left + r.width * l, right: r.left + r.width * rr, top: r.top + r.height * b[1], bottom: r.top + r.height * b[3] };
+      u = u ? { left: Math.min(u.left, q.left), right: Math.max(u.right, q.right), top: Math.min(u.top, q.top), bottom: Math.max(u.bottom, q.bottom) } : q;
+    });
+    if (!u) return el.getBoundingClientRect();
+    u.width = u.right - u.left; u.height = u.bottom - u.top; return u;
+  }
   var BGAR = { bathroom: 1.778, bedroom: 1.778, kitchen: 1.778, living: 1.826, mosque: 1.581, playroom: 1.745, house: 1.783 };
   // page.bgx: the x of its cast and props is given in % of the background picture (so Mo stays at the sink on every screen shape)
   function bgX(p, x) {
@@ -400,6 +416,7 @@
       ".bk-quote{margin:8px 0 0;padding:8px 10px;border-radius:14px;background:rgba(16,167,101,.09);font-weight:700;font-style:italic;font-size:calc(14.5px * var(--bkz,1));line-height:1.45;text-align:center;color:#5A4A3A}",
       ".bk-end .stk.thumb{position:relative;width:150px;height:188px;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(60,30,0,.6)}.bk-end .stk.thumb .ok{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:#10A765;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}.bk-end .stk.thumb .ok svg{width:24px;height:24px}",
       "html[data-theme='dark'] .bk-quote{background:rgba(16,167,101,.16);color:#D8C8B8}",
+      ".bk-quote.fold{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative;padding:0 30px 0 10px;border:solid transparent;border-width:8px 0}.bk-quote.fold::after{content:'';position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:.55}.bk-quote.fold.open{display:block;-webkit-line-clamp:unset}.bk-quote.fold.open::after{transform:rotate(-135deg);margin-top:-2px}",
       ".bk-bg{position:absolute;inset:0;background-size:cover;transform-origin:50% 86%;animation:bkKen 16s ease-in-out infinite alternate}.bk-fg{pointer-events:none;background-repeat:no-repeat}",
       "@keyframes bkKen{from{transform:scale(1.02)}to{transform:scale(1.08)}}",
       ".bk-prop{position:absolute;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}.bk-prop svg{width:100%;height:100%;display:block;overflow:visible;filter:blur(.3px) saturate(.92)}.bk-bub{transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#EDEBFF);box-shadow:0 4px 14px rgba(20,10,60,.35);display:flex;align-items:center;justify-content:center;filter:none;opacity:.94}.bk-bub img{height:62%;width:auto}.bk-bub::before,.bk-bub::after{content:'';position:absolute;border-radius:50%;background:#F4F2FF;box-shadow:0 2px 6px rgba(20,10,60,.3)}.bk-bub::before{width:20%;height:17%;left:44%;bottom:-16%}.bk-bub::after{width:11%;height:9.5%;left:49%;bottom:-31%}.bk-prop[data-k=net] svg{transform:perspective(520px) rotateY(34deg);transform-origin:50% 100%}",
@@ -685,7 +702,7 @@
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
-    requestAnimationFrame(function () { if (!R) return; frameCast(pg, R.b.pages[i]); ground(pg); placeStar(pg); camera(pg, i); });
+    requestAnimationFrame(function () { if (!R) return; foldQuote(pg); frameCast(pg, R.b.pages[i]); reframe(pg, R.b.pages[i]); ground(pg); placeStar(pg); camera(pg, i); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
     if (R.turns && R.turns[i]) setTimeout(function () { if (R && R.i === i && !cur && !(ss && ss.speaking)) showTurn(i, function () { autoNext(i); }); }, 1600);   // voice off (or nothing being read): the moment comes on its own
   }
@@ -736,10 +753,9 @@
     if (cam === "close" || cam === "push") {
       // frame the characters: origin at their feet, as close as fits under the text card
       var a = art.getBoundingClientRect(), u = null;
-      art.querySelectorAll("[data-who] image,.bk-fig").forEach(function (el) {
-        var r = el.getBoundingClientRect(); if (!r.width || r.height < a.height * .08) return;
-        // story-art pose images are square with empty sides: count the middle 60%
-        var pad = el.tagName.toLowerCase() === "image" ? r.width * .2 : 0, l = r.left + pad, rr = r.right - pad;
+      art.querySelectorAll("svg [data-who],.bk-fig").forEach(function (el) {
+        var r = figBox(el); if (!r.width || r.height < a.height * .08) return;
+        var l = r.left, rr = r.right;
         u = u ? { l: Math.min(u.l, l), r: Math.max(u.r, rr), t: Math.min(u.t, r.top), b: Math.max(u.b, r.bottom) } : { l: l, r: rr, t: r.top, b: r.bottom };
       });
       if (!u) { cam = cam === "close" ? "low" : "push"; art.style.setProperty("--cx", "50%"); art.style.setProperty("--cy", "75%"); art.style.setProperty("--s", "1.1"); }
@@ -762,15 +778,58 @@
     art.classList.add("cam-" + cam); pg.setAttribute("data-cam", cam);
   }
 
+  /* a long grown-up quote (hadith / ayah) on a small screen folds to two lines; a tap opens it.
+     The child's story line and any Arabic du'a stay as they are. */
+  function foldQuote(pg) {
+    var q = pg.querySelector(".bk-card .bk-quote"), card = pg.querySelector(".bk-card"), art = pg.querySelector(".bk-art"); if (!q || !card || !art) return;
+    if (card.offsetHeight < art.offsetHeight * .34 || q.offsetHeight < 60) return;
+    q.classList.add("fold"); q.setAttribute("role", "button"); q.setAttribute("aria-expanded", "false"); q.setAttribute("title", L("Ketuk untuk membaca semuanya", "Tap to read it all"));
+    q.addEventListener("click", function (e) { e.stopPropagation(); var o = q.classList.toggle("open"); q.setAttribute("aria-expanded", o ? "true" : "false"); });
+  }
+  /* shelf-book pictures were framed for a wide page: on a phone the text card sits over the grown-ups' heads.
+     Slide the picture down until every head clears the card (legs may leave the bottom; each figure keeps at
+     least its top 62% on screen, 40% under a very full card), then zoom out a little if that is not enough. The background picture reaches
+     far above the frame, so nothing empty shows. */
+  function reframe(pg, p) {
+    if (!p || !p.svg || p.k === "cover") return;
+    var svg = pg.querySelector(".bk-svgw svg"), art = pg.querySelector(".bk-art"), card = pg.querySelector(".bk-card"); if (!svg || !art || !card) return;
+    var a = art.getBoundingClientRect(), cb = card.getBoundingClientRect().bottom + 6, figs = [];
+    [].forEach.call(svg.querySelectorAll("[data-who]"), function (g) { var r = figBox(g); if (r.height > a.height * .08 && r.right > a.left && r.left < a.right) figs.push(r); });
+    if (!figs.length) return;
+    var top = Math.min.apply(null, figs.map(function (r) { return r.top; })), need = cb - top; if (need <= 2) return;
+    var vb = svg.viewBox && svg.viewBox.baseVal, ctm = svg.getScreenCTM(); if (!vb || !vb.width || !ctm || !ctm.d) return;
+    var k = ctm.d, bgi = svg.querySelector('image[href*="story-bg"]'), bgTop = bgi ? parseFloat(bgi.getAttribute("y")) : NaN;
+    var visTop = (a.top - ctm.f) / k, upRoom = isNaN(bgTop) ? need : (visTop - bgTop) * k, low = a.bottom - 40;
+    var keep = (cb - a.top) / a.height > .55 ? .4 : .62;   // a very full card (a du'a with its reading): head and shoulders are enough
+    var room = Math.min.apply(null, figs.map(function (r) { return low - r.top - r.height * keep; }));
+    var d = Math.max(0, Math.min(need, room, upRoom)), rest = need - d, f = 1;
+    if (rest > 2) { var D = a.bottom - (top + d); f = Math.min(1.3, D / Math.max(1, D - rest)); }
+    var w = vb.width * f, h = vb.height * f, x = vb.x - (w - vb.width) / 2, y = vb.y + vb.height - h - d / (k / f);
+    if (!isNaN(bgTop)) y = Math.max(y, bgTop + (h - (a.height / (k / f))));   // never show above the background picture
+    svg.setAttribute("viewBox", [x, y, w, h].map(function (v) { return +v.toFixed(2); }).join(" "));
+    // still too high? (the background ran out) — check again after the move and lift no further
+    if (!isNaN(bgTop)) { var c2 = svg.getScreenCTM(); if (c2 && (a.top - c2.f) / c2.d < bgTop - .5) { y += bgTop - (a.top - c2.f) / c2.d; svg.setAttribute("viewBox", [x, y, w, h].map(function (v) { return +v.toFixed(2); }).join(" ")); } }
+  }
+  /* how far the camera may zoom about (50%, oy) before someone's head goes under the text card */
+  function headCap(art, oy) {
+    var pg = art.parentNode, card = pg && pg.querySelector(".bk-card"); if (!card) return 9;
+    var a = art.getBoundingClientRect(), cb = card.getBoundingClientRect().bottom + 6 - a.top, O = a.height * oy, t = 1e9;
+    [].forEach.call(art.querySelectorAll(".bk-fig,svg [data-who]"), function (el) { var r = figBox(el); if (r.height > a.height * .08) t = Math.min(t, r.top - a.top); });
+    if (t >= O || t > 1e8) return 9;
+    return Math.max(1, (O - cb) / (O - t));
+  }
   /* pans and the low angle zoom about the middle (50% 80%): shrink the zoom / the sweep until no figure leaves the frame */
   function fitPan(art, cam) {
     var W = art.offsetWidth; if (!W) return; var l = W, r = 0;
     [].forEach.call(art.querySelectorAll(".bk-fig"), function (f) { var w = f.offsetWidth; l = Math.min(l, f.offsetLeft - w * .4); r = Math.max(r, f.offsetLeft + w * .4); });
-    if (r <= l) return;
-    var m = W * .03, O = W / 2, S = cam === "low" ? 1.08 : 1.14;
+    var a0 = art.getBoundingClientRect();
+    [].forEach.call(art.querySelectorAll("svg [data-who]"), function (g) { var b = figBox(g); if (!b.width) return; l = Math.min(l, b.left - a0.left); r = Math.max(r, b.right - a0.left); });
+    var cap = headCap(art, .8);
+    if (r <= l) { l = W * .3; r = W * .7; }
+    var m = W * .03, O = W / 2, S = Math.min(cam === "low" ? 1.08 : 1.14, cap);
     var fitS = Math.min((O - m) / Math.max(1, O - l), (W - m - O) / Math.max(1, r - O));
     if (cam === "low") { art.style.setProperty("--ls", Math.max(1, Math.min(S, fitS)).toFixed(3)); return; }
-    S = Math.max(1.02, Math.min(S, fitS));
+    S = Math.min(S, fitS); if (S < 1.02) { art.style.setProperty("--ps", "1"); art.style.setProperty("--pt", "0%"); return; }
     var T = Math.min(W * .04, l - O - (m - O) / S, (W - m - O) / S - r + O);
     art.style.setProperty("--ps", S.toFixed(3)); art.style.setProperty("--pt", Math.max(0, T / W * 100).toFixed(2) + "%");
   }
@@ -778,7 +837,7 @@
     var st = pg.querySelector(".bk-star"); if (!st) return;
     var box = pg.getBoundingClientRect(); if (!box.height) return;
     var strict = true, hit = function () { var r = st.getBoundingClientRect(), bad = false;
-      pg.querySelectorAll(strict ? ".bk-card,.bk-act,.bk-fig" : ".bk-card,.bk-act").forEach(function (el) { var q = el.getBoundingClientRect(); if (r.right > q.left - 6 && r.left < q.right + 6 && r.bottom > q.top - 6 && r.top < q.bottom + 6) bad = true; });
+      pg.querySelectorAll(strict ? ".bk-card,.bk-act,.bk-turn,.bk-fig" : ".bk-card,.bk-act,.bk-turn").forEach(function (el) { var q = el.getBoundingClientRect(); if (r.right > q.left - 6 && r.left < q.right + 6 && r.bottom > q.top - 6 && r.top < q.bottom + 6) bad = true; });
       var nav = R.root.querySelector(".bk-nav").getBoundingClientRect(); if (r.bottom > nav.top - 8) bad = true; return bad; };
     if (!hit()) return;
     // try a few spots below the text card, left and right of the middle
@@ -1034,13 +1093,17 @@
       var pr = pg.getBoundingClientRect(), cd = pg.querySelector(".bk-card"), h = box.offsetHeight, y0 = box.offsetTop;   /* offsetTop: the layout spot, not the slide-in animation */
       var yt = cd ? cd.getBoundingClientRect().bottom - pr.top + 10 : 80;
       function cost(y) { var c = 0;
-        pg.querySelectorAll(".bk-art .bk-fig").forEach(function (f) { var r = f.getBoundingClientRect(); if (!r.width) return; var ft = r.top - pr.top, fb = ft + r.height * .45;
+        pg.querySelectorAll(".bk-art .bk-fig,.bk-art svg [data-who]").forEach(function (f) { var r = figBox(f); if (!r.width) return; var ft = r.top - pr.top, fc = ft + r.height * .28, fb = ft + r.height * .45;
           var ov = function (a, b) { return Math.max(0, Math.min(b, y + h) - Math.max(a, y)); };
-          c += (ov(ft, fb) * 3 + ov(fb, r.bottom - pr.top)) * (f === target ? 1000 : 1) * (f.getAttribute("data-who") === "mo" ? 1.5 : 1); });
+          c += (ov(ft, fc) * 8 + ov(fc, fb) * 3 + ov(fb, r.bottom - pr.top)) * (f === target ? 1000 : 1) * (f.getAttribute("data-who") === "mo" ? 1.5 : 1); });
         pg.querySelectorAll(".bk-art .bk-prop").forEach(function (q) { var r = q.getBoundingClientRect(); c += Math.max(0, Math.min(r.bottom - pr.top, y + h) - Math.max(r.top - pr.top, y)) * .5; });
         if (target) { var tr = target.getBoundingClientRect(), tt = tr.top - pr.top, tb = tr.bottom - pr.top; if (Math.min(tb, y + h) > Math.max(tt, y)) c += 1e6; }
         return c; }
-      if (yt + h < y0 - 8 && cost(yt) < cost(y0)) { box.style.bottom = "auto"; box.style.top = yt + "px"; }
+      // try the bottom, just under the card and the spots in between; the bottom wins a tie
+      var best = y0, bc = cost(y0);
+      for (var y = yt; y + h < y0 - 8; y += 14) { var c = cost(y); if (c < bc - 1) { bc = c; best = y; } }
+      if (best !== y0) { box.style.bottom = "auto"; box.style.top = best + "px"; }
+      placeStar(pg);   // the hidden star moves out from under the bubble
     })();
     if (R.sound) sayOne(T(t.say));
     var done = false, hint = 0, idle = setTimeout(function () { if (!done && then) { var t2 = then; then = null; t2(); } }, 15000);   // never hold up auto page turns for long
@@ -1226,5 +1289,5 @@
     return out;
   }
 
-  W.BMBook = { turnLines: turnLines, turnsOf: turnsOf, open: open, openWeb: openWeb, close: close, has: has, lines: lines, books: BOOKS, inProgress: inProgress };
+  W.BMBook = { figBox: figBox, turnLines: turnLines, turnsOf: turnsOf, open: open, openWeb: openWeb, close: close, has: has, lines: lines, books: BOOKS, inProgress: inProgress };
 })();
