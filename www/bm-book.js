@@ -37,7 +37,9 @@
   var FIG = "book/fig/", BGP = "book/bg/";
   // scene "lens" per background (page.bz / page.by override): the street-view house picture is zoomed in so the
   // lawn fills the bottom of the page and the family stands on grass in front of the house, not on the fence
-  var SCN = { house: { z: 1.55, y: 47 } };
+  var SCN = { house: { z: 1.55, y: 47, fs: .88 } };
+  // picture versions (a replaced picture gets a new name); house v3 = depth of field baked in (far house soft, lawn sharp)
+  var BGV = { house: 3 };
   var BGAR = { bathroom: 1.778, bedroom: 1.778, kitchen: 1.778, living: 1.826, mosque: 1.581, playroom: 1.745, house: 1.783 };
   // page.bgx: the x of its cast and props is given in % of the background picture (so Mo stays at the sink on every screen shape)
   function bgX(p, x) {
@@ -59,6 +61,16 @@
      (measured from the alpha of the bottom 2.5% / 8% of each cutout). AIR lifts a mid-jump pose off the floor (fraction of its
      height) with a lighter shadow below; NOSH figures sit in bed and cast no floor shadow. */
   var FOOT = {"abi-arms-open-welcome":[0.48,0.47,0.48,0.47],"abi-dua-mat-kneel":[0.52,0.58,0.53,0.92],"abi-idea-point-stand":[0.53,0.69,0.53,0.69],"abi-kneel-arms-open":[0.48,0.54,0.49,0.59],"abi-thumbs-up-stand":[0.44,0.88,0.44,0.88],"abi-tie-shoes":[0.53,0.7,0.58,0.81],"abi-wave-hello":[0.47,0.76,0.47,0.76],"adam-clap-cheer":[0.5,0.54,0.5,0.56],"adam-crouch-pat":[0.38,0.57,0.38,0.58],"adam-give-ball":[0.46,0.87,0.46,0.87],"adam-high-five-mo":[0.47,0.87,0.47,0.87],"adam-kneel-talk":[0.4,0.26,0.34,0.69],"adam-offer":[0.56,0.69,0.56,0.69],"adam-proud-hands-hips":[0.57,0.84,0.57,0.84],"adam-tennis-hit-forehand":[0.41,0.82,0.41,0.83],"adam-tennis-hold-ball":[0.51,0.9,0.48,0.96],"adam-tennis-win-fist":[0.41,0.3,0.41,0.3],"ais-cheer-fist":[0.45,0.77,0.45,0.77],"ais-heart-hands-smile":[0.59,0.61,0.59,0.61],"ais-hug-cat":[0.46,0.71,0.45,0.76],"ais-hug-kitten":[0.5,0.69,0.51,0.89],"ais-idea-point":[0.49,0.65,0.49,0.65],"ais-jump-joy":[0.42,0.15,0.53,0.41],"ais-sad-tears":[0.64,0.65,0.58,0.8],"ais-surprised":[0.5,0.58,0.5,0.58],"ais-think-question":[0.53,0.77,0.53,0.77],"ais-watering-can":[0.8,0.26,0.48,0.95],"ais-wave-hello":[0.48,0.62,0.48,0.62],"mo-idea":[0.45,0.64,0.45,0.64],"mo-ok":[0.51,0.64,0.51,0.64],"mo-pj":[0.54,0.63,0.54,0.63],"mo-pose03":[0.54,0.32,0.6,0.44],"mo-pose12":[0.51,0.56,0.51,0.73],"mo-pose24":[0.52,0.51,0.52,0.51],"mo-sleep-lie":[0.89,0.12,0.84,0.18],"mo-takbir-mat":[0.51,0.95,0.5,1.0],"mo-thanks":[0.58,0.63,0.58,0.63],"mo-w01-niat-c":[0.49,0.35,0.58,0.6],"mo-w05-wajah-c":[0.52,0.35,0.62,0.64],"mo-w10-doa-c":[0.49,0.35,0.58,0.6],"mo-wake-sit":[0.63,0.14,0.54,0.9],"mo-wave":[0.41,0.7,0.41,0.7],"mo-wow":[0.43,0.77,0.43,0.77],"mo-yes":[0.43,0.51,0.43,0.51],"mo-yeyy":[0.56,0.33,0.53,0.4],"umi-cheer":[0.48,0.5,0.47,0.52],"umi-dua":[0.5,0.54,0.51,0.72],"umi-explain":[0.35,0.61,0.35,0.61],"umi-hold-quran":[0.47,0.56,0.49,0.6],"umi-hug-mo":[0.48,0.97,0.49,0.97],"umi-offer":[0.52,0.51,0.49,0.59],"umi-think":[0.45,0.64,0.52,0.79],"umi-wave":[0.55,0.47,0.5,0.58],"umi-welcome":[0.49,0.49,0.47,0.55]};
+  /* which way a pose turns (1 = towards the right of the picture, -1 = left). With two or more people on a page, a pose turned
+     away from the others is mirrored so they face each other (not when the page says right/left hand, not umi-hold-quran). */
+  var FACE = {"adam-clap-cheer": 1, "adam-crouch-pat": 1, "adam-give-ball": 1, "adam-kneel-talk": 1, "adam-tennis-hit-forehand": 1, "ais-cheer-fist": 1, "ais-idea-point": 1,
+    "ais-think-question": 1, "ais-watering-can": 1, "ais-wave-hello": 1, "umi-explain": 1, "mo-pose03": 1, "mo-yes": 1, "mo-wave": 1, "mo-idea": -1};
+  function faceEachOther(p) {
+    var cs = p.cast || []; if (cs.length < 2 || p.k === "cover" || /kanan|kiri|\b(right|left)\b/i.test(String(p.t && p.t.join(" ")))) return cs;
+    var mid = 0; cs.forEach(function (c) { mid += c[1]; }); mid /= cs.length;
+    return cs.map(function (c) { var f = FACE[c[0]]; if (!f || c[4] !== undefined || Math.abs(c[1] - mid) < 4) return c;
+      var want = c[1] < mid ? 1 : -1; if (f === want) return c; c = c.slice(); c[4] = 1; return c; });
+  }
   var AIR = {"ais-jump-joy": .06}, NOSH = {"mo-sleep-lie": 1, "mo-wake-sit": 1};
   var FIGAR = {"abi-arms-open-welcome":"458/640","abi-dua-mat-kneel":"426/507","abi-idea-point-stand":"334/639","abi-kneel-arms-open":"390/436","abi-thumbs-up-stand":"216/587","abi-tie-shoes":"223/436","abi-wave-hello":"295/619","adam-clap-cheer":"402/640","adam-crouch-pat":"466/597","adam-give-ball":"274/619","adam-high-five-mo":"571/601","adam-kneel-talk":"452/597","adam-offer":"350/640","adam-proud-hands-hips":"352/640","adam-tennis-hit-forehand":"534/587","adam-tennis-hold-ball":"325/640","adam-tennis-win-fist":"405/606","ais-cheer-fist":"347/625","ais-heart-hands-smile":"299/613","ais-hug-cat":"372/489","ais-hug-kitten":"295/451","ais-idea-point":"349/640","ais-jump-joy":"388/557","ais-sad-tears":"278/500","ais-surprised":"320/640","ais-think-question":"315/582","ais-watering-can":"328/498","ais-wave-hello":"402/601","mo-idea":"313/601","mo-ok":"312/609","mo-pj":"189/360","mo-pose03":"308/596","mo-pose12":"308/479","mo-pose24":"319/600","mo-takbir-mat":"552/504","mo-thanks":"316/606","mo-w01-niat-c":"263/590","mo-w05-wajah-c":"262/590","mo-w10-doa-c":"263/590","mo-wake-sit":"401/502","mo-sleep-lie":"344/415","mo-wave":"310/602","mo-wow":"281/605","mo-yes":"390/613","mo-yeyy":"401/590","umi-cheer":"240/596","umi-dua":"203/595","umi-explain":"311/600","umi-hold-quran":"197/593","umi-hug-mo":"279/352","umi-offer":"202/587","umi-think":"252/607","umi-wave":"222/585","umi-welcome":"244/594"};
   var BOOKS = {
@@ -68,10 +80,10 @@
       sticker: { id: "pagi-ceria", name: ["Pagi Ceria", "Happy Morning"], c1: "#FFD34D", c2: "#FF8A3D" },
       pages: [
         { k: "cover", bg: "bedroom", fx: 56, floor: 76, cast: [["mo-pj", 50, 30, "mo"]] },
-        { k: "story", bg: "bedroom", fx: 40, floor: 86, cast: [["mo-wake-sit", 52, 25, "mo"]], star: [16, 52], props: [["bedBack", 50, 12, 31], ["bedFront", 50, 7.5, 19.3, 0, "#FF9EC4", 0, 1]],
+        { k: "story", bg: "bedroom", fx: 42, bz: 1.8, by: 70, bgx: 1, fg: "quilt", fgcut: 78, floor: 71, cast: [["mo-wake-sit", 44, 20, "mo"]], star: [16, 52],
           t: ["Kukuruyuk! Matahari mengintip dari jendela kamar. Baby Mo membuka mata pelan-pelan.", "Cock-a-doodle-doo! The sun peeks in through the window. Baby Mo slowly opens his eyes."],
           s: ["Kukuruyuk! Mo bangun.", "Cock-a-doodle-doo! Mo wakes up."] },
-        { k: "chant", bg: "bedroom", fx: 62, floor: 90, cast: [["mo-pj", 24, 24, "mo"]], star: [86, 86],
+        { k: "chant", bg: "bedroom", fx: 62, floor: 79, cast: [["mo-pj", 26, 24, "mo"]], star: [86, 86],
           t: ["Sebelum turun dari kasur, Mo ingat pesan Umi: bangun tidur, baca doa dulu!", "Before getting out of bed, Mo remembers what Umi says: when you wake up, say a du'a first!"],
           s: ["Bangun tidur, baca doa dulu!", "Wake up, say a du'a first!"],
           ar: { a: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", m: ["Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami.", "All praise to Allah who revived us after death."] },
@@ -171,6 +183,7 @@
   };
   function prop(q, p) {
     if (p && p.bgx) { q = q.slice(); q[1] = bgX(p, q[1]); }
+    if (q[0] === "icon" && q[6] === "bub") return '<div class="bk-prop bk-bub" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + (q[3] * 1.5) + '%;aspect-ratio:1.15"><img src="' + q[5] + '" alt=""></div>';
     if (q[0] === "icon") return '<img class="bk-prop" src="' + q[5] + '" alt="" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:1;transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)">';
     var P = PROPS[q[0]]; if (!P) return "";
     return '<div class="bk-prop" data-k="' + q[0] + '" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
@@ -387,12 +400,12 @@
       ".bk-quote{margin:8px 0 0;padding:8px 10px;border-radius:14px;background:rgba(16,167,101,.09);font-weight:700;font-style:italic;font-size:calc(14.5px * var(--bkz,1));line-height:1.45;text-align:center;color:#5A4A3A}",
       ".bk-end .stk.thumb{position:relative;width:150px;height:188px;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(60,30,0,.6)}.bk-end .stk.thumb .ok{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:#10A765;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}.bk-end .stk.thumb .ok svg{width:24px;height:24px}",
       "html[data-theme='dark'] .bk-quote{background:rgba(16,167,101,.16);color:#D8C8B8}",
-      ".bk-bg{position:absolute;inset:0;background-size:cover;transform-origin:50% 86%;animation:bkKen 16s ease-in-out infinite alternate}",
+      ".bk-bg{position:absolute;inset:0;background-size:cover;transform-origin:50% 86%;animation:bkKen 16s ease-in-out infinite alternate}.bk-fg{pointer-events:none;background-repeat:no-repeat}",
       "@keyframes bkKen{from{transform:scale(1.02)}to{transform:scale(1.08)}}",
-      ".bk-prop{position:absolute;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}.bk-prop svg{width:100%;height:100%;display:block;overflow:visible}",
+      ".bk-prop{position:absolute;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}.bk-prop svg{width:100%;height:100%;display:block;overflow:visible;filter:blur(.3px) saturate(.92)}.bk-bub{transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#EDEBFF);box-shadow:0 4px 14px rgba(20,10,60,.35);display:flex;align-items:center;justify-content:center;filter:none;opacity:.94}.bk-bub img{height:62%;width:auto}.bk-bub::before,.bk-bub::after{content:'';position:absolute;border-radius:50%;background:#F4F2FF;box-shadow:0 2px 6px rgba(20,10,60,.3)}.bk-bub::before{width:20%;height:17%;left:44%;bottom:-16%}.bk-bub::after{width:11%;height:9.5%;left:49%;bottom:-31%}.bk-prop[data-k=net] svg{transform:perspective(520px) rotateY(34deg);transform-origin:50% 100%}",
       ".bk-night{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,70,.72),rgba(30,26,90,.5) 60%,rgba(20,16,60,.55));pointer-events:none}",
       ".bk-sky{position:absolute;left:0;top:0;width:100%;height:46%;pointer-events:none}.bk-sky circle{animation:bkTw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}",
-      ".bk-pg.night .bk-prop{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3)) brightness(.8) saturate(.9)}.bk-pg.night .bk-fig{filter:drop-shadow(0 2px 3px rgba(0,0,0,.3)) brightness(.9) saturate(.92)}",
+      ".bk-pg.night .bk-prop{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3)) brightness(.8) saturate(.9)}.bk-pg.night .bk-fig{filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.bk-pg.night .bk-fig img{filter:brightness(.82) saturate(.78) contrast(1.06)}",
       ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}",
       ".bk-fig img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
       ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
@@ -512,9 +525,9 @@
       ".bk-art.cam-est{animation:bkEst 1.6s cubic-bezier(.2,.8,.3,1) both}@keyframes bkEst{from{transform:scale(1.14)}to{transform:none}}",
       ".bk-art.cam-close{animation:bkClose 1.1s cubic-bezier(.3,.8,.3,1) .15s both}@keyframes bkClose{from{transform:none}to{transform:scale(var(--s,1.2))}}",
       ".bk-art.cam-push{animation:bkPush 9s ease-out both}@keyframes bkPush{from{transform:none}to{transform:scale(var(--s,1.1))}}",
-      ".bk-art.cam-panl{animation:bkPanL 11s ease-in-out both}@keyframes bkPanL{from{transform:scale(1.14) translateX(4%)}to{transform:scale(1.14) translateX(-4%)}}",
-      ".bk-art.cam-panr{animation:bkPanR 11s ease-in-out both}@keyframes bkPanR{from{transform:scale(1.14) translateX(-4%)}to{transform:scale(1.14) translateX(4%)}}",
-      ".bk-art.cam-low{animation:bkLow 1.3s cubic-bezier(.2,.8,.3,1) both}@keyframes bkLow{from{transform:scale(1.2) translateY(-5%)}to{transform:scale(1.08)}}",
+      ".bk-art.cam-panl{animation:bkPanL 11s ease-in-out both}@keyframes bkPanL{from{transform:scale(var(--ps,1.14)) translateX(var(--pt,4%))}to{transform:scale(var(--ps,1.14)) translateX(calc(var(--pt,4%) * -1))}}",
+      ".bk-art.cam-panr{animation:bkPanR 11s ease-in-out both}@keyframes bkPanR{from{transform:scale(var(--ps,1.14)) translateX(calc(var(--pt,4%) * -1))}to{transform:scale(var(--ps,1.14)) translateX(var(--pt,4%))}}",
+      ".bk-art.cam-low{animation:bkLow 1.3s cubic-bezier(.2,.8,.3,1) both}@keyframes bkLow{from{transform:scale(calc(var(--ls,1.08) + .12)) translateY(-5%)}to{transform:scale(var(--ls,1.08))}}",
       /* the turning page darkens towards its spine, like paper */
       ".bk-pg.out::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 40%,rgba(255,255,255,.12) 85%,rgba(0,0,0,.25));pointer-events:none;z-index:9}",
       /* cover: title card on top, the picture in a framed window, buttons under it (nothing covers Mo) */
@@ -668,7 +681,7 @@
     stage.insertBefore(pg, R.root.querySelector(".bk-top"));
     if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
     var p = P[i];
-    R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v2.webp)" : p.blur ? "url(" + p.blur + ")" : "none";
+    R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v" + (BGV[p.bg] || 2) + ".webp)" : p.blur ? "url(" + p.blur + ")" : "none";
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
@@ -735,15 +748,32 @@
         var feet = Math.min(u.b, a.bottom - a.height * .04), cx = (u.l + u.r) / 2;
         var s = Math.min(1.26, (a.width * .94) / Math.max(1, u.r - u.l), feet - u.t > 0 ? (feet - cb) / (feet - u.t) : 1.2);
         if (cam === "push") s = Math.min(s, 1.1);
+        // keep everyone inside the frame: zooming by s about origin O moves x to O + (x - O)s, so O must sit in [lo, hi]
+        var m = a.width * .03, L = a.left + m, Rr = a.right - m;
+        s = Math.min(s, (Rr - L) / Math.max(1, u.r - u.l));
+        if (s > 1.001) { var lo = (s * u.r - Rr) / (s - 1), hi = (s * u.l - L) / (s - 1); cx = Math.max(lo, Math.min(hi, cx)); }
         if (s < 1.06) cam = run % 2 ? "panl" : "panr";
         else { art.style.setProperty("--cx", ((cx - a.left) / a.width * 100).toFixed(1) + "%"); art.style.setProperty("--cy", ((feet - a.top) / a.height * 100).toFixed(1) + "%"); art.style.setProperty("--s", s.toFixed(3)); }
       }
     }
     if (cam !== "est" && cam === R.lastCam) cam = { close: "low", low: "push", panl: "panr", panr: "low", push: "panl" }[cam];   // never the same framing twice in a row
     R.lastCam = cam;
+    if (/^(panl|panr|low)$/.test(cam)) fitPan(art, cam);
     art.classList.add("cam-" + cam); pg.setAttribute("data-cam", cam);
   }
 
+  /* pans and the low angle zoom about the middle (50% 80%): shrink the zoom / the sweep until no figure leaves the frame */
+  function fitPan(art, cam) {
+    var W = art.offsetWidth; if (!W) return; var l = W, r = 0;
+    [].forEach.call(art.querySelectorAll(".bk-fig"), function (f) { var w = f.offsetWidth; l = Math.min(l, f.offsetLeft - w * .4); r = Math.max(r, f.offsetLeft + w * .4); });
+    if (r <= l) return;
+    var m = W * .03, O = W / 2, S = cam === "low" ? 1.08 : 1.14;
+    var fitS = Math.min((O - m) / Math.max(1, O - l), (W - m - O) / Math.max(1, r - O));
+    if (cam === "low") { art.style.setProperty("--ls", Math.max(1, Math.min(S, fitS)).toFixed(3)); return; }
+    S = Math.max(1.02, Math.min(S, fitS));
+    var T = Math.min(W * .04, l - O - (m - O) / S, (W - m - O) / S - r + O);
+    art.style.setProperty("--ps", S.toFixed(3)); art.style.setProperty("--pt", Math.max(0, T / W * 100).toFixed(2) + "%");
+  }
   function placeStar(pg) {
     var st = pg.querySelector(".bk-star"); if (!st) return;
     var box = pg.getBoundingClientRect(); if (!box.height) return;
@@ -765,15 +795,26 @@
     var h = "";   // the picture goes in .bk-art (the "camera" frames it; on the cover it is the window between title and buttons)
     if (p.svg) h += '<div class="bk-svgw">' + p.svg.replace("<svg", '<svg preserveAspectRatio="xMidYMax slice"') + "</div>";
     if (p.bg) { var zc = (p.k !== "cover" && SCN[p.bg]) || {}, bz = p.bz || zc.z || 1, by = p.by != null ? p.by : (zc.y != null ? zc.y : 50);
-      h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v2.webp);background-position:' + (p.fx || 50) + "% " + by + "%" + (bz > 1 ? ";background-size:auto " + (bz * 100).toFixed(0) + "%" : "") + '"></div>'; }
+      var bgPos = (p.fx || 50) + "% " + by + "%", bgSz = bz > 1 ? "auto " + (bz * 100).toFixed(0) + "%" : "cover";
+      h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v' + (BGV[p.bg] || 2) + '.webp);background-position:' + bgPos + ";background-size:" + bgSz + '"></div>';
+      // fg: a cut of the picture itself drawn over the figures (the bed's own quilt), masked by <bg>-<fg>-mask.png and moving with the picture
+      if (p.fg) { var mk = "url(" + BGP + p.bg + "-" + p.fg + "-mask.png)";
+        var fgH = '<div class="bk-bg bk-fg" style="background-image:url(' + BGP + p.bg + '-v' + (BGV[p.bg] || 2) + '.webp);background-position:' + bgPos + ";background-size:" + bgSz +
+          ";-webkit-mask-image:" + mk + ";mask-image:" + mk + ";-webkit-mask-position:" + bgPos + ";mask-position:" + bgPos + ";-webkit-mask-size:" + bgSz + ";mask-size:" + bgSz + ';-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat"></div>'; } }
     if (p.night) { h += nightSky(); pg.classList.add("night"); }
     (p.props || []).forEach(function (q) { if (!q[7]) h += prop(q, p); });
-    (p.cast || []).forEach(function (c, j) {
-      var floor = p.floor || 92; c = c.slice(); c[1] = bgX(p, c[1]);
+    var front = "";   // cast entries with c[5] stand in front of the fg cut (e.g. Umi beside the bed)
+    faceEachOther(p).forEach(function (c, j) {
+      var h0 = h; if (c[5]) h = "";
+      var floor = c[6] || p.floor || 92, fs = (p.k !== "cover" && p.bg && SCN[p.bg] && SCN[p.bg].fs) || 1; c = c.slice(); c[1] = bgX(p, c[1]); c[2] = +(c[2] * fs).toFixed(2);
       var air = AIR[c[0]] || 0;
-      h += (NOSH[c[0]] ? "" : '<div class="bk-shadow' + (air ? " air" : "") + '" data-f="' + c[0] + '" style="left:' + c[1] + '%;top:' + floor + '%;width:' + (c[2] * 0.4) + '%"><i style="left:50%;width:60%"></i></div>') +
-        '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor + air * c[2]).toFixed(2) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '></div>';
+      h += (NOSH[c[0]] || (p.fg && !c[5]) ? "" : '<div class="bk-shadow' + (air ? " air" : "") + '" data-f="' + c[0] + '" style="left:' + c[1] + '%;top:' + floor + '%;width:' + (c[2] * 0.4) + '%"><i style="left:50%;width:60%"></i></div>') +
+        '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor + air * c[2]).toFixed(2) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' +
+          (p.fgcut && !c[5] ? ' style="clip-path:inset(0 0 ' + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + '% 0)"' : "") + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '></div>';
+      if (c[5]) { front += h; h = h0; }
     });
+    if (typeof fgH === "string") h += fgH;
+    h += front;
     (p.props || []).forEach(function (q) { if (q[7]) h += prop(q, p); });
     h = '<div class="bk-art">' + h + "</div>";
     if (p.k === "cover") { var cv = cover(); h = '<div class="bk-cvw">' + cv[0] + h + cv[1] + "</div>"; pg.classList.add("cv"); }
