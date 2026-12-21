@@ -409,30 +409,20 @@
       ".bk-stage{position:relative;height:100%;width:min(100vw,66vh);overflow:hidden;perspective:1400px;background:#2A2040}",
       ".bk-pg{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden}",
       ".bk-artc{position:absolute;inset:0;overflow:hidden}",
-      /* ── the spread (landscape): picture = left page, words = right page, a spine down the middle ── */
-      ".bk.sp{background:radial-gradient(ellipse at 50% 35%,#6B4A30,#3A2616 60%,#24160C);align-items:center}.bk.sp .bk-blur{display:none}",
-      ".bk.sp .bk-stage{width:min(calc(100vw - 28px),calc((100vh - 24px) * 1.62));height:calc(100% - 24px);max-height:calc(100% - 24px);border-radius:18px;background:#FFF8EC;box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.15),6px 6px 0 -2px #F3E6CF,8px 8px 0 -2px #E6D3B3}",
-      ".bk.sp .bk-stage::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:70px;margin-left:-35px;pointer-events:none;z-index:7;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(70,40,10,.10) 38%,rgba(50,28,5,.34) 50%,rgba(70,40,10,.12) 60%,rgba(255,255,255,0))}",
-      ".bk.sp.onend .bk-stage::after,.bk.sp.onsheet .bk-stage::after{display:none}",
-      ".bk.sp .bk-pg{background:linear-gradient(90deg,transparent 50%,#FFF8EC 50%,#FBF0DC 97%,#F1E2C6)}",
-      ".bk.sp .bk-pg.cv{background:linear-gradient(165deg,#FFB067,#F07A2E 55%,#C4500F)}",
-      ".bk.sp .bk-pg.out{animation:bkSpOut .42s ease-in both}.bk.sp .bk-pg.in{animation:none}.bk.sp .bk-pg.turning{animation:none;transform-origin:50% 50%;z-index:3}.bk.sp .bk-pg.bk-leaf{z-index:4;pointer-events:none;backface-visibility:hidden}",
-      "@keyframes bkSpOut{to{opacity:0}}@keyframes bkSpIn{from{opacity:0}to{opacity:1}}",
-      ".bk.sp .bk-artc{right:50%;border-radius:18px 0 0 18px}",
-      ".bk.sp .bk-card{left:calc(50% + 5.5%);right:5.5%;top:calc(env(safe-area-inset-top) + 74px);bottom:calc(env(safe-area-inset-bottom) + 188px);display:flex;flex-direction:column;justify-content:center;overflow:auto;padding:6px 4px;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}",
-      ".bk.sp .bk-pg.hact .bk-card{bottom:calc(env(safe-area-inset-bottom) + 250px)}",
-      ".bk.sp .bk-card>*{flex:0 0 auto}.bk.sp .bk-txt{font-size:calc(23px * var(--bkz,1));line-height:1.55}",
-      ".bk.sp .bk-act,.bk.sp .bk-act.side{left:calc(50% + 5.5%);right:5.5%}.bk.sp .bk-turn{left:calc(50% + 5%);right:5%;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 92px)!important}",
-      ".bk.sp .bk-nav{left:50%;padding-left:22px}",
-      ".bk.sp .bk-cvw{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:11%;row-gap:14px;padding:calc(env(safe-area-inset-top) + 70px) 4% calc(env(safe-area-inset-bottom) + 22px)}",
-      ".bk.sp .bk-cvw>.bk-art{grid-column:1;grid-row:1/5;min-height:0}.bk.sp .bk-cvw>.bk-cover{grid-column:2;grid-row:2}.bk.sp .bk-cvw>.bk-act{grid-column:2;grid-row:3}",
-      ".bk.sp .bk-sheet{padding-left:max(6%,calc(50% - 320px));padding-right:max(6%,calc(50% - 320px))}",
-      "html[data-theme='dark'] .bk.sp .bk-stage,.bk.dk.sp .bk-stage{background:#231C33;box-shadow:0 30px 60px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.06),6px 6px 0 -2px #2E2642,8px 8px 0 -2px #1A1426}",
-      "html[data-theme='dark'] .bk.sp .bk-pg,.bk.dk.sp .bk-pg{background:linear-gradient(90deg,transparent 50%,#241D35 50%,#211A30)}",
-      "html[data-theme='dark'] .bk.sp .bk-pg.cv,.bk.dk.sp .bk-pg.cv{background:linear-gradient(165deg,#3B2A58,#241A38 60%,#170F26)}",
-      "html[data-theme='dark'] .bk.sp,.bk.dk.sp{background:radial-gradient(ellipse at 50% 35%,#2A2140,#130E1E)}",
-      "html[data-theme='dark'] .bk.sp .bk-card,.bk.dk.sp .bk-card{background:none;color:#FFF1E2}",
-      "@media (max-height:560px){.bk.sp .bk-card{top:calc(env(safe-area-inset-top) + 60px);bottom:calc(env(safe-area-inset-bottom) + 84px)}.bk.sp .bk-pg.hact .bk-card{bottom:calc(env(safe-area-inset-bottom) + 170px)}.bk.sp .bk-txt{font-size:calc(17px * var(--bkz,1))}.bk.sp .bk-cvw{padding-top:calc(env(safe-area-inset-top) + 60px)}}",
+      /* ── landscape: the picture fills the screen; the words are a column on the emptier side (.sr = right, .sl = left) ── */
+      ".bk.ls .bk-stage{width:100%}.bk.ls .bk-blur{display:none}",
+      ".bk.ls .bk-card{left:auto;right:3%;width:min(36%,460px);top:calc(env(safe-area-inset-top) + 74px);max-height:calc(100% - 190px);overflow:auto;box-sizing:border-box}",
+      ".bk.ls .bk-pg.hact .bk-card{max-height:calc(100% - 330px)}",
+      ".bk.ls .bk-txt{font-size:calc(21px * var(--bkz,1))}",
+      ".bk.ls .bk-act,.bk.ls .bk-act.side,.bk.ls .bk-turn{left:auto;right:3%;width:min(36%,460px);box-sizing:border-box}",
+      ".bk.ls .bk-act.side{flex-direction:row;align-items:center}.bk.ls .bk-act.side .bk-q{flex:1;text-align:left}",
+      ".bk.ls .bk-pg.sl .bk-card,.bk.ls .bk-pg.sl .bk-act,.bk.ls .bk-pg.sl .bk-turn{right:auto;left:3%}",
+      ".bk.ls .bk-cvw{display:block;padding:0}",
+      ".bk.ls .bk-cvw>.bk-art{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;min-height:0}",
+      ".bk.ls .bk-cvw>.bk-cover{z-index:2;position:absolute;right:3%;width:min(38%,470px);box-sizing:border-box;top:calc(env(safe-area-inset-top) + 74px)}",
+      ".bk.ls .bk-cvw>.bk-act.cov{z-index:2;position:absolute;right:3%;left:auto;width:min(38%,470px);box-sizing:border-box;bottom:calc(env(safe-area-inset-bottom) + 22px)}",
+      ".bk.ls .bk-pg.sl .bk-cvw>.bk-cover,.bk.ls .bk-pg.sl .bk-cvw>.bk-act.cov{right:auto;left:3%}",
+      ".bk.ls .bk-sheet{padding-left:max(6%,calc(50% - 340px));padding-right:max(6%,calc(50% - 340px))}",
       ".bk-pg.in{animation:bkIn .55s cubic-bezier(.2,.9,.3,1) both}.bk-pg.in.back{animation-name:bkInB}",
       ".bk-pg.out{animation:bkOut .5s cubic-bezier(.5,0,.7,.4) both;z-index:3}.bk-pg.out.back{animation-name:bkOutB}",
       "@keyframes bkIn{from{transform:translateX(18%);opacity:.2}to{transform:none;opacity:1}}@keyframes bkInB{from{transform:translateX(-18%);opacity:.2}to{transform:none;opacity:1}}",
@@ -640,35 +630,59 @@
     try { if (W.BMBookVoice) BMBookVoice.use(w.slug); } catch (e) {}   // a downloaded story voice plays instead of the phone's
     return r;
   }
-  /* a wide screen (landscape iPad, a phone on its side) shows a two-page spread like a real book: the picture
-     on the left page, the words on the right page; nothing is shown twice (no blurred copy of the picture) */
-  function spread() { try { return !!(R && R.root && R.root.classList.contains("sp")); } catch (e) { return false; } }
-  function wantSpread() { try { return W.matchMedia("(min-aspect-ratio: 6/5) and (min-width: 900px) and (min-height: 600px)").matches; } catch (e) { return false; } }
-  /* a real page turn in a spread: the right page lifts at the spine and folds over (its back is the next picture);
-     going back, the left page folds the other way. Two short-lived copies of the pages do the folding. */
-  function pageTurn(stage, old, pg, back) {
-    var T = 330, top = R.root.querySelector(".bk-top"), ang = back ? 90 : -90;
-    var half = function (el, side) { var c = side === "L" ? "inset(0 50% 0 0)" : "inset(0 0 0 50%)"; el.style.clipPath = c; el.style.webkitClipPath = c; };
-    old.classList.add("out", "turning"); old.style.pointerEvents = "none"; half(old, back ? "R" : "L");
-    var a = old.cloneNode(true), b = pg.cloneNode(true);
-    [a, b].forEach(function (x) { x.classList.add("out", "turning", "bk-leaf"); x.classList.remove("in"); x.setAttribute("aria-hidden", "true"); });
-    half(a, back ? "L" : "R"); half(b, back ? "R" : "L"); b.style.visibility = "hidden";
-    stage.insertBefore(a, top); stage.insertBefore(b, top);
-    var done = function () { a.remove(); b.remove(); old.remove(); };
-    if (!a.animate) { done(); return; }
-    var fa = a.animate([{ transform: "rotateY(0deg)", filter: "brightness(1)" }, { transform: "rotateY(" + ang + "deg)", filter: "brightness(.72)" }], { duration: T, easing: "cubic-bezier(.45,0,.8,.5)", fill: "forwards" });
-    fa.onfinish = function () {
-      a.remove(); b.style.visibility = "";
-      var fb = b.animate([{ transform: "rotateY(" + (-ang) + "deg)", filter: "brightness(.72)" }, { transform: "rotateY(0deg)", filter: "brightness(1)" }], { duration: T, easing: "cubic-bezier(.2,.5,.55,1)", fill: "forwards" });
-      fb.onfinish = done; fb.oncancel = done;
-    };
-    fa.oncancel = done;
+  /* landscape (an iPad on its side): the picture fills the whole screen as a wide landscape scene (no column, no
+     blurred copy), and the words sit in a column on the side where the scene is empty; the characters move to the
+     other side (landPage for the chapters, landSvg for shelf books) */
+  function land() { try { return !!(R && R.root && R.root.classList.contains("ls")); } catch (e) { return false; } }
+  function wantLand() { try { return W.matchMedia("(min-aspect-ratio: 6/5) and (min-width: 900px) and (min-height: 600px)").matches; } catch (e) { return false; } }
+  // the text column's width in a landscape page, as % of the screen (card + its margin)
+  function colPct() { var w = (R && R.root && R.root.offsetWidth) || W.innerWidth || 1; return (Math.min(w * .36, 460) + w * .03 + 14) / w * 100; }
+  /* a chapter page in landscape: the text column goes on the side away from the characters; the characters (and drawn
+     props) are placed in the rest of the scene. Pages pinned to the picture (bgx) slide the picture instead. */
+  function landPage(p) {
+    var q = {}, k; for (k in p) q[k] = p[k];
+    var cs = p.cast || [], m = 50; if (cs.length) { m = 0; cs.forEach(function (c) { m += c[1]; }); m /= cs.length; }
+    var side = m <= 50 ? "r" : "l", cp = colPct(), f0 = side === "r" ? 2 : cp + 1, f1 = side === "r" ? 99 - cp : 98;
+    q._side = side;
+    if (p.bgx) {
+      var r = R.root.getBoundingClientRect(), Wd = r.width || 1, Ht = r.height || 1, zc = SCN[p.bg] || {}, bz = p.bz || zc.z || 1;
+      var bw = Math.max(Wd, bz * Ht * (BGAR[p.bg] || 1.778));
+      if (bw > Wd + 1) { var t = (f0 + f1) / 2, off = m / 100 * bw - t / 100 * Wd; q.fx = Math.max(0, Math.min(100, off / (bw - Wd) * 100)); }
+    } else {
+      var mx = function (x) { return +(f0 + x / 100 * (f1 - f0)).toFixed(1); };
+      q.cast = cs.map(function (c) { c = c.slice(); c[1] = mx(c[1]); return c; });
+      if (p.props) q.props = p.props.map(function (pp) { pp = pp.slice(); pp[1] = mx(pp[1]); return pp; });
+      if (p.star) q.star = [mx(p.star[0]), p.star[1]];
+    }
+    return q;
+  }
+  /* a shelf-book picture in landscape: widen the picture to the screen (its background reaches far to the sides), put
+     the text column on the emptier side and slide the scene so the characters sit in the rest */
+  function landSvg(pg) {
+    var svg = pg.querySelector(".bk-svgw svg"), art = pg.querySelector(".bk-art"); if (!svg || !art) return;
+    var vb = svg.viewBox && svg.viewBox.baseVal; if (!vb || !vb.width) return;
+    var a = art.getBoundingClientRect(); if (!a.width || !a.height) return;
+    var bgi = svg.querySelector('image[href*="story-bg"]'), bx = -1e9, bw = 2e9;
+    if (bgi) { bx = parseFloat(bgi.getAttribute("x")) || 0; bw = parseFloat(bgi.getAttribute("width")) || 2e9; }
+    else [].forEach.call(svg.querySelectorAll("rect"), function (r) {   // a drawn scene: its sky is the widest rect
+      var rw = parseFloat(r.getAttribute("width")) || 0, rh = parseFloat(r.getAttribute("height")) || 0;
+      if (rw >= 600 && rh >= 500 && rw < bw) { bw = rw; bx = parseFloat(r.getAttribute("x")) || 0; } });
+    var set = function (x, w) { x = Math.max(bx, Math.min(bx + bw - w, x)); svg.setAttribute("viewBox", [x, vb.y, w, vb.height].map(function (v) { return +(+v).toFixed(2); }).join(" ")); return x; };
+    var w = Math.min(vb.height * a.width / a.height, bw), x = set(vb.x + vb.width / 2 - w / 2, w);
+    var u = null; [].forEach.call(svg.querySelectorAll("[data-who]"), function (g) { var r = figBox(g); if (!r.width || r.height < a.height * .08) return;
+      u = u ? { l: Math.min(u.l, r.left), r: Math.max(u.r, r.right) } : { l: r.left, r: r.right }; });
+    var cw = colPct() / 100 * a.width;
+    var side = !u || (a.right - u.r) >= (u.l - a.left) ? "r" : "l";
+    pg.classList.toggle("sl", side === "l"); pg.classList.toggle("sr", side === "r");
+    if (!u) return;
+    var fc = side === "r" ? a.left + (a.width - cw) / 2 : a.left + cw + (a.width - cw) / 2, ctm = svg.getScreenCTM(); if (!ctm || !ctm.a) return;
+    set(x - (fc - (u.l + u.r) / 2) / ctm.a, w);
   }
   function onResize() {
-    if (!R || !R.root) return; var s = wantSpread();
-    if (s === spread()) return;
-    R.root.classList.toggle("sp", s); var k = R.i; R.i = -1;
-    [].forEach.call(R.root.querySelectorAll(".bk-pg"), function (x) { x.remove(); });   // no page turn for a rotation
+    if (!R || !R.root) return; var s = wantLand();
+    if (s === land()) return;
+    R.root.classList.toggle("ls", s); var k = R.i; R.i = -1;
+    [].forEach.call(R.root.querySelectorAll(".bk-pg"), function (x) { x.remove(); });   // no page animation for a rotation
     go(k);   // rebuild this page in the new layout
   }
   function start(b, key, ch, page, opt) {
@@ -691,7 +705,7 @@
       '<div class="bk-nav"><button class="bk-arrow prev" aria-label="' + L("Halaman sebelumnya", "Previous page") + '">' + IC.prev + '</button><div class="bk-dots"></div><button class="bk-eqp" aria-label="' + L("Jeda", "Pause") + '">' + IC.sound + '<span class="bk-eq"><i></i><i></i><i></i><i></i><i></i></span><b>' + L("Mo membaca", "Mo is reading") + '</b></button>' +
       '<button class="bk-arrow next" aria-label="' + L("Halaman berikutnya", "Next page") + '">' + IC.next + "</button></div></div>";
     try { R.turns = ch >= 0 && CHTURN[ch] ? CHTURN[ch] : turnsOf(b); } catch (e) { R.turns = {}; }
-    D.body.appendChild(root); R.root = root; root.classList.toggle("sp", wantSpread()); W.addEventListener("resize", onResize);
+    D.body.appendChild(root); R.root = root; root.classList.toggle("ls", wantLand()); W.addEventListener("resize", onResize);
     root.querySelector(".bk-close").onclick = close;
     root.querySelector(".bk-arrow.prev").onclick = function () { go(R.i - 1); };
     root.querySelector(".bk-arrow.next").onclick = function () { go(R.i + 1); };
@@ -752,14 +766,13 @@
     stop(); recFree(); R.paused = null; R.want = null; R.i = i; savePos(); sfx("tap");
     var pg = build(P[i], i); pg.classList.add("in"); if (back) pg.classList.add("back");
     stage.insertBefore(pg, R.root.querySelector(".bk-top"));
-    if (old && spread()) pageTurn(stage, old, pg, back);
-    else if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
+    if (old) { old.classList.add("out"); if (back) old.classList.add("back"); setTimeout(function () { old.remove(); }, 520); }
     var p = P[i];
     R.root.querySelector(".bk-blur").style.backgroundImage = p.bg ? "url(" + BGP + p.bg + "-v" + (BGV[p.bg] || 2) + ".webp)" : p.blur ? "url(" + p.blur + ")" : "none";
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
-    requestAnimationFrame(function () { if (!R) return; foldQuote(pg); frameCast(pg, R.b.pages[i]); reframe(pg, R.b.pages[i]); ground(pg); placeStar(pg); camera(pg, i); });
+    requestAnimationFrame(function () { if (!R) return; foldQuote(pg); if (land()) landSvg(pg); frameCast(pg, R.b.pages[i]); reframe(pg, R.b.pages[i]); ground(pg); placeStar(pg); camera(pg, i); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
     if (R.turns && R.turns[i]) setTimeout(function () { if (R && R.i === i && !cur && !(ss && ss.speaking)) showTurn(i, function () { autoNext(i); }); }, 1600);   // voice off (or nothing being read): the moment comes on its own
   }
@@ -807,6 +820,7 @@
     var cams = ["close", "push", "panl", "close", "panr", "low"], cam = run === 0 ? "est" : cams[(run - 1 + (i % 2)) % cams.length];
     var txt = String((p.t && (p.t[0] + " " + p.t[1])) || "");
     if (run > 0 && FEEL.test(txt)) cam = "close";
+    if (land() && cam !== "est") cam = "push";   // landscape: a gentle push-in only, so nobody drifts under the text column
     if (cam === "close" || cam === "push") {
       // frame the characters: origin at their feet, as close as fits under the text card
       var a = art.getBoundingClientRect(), u = null;
@@ -817,19 +831,21 @@
       });
       if (!u) { cam = cam === "close" ? "low" : "push"; art.style.setProperty("--cx", "50%"); art.style.setProperty("--cy", "75%"); art.style.setProperty("--s", "1.1"); }
       else {
-        var card = pg.querySelector(".bk-card"), crc = card && card.getBoundingClientRect(), cb = crc && !(crc.left > a.right - 20 || crc.right < a.left + 20) ? crc.bottom + 8 : a.top + a.height * (card ? .06 : .2);
+        // the card only limits the zoom when it is above the characters (in landscape it is a column beside them)
+        var card = pg.querySelector(".bk-card"), crc = card && card.getBoundingClientRect(), cb = crc && !(crc.left > u.r - 8 || crc.right < u.l + 8) ? crc.bottom + 8 : a.top + a.height * (card ? .06 : .2);
         var feet = Math.min(u.b, a.bottom - a.height * .04), cx = (u.l + u.r) / 2;
         var s = Math.min(1.26, (a.width * .94) / Math.max(1, u.r - u.l), feet - u.t > 0 ? (feet - cb) / (feet - u.t) : 1.2);
-        if (cam === "push") s = Math.min(s, 1.1);
+        if (cam === "push") s = Math.min(s, land() ? 1.05 : 1.1);
+        if (land()) s = Math.max(1, s);   // never zoom out: the screen edge would show
         // keep everyone inside the frame: zooming by s about origin O moves x to O + (x - O)s, so O must sit in [lo, hi]
         var m = a.width * .03, L = a.left + m, Rr = a.right - m;
         s = Math.min(s, (Rr - L) / Math.max(1, u.r - u.l));
         if (s > 1.001) { var lo = (s * u.r - Rr) / (s - 1), hi = (s * u.l - L) / (s - 1); cx = Math.max(lo, Math.min(hi, cx)); }
-        if (s < 1.06) cam = run % 2 ? "panl" : "panr";
+        if (s < 1.06 && !land()) cam = run % 2 ? "panl" : "panr";
         else { art.style.setProperty("--cx", ((cx - a.left) / a.width * 100).toFixed(1) + "%"); art.style.setProperty("--cy", ((feet - a.top) / a.height * 100).toFixed(1) + "%"); art.style.setProperty("--s", s.toFixed(3)); }
       }
     }
-    if (cam !== "est" && cam === R.lastCam) cam = { close: "low", low: "push", panl: "panr", panr: "low", push: "panl" }[cam];   // never the same framing twice in a row
+    if (cam !== "est" && cam === R.lastCam && !land()) cam = { close: "low", low: "push", panl: "panr", panr: "low", push: "panl" }[cam];   // never the same framing twice in a row
     R.lastCam = cam;
     if (/^(panl|panr|low)$/.test(cam)) fitPan(art, cam);
     art.classList.add("cam-" + cam); pg.setAttribute("data-cam", cam);
@@ -838,7 +854,7 @@
   /* a long grown-up quote (hadith / ayah) on a small screen folds to two lines; a tap opens it.
      The child's story line and any Arabic du'a stay as they are. */
   function foldQuote(pg) {
-    var q = pg.querySelector(".bk-card .bk-quote"), card = pg.querySelector(".bk-card"), art = pg.querySelector(".bk-art"); if (!q || !card || !art || spread()) return;
+    var q = pg.querySelector(".bk-card .bk-quote"), card = pg.querySelector(".bk-card"), art = pg.querySelector(".bk-art"); if (!q || !card || !art || land()) return;
     if (card.offsetHeight < art.offsetHeight * .34 || q.offsetHeight < 60) return;
     q.classList.add("fold"); q.setAttribute("role", "button"); q.setAttribute("aria-expanded", "false"); q.setAttribute("title", L("Ketuk untuk membaca semuanya", "Tap to read it all"));
     q.addEventListener("click", function (e) { e.stopPropagation(); var o = q.classList.toggle("open"); q.setAttribute("aria-expanded", o ? "true" : "false"); });
@@ -851,8 +867,8 @@
     if (!p || !p.svg || p.k === "cover") return;
     var svg = pg.querySelector(".bk-svgw svg"), art = pg.querySelector(".bk-art"), card = pg.querySelector(".bk-card"); if (!svg || !art || !card) return;
     var a = art.getBoundingClientRect(), cr = card.getBoundingClientRect(), cb = cr.bottom + 6, figs = [];
-    if (cr.left > a.right - 20 || cr.right < a.left + 20) return;   // a spread: the text is on the other page
-    [].forEach.call(svg.querySelectorAll("[data-who]"), function (g) { var r = figBox(g); if (r.height > a.height * .08 && r.right > a.left && r.left < a.right) figs.push(r); });
+    // only figures that stand under the card (in landscape the card is a side column, usually beside them)
+    [].forEach.call(svg.querySelectorAll("[data-who]"), function (g) { var r = figBox(g); if (r.height > a.height * .08 && r.right > a.left && r.left < a.right && r.right > cr.left + 8 && r.left < cr.right - 8) figs.push(r); });
     if (!figs.length) return;
     var top = Math.min.apply(null, figs.map(function (r) { return r.top; })), need = cb - top; if (need <= 2) return;
     var vb = svg.viewBox && svg.viewBox.baseVal, ctm = svg.getScreenCTM(); if (!vb || !vb.width || !ctm || !ctm.d) return;
@@ -873,7 +889,7 @@
     var pg = art.closest(".bk-pg"), card = pg && pg.querySelector(".bk-card"); if (!card) return 9;
     var a = art.getBoundingClientRect(), cr = card.getBoundingClientRect(); if (cr.left > a.right - 20 || cr.right < a.left + 20) return 9;
     var cb = cr.bottom + 6 - a.top, O = a.height * oy, t = 1e9;
-    [].forEach.call(art.querySelectorAll(".bk-fig,svg [data-who]"), function (el) { var r = figBox(el); if (r.height > a.height * .08) t = Math.min(t, r.top - a.top); });
+    [].forEach.call(art.querySelectorAll(".bk-fig,svg [data-who]"), function (el) { var r = figBox(el); if (r.height > a.height * .08 && r.right > cr.left + 8 && r.left < cr.right - 8) t = Math.min(t, r.top - a.top); });
     if (t >= O || t > 1e8) return 9;
     return Math.max(1, (O - cb) / (O - t));
   }
@@ -903,7 +919,7 @@
     if (!hit()) return;
     // try a few spots below the text card, left and right of the middle
     var card = pg.querySelector(".bk-card"), ac = pg.querySelector(".bk-artc") || pg, ar = ac.getBoundingClientRect();
-    var top0 = card && !spread() ? (card.getBoundingClientRect().bottom - box.top) / box.height * 100 + 7 : 30;
+    var top0 = card && !land() ? (card.getBoundingClientRect().bottom - box.top) / box.height * 100 + 7 : 30;
     var xs = [12, 88, 24, 76, 50], ys = [top0, top0 + 8, top0 + 16];
     // spots are % of the picture (a spread's picture is only the left page), set as % of the page
     var put = function (x, y) { st.style.left = ((ar.left - box.left + x / 100 * ar.width) / box.width * 100).toFixed(2) + "%"; st.style.top = ((ar.top - box.top + y / 100 * ar.height) / box.height * 100).toFixed(2) + "%"; };
@@ -915,6 +931,7 @@
   function text(p) { return age() === "2-3" && p.s ? T(p.s) : T(p.t); }
   function build(p, i) {
     var pg = D.createElement("div"); pg.className = "bk-pg";
+    if (land()) { if (!p.svg) p = landPage(p); pg.classList.add(p._side === "l" ? "sl" : "sr"); }
     var h = "";   // the picture goes in .bk-art (the "camera" frames it; on the cover it is the window between title and buttons)
     if (p.svg) h += '<div class="bk-svgw">' + p.svg.replace("<svg", '<svg preserveAspectRatio="xMidYMax slice"') + "</div>";
     if (p.bg) { var zc = (p.k !== "cover" && SCN[p.bg]) || {}, bz = p.bz || zc.z || 1, by = p.by != null ? p.by : (zc.y != null ? zc.y : 50);
@@ -953,7 +970,7 @@
       if (p.k === "chant") h += '<div class="bk-act side"><div class="bk-q">' + esc(T(p.chant)) + '</div><button class="bk-mic" aria-label="' + L("Aku sudah bilang!", "I said it!") + '">' + IC.mic + "</button></div>";
       if (p.k === "help") h += helpBox();
     }
-    if (p.star && found().indexOf(i) < 0) h += '<button class="bk-star" style="left:' + (spread() ? p.star[0] * .5 : p.star[0]) + "%;top:" + p.star[1] + '%" aria-label="' + L("Bintang tersembunyi", "Hidden star") + '">' + starSvg() + "</button>";
+    if (p.star && found().indexOf(i) < 0) h += '<button class="bk-star" style="left:' + p.star[0] + "%;top:" + p.star[1] + '%" aria-label="' + L("Bintang tersembunyi", "Hidden star") + '">' + starSvg() + "</button>";
     pg.innerHTML = h;
     if (pg.querySelector(".bk-act")) pg.classList.add("hact");
     wire(pg, p, i);
@@ -1155,7 +1172,7 @@
     pg.appendChild(box); sfx("star"); R.want = target;
     // the bubble sits at the bottom or just under the text card, wherever it hides less of the characters' faces
     // (top 45% of each figure); it never covers what the child has to find
-    if (!spread()) (function () {
+    if (!land()) (function () {
       var pr = pg.getBoundingClientRect(), cd = pg.querySelector(".bk-card"), h = box.offsetHeight, y0 = box.offsetTop;   /* offsetTop: the layout spot, not the slide-in animation */
       var yt = cd ? cd.getBoundingClientRect().bottom - pr.top + 10 : 80;
       function cost(y) { var c = 0;
