@@ -248,7 +248,7 @@ window.BM_BOOKS = {
       { k: "story", bg: "bedroom", fx: 64, bz: 1.8, by: 70, bgx: 1, fg: "quilt", floor: 67, night: 1, cheer: 1, cast: [["mo-bed-wave", 61, 22, "mo"]], star: [14, 52],
         t: ["Hore! Gigi Mo bersih, piyamanya rapi. Mo naik ke tempat tidur yang hangat.", "Hooray! Mo's teeth are clean and the pyjamas are on. Mo climbs into a cosy bed."],
         s: ["Hore! Mo siap tidur.", "Hooray! Mo is ready for bed."] },
-      { k: "chant", bg: "bedroom", fx: 62, bz: 1.8, by: 70, bgx: 1, fg: "quilt", fgcut: 76, floor: 71, night: 1, cast: [["umi-dua", 55, 48, "umi", 0, 1, 94], ["mo-bed-dua", 64, 26, "mo"]], star: [50, 76],
+      { k: "chant", bg: "bedroom", fx: 62, bz: 1.8, by: 57.5, bgx: 1, fg: "quilt", fgcut: 86, floor: 81, night: 1, cast: [["umi-dua", 55, 45, "umi", 0, 1, 101], ["mo-bed-dua", 64, 26, "mo"]], star: [50, 86],
         t: ["Umi duduk di samping Mo. Mereka berdoa bersama:", "Umi sits beside Mo. They say the du'a together:"],
         ar: { a: "بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ", m: ["Dengan nama-Mu ya Allah aku hidup dan dengan nama-Mu aku mati.", "With Your name, O Allah, I live and with Your name I die."] },
         chant: ["Giliranmu! Ucapkan bersama Mo: Aamiin!", "Your turn! Say it with Mo: Ameen!"] },
