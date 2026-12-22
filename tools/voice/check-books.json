@@ -463,5 +463,95 @@
   ],
   "ok": true,
   "file": "www/bookvoice/en/bk-bdce9df7.mp3"
+ },
+ {
+  "text": "The Twins at the Iftar Market",
+  "lang": "en",
+  "book": "pasar-takjil-si-kembar",
+  "heard": [
+   "the twins at the after market",
+   "the Twinz at the after market",
+   "the twins eighteen the after market"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-80dbc684.mp3"
+ },
+ {
+  "text": "Mo put on his prayer clothes and carried his own little prayer mat. Kak Adam walked beside him. \"Tarawih is long, you know, Mo.\"",
+  "lang": "en",
+  "book": "tarawih-pertama-baby-mo",
+  "heard": [
+   "Mo put on his prayer clothes and carried his own little prayer mat",
+   "Moe put on his prayer clothes and carried his own little prayer mat",
+   "mow put on his prayer clothes and carried his own little prayer mat",
+   " kak Adam walked beside him tawi is long you know mo",
+   " cack Adam walked beside him tawi is long you know mo",
+   " khach Adam walked beside him tawi is long you know mo"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-afdf935d.mp3"
+ },
+ {
+  "text": "Look at the twins' calendar! Thirty boxes, thirty stars. Ramadan is nearly over.",
+  "lang": "en",
+  "book": "malam-takbiran-si-kembar",
+  "heard": [
+   "look at the twins calendar 30 boxes 30 Stars Ramadan is nearly over",
+   "look at the twins calendar 30 boxes 30 starrs Ramadan is nearly over",
+   "look at the twins calendar 30 boxes 30 stars ramadhan is nearly over"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-5898196e.mp3"
+ },
+ {
+  "text": "On the last night of Ramadan, the takbir rang out from the mosque: \"Allahu Akbar, Allahu Akbar, Allahu Akbar, laa ilaaha illallahu wallahu akbar…\"",
+  "lang": "en",
+  "book": "lebaran-paling-seru-di-rumah-nenek",
+  "heard": [
+   "on the last night of Ramadan the rang out from the mosque",
+   "on the last night of Ramadan the rang out from the mosque all",
+   "on the last night of ramadhan the rang out from the mosque"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-e755df21.mp3"
+ },
+ {
+  "text": "\"Fasting again? But Ramadan's over!\" Mo nearly choked on his nastar.",
+  "lang": "en",
+  "book": "bintang-syawal-ais",
+  "heard": [
+   "fasting again but ramadan's over Mo nearly choked on his nastar",
+   "fasting again but ramadan's over mow nearly choked on his nastar",
+   "fasting again but ramadan's over Moe nearly choked on his nastar"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-99751273.mp3"
+ },
+ {
+  "text": "\"Pray for me,\" Grandpa had said before leaving. The twins raised their hands and prayed for Grandpa to be healthy and safe.",
+  "lang": "en",
+  "book": "kakek-pergi-haji",
+  "heard": [
+   "pray for me grandpa had said before leaving the twins raised their hands and prayed for Grandpa to be healthy and safe",
+   "pray for me grandpa had said before leaving the twins raised their hands and prayed for Grampa to be healthy and safe",
+   "pray for me grandpa had said before leaving the twins raised their hands and prayed for Grandpa to B healthy and safe"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-4022cb3a.mp3"
+ },
+ {
+  "text": "\"The sea is strong,\" said Abi. \"But Allah is far stronger. Want to hear the story of the sea that parted?\" \"Yesss!\"",
+  "lang": "en",
+  "book": "puasa-asyura-si-kembar",
+  "heard": [
+   "the sea is strong said Abby but Allah is far stronger want to hear the story of the sea that parted",
+   "the sea is strong said Abbey but Allah is far stronger want to hear the story of the sea that parted",
+   "the sea is strong said Abbie but Allah is far stronger want to hear the story of the sea that parted",
+   " yes",
+   " yess",
+   " yesss"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-4a8997b1.mp3"
  }
 ]
