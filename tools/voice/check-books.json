@@ -1408,5 +1408,67 @@
   "heard": [],
   "ok": false,
   "file": "www/bookvoice/id/bk-594ab517.mp3"
+ },
+ {
+  "text": "\"Lihat, Abi! Paling tinggi!\"",
+  "lang": "id",
+  "book": "layang-layang-yang-nyangkut",
+  "heard": [
+   "lihat Abi paling tinggi",
+   "lihat nabi paling tinggi",
+   "lihat abis paling tinggi"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-a822baf0.mp3"
+ },
+ {
+  "text": "\"Setiap kegiatan kita mulai dengan… Apa hayo?\" \"Bismillah!\"",
+  "lang": "id",
+  "book": "stoples-liburan-baby-mo",
+  "heard": [
+   "Setiap kegiatan kita mulai dengan",
+   "kegiatan kita mulai dengan"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-3fa2dc71.mp3"
+ },
+ {
+  "text": "Umi menuang sedikit susu hangat ke mangkuk.",
+  "lang": "id",
+  "book": "kucing-kecil-di-bawah-hujan",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-c8fe9e89.mp3"
+ },
+ {
+  "text": "Di perjalanan pulang, mangkuknya kosong — tapi hatinya justru terasa lebih penuh.",
+  "lang": "id",
+  "book": "sepiring-untuk-tetangga",
+  "heard": [
+   "di perjalanan pulang",
+   "di perjalanan pulang kosong",
+   "di perjalanan pulang mangkoknya kosong"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-b1d87bd3.mp3"
+ },
+ {
+  "text": "Umi memeluknya. \"Itu kemenangan yang paling indah, Sayang.\"",
+  "lang": "id",
+  "book": "ayam-jago-paling-pagi",
+  "heard": [
+   "Umi",
+   "Ummi"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-23f984cb.mp3"
+ },
+ {
+  "text": "\"Mo kakak,\" katanya setiap pagi sambil bertolak pinggang. Baby Ais cuma mengangguk sambil minum susu.",
+  "lang": "id",
+  "book": "kakak-cuma-lima-menit",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-432dc183.mp3"
  }
 ]
