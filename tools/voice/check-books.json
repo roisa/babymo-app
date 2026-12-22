@@ -1281,5 +1281,68 @@
   "heard": [],
   "ok": false,
   "file": "www/bookvoice/id/bk-f7a83dc0.mp3"
+ },
+ {
+  "text": "Tapi saat sarapan, Ais tidak mau makan. \"Perutku melilit, Umi.\"",
+  "lang": "id",
+  "book": "hari-pertama-ais-di-tk",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-4f151244.mp3"
+ },
+ {
+  "text": "Anas bin Malik berkata: apabila Rasulullah ﷺ masuk ke tempat buang hajat, beliau membaca, \"Allahumma inni a'udzu bika minal khubutsi wal khaba'its.\" (HR. Bukhari 142, Muslim 375)",
+  "lang": "id",
+  "book": "mo-bisa-ke-kamar-mandi-sendiri",
+  "heard": [
+   "apabila Rasulullah 10-2 muslim 375",
+   "apabila Rasulullah 10 2 muslim 375",
+   "apabila Rasulullah 2 muslim 375"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-a31e74d8.mp3"
+ },
+ {
+  "text": "\"Sama seperti matamu. Matamu juga butuh istirahat dan melihat yang jauh-jauh.\"",
+  "lang": "id",
+  "book": "tablet-boleh-istirahat",
+  "heard": [
+   "kamu juga butuh istirahat",
+   "kamu kamu juga butuh istirahat",
+   "juga butuh istirahat"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-d12e2e28.mp3"
+ },
+ {
+  "text": "Abi tersenyum. \"Bisa. Rasulullah ﷺ bersabda, ada tiga hal yang terus mengalir untuk orang yang sudah meninggal. Salah satunya: doa anak yang shalih.\"",
+  "lang": "id",
+  "book": "kursi-kakek",
+  "heard": [
+   "tersenyum terus",
+   "senyum terus",
+   "tersenyum"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-9b5ef153.mp3"
+ },
+ {
+  "text": "Ia berjalan ke meja kasir berseragam biru. \"Kak, aku terpisah dari Abi.\" Kakak kasir tersenyum dan berjongkok. \"Kamu pintar sekali datang ke sini.\"",
+  "lang": "id",
+  "book": "baby-mo-terpisah-di-supermarket",
+  "heard": [
+   "biru",
+   "kemeja biru"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-c2978d51.mp3"
+ },
+ {
+  "text": "Malamnya badan Baby Mo agak hangat. Abi memberinya minum dan memeluknya. \"Itu tanda pasukan kecilmu sedang berlatih.\"",
+  "lang": "id",
+  "book": "jarum-kecil-pahlawan-besar",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-bf18012d.mp3"
  }
 ]
