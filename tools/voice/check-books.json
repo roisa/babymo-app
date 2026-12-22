@@ -1,0 +1,92 @@
+[
+ {
+  "text": "Wave your hand! Bye-bye!",
+  "lang": "en",
+  "book": "forehand-kak-adam-yang-bandel",
+  "heard": [
+   "wave your hand bye-bye",
+   "wave your hand byebye",
+   "Wave Your Hand by"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-afa553a2.mp3"
+ },
+ {
+  "text": "Find the milk! Tap, tap!",
+  "lang": "en",
+  "book": "backhand-dua-tangan",
+  "heard": [
+   "find the milk tap tap",
+   "find the milk Tapp Tapp",
+   "find the mielke tap tap"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-bbb480e9.mp3"
+ },
+ {
+  "text": "But today… The ball went into the net. Then out. Then the net again. Then off into the car park!",
+  "lang": "en",
+  "book": "seratus-forehand-sehari",
+  "heard": [
+   "but today the ball went into the net then out then the net again then off into the car part",
+   "but today the ball went into the nett then out then the net again then off into the car part",
+   "but today the ball went into the nette then out then the net again then off into the car part"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-646146d1.mp3"
+ },
+ {
+  "text": "Kak Adam earned money by helping at home: sweeping the porch, washing Abi's car, and tidying up the tennis balls.",
+  "lang": "en",
+  "book": "celengan-raket-impian-kak-adam",
+  "heard": [
+   "CAC Adam earned money by helping at home sweeping the porch washing abies car and tidying up the tennis balls",
+   "CAC Adam earned money by helping at home sweeping the porch washing aby's car and tidying up the tennis balls",
+   "CAC atom earned money by helping at home sweeping the porch washing abies car and tidying up the tennis balls"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-b8921432.mp3"
+ },
+ {
+  "text": "The match began. Kak Adam's rocket serve went in! One — love!",
+  "lang": "en",
+  "book": "pertandingan-pertama-kak-adam",
+  "heard": [
+   "the match began CAC Adams rocket serve went in 1 love",
+   "the match began CAC atoms rocket serve went in 1 love",
+   "the match began CAC Addams rocket serve went in 1 love"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-4b3fe34c.mp3"
+ },
+ {
+  "text": "Five games all. Kak Adam needed one more game. Abi, Baby Mo and Baby Ais held their breath on the bench.",
+  "lang": "en",
+  "book": "garis-yang-jujur",
+  "heard": [
+   "5 games are",
+   "5 games all",
+   "5 games",
+   " CAC Adam needed 1 more game Abby Baby Mo and baby is held their breath on the bench",
+   " CAC Adam needed 1 more game Abby baby Moe and baby is held their breath on the bench",
+   " CAC Adam needed 1 more game Abby baby mow and baby is held their breath on the bench"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-e3115f7e.mp3"
+ },
+ {
+  "text": "They tried again. \"MINE!\" shouted Kak Adam — THOCK! \"YOURS!\" he shouted next, and Raka hit it cleanly.",
+  "lang": "en",
+  "book": "ganda-bersama-raka",
+  "heard": [
+   "they tried again",
+   "they try it again",
+   "they tried it again",
+   " mine shouted kak Adam t h o c k yours he shouted next and raqqa hit it cleanly",
+   " mine shouted cack Adam t h o c k yours he shouted next and raqqa hit it cleanly",
+   " mine shouted kak Adam t h o c k yours he shouted next and raka hit it cleanly"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-0edfdea9.mp3"
+ }
+]
