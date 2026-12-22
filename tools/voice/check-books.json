@@ -373,5 +373,95 @@
   ],
   "ok": false,
   "file": "www/bookvoice/en/bk-e2ba0fea.mp3"
+ },
+ {
+  "text": "Baby Mo wanted to show his block tower. \"In a minute, Mo.\"",
+  "lang": "en",
+  "book": "pelukan-tidak-pernah-habis",
+  "heard": [
+   "Baby Mo wanted to show his block tower in a minute MO",
+   "baby Moe wanted to show his block tower in a minute MO",
+   "baby mow wanted to show his block tower in a minute MO"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-4129def7.mp3"
+ },
+ {
+  "text": "Sign one: \"Close your eyes and face the window.\" Warm sunlight stroked his cheeks.",
+  "lang": "en",
+  "book": "siapa-allah-untuk-anak",
+  "heard": [
+   "sign 1 close your eyes and face the window",
+   "sine 1 close your eyes and face the window",
+   "signe 1 close your eyes and face the window",
+   " warm sunlight stroked his cheeks",
+   " warm sunlight stroked his cheex",
+   " warm sunlight stroked his cheecks"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-a5053889.mp3"
+ },
+ {
+  "text": "Baby Mo held out his hands, catching cold, fresh raindrops.",
+  "lang": "en",
+  "book": "siapa-yang-membuat-hujan",
+  "heard": [
+   "Baby Mo held out his hands catching cold fresh raindrops",
+   "baby Moe held out his hands catching cold fresh raindrops",
+   "baby mow held out his hands catching cold fresh raindrops"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-e4f7dac0.mp3"
+ },
+ {
+  "text": "Baby Mo repeated it slowly. The words felt beautiful on his tongue, even though he didn't understand them all yet.",
+  "lang": "en",
+  "book": "apa-itu-alquran-untuk-anak",
+  "heard": [
+   "Baby Mo repeated it slowly",
+   "baby Moe repeated it slowly",
+   "baby mow repeated it slowly",
+   " the words felt beautiful on his tongue even though he didn't understand them all yet",
+   " the words felt beautifull on his tongue even though he didn't understand them all yet",
+   " the words felt biutyful on his tongue even though he didn't understand them all yet"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-638cc2ff.mp3"
+ },
+ {
+  "text": "Towards Maghrib the sky turned orange. The adhan sounded again.",
+  "lang": "en",
+  "book": "kenapa-kita-sholat-untuk-anak",
+  "heard": [
+   "Towards the Sky turned orange the Adan sounded again",
+   "Towards mohab the Sky turned orange the Adan sounded again",
+   "Towards the Sky turned orange the adhan sounded again"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-df7968ea.mp3"
+ },
+ {
+  "text": "That night the bunny, bear and giraffe all faced the same way, neat as a prayer row.",
+  "lang": "en",
+  "book": "apa-itu-adzan-untuk-anak",
+  "heard": [
+   "that night the bunny bear and giraffe all faced the same way neat as a prayer row",
+   "that night the bunny bare and giraffe all faced the same way neat as a prayer row",
+   "that Knight the bunny bear and giraffe all faced the same way neat as a prayer row"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-754b1bdd.mp3"
+ },
+ {
+  "text": "Find the ice lolly! Tap, tap!",
+  "lang": "en",
+  "book": "apa-itu-sedekah-untuk-anak",
+  "heard": [
+   "find the ice Lolly tap tap",
+   "find the isoli tap tap",
+   "find the ice Lolly Tapp Tapp"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-bdce9df7.mp3"
  }
 ]
