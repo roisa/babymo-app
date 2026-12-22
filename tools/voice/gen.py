@@ -76,13 +76,15 @@ def call(url, body):
         if PROJECT:
             headers["x-goog-user-project"] = PROJECT
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             return json.load(urllib.request.urlopen(req, timeout=40))
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:400]
-            if e.code in (429, 500, 503) and attempt < 3:
-                time.sleep(2 ** attempt); continue
+            # Google's servers sometimes answer 502/504 for a moment on long runs: wait longer each time and try again
+            if e.code in (429, 500, 502, 503, 504) and attempt < 5:
+                print(f"   …Google answered {e.code}, trying again in {3 * 2 ** attempt}s", flush=True)
+                time.sleep(3 * 2 ** attempt); continue
             # the gcloud access token lasts about an hour: on a long run, get a fresh one and try again
             if e.code == 401 and TOKEN and not KEY and not os.environ.get("GOOGLE_ACCESS_TOKEN") and attempt < 3:
                 fresh = _gcloud("auth", "print-access-token")
@@ -103,8 +105,8 @@ def call(url, body):
                 continue
             raise SystemExit(f"HTTP {e.code} from {url.split('?')[0]}:\n{msg}")
         except urllib.error.URLError as e:
-            if attempt < 3:
-                time.sleep(2 ** attempt); continue
+            if attempt < 5:
+                time.sleep(3 * 2 ** attempt); continue
             raise SystemExit(f"Network error: {e}")
 
 # speaking rate per kind: natural speed (slowing voices down makes them warble); du'as only slightly slower.
