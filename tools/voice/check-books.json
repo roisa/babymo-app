@@ -1,0 +1,797 @@
+[
+ {
+  "text": "Wave your hand! Bye-bye!",
+  "lang": "en",
+  "book": "forehand-kak-adam-yang-bandel",
+  "heard": [
+   "wave your hand bye-bye",
+   "wave your hand byebye",
+   "Wave Your Hand by"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-afa553a2.mp3"
+ },
+ {
+  "text": "Find the milk! Tap, tap!",
+  "lang": "en",
+  "book": "backhand-dua-tangan",
+  "heard": [
+   "find the milk tap tap",
+   "find the milk Tapp Tapp",
+   "find the mielke tap tap"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-bbb480e9.mp3"
+ },
+ {
+  "text": "But today… The ball went into the net. Then out. Then the net again. Then off into the car park!",
+  "lang": "en",
+  "book": "seratus-forehand-sehari",
+  "heard": [
+   "but today the ball went into the net then out then the net again then off into the car part",
+   "but today the ball went into the nett then out then the net again then off into the car part",
+   "but today the ball went into the nette then out then the net again then off into the car part"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-646146d1.mp3"
+ },
+ {
+  "text": "Kak Adam earned money by helping at home: sweeping the porch, washing Abi's car, and tidying up the tennis balls.",
+  "lang": "en",
+  "book": "celengan-raket-impian-kak-adam",
+  "heard": [
+   "CAC Adam earned money by helping at home sweeping the porch washing abies car and tidying up the tennis balls",
+   "CAC Adam earned money by helping at home sweeping the porch washing aby's car and tidying up the tennis balls",
+   "CAC atom earned money by helping at home sweeping the porch washing abies car and tidying up the tennis balls"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-b8921432.mp3"
+ },
+ {
+  "text": "The match began. Kak Adam's rocket serve went in! One — love!",
+  "lang": "en",
+  "book": "pertandingan-pertama-kak-adam",
+  "heard": [
+   "the match began CAC Adams rocket serve went in 1 love",
+   "the match began CAC atoms rocket serve went in 1 love",
+   "the match began CAC Addams rocket serve went in 1 love"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-4b3fe34c.mp3"
+ },
+ {
+  "text": "Five games all. Kak Adam needed one more game. Abi, Baby Mo and Baby Ais held their breath on the bench.",
+  "lang": "en",
+  "book": "garis-yang-jujur",
+  "heard": [
+   "5 games are",
+   "5 games all",
+   "5 games",
+   " CAC Adam needed 1 more game Abby Baby Mo and baby is held their breath on the bench",
+   " CAC Adam needed 1 more game Abby baby Moe and baby is held their breath on the bench",
+   " CAC Adam needed 1 more game Abby baby mow and baby is held their breath on the bench"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-e3115f7e.mp3"
+ },
+ {
+  "text": "They tried again. \"MINE!\" shouted Kak Adam — THOCK! \"YOURS!\" he shouted next, and Raka hit it cleanly.",
+  "lang": "en",
+  "book": "ganda-bersama-raka",
+  "heard": [
+   "they tried again",
+   "they try it again",
+   "they tried it again",
+   " mine shouted kak Adam t h o c k yours he shouted next and raqqa hit it cleanly",
+   " mine shouted cack Adam t h o c k yours he shouted next and raqqa hit it cleanly",
+   " mine shouted kak Adam t h o c k yours he shouted next and raka hit it cleanly"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-0edfdea9.mp3"
+ },
+ {
+  "text": "The Slippery Clay Court",
+  "lang": "en",
+  "book": "lapangan-tanah-liat-yang-licin",
+  "heard": [
+   "the slippery clay Court",
+   "the slippery clay quart",
+   "the slippery clay Cort"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-26de3746.mp3"
+ },
+ {
+  "text": "Baby Mo tried. Swing… Miss. Swing… Miss again. The ball rolled under the bench.",
+  "lang": "en",
+  "book": "kak-adam-jadi-pelatih",
+  "heard": [
+   "Baby Mo tried",
+   "baby Moe tried",
+   "baby mow tried",
+   " swing Miss swing Miss again the ball rolled under the bench",
+   " swing Mis swing Miss again the ball rolled under the bench",
+   " swing Miss swing Mis again the ball rolled under the bench"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-e581ac10.mp3"
+ },
+ {
+  "text": "Abi, Umi, Mo and Ais sat in the stands. \"Come on, Kak Adam!\" shouted Mo, waving and waving.",
+  "lang": "en",
+  "book": "lapangan-rumput-dan-kaki-raka",
+  "heard": [
+   "ABI Umi Mo and A's sat in the stance come on kak Adam shouted Mo waving and waving",
+   "ABI Umi Mo and A's sat in the stance come on cack Adam shouted Mo waving and waving",
+   "ABI Umi Moe and A's sat in the stance come on kak Adam shouted Mo waving and waving"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-ed1d901e.mp3"
+ },
+ {
+  "text": "Ais chose to be navigator and Mo was captain. They patched the wing together. \"Bismillah!\"",
+  "lang": "en",
+  "book": "roket-kardus-ke-bulan",
+  "heard": [
+   "Ace chose to be Navigator and mo was Captain they patched the wing together",
+   "Ace chose to be Navigator and Moe was Captain they patched the wing together",
+   "Ace chose to be Navigator and mow was Captain they patched the wing together"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-254ebd24.mp3"
+ },
+ {
+  "text": "Mo looked at the whistle in his hand. Then… Slowly, he held it out to Ais. \"You go first, Ais. You've waited the longest.\"",
+  "lang": "en",
+  "book": "kereta-gantian-kak-adam",
+  "heard": [
+   "Mo looked at the whistle in his hand then slowly he held it out to Ace you go first Ace you've waited the longest",
+   "Moe looked at the whistle in his hand then slowly he held it out to Ace you go first Ace you've waited the longest",
+   "mow looked at the whistle in his hand then slowly he held it out to Ace you go first Ace you've waited the longest"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-7c956790.mp3"
+ },
+ {
+  "text": "Fourth job: pulling up carrots. Mo pulled with all his might. Heave… Heave… PLOP! He landed on his bottom holding a huge carrot.",
+  "lang": "en",
+  "book": "petani-cilik-di-ruang-main",
+  "heard": [
+   "fourth job pulling up carrots mop pulled with all his might",
+   "forth job pulling up carrots mop pulled with all his might",
+   "fourth job pulling up carats mop pulled with all his might",
+   " heave heave plop he landed on his bottom holding a huge carrot",
+   " heave heave plopp he landed on his bottom holding a huge carrot",
+   " heave heave plop he landed on his bottom holdin a huge carrot"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-14d48d21.mp3"
+ },
+ {
+  "text": "\"Little chefs' jobs: washing vegetables, stirring the batter, laying the plates, and… Tasting!\" Mo and Ais laughed.",
+  "lang": "en",
+  "book": "restoran-koki-cilik",
+  "heard": [
+   "little chefs jobs washing vegetables stirring the batter laying the plates and tasting Mo and Ace laughed",
+   "little chefs jobs washing vegetables stirring the batter laying the plates and tasting Moe and Ace laughed",
+   "little chefs jobs washing vegetables stirring the batter laying the plates and tasting mow and Ace laughed"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-49d4d107.mp3"
+ },
+ {
+  "text": "Baby Mo's First Bubble",
+  "lang": "en",
+  "book": "gelembung-pertama-baby-mo",
+  "heard": [
+   "baby Moe's first bubble",
+   "baby Mo's first bubble",
+   "baby Mose first bubble"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-c70bf150.mp3"
+ },
+ {
+  "text": "\"Ahoy, treasure hunters!\" called Abi. \"Ten gold coins are hidden in this playroom. Who can find them?\"",
+  "lang": "en",
+  "book": "harta-karun-milik-umi",
+  "heard": [
+   "ohoy treasure Hunters called Abby 10 gold coins are hidden in this playroom who can find them",
+   "ohoy treasure Hunters called Abbey 10 gold coins are hidden in this playroom who can find them",
+   "ohoy treasure Hunters called Abbie 10 gold coins are hidden in this playroom who can find them"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-b3168143.mp3"
+ },
+ {
+  "text": "\"I'm a T-Rex! The strongest dino in the world!\" Mo stomped his feet. Boom, boom, boom!",
+  "lang": "en",
+  "book": "dino-paling-kuat",
+  "heard": [
+   "I'm a T-Rex the strongest Dino in the world",
+   "I'm a teerex the strongest Dino in the world",
+   "I'm a tearex the strongest Dino in the world",
+   " boom boom boom",
+   " Boum Boum Boum",
+   " boom boom boom boom"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-13e335fa.mp3"
+ },
+ {
+  "text": "\"Mo, the bottom's wonky!\" said Ais. \"Leave it! I'm building it!\" — CRASH! The minaret fell.",
+  "lang": "en",
+  "book": "masjid-balok-kita",
+  "heard": [
+   "Moe the Bottom's wonky said is leave it I'm building it",
+   "Moe the bottoms wonky said is leave it I'm building it",
+   "Moe the Bottom's wonkey said is leave it I'm building it",
+   " crash the minaret fell",
+   " crash the minet fell",
+   " crash the minaret Fel"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-609d201d.mp3"
+ },
+ {
+  "text": "The moon came up. The baby turtles waddled towards the sea. So small, but they never stopped.",
+  "lang": "en",
+  "book": "tukik-pulang-ke-laut",
+  "heard": [
+   "the moon came up",
+   "the muun came up",
+   "the moong came up",
+   " the baby turtles waddled towards the sea",
+   " the baby turtles waddled towards the seea",
+   " the baby turtles waddled towords the sea",
+   " so small but they never stopped",
+   " sew small but they never stopped",
+   " Sol small but they never stopped"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-7beda1b9.mp3"
+ },
+ {
+  "text": "\"Seven years? That's how old Kak Adam is!\" said Mo. Kak Adam laughed. \"So I'm still allowed lots of hugs from Umi, then.\"",
+  "lang": "en",
+  "book": "orangutan-dan-pohon-untuk-anaknya",
+  "heard": [
+   "7 years that's how old cock atom is said MO",
+   "7 years that's how old cock Adam is said MO",
+   "7 years that's how old cock atom is said Moe",
+   " cock Adam laughed",
+   " cock atom laughed",
+   " kok Adam laughed",
+   " so I'm still allowed lots of hugs from I then",
+   " so I'm still allowed lots of hugs from Umi then",
+   " so I'm still allowed lots of hugs from IE then"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-59145213.mp3"
+ },
+ {
+  "text": "\"Imagine if you could lift a car over your head, Mo — that's how strong an ant is!\" said Abi.",
+  "lang": "en",
+  "book": "semut-kecil-yang-kuat",
+  "heard": [
+   "imagine if you could lift a car over your head Mo That's How Strong an ant is said Abby",
+   "imagine if you could lift a car over your head Mo That's How Strong an ant is said Abbey",
+   "imagine if you could lift a car over your head Moe That's How Strong an ant is said Abby"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-722d8b96.mp3"
+ },
+ {
+  "text": "First they did wudhu. Cool water on the face. Cool water on the hands. \"Brrr, fresh!\"",
+  "lang": "en",
+  "book": "sujud-pertama-bersama-abi",
+  "heard": [
+   "first they did woo cool water on the face cool water on the hands BR fresh",
+   "first they did woo cool water on the face cool water on the hands fresh",
+   "first they did woo cool water on the face cool water on the hands BR fraiche"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-b7c7b274.mp3"
+ },
+ {
+  "text": "Baby Mo got Baby Ais to investigate. They hid behind the sofa with a magnifying glass.",
+  "lang": "en",
+  "book": "jam-tangan-ajaib-abi",
+  "heard": [
+   "Baby Mo got Baby A's to investigate",
+   "baby Moe got Baby A's to investigate",
+   "baby mow got Baby A's to investigate",
+   " they hid behind the sofa with a magnifying glass",
+   " thay hid behind the sofa with a magnifying glass",
+   " they hid behind the sofa width a magnifying glass"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-64171159.mp3"
+ },
+ {
+  "text": "Ant number two, Baby Ais, brought a little cushion and tucked it behind Abi's back.",
+  "lang": "en",
+  "book": "hari-abi-pusing",
+  "heard": [
+   "at number 2 baby eyes brought a little cushion and tucked it behind abies back",
+   "at number 2 baby eyes brought a little cushion and tucked it behind aby's back",
+   "at number 2 baby eyes brought a little cushion and tucked it behind abyse back"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-a159e386.mp3"
+ },
+ {
+  "text": "He picked up the sponge again and scrubbed until the wheel shone. Scrub and scrub until it gleams!",
+  "lang": "en",
+  "book": "baby-mo-mencuci-mobil-abi",
+  "heard": [
+   "he picked up the sponge again and scrubbed until the wheel shone",
+   "he picked up the sponge again and scrubbed until the Weil shone",
+   "he picked up the sponge again and scrubbed until the weel shone",
+   " scrub and scrub until it gleams",
+   " scrub and scrubb until it gleams",
+   " scrub and scrub until it gleam"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-bc5df19b.mp3"
+ },
+ {
+  "text": "Abi gave him a gold star, then hugged Kak Adam. \"You learn and you teach. That's the very best, Kak.\"",
+  "lang": "en",
+  "book": "iqra-bersama-kak-adam",
+  "heard": [
+   "Abby gave him a gold star then hugged CAC Adam",
+   "Abby gave him a gold star then hugged CAC atom",
+   "Abbey gave him a gold star then hugged CAC Adam",
+   " you learn and you teach that's the very best CAC",
+   " you learn and you teach that's the very best KAC",
+   " you learn and you teached that's the very best CAC"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-b4a78472.mp3"
+ },
+ {
+  "text": "Bu Rina smiled widely and sent the bowl back full of warm fried bananas. Sharing has a way of coming back!",
+  "lang": "en",
+  "book": "dapur-kecil-umi",
+  "heard": [
+   "do you Reena smiled widely and sent the bowl back full of warm fried bananas sharing has a way of coming back",
+   "do you Reena smiled widely and scent the bowl back full of warm fried bananas sharing has a way of coming back",
+   "do you Reena smiled widely and Cent the bowl back full of warm fried bananas sharing has a way of coming back"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-c5e59523.mp3"
+ },
+ {
+  "text": "\"Mother three times!\" cried Baby Ais, holding up three fingers.",
+  "lang": "en",
+  "book": "hari-umi-sakit",
+  "heard": [
+   "Mother 3 times cried baby eyes holding up 3 fingers",
+   "Mother 3 times cried baby Eis holding up 3 fingers",
+   "Mother 3 times cried baby ize holding up 3 fingers"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-e2ba0fea.mp3"
+ },
+ {
+  "text": "Baby Mo wanted to show his block tower. \"In a minute, Mo.\"",
+  "lang": "en",
+  "book": "pelukan-tidak-pernah-habis",
+  "heard": [
+   "Baby Mo wanted to show his block tower in a minute MO",
+   "baby Moe wanted to show his block tower in a minute MO",
+   "baby mow wanted to show his block tower in a minute MO"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-4129def7.mp3"
+ },
+ {
+  "text": "Sign one: \"Close your eyes and face the window.\" Warm sunlight stroked his cheeks.",
+  "lang": "en",
+  "book": "siapa-allah-untuk-anak",
+  "heard": [
+   "sign 1 close your eyes and face the window",
+   "sine 1 close your eyes and face the window",
+   "signe 1 close your eyes and face the window",
+   " warm sunlight stroked his cheeks",
+   " warm sunlight stroked his cheex",
+   " warm sunlight stroked his cheecks"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-a5053889.mp3"
+ },
+ {
+  "text": "Baby Mo held out his hands, catching cold, fresh raindrops.",
+  "lang": "en",
+  "book": "siapa-yang-membuat-hujan",
+  "heard": [
+   "Baby Mo held out his hands catching cold fresh raindrops",
+   "baby Moe held out his hands catching cold fresh raindrops",
+   "baby mow held out his hands catching cold fresh raindrops"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-e4f7dac0.mp3"
+ },
+ {
+  "text": "Baby Mo repeated it slowly. The words felt beautiful on his tongue, even though he didn't understand them all yet.",
+  "lang": "en",
+  "book": "apa-itu-alquran-untuk-anak",
+  "heard": [
+   "Baby Mo repeated it slowly",
+   "baby Moe repeated it slowly",
+   "baby mow repeated it slowly",
+   " the words felt beautiful on his tongue even though he didn't understand them all yet",
+   " the words felt beautifull on his tongue even though he didn't understand them all yet",
+   " the words felt biutyful on his tongue even though he didn't understand them all yet"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-638cc2ff.mp3"
+ },
+ {
+  "text": "Towards Maghrib the sky turned orange. The adhan sounded again.",
+  "lang": "en",
+  "book": "kenapa-kita-sholat-untuk-anak",
+  "heard": [
+   "Towards the Sky turned orange the Adan sounded again",
+   "Towards mohab the Sky turned orange the Adan sounded again",
+   "Towards the Sky turned orange the adhan sounded again"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-df7968ea.mp3"
+ },
+ {
+  "text": "That night the bunny, bear and giraffe all faced the same way, neat as a prayer row.",
+  "lang": "en",
+  "book": "apa-itu-adzan-untuk-anak",
+  "heard": [
+   "that night the bunny bear and giraffe all faced the same way neat as a prayer row",
+   "that night the bunny bare and giraffe all faced the same way neat as a prayer row",
+   "that Knight the bunny bear and giraffe all faced the same way neat as a prayer row"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-754b1bdd.mp3"
+ },
+ {
+  "text": "Find the ice lolly! Tap, tap!",
+  "lang": "en",
+  "book": "apa-itu-sedekah-untuk-anak",
+  "heard": [
+   "find the ice Lolly tap tap",
+   "find the isoli tap tap",
+   "find the ice Lolly Tapp Tapp"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-bdce9df7.mp3"
+ },
+ {
+  "text": "The Twins at the Iftar Market",
+  "lang": "en",
+  "book": "pasar-takjil-si-kembar",
+  "heard": [
+   "the twins at the after market",
+   "the Twinz at the after market",
+   "the twins eighteen the after market"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-80dbc684.mp3"
+ },
+ {
+  "text": "Mo put on his prayer clothes and carried his own little prayer mat. Kak Adam walked beside him. \"Tarawih is long, you know, Mo.\"",
+  "lang": "en",
+  "book": "tarawih-pertama-baby-mo",
+  "heard": [
+   "Mo put on his prayer clothes and carried his own little prayer mat",
+   "Moe put on his prayer clothes and carried his own little prayer mat",
+   "mow put on his prayer clothes and carried his own little prayer mat",
+   " kak Adam walked beside him tawi is long you know mo",
+   " cack Adam walked beside him tawi is long you know mo",
+   " khach Adam walked beside him tawi is long you know mo"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-afdf935d.mp3"
+ },
+ {
+  "text": "Look at the twins' calendar! Thirty boxes, thirty stars. Ramadan is nearly over.",
+  "lang": "en",
+  "book": "malam-takbiran-si-kembar",
+  "heard": [
+   "look at the twins calendar 30 boxes 30 Stars Ramadan is nearly over",
+   "look at the twins calendar 30 boxes 30 starrs Ramadan is nearly over",
+   "look at the twins calendar 30 boxes 30 stars ramadhan is nearly over"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-5898196e.mp3"
+ },
+ {
+  "text": "On the last night of Ramadan, the takbir rang out from the mosque: \"Allahu Akbar, Allahu Akbar, Allahu Akbar, laa ilaaha illallahu wallahu akbar…\"",
+  "lang": "en",
+  "book": "lebaran-paling-seru-di-rumah-nenek",
+  "heard": [
+   "on the last night of Ramadan the rang out from the mosque",
+   "on the last night of Ramadan the rang out from the mosque all",
+   "on the last night of ramadhan the rang out from the mosque"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-e755df21.mp3"
+ },
+ {
+  "text": "\"Fasting again? But Ramadan's over!\" Mo nearly choked on his nastar.",
+  "lang": "en",
+  "book": "bintang-syawal-ais",
+  "heard": [
+   "fasting again but ramadan's over Mo nearly choked on his nastar",
+   "fasting again but ramadan's over mow nearly choked on his nastar",
+   "fasting again but ramadan's over Moe nearly choked on his nastar"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-99751273.mp3"
+ },
+ {
+  "text": "\"Pray for me,\" Grandpa had said before leaving. The twins raised their hands and prayed for Grandpa to be healthy and safe.",
+  "lang": "en",
+  "book": "kakek-pergi-haji",
+  "heard": [
+   "pray for me grandpa had said before leaving the twins raised their hands and prayed for Grandpa to be healthy and safe",
+   "pray for me grandpa had said before leaving the twins raised their hands and prayed for Grampa to be healthy and safe",
+   "pray for me grandpa had said before leaving the twins raised their hands and prayed for Grandpa to B healthy and safe"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-4022cb3a.mp3"
+ },
+ {
+  "text": "\"The sea is strong,\" said Abi. \"But Allah is far stronger. Want to hear the story of the sea that parted?\" \"Yesss!\"",
+  "lang": "en",
+  "book": "puasa-asyura-si-kembar",
+  "heard": [
+   "the sea is strong said Abby but Allah is far stronger want to hear the story of the sea that parted",
+   "the sea is strong said Abbey but Allah is far stronger want to hear the story of the sea that parted",
+   "the sea is strong said Abbie but Allah is far stronger want to hear the story of the sea that parted",
+   " yes",
+   " yess",
+   " yesss"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-4a8997b1.mp3"
+ },
+ {
+  "text": "But at breakfast Ais didn't want to eat. \"My tummy feels twisty, Umi.\"",
+  "lang": "en",
+  "book": "hari-pertama-ais-di-tk",
+  "heard": [
+   "but at breakfast A's didn't want to eat",
+   "butt at breakfast A's didn't want to eat",
+   "but at breakfast aze didn't want to eat",
+   " my tummy feels twisty Umi",
+   " my tummy feels Twistee Umi",
+   " my tummy feels twisty oomi"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-95556a45.mp3"
+ },
+ {
+  "text": "Anas ibn Malik said that when the Prophet ﷺ entered the toilet, he would say, \"Allahumma inni a'udhu bika minal khubuthi wal khaba'ith.\" (Bukhari 142, Muslim 375)",
+  "lang": "en",
+  "book": "mo-bisa-ke-kamar-mandi-sendiri",
+  "heard": [
+   "and it's been manic said that when the prophet sallam entered the toilet he would say bukhari 142 Muslim 375",
+   "and it's been manik said that when the prophet sallam entered the toilet he would say bukhari 142 Muslim 375",
+   "and it's been manek said that when the prophet sallam entered the toilet he would say bukhari 142 Muslim 375"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-d2c58717.mp3"
+ },
+ {
+  "text": "\"Just like your eyes. They need a rest too, and to look at faraway things.\"",
+  "lang": "en",
+  "book": "tablet-boleh-istirahat",
+  "heard": [
+   "just like your eyes",
+   "just liked your eyes",
+   "just like your Eyez",
+   " they need a rest too and to look at far away things",
+   " they need a rest too and to look at far away thingz",
+   " they need ah rest too and to look at far away things"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-e32008f3.mp3"
+ },
+ {
+  "text": "Abi smiled. \"Yes. The Prophet ﷺ said three things keep flowing to a person after they die. One of them is the du'a of a good child.\"",
+  "lang": "en",
+  "book": "kursi-kakek",
+  "heard": [
+   "Abby smiled yes the prophet sallam said 3 things keep flowing to a person after they die 1 of them is the Dua of a good child",
+   "Abbey smiled yes the prophet sallam said 3 things keep flowing to a person after they die 1 of them is the Dua of a good child",
+   "Abbie smiled yes the prophet sallam said 3 things keep flowing to a person after they die 1 of them is the Dua of a good child"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-7d2c57ca.mp3"
+ },
+ {
+  "text": "He walked to the cashier's desk, to the lady in the blue uniform. \"Excuse me, I got separated from Abi.\" She smiled and crouched down. \"You were so clever to come here.\"",
+  "lang": "en",
+  "book": "baby-mo-terpisah-di-supermarket",
+  "heard": [
+   "he walked to the cashier's desk to the lady in the blue uniform excuse me I got separated from Abby she smiled and crouched down you were so clever to come here",
+   "he walked to the cashier's desk to the lady in the blue uniform excuse me I got separated from Abbey she smiled and crouched down you were so clever to come here",
+   "he walked to the cashier's desk to the lady in the blue uniform excuse me I got seperated from Abby she smiled and crouched down you were so clever to come here"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-c8343e62.mp3"
+ },
+ {
+  "text": "That night Baby Mo felt a little warm. Abi gave him a drink and a cuddle. \"That's your tiny army doing its training.\"",
+  "lang": "en",
+  "book": "jarum-kecil-pahlawan-besar",
+  "heard": [
+   "that night baby Mo felt a little warm Abby gave him a drink and a cuddle that's your tiny Army doing its training",
+   "that night baby Mo felt a little warm Abbey gave him a drink and a cuddle that's your tiny Army doing its training",
+   "that night baby Moe felt a little warm Abby gave him a drink and a cuddle that's your tiny Army doing its training"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-07c5be54.mp3"
+ },
+ {
+  "text": "\"The picnic is off, sweethearts,\" said Umi. Baby Mo sulked. Baby Ais cried.",
+  "lang": "en",
+  "book": "benteng-selimut-hari-hujan",
+  "heard": [
+   "the picnic is off sweethearts said Umi Baby Mo salt baby ice cried",
+   "the picnic is off sweethearts said Umi baby Moe salt baby ice cried",
+   "the picnic is off sweethearts said Umi baby mow salt baby ice cried"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-2e67d907.mp3"
+ },
+ {
+  "text": "Baby Mo cried. \"I can't do it! The bike is naughty!\"",
+  "lang": "en",
+  "book": "sepeda-roda-dua",
+  "heard": [
+   "Baby Mo cried I can't do it the bike is naughty",
+   "baby Moe cried I can't do it the bike is naughty",
+   "baby mow cried I can't do it the bike is naughty"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-45282b0d.mp3"
+ },
+ {
+  "text": "A boy playing football watched. \"What are you doing?\" \"So the birds don't eat plastic.\" \"Can I join?\"",
+  "lang": "en",
+  "book": "pasukan-pemungut-sampah",
+  "heard": [
+   "a boy playing football watched what are you doing",
+   "a boy playing football wached what are you doing",
+   "a boy playing Futbol watched what are you doing",
+   " so the birds don't eat plastic can I join",
+   " so the birds don't eat plastik can I join",
+   " so the birds don't eat plastick can I join"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-3f3e957d.mp3"
+ },
+ {
+  "text": "\"Even if he doesn't come back, Allah is still enough. Allah knows you're sad.\" Baby Ais closed her eyes and whispered it too.",
+  "lang": "en",
+  "book": "pak-telinga-yang-hilang",
+  "heard": [
+   "even if he doesn't come back Allah is still enough Allah knows you're sad",
+   "even if he doesn't come Bak Allah is still enough Allah knows you're sad",
+   "even if he doesn't come back all-at is still enough Allah knows you're sad",
+   " baby is closed her eyes and whispered it too",
+   " baby I is closed her eyes and whispered it too",
+   " baby is closed her eyes and whispered it to"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-c05b041a.mp3"
+ },
+ {
+  "text": "\"UMIIII! Alhamdulillahilladhi kasani hadha!\" What's one thing you'd like to try doing yourself this week?",
+  "lang": "en",
+  "book": "baju-yang-terbalik",
+  "heard": [
+   "um I I I I alhamdulillah what's 1 thing you'd like to try doing yourself this week",
+   "um I I I I alhamdulillah whats 1 thing you'd like to try doing yourself this week",
+   "umm i i i i alhamdulillah what's 1 thing you'd like to try doing yourself this week"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-2ca6ba48.mp3"
+ },
+ {
+  "text": "Baby Ais pressed her nose to the window. \"Mo! The sky's like a camera flash!\" \"No way!\"",
+  "lang": "en",
+  "book": "duar-siapa-takut-petir",
+  "heard": [
+   "Baby A's pressed her nose to the window",
+   "baby aze pressed her nose to the window",
+   "baby eiz pressed her nose to the window",
+   " mow the",
+   " Mo the",
+   " Moe the",
+   " eyes like a camera flash no way",
+   " eyes like a camera flash know way",
+   " Eis like a camera flash no way"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-990ab55b.mp3"
+ },
+ {
+  "text": "\"Look, Abi! The highest!\"",
+  "lang": "en",
+  "book": "layang-layang-yang-nyangkut",
+  "heard": [
+   "look Abby the highest",
+   "look Abbey the highest",
+   "look Abbie the highest"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-0fa30377.mp3"
+ },
+ {
+  "text": "\"And every activity starts with… What?\" \"Bismillah!\"",
+  "lang": "en",
+  "book": "stoples-liburan-baby-mo",
+  "heard": [
+   "and every activity starts with what Bismillah",
+   "and every activity starts with what",
+   "and every activity starts with wWhat Bismillah"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-5095f763.mp3"
+ },
+ {
+  "text": "Umi poured a little warm milk into a bowl.",
+  "lang": "en",
+  "book": "kucing-kecil-di-bawah-hujan",
+  "heard": [
+   "Umi poured a little warm milk into a bowl",
+   "umih poured a little warm milk into a bowl",
+   "oumi poured a little warm milk into a bowl"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-a33fe7b4.mp3"
+ },
+ {
+  "text": "On the way home the bowl was empty — but his heart felt fuller than before.",
+  "lang": "en",
+  "book": "sepiring-untuk-tetangga",
+  "heard": [
+   "on the way home the bowl was empty",
+   "on the way home the Bol was empty",
+   "on the way home The Boll was empty",
+   " but as heartfelt Fuller than before",
+   " but his heart felt Fuller than before",
+   " butt as heartfelt Fuller than before"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-041f2756.mp3"
+ },
+ {
+  "text": "Umi hugged her. \"That's the most beautiful win of all, sweetheart.\"",
+  "lang": "en",
+  "book": "ayam-jago-paling-pagi",
+  "heard": [
+   "I hugged her",
+   "Umi hugged her",
+   "umih hugged her",
+   " that's the most beautiful win of all sweetheart",
+   " that's the most beautifull win of all sweetheart",
+   " that's the most beautiful win of all sweethart"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-b8d9b9a5.mp3"
+ },
+ {
+  "text": "Baby Mo was born five minutes before Baby Ais. Five minutes! To him, that made him the BIG BROTHER.",
+  "lang": "en",
+  "book": "kakak-cuma-lima-menit",
+  "heard": [
+   "Baby Mo was born 5 minutes before baby Ace 5 minutes to him that made him the big brother",
+   "baby Moe was born 5 minutes before baby Ace 5 minutes to him that made him the big brother",
+   "Baby Mo was born 5 minutes before Baby A's 5 minutes to him that made him the big brother"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-9d3ac7ae.mp3"
+ }
+]
