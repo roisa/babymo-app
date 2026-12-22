@@ -553,5 +553,83 @@
   ],
   "ok": true,
   "file": "www/bookvoice/en/bk-4a8997b1.mp3"
+ },
+ {
+  "text": "But at breakfast Ais didn't want to eat. \"My tummy feels twisty, Umi.\"",
+  "lang": "en",
+  "book": "hari-pertama-ais-di-tk",
+  "heard": [
+   "but at breakfast A's didn't want to eat",
+   "butt at breakfast A's didn't want to eat",
+   "but at breakfast aze didn't want to eat",
+   " my tummy feels twisty Umi",
+   " my tummy feels Twistee Umi",
+   " my tummy feels twisty oomi"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-95556a45.mp3"
+ },
+ {
+  "text": "Anas ibn Malik said that when the Prophet ﷺ entered the toilet, he would say, \"Allahumma inni a'udhu bika minal khubuthi wal khaba'ith.\" (Bukhari 142, Muslim 375)",
+  "lang": "en",
+  "book": "mo-bisa-ke-kamar-mandi-sendiri",
+  "heard": [
+   "and it's been manic said that when the prophet sallam entered the toilet he would say bukhari 142 Muslim 375",
+   "and it's been manik said that when the prophet sallam entered the toilet he would say bukhari 142 Muslim 375",
+   "and it's been manek said that when the prophet sallam entered the toilet he would say bukhari 142 Muslim 375"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-d2c58717.mp3"
+ },
+ {
+  "text": "\"Just like your eyes. They need a rest too, and to look at faraway things.\"",
+  "lang": "en",
+  "book": "tablet-boleh-istirahat",
+  "heard": [
+   "just like your eyes",
+   "just liked your eyes",
+   "just like your Eyez",
+   " they need a rest too and to look at far away things",
+   " they need a rest too and to look at far away thingz",
+   " they need ah rest too and to look at far away things"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-e32008f3.mp3"
+ },
+ {
+  "text": "Abi smiled. \"Yes. The Prophet ﷺ said three things keep flowing to a person after they die. One of them is the du'a of a good child.\"",
+  "lang": "en",
+  "book": "kursi-kakek",
+  "heard": [
+   "Abby smiled yes the prophet sallam said 3 things keep flowing to a person after they die 1 of them is the Dua of a good child",
+   "Abbey smiled yes the prophet sallam said 3 things keep flowing to a person after they die 1 of them is the Dua of a good child",
+   "Abbie smiled yes the prophet sallam said 3 things keep flowing to a person after they die 1 of them is the Dua of a good child"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-7d2c57ca.mp3"
+ },
+ {
+  "text": "He walked to the cashier's desk, to the lady in the blue uniform. \"Excuse me, I got separated from Abi.\" She smiled and crouched down. \"You were so clever to come here.\"",
+  "lang": "en",
+  "book": "baby-mo-terpisah-di-supermarket",
+  "heard": [
+   "he walked to the cashier's desk to the lady in the blue uniform excuse me I got separated from Abby she smiled and crouched down you were so clever to come here",
+   "he walked to the cashier's desk to the lady in the blue uniform excuse me I got separated from Abbey she smiled and crouched down you were so clever to come here",
+   "he walked to the cashier's desk to the lady in the blue uniform excuse me I got seperated from Abby she smiled and crouched down you were so clever to come here"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-c8343e62.mp3"
+ },
+ {
+  "text": "That night Baby Mo felt a little warm. Abi gave him a drink and a cuddle. \"That's your tiny army doing its training.\"",
+  "lang": "en",
+  "book": "jarum-kecil-pahlawan-besar",
+  "heard": [
+   "that night baby Mo felt a little warm Abby gave him a drink and a cuddle that's your tiny Army doing its training",
+   "that night baby Mo felt a little warm Abbey gave him a drink and a cuddle that's your tiny Army doing its training",
+   "that night baby Moe felt a little warm Abby gave him a drink and a cuddle that's your tiny Army doing its training"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-07c5be54.mp3"
  }
 ]
