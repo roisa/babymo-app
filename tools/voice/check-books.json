@@ -939,5 +939,76 @@
   ],
   "ok": true,
   "file": "www/bookvoice/id/bk-b3797c8d.mp3"
+ },
+ {
+  "text": "Gelembung Pertama Baby Mo",
+  "lang": "id",
+  "book": "gelembung-pertama-baby-mo",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-62d23552.mp3"
+ },
+ {
+  "text": "\"Ahoy, para pemburu harta karun!\" seru Abi. \"Di ruang main ini tersembunyi sepuluh koin emas. Siapa yang bisa menemukannya?\"",
+  "lang": "id",
+  "book": "harta-karun-milik-umi",
+  "heard": [
+   "para pemburu harta karun di rumah ini tersembunyi 10 koin emas Siapa yang bisa menemukannya",
+   "para pemburu harta karun suami di rumah ini tersembunyi 10 koin emas Siapa yang bisa menemukannya",
+   "Woi para pemburu harta karun di rumah ini tersembunyi 10 koin emas Siapa yang bisa menemukannya"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-67a4c578.mp3"
+ },
+ {
+  "text": "\"Aku T-Rex! Dino paling kuat sedunia!\" Mo menghentak-hentakkan kakinya. Bum, bum, bum!",
+  "lang": "id",
+  "book": "dino-paling-kuat",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-d4b1abe6.mp3"
+ },
+ {
+  "text": "\"Mo, bawahnya miring!\" kata Ais. \"Biar! Aku yang bangun!\" — GUBRAK! Menaranya roboh.",
+  "lang": "id",
+  "book": "masjid-balok-kita",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-59c03798.mp3"
+ },
+ {
+  "text": "Bulan muncul. Tukik-tukik berjalan tertatih-tatih ke arah laut. Kecil sekali, tapi mereka tidak berhenti.",
+  "lang": "id",
+  "book": "tukik-pulang-ke-laut",
+  "heard": [
+   "bulan muncul",
+   "bulan muncul berjalan ke arah laut",
+   "bulan muncul berjalan"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-72fa7a92.mp3"
+ },
+ {
+  "text": "\"Tujuh tahun? Itu kan umur Kak Adam!\" seru Mo. Kak Adam tertawa. \"Berarti Kak Adam masih boleh dipeluk Umi terus, dong.\"",
+  "lang": "id",
+  "book": "orangutan-dan-pohon-untuk-anaknya",
+  "heard": [
+   "7 tahun",
+   "ke rumah"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-613a9e00.mp3"
+ },
+ {
+  "text": "\"Bayangkan kalau Mo bisa mengangkat mobil di atas kepala — kira-kira begitulah hebatnya semut!\" kata Abi.",
+  "lang": "id",
+  "book": "semut-kecil-yang-kuat",
+  "heard": [
+   "kira-kira begitu",
+   "kira-kira begitulah",
+   "kepala kira-kira begitulah"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-637df4cd.mp3"
  }
 ]
