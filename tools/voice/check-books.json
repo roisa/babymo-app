@@ -793,5 +793,76 @@
   ],
   "ok": false,
   "file": "www/bookvoice/en/bk-9d3ac7ae.mp3"
+ },
+ {
+  "text": "Lambaikan tanganmu, yuk! Dadah!",
+  "lang": "id",
+  "book": "forehand-kak-adam-yang-bandel",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-5ea6ced3.mp3"
+ },
+ {
+  "text": "Sejak hari itu, Kak Adam tidak lari memutar lagi. Kalau bolanya ke kiri — dua tangan, putar bahu, TAK! Hal apa yang selama ini kamu hindari?",
+  "lang": "id",
+  "book": "backhand-dua-tangan",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-275cbdc4.mp3"
+ },
+ {
+  "text": "Minggu lalu forehand Kak Adam masuk sempurna. \"Aku sudah jago!\" katanya ke semua orang.",
+  "lang": "id",
+  "book": "seratus-forehand-sehari",
+  "heard": [
+   "minggu lalu aku katanya ke semua orang",
+   "minggu lalu aku sudah katanya ke semua orang",
+   "minggu aku katanya ke semua orang"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-2b8b6b4e.mp3"
+ },
+ {
+  "text": "Kak Adam mencari uang dengan membantu di rumah: menyapu teras, mencuci mobil Abi, dan merapikan bola tenis.",
+  "lang": "id",
+  "book": "celengan-raket-impian-kak-adam",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-48d504c4.mp3"
+ },
+ {
+  "text": "Pertandingan dimulai. Servis roket Kak Adam masuk! Satu kosong!",
+  "lang": "id",
+  "book": "pertandingan-pertama-kak-adam",
+  "heard": [
+   "pertandingan dimulai",
+   "pertandingan dimulai dari"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-d294fa86.mp3"
+ },
+ {
+  "text": "Skornya 5 — 5. Kak Adam butuh satu game lagi. Abi, Baby Mo, dan Baby Ais menahan napas di bangku.",
+  "lang": "id",
+  "book": "garis-yang-jujur",
+  "heard": [
+   "5-5 baby",
+   "5-5 baby Mo",
+   "5-5 baby mau"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-d395f027.mp3"
+ },
+ {
+  "text": "Mereka mencoba lagi. \"PUNYAKU!\" teriak Kak Adam — DUK! \"PUNYAMU!\" teriaknya lagi, dan Raka memukul dengan mantap.",
+  "lang": "id",
+  "book": "ganda-bersama-raka",
+  "heard": [
+   "lagi punyaku pria ke Adam punyamu teriak ya lagi dan Raka memukul dengan mantap",
+   "lagi punya Ku Teriak Adam punyamu teriak ya lagi dan Raka memukul dengan mantap",
+   "lagi punya Ku Teriak Adam punyamu teriak yang lagi dan Raka memukul dengan mantap"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-6e9acbbe.mp3"
  }
 ]
