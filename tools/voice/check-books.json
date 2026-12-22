@@ -1157,5 +1157,61 @@
   "heard": [],
   "ok": false,
   "file": "www/bookvoice/id/bk-cd312d53.mp3"
+ },
+ {
+  "text": "\"Ini punyaku,\" kata Baby Mo cepat. \"Semua.\"",
+  "lang": "id",
+  "book": "kenapa-harus-berbagi-untuk-anak",
+  "heard": [
+   "ini punyaku kata dirimu Cepat semua",
+   "ini punya aku kata dirimu Cepat semua",
+   "ini punyaku kata berima cepat semua"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-30a14a31.mp3"
+ },
+ {
+  "text": "\"Abi bekerja supaya aku punya rumah dan mainan…\"",
+  "lang": "id",
+  "book": "kenapa-sayang-orang-tua-untuk-anak",
+  "heard": [
+   "bekerja supaya aku punya rumah",
+   "bekerja Aku punya rumah",
+   "pekerjaan Aku punya rumah"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-aa821a1e.mp3"
+ },
+ {
+  "text": "\"Cuma salam?\" \"Cuma salam. Dan satu senyum. Bismillah, ya.\"",
+  "lang": "id",
+  "book": "teman-baru-di-kelas-baru",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-22ec7d1e.mp3"
+ },
+ {
+  "text": "\"Mau ikut main? Cari yang warnanya merah!\" \"Itu! Mobil merah!\" Sekarang ada tiga anak main Mata Elang.",
+  "lang": "id",
+  "book": "antrian-es-krim-yang-panjang",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-e64a0e7c.mp3"
+ },
+ {
+  "text": "\"Kenapa sholat di masjid, Abi?\" \"Sholat bersama itu istimewa, Mo.\"",
+  "lang": "id",
+  "book": "pertama-kali-ke-masjid",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-758481c9.mp3"
+ },
+ {
+  "text": "Cari hiasan! Ketuk, ketuk!",
+  "lang": "id",
+  "book": "lampu-ramadan-si-kembar",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-f14b9c5f.mp3"
  }
 ]
