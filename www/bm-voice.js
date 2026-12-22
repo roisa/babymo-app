@@ -146,12 +146,12 @@
   function nget(n) { try { var d = Object.getOwnPropertyDescriptor(P, n); return d && d.get ? !!d.get.call(ss) : false; } catch (e) { return false; } }
   var q = [], cur = null, native = 0, gen = 0, poll = 0, quiet = 0;
 
-  function fire(u, type, err) {
-    var ev = null;
+  function fire(u, type, err, src) {
+    var ev = null, ex = { utterance: u, charIndex: (src && src.charIndex) || 0, charLength: (src && src.charLength) || 0, elapsedTime: (src && src.elapsedTime) || 0, name: (src && src.name) || "" };
     try {
-      ev = type === "error" ? new SpeechSynthesisErrorEvent("error", { utterance: u, error: err || "interrupted" })
-                            : new SpeechSynthesisEvent(type, { utterance: u });
-    } catch (e) { try { ev = new Event(type); ev.utterance = u; if (err) ev.error = err; } catch (e2) { ev = { type: type, utterance: u, error: err }; } }
+      ex.error = err || "interrupted";
+      ev = type === "error" ? new SpeechSynthesisErrorEvent("error", ex) : new SpeechSynthesisEvent(type, ex);
+    } catch (e) { try { ev = new Event(type); ev.utterance = u; if (err) ev.error = err; if (src) { ev.charIndex = src.charIndex; ev.name = src.name; } } catch (e2) { ev = { type: type, utterance: u, error: err, charIndex: src && src.charIndex, name: src && src.name }; } }
     var sent = false;
     try { if (u.dispatchEvent && typeof Event === "function" && ev instanceof Event) { u.dispatchEvent(ev); sent = true; } } catch (e) {}
     if (!sent) { try { var h = u["on" + type]; if (typeof h === "function") h.call(u, ev); } catch (e) {} }
@@ -179,6 +179,43 @@
     }, 500);
     return f;
   }
+  /* The phone's own voice, guarded. iOS often drops an utterance spoken right after cancel(): it ends at once
+     (or never starts) with no sound, so a book page lost its main text and only the short lines after it were
+     heard. So: wait a moment after a cancel, speak a copy of the utterance (its events are passed on to the
+     page's own one), and if the copy ends far too soon or never starts, say it once more. */
+  var lastCancel = 0, spokeOnce = false;
+  function speakNative(u) {
+    var my = gen, tries = 0, text = String((u && u.text) || "");
+    var go = function () {
+      if (my !== gen) return;
+      var p, t0 = Date.now(), started = false, fin = false, sw = 0;
+      try { p = new SpeechSynthesisUtterance(text); } catch (e) { orig(u); return; }
+      ["lang", "rate", "pitch", "volume", "voice"].forEach(function (k) { try { if (u[k] != null) p[k] = u[k]; } catch (e) {} });
+      var again = function () { if (tries >= 1 || my !== gen) return false; tries++; fin = true; clearTimeout(sw); setTimeout(go, 250); return true; };
+      p.onstart = function (e) { if (fin) return; started = true; t0 = Date.now(); fire(u, "start", null, e); };
+      p.onboundary = function (e) { if (!fin) fire(u, "boundary", null, e); };
+      p.onpause = function (e) { if (!fin) fire(u, "pause", null, e); };
+      p.onresume = function (e) { if (!fin) fire(u, "resume", null, e); };
+      p.onend = function (e) {
+        if (fin) return;
+        var took = Date.now() - t0, want = text.length * 45 / (p.rate || 1);   // ~22 letters a second at rate 1
+        if (text.length > 30 && (took < 350 || (!started && took < want * 0.25)) && again()) return;   // ended with nothing said
+        fin = true; clearTimeout(sw); fire(u, "end", null, e);
+      };
+      p.onerror = function (e) {
+        if (fin) return;
+        var er = e && e.error;
+        if (my === gen && er !== "interrupted" && er !== "canceled" && again()) return;
+        fin = true; clearTimeout(sw); fire(u, "error", er || "interrupted", e);
+      };
+      // never started and the engine is idle: it was dropped silently
+      sw = setTimeout(function () { if (!started && !fin && !nget("speaking") && !nget("pending")) { if (!again()) { fin = true; fire(u, "end"); } } }, 3500);
+      try { orig(p); spokeOnce = true; } catch (e) { fin = true; clearTimeout(sw); fire(u, "error", "synthesis-failed"); }
+    };
+    // right after a cancel the engine needs a moment (the very first speak stays inside the tap, for iOS)
+    var wait = spokeOnce ? Math.max(0, lastCancel + 200 - Date.now()) : 0;
+    if (wait) setTimeout(go, wait); else go();
+  }
   function pump() {
     if (cur || native > 0) return;
     var it = q.shift(); if (!it) return;
@@ -186,7 +223,7 @@
     if (it.urls) { playClips(it); return; }
     var after = function () { if (cur === it) cur = null; pump(); };
     trackNative(it.u, after);
-    try { orig(it.u); } catch (e) { after(); }
+    try { speakNative(it.u); } catch (e) { after(); }
   }
   function playClips(it) {
     var a = audio(), u = it.u, i = 0, started = false, done = false, wd = 0, my = gen;
@@ -208,7 +245,7 @@
       if (my !== gen) return;
       it.urls = null; var after = function () { if (cur === it) cur = null; pump(); };
       trackNative(u, after);
-      try { orig(u); } catch (e) { after(); }
+      try { speakNative(u); } catch (e) { after(); }
     };
     var next = function () {
       if (done || my !== gen) return;
@@ -239,12 +276,12 @@
   ss.speak = function (u) {
     var urls = null;
     try { urls = plan(u); } catch (e) {}
-    if (!urls && !cur && !q.length) { if (u && u.addEventListener) trackNative(u); return orig(u); }   // nothing recorded: as before
+    if (!urls && !cur && !q.length) { if (u && u.addEventListener) trackNative(u); return speakNative(u); }   // nothing recorded: the phone's voice
     q.push({ u: u, urls: urls });
     pump();
   };
   ss.cancel = function () {
-    gen++;
+    gen++; lastCancel = Date.now();
     var was = cur, rest = q; cur = null; q = []; native = 0; waits = [];
     if (A) { try { A.onended = A.onerror = A.onplaying = A.ontimeupdate = null; A.pause(); } catch (e) {} }
     try { origCancel(); } catch (e) {}
