@@ -715,5 +715,83 @@
   ],
   "ok": true,
   "file": "www/bookvoice/en/bk-990ab55b.mp3"
+ },
+ {
+  "text": "\"Look, Abi! The highest!\"",
+  "lang": "en",
+  "book": "layang-layang-yang-nyangkut",
+  "heard": [
+   "look Abby the highest",
+   "look Abbey the highest",
+   "look Abbie the highest"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-0fa30377.mp3"
+ },
+ {
+  "text": "\"And every activity starts with… What?\" \"Bismillah!\"",
+  "lang": "en",
+  "book": "stoples-liburan-baby-mo",
+  "heard": [
+   "and every activity starts with what Bismillah",
+   "and every activity starts with what",
+   "and every activity starts with wWhat Bismillah"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-5095f763.mp3"
+ },
+ {
+  "text": "Umi poured a little warm milk into a bowl.",
+  "lang": "en",
+  "book": "kucing-kecil-di-bawah-hujan",
+  "heard": [
+   "Umi poured a little warm milk into a bowl",
+   "umih poured a little warm milk into a bowl",
+   "oumi poured a little warm milk into a bowl"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-a33fe7b4.mp3"
+ },
+ {
+  "text": "On the way home the bowl was empty — but his heart felt fuller than before.",
+  "lang": "en",
+  "book": "sepiring-untuk-tetangga",
+  "heard": [
+   "on the way home the bowl was empty",
+   "on the way home the Bol was empty",
+   "on the way home The Boll was empty",
+   " but as heartfelt Fuller than before",
+   " but his heart felt Fuller than before",
+   " butt as heartfelt Fuller than before"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-041f2756.mp3"
+ },
+ {
+  "text": "Umi hugged her. \"That's the most beautiful win of all, sweetheart.\"",
+  "lang": "en",
+  "book": "ayam-jago-paling-pagi",
+  "heard": [
+   "I hugged her",
+   "Umi hugged her",
+   "umih hugged her",
+   " that's the most beautiful win of all sweetheart",
+   " that's the most beautifull win of all sweetheart",
+   " that's the most beautiful win of all sweethart"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-b8d9b9a5.mp3"
+ },
+ {
+  "text": "Baby Mo was born five minutes before Baby Ais. Five minutes! To him, that made him the BIG BROTHER.",
+  "lang": "en",
+  "book": "kakak-cuma-lima-menit",
+  "heard": [
+   "Baby Mo was born 5 minutes before baby Ace 5 minutes to him that made him the big brother",
+   "baby Moe was born 5 minutes before baby Ace 5 minutes to him that made him the big brother",
+   "Baby Mo was born 5 minutes before Baby A's 5 minutes to him that made him the big brother"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-9d3ac7ae.mp3"
  }
 ]
