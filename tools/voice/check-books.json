@@ -1213,5 +1213,73 @@
   "heard": [],
   "ok": false,
   "file": "www/bookvoice/id/bk-f14b9c5f.mp3"
+ },
+ {
+  "text": "Pasar Takjil Si Kembar",
+  "lang": "id",
+  "book": "pasar-takjil-si-kembar",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-445e4a95.mp3"
+ },
+ {
+  "text": "Mo memakai baju koko dan membawa sajadah kecilnya sendiri. Kak Adam berjalan di sampingnya. \"Tarawih itu panjang, lho, Mo.\"",
+  "lang": "id",
+  "book": "tarawih-pertama-baby-mo",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-854f414d.mp3"
+ },
+ {
+  "text": "Lihat kalender si kembar! Tiga puluh kotak, tiga puluh bintang. Ramadan hampir selesai.",
+  "lang": "id",
+  "book": "malam-takbiran-si-kembar",
+  "heard": [
+   "30 kotak 30 bintang",
+   "30 30 bintang",
+   "3030 Bintang"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-d005ef78.mp3"
+ },
+ {
+  "text": "Malam terakhir Ramadan, takbir berkumandang dari masjid: \"Allahu Akbar, Allahu Akbar, Allahu Akbar, laa ilaaha illallahu wallahu akbar…\"",
+  "lang": "id",
+  "book": "lebaran-paling-seru-di-rumah-nenek",
+  "heard": [
+   "Allahuakbar Allahuakbar",
+   "Allahuakbar",
+   "huakbar"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-992ce0b1.mp3"
+ },
+ {
+  "text": "\"Puasa lagi? Kan Ramadan sudah selesai!\" Mo sampai hampir tersedak nastar.",
+  "lang": "id",
+  "book": "bintang-syawal-ais",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-2c1e59d4.mp3"
+ },
+ {
+  "text": "\"Doakan Kakek, ya,\" pesan Kakek sebelum berangkat. Si kembar mengangkat tangan dan berdoa supaya Kakek sehat dan selamat.",
+  "lang": "id",
+  "book": "kakek-pergi-haji",
+  "heard": [
+   "sebelum berangkat mengangkat tangan dan berdoa",
+   "pesan sebelum berangkat mengangkat tangan dan berdoa",
+   "sebelum berangkat dan berdoa"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-31568b63.mp3"
+ },
+ {
+  "text": "\"Laut memang kuat,\" kata Abi. \"Tapi Allah jauh lebih kuat. Mau dengar kisah laut yang terbelah?\" \"Mauuu!\"",
+  "lang": "id",
+  "book": "puasa-asyura-si-kembar",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-f7a83dc0.mp3"
  }
 ]
