@@ -178,5 +178,107 @@
   ],
   "ok": false,
   "file": "www/bookvoice/en/bk-49d4d107.mp3"
+ },
+ {
+  "text": "Baby Mo's First Bubble",
+  "lang": "en",
+  "book": "gelembung-pertama-baby-mo",
+  "heard": [
+   "baby Moe's first bubble",
+   "baby Mo's first bubble",
+   "baby Mose first bubble"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-c70bf150.mp3"
+ },
+ {
+  "text": "\"Ahoy, treasure hunters!\" called Abi. \"Ten gold coins are hidden in this playroom. Who can find them?\"",
+  "lang": "en",
+  "book": "harta-karun-milik-umi",
+  "heard": [
+   "ohoy treasure Hunters called Abby 10 gold coins are hidden in this playroom who can find them",
+   "ohoy treasure Hunters called Abbey 10 gold coins are hidden in this playroom who can find them",
+   "ohoy treasure Hunters called Abbie 10 gold coins are hidden in this playroom who can find them"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-b3168143.mp3"
+ },
+ {
+  "text": "\"I'm a T-Rex! The strongest dino in the world!\" Mo stomped his feet. Boom, boom, boom!",
+  "lang": "en",
+  "book": "dino-paling-kuat",
+  "heard": [
+   "I'm a T-Rex the strongest Dino in the world",
+   "I'm a teerex the strongest Dino in the world",
+   "I'm a tearex the strongest Dino in the world",
+   " boom boom boom",
+   " Boum Boum Boum",
+   " boom boom boom boom"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-13e335fa.mp3"
+ },
+ {
+  "text": "\"Mo, the bottom's wonky!\" said Ais. \"Leave it! I'm building it!\" — CRASH! The minaret fell.",
+  "lang": "en",
+  "book": "masjid-balok-kita",
+  "heard": [
+   "Moe the Bottom's wonky said is leave it I'm building it",
+   "Moe the bottoms wonky said is leave it I'm building it",
+   "Moe the Bottom's wonkey said is leave it I'm building it",
+   " crash the minaret fell",
+   " crash the minet fell",
+   " crash the minaret Fel"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-609d201d.mp3"
+ },
+ {
+  "text": "The moon came up. The baby turtles waddled towards the sea. So small, but they never stopped.",
+  "lang": "en",
+  "book": "tukik-pulang-ke-laut",
+  "heard": [
+   "the moon came up",
+   "the muun came up",
+   "the moong came up",
+   " the baby turtles waddled towards the sea",
+   " the baby turtles waddled towards the seea",
+   " the baby turtles waddled towords the sea",
+   " so small but they never stopped",
+   " sew small but they never stopped",
+   " Sol small but they never stopped"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-7beda1b9.mp3"
+ },
+ {
+  "text": "\"Seven years? That's how old Kak Adam is!\" said Mo. Kak Adam laughed. \"So I'm still allowed lots of hugs from Umi, then.\"",
+  "lang": "en",
+  "book": "orangutan-dan-pohon-untuk-anaknya",
+  "heard": [
+   "7 years that's how old cock atom is said MO",
+   "7 years that's how old cock Adam is said MO",
+   "7 years that's how old cock atom is said Moe",
+   " cock Adam laughed",
+   " cock atom laughed",
+   " kok Adam laughed",
+   " so I'm still allowed lots of hugs from I then",
+   " so I'm still allowed lots of hugs from Umi then",
+   " so I'm still allowed lots of hugs from IE then"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-59145213.mp3"
+ },
+ {
+  "text": "\"Imagine if you could lift a car over your head, Mo — that's how strong an ant is!\" said Abi.",
+  "lang": "en",
+  "book": "semut-kecil-yang-kuat",
+  "heard": [
+   "imagine if you could lift a car over your head Mo That's How Strong an ant is said Abby",
+   "imagine if you could lift a car over your head Mo That's How Strong an ant is said Abbey",
+   "imagine if you could lift a car over your head Moe That's How Strong an ant is said Abby"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-722d8b96.mp3"
  }
 ]
