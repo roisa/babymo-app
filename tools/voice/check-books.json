@@ -864,5 +864,80 @@
   ],
   "ok": false,
   "file": "www/bookvoice/id/bk-6e9acbbe.mp3"
+ },
+ {
+  "text": "Lapangan Tanah Liat yang Licin",
+  "lang": "id",
+  "book": "lapangan-tanah-liat-yang-licin",
+  "heard": [
+   "yang licin",
+   "yang bikin",
+   "yang lucu"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-d775734a.mp3"
+ },
+ {
+  "text": "Baby Mo mencoba. Ayun… Luput. Ayun… Luput lagi. Bolanya menggelinding ke bawah bangku.",
+  "lang": "id",
+  "book": "kak-adam-jadi-pelatih",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-3c0e4fae.mp3"
+ },
+ {
+  "text": "Abi, Umi, Mo, dan Ais duduk di bangku penonton. \"Ayo, Kak Adam!\" seru Mo sambil melambai-lambai.",
+  "lang": "id",
+  "book": "lapangan-rumput-dan-kaki-raka",
+  "heard": [
+   "duduk",
+   "duduk di bangku",
+   "duduk di rumah"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-6838feee.mp3"
+ },
+ {
+  "text": "Ais memilih jadi navigator, Mo jadi kapten. Mereka menambal sayap bersama-sama. \"Bismillah!\"",
+  "lang": "id",
+  "book": "roket-kardus-ke-bulan",
+  "heard": [
+   "mau jadi kapten",
+   "mau jadi Captain",
+   "jadi kapten"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-cbd0b813.mp3"
+ },
+ {
+  "text": "Mo menatap peluit di tangannya. Lalu… Pelan-pelan ia memberikannya kepada Ais. \"Ais duluan. Kamu sudah nunggu paling lama.\"",
+  "lang": "id",
+  "book": "kereta-gantian-kak-adam",
+  "heard": [
+   "mau menatap kamu sudah nunggu paling lama",
+   "kamu sudah nunggu paling lama",
+   "mau melihat kamu sudah nunggu paling lama"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-f1b70a1e.mp3"
+ },
+ {
+  "text": "Tugas keempat: memanen wortel. Mo menarik sekuat tenaga. Hup… Hup… PLOP! Ia jatuh terduduk sambil memegang wortel besar.",
+  "lang": "id",
+  "book": "petani-cilik-di-ruang-main",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-741a0ef1.mp3"
+ },
+ {
+  "text": "\"Tugas koki cilik: mencuci sayur, mengaduk adonan, menata piring, dan… Mencicipi!\" Mo dan Ais tertawa.",
+  "lang": "id",
+  "book": "restoran-koki-cilik",
+  "heard": [
+   "tugas",
+   "tertawa"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-b3797c8d.mp3"
  }
 ]
