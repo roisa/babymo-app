@@ -88,5 +88,95 @@
   ],
   "ok": true,
   "file": "www/bookvoice/en/bk-0edfdea9.mp3"
+ },
+ {
+  "text": "The Slippery Clay Court",
+  "lang": "en",
+  "book": "lapangan-tanah-liat-yang-licin",
+  "heard": [
+   "the slippery clay Court",
+   "the slippery clay quart",
+   "the slippery clay Cort"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-26de3746.mp3"
+ },
+ {
+  "text": "Baby Mo tried. Swing… Miss. Swing… Miss again. The ball rolled under the bench.",
+  "lang": "en",
+  "book": "kak-adam-jadi-pelatih",
+  "heard": [
+   "Baby Mo tried",
+   "baby Moe tried",
+   "baby mow tried",
+   " swing Miss swing Miss again the ball rolled under the bench",
+   " swing Mis swing Miss again the ball rolled under the bench",
+   " swing Miss swing Mis again the ball rolled under the bench"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-e581ac10.mp3"
+ },
+ {
+  "text": "Abi, Umi, Mo and Ais sat in the stands. \"Come on, Kak Adam!\" shouted Mo, waving and waving.",
+  "lang": "en",
+  "book": "lapangan-rumput-dan-kaki-raka",
+  "heard": [
+   "ABI Umi Mo and A's sat in the stance come on kak Adam shouted Mo waving and waving",
+   "ABI Umi Mo and A's sat in the stance come on cack Adam shouted Mo waving and waving",
+   "ABI Umi Moe and A's sat in the stance come on kak Adam shouted Mo waving and waving"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-ed1d901e.mp3"
+ },
+ {
+  "text": "Ais chose to be navigator and Mo was captain. They patched the wing together. \"Bismillah!\"",
+  "lang": "en",
+  "book": "roket-kardus-ke-bulan",
+  "heard": [
+   "Ace chose to be Navigator and mo was Captain they patched the wing together",
+   "Ace chose to be Navigator and Moe was Captain they patched the wing together",
+   "Ace chose to be Navigator and mow was Captain they patched the wing together"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-254ebd24.mp3"
+ },
+ {
+  "text": "Mo looked at the whistle in his hand. Then… Slowly, he held it out to Ais. \"You go first, Ais. You've waited the longest.\"",
+  "lang": "en",
+  "book": "kereta-gantian-kak-adam",
+  "heard": [
+   "Mo looked at the whistle in his hand then slowly he held it out to Ace you go first Ace you've waited the longest",
+   "Moe looked at the whistle in his hand then slowly he held it out to Ace you go first Ace you've waited the longest",
+   "mow looked at the whistle in his hand then slowly he held it out to Ace you go first Ace you've waited the longest"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-7c956790.mp3"
+ },
+ {
+  "text": "Fourth job: pulling up carrots. Mo pulled with all his might. Heave… Heave… PLOP! He landed on his bottom holding a huge carrot.",
+  "lang": "en",
+  "book": "petani-cilik-di-ruang-main",
+  "heard": [
+   "fourth job pulling up carrots mop pulled with all his might",
+   "forth job pulling up carrots mop pulled with all his might",
+   "fourth job pulling up carats mop pulled with all his might",
+   " heave heave plop he landed on his bottom holding a huge carrot",
+   " heave heave plopp he landed on his bottom holding a huge carrot",
+   " heave heave plop he landed on his bottom holdin a huge carrot"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-14d48d21.mp3"
+ },
+ {
+  "text": "\"Little chefs' jobs: washing vegetables, stirring the batter, laying the plates, and… Tasting!\" Mo and Ais laughed.",
+  "lang": "en",
+  "book": "restoran-koki-cilik",
+  "heard": [
+   "little chefs jobs washing vegetables stirring the batter laying the plates and tasting Mo and Ace laughed",
+   "little chefs jobs washing vegetables stirring the batter laying the plates and tasting Moe and Ace laughed",
+   "little chefs jobs washing vegetables stirring the batter laying the plates and tasting mow and Ace laughed"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-49d4d107.mp3"
  }
 ]
