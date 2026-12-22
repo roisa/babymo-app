@@ -280,5 +280,98 @@
   ],
   "ok": false,
   "file": "www/bookvoice/en/bk-722d8b96.mp3"
+ },
+ {
+  "text": "First they did wudhu. Cool water on the face. Cool water on the hands. \"Brrr, fresh!\"",
+  "lang": "en",
+  "book": "sujud-pertama-bersama-abi",
+  "heard": [
+   "first they did woo cool water on the face cool water on the hands BR fresh",
+   "first they did woo cool water on the face cool water on the hands fresh",
+   "first they did woo cool water on the face cool water on the hands BR fraiche"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-b7c7b274.mp3"
+ },
+ {
+  "text": "Baby Mo got Baby Ais to investigate. They hid behind the sofa with a magnifying glass.",
+  "lang": "en",
+  "book": "jam-tangan-ajaib-abi",
+  "heard": [
+   "Baby Mo got Baby A's to investigate",
+   "baby Moe got Baby A's to investigate",
+   "baby mow got Baby A's to investigate",
+   " they hid behind the sofa with a magnifying glass",
+   " thay hid behind the sofa with a magnifying glass",
+   " they hid behind the sofa width a magnifying glass"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-64171159.mp3"
+ },
+ {
+  "text": "Ant number two, Baby Ais, brought a little cushion and tucked it behind Abi's back.",
+  "lang": "en",
+  "book": "hari-abi-pusing",
+  "heard": [
+   "at number 2 baby eyes brought a little cushion and tucked it behind abies back",
+   "at number 2 baby eyes brought a little cushion and tucked it behind aby's back",
+   "at number 2 baby eyes brought a little cushion and tucked it behind abyse back"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-a159e386.mp3"
+ },
+ {
+  "text": "He picked up the sponge again and scrubbed until the wheel shone. Scrub and scrub until it gleams!",
+  "lang": "en",
+  "book": "baby-mo-mencuci-mobil-abi",
+  "heard": [
+   "he picked up the sponge again and scrubbed until the wheel shone",
+   "he picked up the sponge again and scrubbed until the Weil shone",
+   "he picked up the sponge again and scrubbed until the weel shone",
+   " scrub and scrub until it gleams",
+   " scrub and scrubb until it gleams",
+   " scrub and scrub until it gleam"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-bc5df19b.mp3"
+ },
+ {
+  "text": "Abi gave him a gold star, then hugged Kak Adam. \"You learn and you teach. That's the very best, Kak.\"",
+  "lang": "en",
+  "book": "iqra-bersama-kak-adam",
+  "heard": [
+   "Abby gave him a gold star then hugged CAC Adam",
+   "Abby gave him a gold star then hugged CAC atom",
+   "Abbey gave him a gold star then hugged CAC Adam",
+   " you learn and you teach that's the very best CAC",
+   " you learn and you teach that's the very best KAC",
+   " you learn and you teached that's the very best CAC"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-b4a78472.mp3"
+ },
+ {
+  "text": "Bu Rina smiled widely and sent the bowl back full of warm fried bananas. Sharing has a way of coming back!",
+  "lang": "en",
+  "book": "dapur-kecil-umi",
+  "heard": [
+   "do you Reena smiled widely and sent the bowl back full of warm fried bananas sharing has a way of coming back",
+   "do you Reena smiled widely and scent the bowl back full of warm fried bananas sharing has a way of coming back",
+   "do you Reena smiled widely and Cent the bowl back full of warm fried bananas sharing has a way of coming back"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-c5e59523.mp3"
+ },
+ {
+  "text": "\"Mother three times!\" cried Baby Ais, holding up three fingers.",
+  "lang": "en",
+  "book": "hari-umi-sakit",
+  "heard": [
+   "Mother 3 times cried baby eyes holding up 3 fingers",
+   "Mother 3 times cried baby Eis holding up 3 fingers",
+   "Mother 3 times cried baby ize holding up 3 fingers"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-e2ba0fea.mp3"
  }
 ]
