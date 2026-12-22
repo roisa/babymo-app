@@ -1010,5 +1010,84 @@
   ],
   "ok": true,
   "file": "www/bookvoice/id/bk-637df4cd.mp3"
+ },
+ {
+  "text": "Mereka berwudhu dulu. Air dingin di wajah. Air dingin di tangan. \"Brrr, segar!\"",
+  "lang": "id",
+  "book": "sujud-pertama-bersama-abi",
+  "heard": [
+   "air dingin air dingin",
+   "air dingin dan air dingin",
+   "air dingin atau air dingin"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-a898baac.mp3"
+ },
+ {
+  "text": "Baby Mo mengajak Baby Ais menyelidiki. Mereka bersembunyi di balik sofa dengan kaca pembesar.",
+  "lang": "id",
+  "book": "jam-tangan-ajaib-abi",
+  "heard": [
+   "Bibimu mengajak menyelidiki",
+   "baby mengajak",
+   "baby mengajak menyelidiki"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-122388cc.mp3"
+ },
+ {
+  "text": "Semut kedua, Baby Ais, membawa bantal kecil dan menaruhnya di belakang punggung Abi.",
+  "lang": "id",
+  "book": "hari-abi-pusing",
+  "heard": [
+   "kedua",
+   "2 nabi",
+   "dua"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-ef2074dd.mp3"
+ },
+ {
+  "text": "Ia mengambil spons lagi dan menggosok sampai rodanya mengilap. Gosok-gosok sampai kinclong!",
+  "lang": "id",
+  "book": "baby-mo-mencuci-mobil-abi",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-ef939331.mp3"
+ },
+ {
+  "text": "Abi memberinya bintang emas, lalu memeluk Kak Adam. \"Kamu belajar dan mengajarkan. Itu yang terbaik, Kak.\"",
+  "lang": "id",
+  "book": "iqra-bersama-kak-adam",
+  "heard": [
+   "Bintang Mas kamu belajar",
+   "Bintang Mas",
+   "bintangmas kamu belajar"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-4829231a.mp3"
+ },
+ {
+  "text": "Bu Rina tersenyum lebar dan mengembalikan mangkuknya berisi pisang goreng hangat. Berbagi itu ternyata kembali lagi!",
+  "lang": "id",
+  "book": "dapur-kecil-umi",
+  "heard": [
+   "Bu Rina tersenyum",
+   "Bu Rina"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-38e50fdf.mp3"
+ },
+ {
+  "text": "\"Tiga kali Ibu!\" seru Baby Ais sambil mengacungkan tiga jari.",
+  "lang": "id",
+  "book": "hari-umi-sakit",
+  "heard": [
+   "3 * Ibu sambil mengacungkan tiga jari",
+   "tiga kali Ibu sambil mengacungkan tiga jari",
+   "3 kali Ibu sambil mengacungkan tiga jari"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-6ac3eca9.mp3"
  }
 ]
