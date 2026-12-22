@@ -1344,5 +1344,69 @@
   "heard": [],
   "ok": false,
   "file": "www/bookvoice/id/bk-bf18012d.mp3"
+ },
+ {
+  "text": "\"Pikniknya batal, ya, Sayang,\" kata Umi. Baby Mo cemberut. Baby Ais menangis.",
+  "lang": "id",
+  "book": "benteng-selimut-hari-hujan",
+  "heard": [
+   "sayang Umi",
+   "sayang Ummi",
+   "sayang kata Umi"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-9b1fc6ab.mp3"
+ },
+ {
+  "text": "Ia naik lagi. Jatuh lagi. Naik lagi. Jatuh lagi.",
+  "lang": "id",
+  "book": "sepeda-roda-dua",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-ad84ce8f.mp3"
+ },
+ {
+  "text": "Seorang anak pemain bola menonton. \"Kalian ngapain?\" \"Biar burungnya nggak makan plastik.\" \"Aku boleh ikut?\"",
+  "lang": "id",
+  "book": "pasukan-pemungut-sampah",
+  "heard": [
+   "Burungnya nggak makan plastik",
+   "burung nggak makan plastik",
+   "burung enggak makan plastik"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-a97a4a6c.mp3"
+ },
+ {
+  "text": "\"Kalau pun tidak kembali, Allah tetap cukup. Allah tahu Ais sedih.\" Baby Ais memejamkan mata dan ikut berbisik.",
+  "lang": "id",
+  "book": "pak-telinga-yang-hilang",
+  "heard": [
+   "ikut berbisik",
+   "ikut berbisnis",
+   "ikut berbiji"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-eee61fd8.mp3"
+ },
+ {
+  "text": "\"UMIIII! Alhamdulillahilladzi kasani hadza!\" Apa satu hal yang ingin kamu coba lakukan sendiri minggu ini?",
+  "lang": "id",
+  "book": "baju-yang-terbalik",
+  "heard": [
+   "lakukan sendiri minggu ini",
+   "bukan pendiri minggu ini",
+   "yang bukan pendiri minggu ini"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-1cb383aa.mp3"
+ },
+ {
+  "text": "Baby Ais malah menempelkan hidung ke jendela. \"Mo! Langitnya kayak lampu blitz!\" \"Nggak mau!\"",
+  "lang": "id",
+  "book": "duar-siapa-takut-petir",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-594ab517.mp3"
  }
 ]
