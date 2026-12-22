@@ -631,5 +631,89 @@
   ],
   "ok": false,
   "file": "www/bookvoice/en/bk-07c5be54.mp3"
+ },
+ {
+  "text": "\"The picnic is off, sweethearts,\" said Umi. Baby Mo sulked. Baby Ais cried.",
+  "lang": "en",
+  "book": "benteng-selimut-hari-hujan",
+  "heard": [
+   "the picnic is off sweethearts said Umi Baby Mo salt baby ice cried",
+   "the picnic is off sweethearts said Umi baby Moe salt baby ice cried",
+   "the picnic is off sweethearts said Umi baby mow salt baby ice cried"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-2e67d907.mp3"
+ },
+ {
+  "text": "Baby Mo cried. \"I can't do it! The bike is naughty!\"",
+  "lang": "en",
+  "book": "sepeda-roda-dua",
+  "heard": [
+   "Baby Mo cried I can't do it the bike is naughty",
+   "baby Moe cried I can't do it the bike is naughty",
+   "baby mow cried I can't do it the bike is naughty"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-45282b0d.mp3"
+ },
+ {
+  "text": "A boy playing football watched. \"What are you doing?\" \"So the birds don't eat plastic.\" \"Can I join?\"",
+  "lang": "en",
+  "book": "pasukan-pemungut-sampah",
+  "heard": [
+   "a boy playing football watched what are you doing",
+   "a boy playing football wached what are you doing",
+   "a boy playing Futbol watched what are you doing",
+   " so the birds don't eat plastic can I join",
+   " so the birds don't eat plastik can I join",
+   " so the birds don't eat plastick can I join"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-3f3e957d.mp3"
+ },
+ {
+  "text": "\"Even if he doesn't come back, Allah is still enough. Allah knows you're sad.\" Baby Ais closed her eyes and whispered it too.",
+  "lang": "en",
+  "book": "pak-telinga-yang-hilang",
+  "heard": [
+   "even if he doesn't come back Allah is still enough Allah knows you're sad",
+   "even if he doesn't come Bak Allah is still enough Allah knows you're sad",
+   "even if he doesn't come back all-at is still enough Allah knows you're sad",
+   " baby is closed her eyes and whispered it too",
+   " baby I is closed her eyes and whispered it too",
+   " baby is closed her eyes and whispered it to"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-c05b041a.mp3"
+ },
+ {
+  "text": "\"UMIIII! Alhamdulillahilladhi kasani hadha!\" What's one thing you'd like to try doing yourself this week?",
+  "lang": "en",
+  "book": "baju-yang-terbalik",
+  "heard": [
+   "um I I I I alhamdulillah what's 1 thing you'd like to try doing yourself this week",
+   "um I I I I alhamdulillah whats 1 thing you'd like to try doing yourself this week",
+   "umm i i i i alhamdulillah what's 1 thing you'd like to try doing yourself this week"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/en/bk-2ca6ba48.mp3"
+ },
+ {
+  "text": "Baby Ais pressed her nose to the window. \"Mo! The sky's like a camera flash!\" \"No way!\"",
+  "lang": "en",
+  "book": "duar-siapa-takut-petir",
+  "heard": [
+   "Baby A's pressed her nose to the window",
+   "baby aze pressed her nose to the window",
+   "baby eiz pressed her nose to the window",
+   " mow the",
+   " Mo the",
+   " Moe the",
+   " eyes like a camera flash no way",
+   " eyes like a camera flash know way",
+   " Eis like a camera flash no way"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/en/bk-990ab55b.mp3"
  }
 ]
