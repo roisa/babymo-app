@@ -1089,5 +1089,73 @@
   ],
   "ok": false,
   "file": "www/bookvoice/id/bk-6ac3eca9.mp3"
+ },
+ {
+  "text": "Baby Mo mau menunjukkan menara baloknya. \"Sebentar ya, Mo.\"",
+  "lang": "id",
+  "book": "pelukan-tidak-pernah-habis",
+  "heard": [
+   "baby menunjukkan",
+   "baby",
+   "bebek menunjukkan"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-cac9d90c.mp3"
+ },
+ {
+  "text": "Tanda pertama: \"Tutup matamu, hadapkan wajahmu ke jendela.\" Cahaya matahari hangat membelai pipinya.",
+  "lang": "id",
+  "book": "siapa-allah-untuk-anak",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-d7790a00.mp3"
+ },
+ {
+  "text": "Baby Mo menengadahkan tangan, menampung tetes-tetes hujan yang dingin dan segar.",
+  "lang": "id",
+  "book": "siapa-yang-membuat-hujan",
+  "heard": [
+   "hujan yang dingin dan segar",
+   "mendengar hujan yang dingin dan segar",
+   "mau mendengar hujan yang dingin dan segar"
+  ],
+  "ok": true,
+  "file": "www/bookvoice/id/bk-c1664f30.mp3"
+ },
+ {
+  "text": "Baby Mo menirukannya pelan-pelan. Kata-katanya terasa indah di lidahnya, walau ia belum mengerti semuanya.",
+  "lang": "id",
+  "book": "apa-itu-alquran-untuk-anak",
+  "heard": [
+   "mau menirukan nya pelan-pelan kata-katanya terasa indah di lidahnya walau Dia belum mengerti semuanya",
+   "mau menirukannya pelan-pelan kata-katanya terasa indah di lidahnya walau Dia belum mengerti semuanya",
+   "menirukannya pelan-pelan kata-katanya terasa indah di lidahnya walau Dia belum mengerti semuanya"
+  ],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-5b730db4.mp3"
+ },
+ {
+  "text": "Menjelang magrib, langit berubah oranye. Azan terdengar lagi.",
+  "lang": "id",
+  "book": "kenapa-kita-sholat-untuk-anak",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-00faa8d8.mp3"
+ },
+ {
+  "text": "Malam itu, kelinci, beruang, dan jerapah semuanya menghadap ke satu arah, rapi seperti saf sholat.",
+  "lang": "id",
+  "book": "apa-itu-adzan-untuk-anak",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-4e8390e7.mp3"
+ },
+ {
+  "text": "Cari es loli! Ketuk, ketuk!",
+  "lang": "id",
+  "book": "apa-itu-sedekah-untuk-anak",
+  "heard": [],
+  "ok": false,
+  "file": "www/bookvoice/id/bk-cd312d53.mp3"
  }
 ]
