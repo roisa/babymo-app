@@ -37,9 +37,9 @@
   var FIG = "book/fig/", BGP = "book/bg/";
   // scene "lens" per background (page.bz / page.by override): the street-view house picture is zoomed in so the
   // lawn fills the bottom of the page and the family stands on grass in front of the house, not on the fence
-  var SCN = { house: { z: 1.55, y: 47, fs: .88 } };
+  var SCN = { house: { z: 1.55, y: 47, fs: .88 }, garden: { fs: .86 }, yard: { fs: .86 }, pets: { fs: .86 }, farm: { fs: .86 } };
   // picture versions (a replaced picture gets a new name); house v3 = depth of field baked in (far house soft, lawn sharp)
-  var BGV = { house: 3 };
+  var BGV = { house: 3, garden: 1, yard: 1, pets: 1, farm: 1 };
   /* where each shelf-book figure really is inside its square pose picture (tools/rak/pose-box.py): a kneeling or
      hugging pose has lots of empty space above the head, so the picture's box is not the figure */
   var PB = null; try { fetch("rak/pose-box.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { PB = j; }, function () {}); } catch (e) {}
@@ -56,7 +56,7 @@
     if (!u) return el.getBoundingClientRect();
     u.width = u.right - u.left; u.height = u.bottom - u.top; return u;
   }
-  var BGAR = { bathroom: 1.778, bedroom: 1.778, kitchen: 1.778, living: 1.826, mosque: 1.581, playroom: 1.745, house: 1.783 };
+  var BGAR = { bathroom: 1.778, bedroom: 1.778, kitchen: 1.778, living: 1.826, mosque: 1.581, playroom: 1.745, house: 1.783, garden: 2, yard: 2, pets: 2, farm: 2 };
   // page.bgx: the x of its cast and props is given in % of the background picture (so Mo stays at the sink on every screen shape)
   function bgX(p, x) {
     if (!p.bgx || !R || !R.root) return x;
@@ -126,7 +126,7 @@
         { k: "story", bg: "kitchen", fx: 36, floor: 94, cast: [["mo-pose24", 54, 27, "mo"]], star: [12, 56],
           t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
           s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
-        { k: "story", bg: "house", fx: 50, floor: 88, cast: [["umi-cheer", 32, 45, "umi"], ["mo-yeyy", 68, 30, "mo"]], star: [84, 34],
+        { k: "story", bg: "garden", fx: 50, floor: 88, cast: [["umi-cheer", 32, 45, "umi"], ["mo-yeyy", 68, 30, "mo"]], star: [84, 34],
           t: ["“Setiap pagi adalah hadiah dari Allah,” kata Umi. “Terima kasih, ya Allah, untuk pagi yang indah!” seru Mo.", "“Every morning is a gift from Allah,” says Umi. “Thank you, Allah, for this beautiful morning!” Mo cheers."],
           s: ["“Terima kasih, ya Allah!” seru Mo.", "“Thank you, Allah!” Mo cheers."] },
         { k: "parent", title: ["Pagi Bersama Doa", "Mornings with Du'a"],
