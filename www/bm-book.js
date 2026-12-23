@@ -39,7 +39,7 @@
   // lawn fills the bottom of the page and the family stands on grass in front of the house, not on the fence
   var SCN = { house: { z: 1.55, y: 47, fs: .88 }, garden: { fs: .86 }, yard: { fs: .86 }, pets: { fs: .86 }, farm: { fs: .86 } };
   // picture versions (a replaced picture gets a new name); house v3 = depth of field baked in (far house soft, lawn sharp)
-  var BGV = { house: 3, garden: 1, yard: 1, pets: 1, farm: 1 };
+  var BGV = { house: 3, garden: 1, yard: 1, pets: 1, farm: 1, bedroom: 3, living: 3, playroom: 3, mosque: 3, bathroom: 3, kitchen: 3 };
   /* where each shelf-book figure really is inside its square pose picture (tools/rak/pose-box.py): a kneeling or
      hugging pose has lots of empty space above the head, so the picture's box is not the figure */
   var PB = null; try { fetch("rak/pose-box.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { PB = j; }, function () {}); } catch (e) {}
