@@ -16,7 +16,7 @@
   "Bismillah. Sikat ke kiri dan ke kanan.": "Bismillah. Brush left and right.",
   "Sikat atas – bawah": "Brush up – down", "Geser ke atas ↑ ↓ ke bawah": "Swipe up ↑ ↓ down",
   "Sekarang sikat ke atas dan ke bawah.": "Now brush up and down.",
-  "Kumur-kumur": "Rinse", "Ketuk gelasnya 3 kali untuk berkumur": "Tap the cup 3 times to swish",
+  "Kumur-kumur": "Rinse", "Ketuk gelasnya 3 kali untuk berkumur": "Tap the cup 3 times to swish", "Ketuk tetesan air 3 kali untuk berkumur": "Tap the water drop 3 times to swish",
   "Kumur-kumur, lalu buang airnya.": "Swish, swish, then spit the water out.",
   "Gigi bersih!": "Clean teeth!", "Alhamdulillah, gigi bersih dan putih": "Alhamdulillah, clean and white teeth",
   "Alhamdulillah, gigi bersih dan putih!": "Alhamdulillah, clean and white teeth!",

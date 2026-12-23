@@ -1815,7 +1815,7 @@ function buildBrush(wrap,done){
     {pose:'tools-both',  t:'Pasta sebesar kacang', h:'Tekan dan tahan pasta giginya',      say:'Tekan pasta gigi, sebesar biji kacang saja.'},
     {pose:'brush-left',  t:'Sikat kiri – kanan',   h:'Usir kuman gula! Geser kiri ← → kanan',        say:'Bismillah. Sikat ke kiri dan ke kanan.'},
     {pose:'brush-up',    t:'Sikat atas – bawah',   h:'Usir kuman gula! Geser atas ↑ ↓ bawah',              say:'Sekarang sikat ke atas dan ke bawah.'},
-    {pose:'brush-done',  t:'Kumur-kumur',          h:'Minum, kumur-kumur, lalu buang airnya',       say:'Kumur-kumur, lalu buang airnya.'},
+    {pose:'brush-done',  t:'Kumur-kumur',          h:'Ketuk tetesan air 3 kali untuk berkumur',       say:'Kumur-kumur, lalu buang airnya.'},
     {pose:'rinse-clean', t:'Gigi bersih!',         h:'Alhamdulillah, gigi bersih dan putih',       say:'Alhamdulillah, gigi bersih dan putih!'}
   ];
   var cur=-1, finished=false;
@@ -2075,45 +2075,34 @@ function buildBrush(wrap,done){
   }
   function phLR(){ swipePhase('x'); }
   function phUD(){ swipePhase('y'); }
-  /* 5 — rinse like for real: sip from the cup → swish the bubbles → spit into the sink.
-     A pointing hand shows each move; Mo's frames follow (sip, gargle, wipe). */
+  /* 5 — swish: tap the water drop three times; it fills up and splashes (the owner prefers this simpler one, 23 Dec 2026) */
   function phRinse(){
-    var st=0, blubs=0, NEED=4;
-    play.innerHTML='<div class="rz" id="rz">'
-      +'<button type="button" class="rz-cup" id="rzCup" aria-label="Minum airnya"><svg viewBox="0 0 90 110" aria-hidden="true"><defs>'
-      +'<clipPath id="rzIn"><path d="M14 14h62l-7 82a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6Z"/></clipPath>'
-      +'<linearGradient id="rzW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FEAFB"/><stop offset="1" stop-color="#2E8FE0"/></linearGradient></defs>'
-      +'<ellipse cx="45" cy="106" rx="30" ry="4" fill="#000" opacity=".14"/>'
-      +'<path d="M14 14h62l-7 82a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6Z" fill="#E9F9FF" opacity=".8"/>'
-      +'<g clip-path="url(#rzIn)"><g id="rzLvl" class="rz-lvl"><path d="M0 40Q12 36 24 40T48 40T72 40T96 40V120H0Z" fill="url(#rzW)"/></g></g>'
-      +'<path d="M14 14h62l-7 82a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6Z" fill="none" stroke="#9ADFF5" stroke-width="3"/>'
-      +'<ellipse cx="45" cy="14" rx="31" ry="5" fill="none" stroke="#C6F2FF" stroke-width="3"/>'
-      +'<path d="M24 24l5 62" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/></svg></button>'
-      +'<button type="button" class="rz-blub" id="rzBlub" aria-label="Kumur-kumur"><i></i><i></i><i></i><i></i><i></i><b>Blub!</b></button>'
-      +'<button type="button" class="rz-sink" id="rzSink" aria-label="Buang airnya"><svg viewBox="0 0 130 110" aria-hidden="true"><defs>'
-      +'<linearGradient id="rzChr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F7FF"/><stop offset=".5" stop-color="#A9B4D6"/><stop offset="1" stop-color="#E4E9FA"/></linearGradient>'
-      +'<radialGradient id="rzBas" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCE3F7"/></radialGradient></defs>'
-      +'<path d="M88 20V10a6 6 0 0 0-6-6H62a6 6 0 0 0-6 6v4" fill="none" stroke="url(#rzChr)" stroke-width="8" stroke-linecap="round"/><rect x="84" y="16" width="16" height="10" rx="4" fill="url(#rzChr)"/>'
-      +'<path d="M6 46h118q-4 52-59 54Q10 98 6 46Z" fill="url(#rzBas)" stroke="#C7D0EE" stroke-width="3"/>'
-      +'<ellipse cx="65" cy="46" rx="59" ry="11" fill="#F7F9FF" stroke="#C7D0EE" stroke-width="3"/>'
-      +'<ellipse cx="65" cy="49" rx="46" ry="6" fill="#DCE3F7"/><ellipse cx="65" cy="50" rx="6" ry="2.4" fill="#8E98C2"/>'
-      +'<g id="rzSwirl" class="rz-swirl"><path d="M45 49q20-7 40 0" stroke="#7FD6F5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 51q13 4 26 0" stroke="#45B5EA" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>'
-      +'</svg></button>'
-      +'<b class="bhl rz-lbl" id="rzLbl">Minum airnya</b></div>';
-    var cup=document.getElementById('rzCup'), blub=document.getElementById('rzBlub'), sink=document.getElementById('rzSink'), lbl=document.getElementById('rzLbl'), rz=document.getElementById('rz');
-    function stage(n){ st=n; rz.className='rz s'+n;
-      var t=[cup,blub,sink][n]; lbl.textContent=['Minum airnya','Kumur-kumur!','Buang airnya'][n];
-      var o={el:t,mode:'tap',fy:n===2?.45:.5}; setTimeout(function(){ if(st===n&&n<3) Hand.show(o); },n?500:900); }
-    var hT=0; function again(){ clearTimeout(hT); hT=setTimeout(function(){ if(st<3&&rz.isConnected) Hand.show({el:[cup,blub,sink][st],mode:'tap',fy:st===2?.45:.5}); },3500); }
-    cup.addEventListener('click',function(){ if(st!==0) return; vib(30); waterSound(.25); setPose('rinse-sip'); cup.classList.add('sip');
-      document.getElementById('rzLvl').classList.add('low'); setTimeout(function(){ cup.classList.remove('sip'); stage(1); },900); });
-    blub.addEventListener('click',function(e){ if(st!==1) return; blubs++; vib(22); bubbleSound(); frame('rinse-gargle'); nudge(blubs%2?'wl':'wr');
-      blub.classList.remove('b'); void blub.offsetWidth; blub.classList.add('b');
-      if(blubs>=NEED){ setTimeout(function(){ stage(2); },350); } else again(); });
-    sink.addEventListener('click',function(){ if(st!==2) return; st=3; Hand.hide(); vib(40); waterSound(.5); splashDrops(sink); setPose('rinse-wipe');
-      sink.classList.add('ok'); rz.className='rz s3'; lbl.textContent='Bersih!'; setTimeout(function(){ sparkleSound(); next(); },1100); });
-    [cup,blub,sink].forEach(function(b){ b.addEventListener('pointerup',again); });
-    stage(0);
+    var n=0;
+    play.innerHTML='<div class="wdrop-wrap"><button class="wdrop" id="bcup" type="button" aria-label="Kumur">'
+      +'<span class="wd-ring"></span><span class="wd-ring r2"></span>'
+      +'<svg class="wd-svg" viewBox="0 0 120 150" aria-hidden="true"><defs>'
+      +'<clipPath id="wdClip"><path d="M60 8C60 8 16 66 16 98a44 44 0 0 0 88 0C104 66 60 8 60 8Z"/></clipPath>'
+      +'<radialGradient id="wdGlass" cx=".38" cy=".38" r=".75"><stop offset="0" stop-color="#E8FBFF" stop-opacity=".55"/><stop offset=".6" stop-color="#9FE3F7" stop-opacity=".28"/><stop offset="1" stop-color="#5BB8E8" stop-opacity=".45"/></radialGradient>'
+      +'<linearGradient id="wdWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EE8F8"/><stop offset="1" stop-color="#2E8FE0"/></linearGradient></defs>'
+      +'<path d="M60 8C60 8 16 66 16 98a44 44 0 0 0 88 0C104 66 60 8 60 8Z" fill="url(#wdGlass)"/>'
+      +'<g clip-path="url(#wdClip)"><g class="wd-level" id="wdLevel" style="transform:translateY(64px)">'
+      +'<path class="wd-wave" d="M-60 86Q-45 80 -30 86T0 86T30 86T60 86T90 86T120 86T150 86T180 86V160H-60Z" fill="url(#wdWater)"/>'
+      +'<path class="wd-wave w2" d="M-60 90Q-45 85 -30 90T0 90T30 90T60 90T90 90T120 90T150 90T180 90V160H-60Z" fill="#2477C9" opacity=".35"/>'
+      +'<g class="wd-bub"><circle cx="44" cy="128" r="3"/><circle cx="70" cy="134" r="2.2"/><circle cx="58" cy="140" r="1.6"/></g></g></g>'
+      +'<path d="M60 8C60 8 16 66 16 98a44 44 0 0 0 88 0C104 66 60 8 60 8Z" fill="none" stroke="#DFF8FF" stroke-width="3" opacity=".9"/>'
+      +'<path d="M36 92C34 74 44 56 54 42" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>'
+      +'<circle cx="34" cy="106" r="4.5" fill="#fff" opacity=".8"/><ellipse cx="80" cy="120" rx="10" ry="4" fill="#fff" opacity=".25" transform="rotate(-30 80 120)"/>'
+      +'</svg></button><b class="bhl wd-lbl" id="wdLbl">Kumur!</b></div>';
+    var cup=document.getElementById('bcup'), lvl=document.getElementById('wdLevel'), lbl=document.getElementById('wdLbl');
+    var hT=0; function hint(ms){ clearTimeout(hT); hT=setTimeout(function(){ if(n<3&&cup.isConnected) Hand.show({el:cup,mode:'tap',fy:.6}); },ms); }
+    cup.addEventListener('click',function(){
+      if(n>=3)return; n++; vib(30); bubbleSound(); setPose(['rinse-sip','rinse-gargle','rinse-wipe'][n-1]);
+      cup.classList.remove('boing'); void cup.offsetWidth; cup.classList.add('boing');
+      lvl.style.transform='translateY('+(64-n*24)+'px)';
+      splashDrops(cup);
+      if(n>=3){ clearTimeout(hT); Hand.hide(); cup.classList.add('ok'); lbl.textContent='Bersih!'; sparkleSound(); setTimeout(next,1100); } else hint(3500);
+    });
+    hint(900);
   }
   /* 6 — clean and done */
   function phDone(){
