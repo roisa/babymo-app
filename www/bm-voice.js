@@ -49,8 +49,12 @@
     if (window.BM_LANG === "en" || window.BM_LANG === "id") return window.BM_LANG;
     try { return localStorage.getItem("bm_lang") === "en" ? "en" : "id"; } catch (e) { return "id"; }
   }
+  // honorific signs (ﷺ ﷻ and the newer ones at U+FD40–FD4F) sit in the Arabic block, but a Latin sentence that
+  // only carries one is still English / Indonesian: it must find its id/en clip, not look for an Arabic one
+  var HON = /[\uFDFA\uFDFB\uFD40-\uFD4F]/g;
+  function isAr(text) { return AR.test(String(text || "").replace(HON, "")); }
   function langOf(text, ulang) {
-    if (AR.test(String(text || ""))) return "ar";
+    if (isAr(text)) return "ar";
     var l = String(ulang || "").slice(0, 2).toLowerCase();
     if (l === "ms") l = "id";
     return (l === "en" || l === "id") ? l : pageLang();
@@ -97,7 +101,7 @@
     var text = u && u.text, lang = u && u.lang, noAlias = !!(u && u.bmRaw);
     if (!text || u.bmVoice === false || u.volume === 0) return null;
     // bm-i18n loaded first: Indonesian text is translated by its wrapper only after us
-    if (window.BM_LANG === "en" && /^(id|ms)/i.test(lang || "") && !AR.test(text) && typeof window.BM_T === "function") {
+    if (window.BM_LANG === "en" && /^(id|ms)/i.test(lang || "") && !isAr(text) && typeof window.BM_T === "function") {
       var tx = window.BM_T(text); if (tx && tx !== text) { text = tx; lang = "en-US"; }
     }
     var one = urlFor(text, lang, noAlias);
@@ -112,6 +116,8 @@
   window.BMVoice = {
     norm: norm, key: key, langOf: langOf,
     has: function (text, lang) { return !!urlFor(text, lang); },
+    // a recorded clip (whole line or every sentence) would play for this text
+    canPlay: function (text, lang) { return !!plan({ text: text, lang: lang }); },
     urlFor: function (text, lang) { return urlFor(text, lang); },
     stop: function () { try { ss && ss.cancel(); } catch (e) {} },
     // {text: url} in one language (en / id); clearClips() forgets them all

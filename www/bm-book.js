@@ -772,7 +772,7 @@
     paintTop(); R.root.classList.toggle("oncover", p.k === "cover");
     if (opt && opt.back) { confetti(); sayOne(T(UI.back), function () { narrate(); }); return; }
     if (p.cheer) confetti();
-    requestAnimationFrame(function () { if (!R) return; foldQuote(pg); if (land()) landSvg(pg); frameCast(pg, R.b.pages[i]); reframe(pg, R.b.pages[i]); ground(pg); placeStar(pg); camera(pg, i); });
+    requestAnimationFrame(function () { if (!R) return; foldQuote(pg); if (land()) landSvg(pg); frameCast(pg, R.b.pages[i]); reframe(pg, R.b.pages[i]); liftFeet(pg, R.b.pages[i]); ground(pg); placeStar(pg); camera(pg, i); });
     setTimeout(function () { if (R && R.i === i) narrate(); }, 420);
     if (R.turns && R.turns[i]) setTimeout(function () { if (R && R.i === i && !cur && !(ss && ss.speaking)) showTurn(i, function () { autoNext(i); }); }, 1600);   // voice off (or nothing being read): the moment comes on its own
   }
@@ -883,6 +883,75 @@
     svg.setAttribute("viewBox", [x, y, w, h].map(function (v) { return +v.toFixed(2); }).join(" "));
     // still too high? (the background ran out) — check again after the move and lift no further
     if (!isNaN(bgTop)) { var c2 = svg.getScreenCTM(); if (c2 && (a.top - c2.f) / c2.d < bgTop - .5) { y += bgTop - (a.top - c2.f) / c2.d; svg.setAttribute("viewBox", [x, y, w, h].map(function (v) { return +v.toFixed(2); }).join(" ")); } }
+  }
+  /* shelf-book pictures: lift the picture until every figure's feet stand above the bottom controls (arrows, page
+     counter, "Mo is reading" bar) — the floor moves with it, so they still stand on the ground (owner, 23 Dec 2026).
+     Never so far that a head goes under the text card or the picture's floor runs out. */
+  function navBoxes() {
+    var nv = R && R.root.querySelector(".bk-nav"); if (!nv) return [];
+    var pr = nv.querySelector(".bk-arrow.prev"), nx = nv.querySelector(".bk-arrow.next"), out = [];
+    [pr, nx].forEach(function (b) { if (b) { var r = b.getBoundingClientRect(); if (r.width) out.push(r); } });
+    // the counter and the reading bar take turns in the middle: reserve the taller of the two, between the arrows
+    var mid = 1e9; [".bk-dots", ".bk-eqp"].forEach(function (q) { var e = nv.querySelector(q), r = e && e.getBoundingClientRect(); if (r && r.height) mid = Math.min(mid, r.top, r.bottom - 44); });
+    if (mid < 1e8) { var L0 = out[0] ? out[0].right : 0, R0 = out[1] ? out[1].left : W.innerWidth; out.push({ left: L0, right: R0, top: mid }); }
+    return out;
+  }
+  // which figures stand with their feet behind the bottom controls (feet below the screen = a close-up crop: left as it is)
+  function underNav(list, nb, a, cr, box) {
+    var out = [], VH = W.innerHeight;
+    list.forEach(function (el) {
+      var r = (box || figBox)(el), n0 = 0; if (!(r.height > a.height * .08) || r.right < a.left || r.left > a.right || r.bottom > VH + 4) return;
+      nb.forEach(function (n) { if (r.right - 12 > n.left && r.left + 12 < n.right) n0 = Math.max(n0, r.bottom - n.top + 12); });
+      if (n0 > 2) out.push({ el: el, r: r, need: n0, room: cr && r.right > cr.left + 8 && r.left < cr.right - 8 ? r.top - cr.bottom - 6 : 1e9 });
+    });
+    return out;
+  }
+  function liftFeet(pg, p) {
+    if (!p || p.k === "cover") return;
+    var art = pg.querySelector(".bk-art"), card = pg.querySelector(".bk-card"), nb = navBoxes(); if (!art || !nb.length) return;
+    var a = art.getBoundingClientRect(), cr = card ? card.getBoundingClientRect() : null;
+    if (!p.svg) return liftCast(pg, p, art, a, cr, nb);
+    var svg = pg.querySelector(".bk-svgw svg"); if (!svg) return;
+    var hit = underNav([].slice.call(svg.querySelectorAll("[data-who]")), nb, a, cr); if (!hit.length) return;
+    var need = 0, room = 1e9; hit.forEach(function (h) { need = Math.max(need, h.need); room = Math.min(room, h.room); });
+    var vb = svg.viewBox && svg.viewBox.baseVal, ctm = svg.getScreenCTM(); if (!vb || !vb.width || !ctm || !ctm.d) return;
+    var k = ctm.d, bgi = svg.querySelector('image[href*="story-bg"]'), bgRoom = 0;
+    if (bgi) { var bb = parseFloat(bgi.getAttribute("y")) + parseFloat(bgi.getAttribute("height")); if (!isNaN(bb)) bgRoom = Math.max(0, (bb - (a.bottom - ctm.f) / k) * k); }
+    // 1) where the background goes on below the screen, slide the whole picture up
+    var d = Math.max(0, Math.min(need, room, bgRoom));
+    if (d >= 2) { svg.setAttribute("viewBox", [vb.x, vb.y + d / k, vb.width, vb.height].map(function (v) { return +v.toFixed(2); }).join(" ")); room -= d; }
+    // 2) then step those figures back on the floor (a touch smaller, as things further away are) as far as their heads allow,
+    // 3) and if a head would reach the card, shrink the figure about its head instead (at most to 82%)
+    var e = Math.max(0, Math.min(need - d, room)), sc = 1 - .3 * e / a.height;
+    hit.forEach(function (h) {
+      var host = h.el.parentNode; if (!host || host === svg || host.tagName.toLowerCase() !== "g") return;
+      var rem = h.need - d - e, H = h.r.height * sc, t = "";
+      if (host.getAttribute("data-lift") == null) host.setAttribute("data-lift", host.getAttribute("transform") || "");
+      var base = host.getAttribute("data-lift");
+      if (rem > 2 && H > 0) {
+        var s2 = Math.max(.82, (H - rem) / H), m = host.getScreenCTM(), pt = svg.createSVGPoint(); if (!m) return;
+        pt.x = (h.r.left + h.r.right) / 2; pt.y = h.r.top; var lp = pt.matrixTransform(m.inverse()), ty = lp.y;
+        t = "translate(0 " + (-e / k).toFixed(2) + ") " + base + " scale(" + sc.toFixed(3) + ") translate(0 " + ty.toFixed(2) + ") scale(" + s2.toFixed(3) + ") translate(0 " + (-ty).toFixed(2) + ")";
+      } else if (e >= 2) t = "translate(0 " + (-e / k).toFixed(2) + ") " + base + " scale(" + sc.toFixed(3) + ")";
+      if (t) host.setAttribute("transform", t);
+    });
+  }
+  /* Cerita Mo chapters: the same for the cut-out figures (not on sink / in-bed pages, where the picture places them) */
+  function liftCast(pg, p, art, a, cr, nb) {
+    if (p.bgx || p.fg || !a.height) return;
+    // layout boxes, not the pop-in animation's (offsetParent = the picture layer; .bk-fig is centred with translateX(-50%))
+    var lay = function (f) { var o = f.offsetParent, q = o ? o.getBoundingClientRect() : a, w = f.offsetWidth, l = q.left + f.offsetLeft - w / 2, t = q.top + f.offsetTop;
+      return { left: l, right: l + w, top: t, bottom: t + f.offsetHeight, width: w, height: f.offsetHeight }; };
+    var hit = underNav([].slice.call(art.querySelectorAll(".bk-fig")), nb, a, cr, lay); if (!hit.length) return;
+    var need = 0, room = 1e9; hit.forEach(function (h) { need = Math.max(need, h.need); room = Math.min(room, h.room); });
+    var e = Math.max(0, Math.min(need, room, a.height * .045));   // a small step back keeps them on the lawn / the floor
+    hit.forEach(function (h) {
+      var f = h.el, rem = Math.max(0, h.need - e), hp = f.offsetHeight || h.r.height, s2 = rem > 2 ? Math.max(.84, (hp - rem) / hp) : 1;
+      var up = e + hp * (1 - s2), sh = f.previousElementSibling;
+      f.style.bottom = (parseFloat(f.style.bottom) + up / a.height * 100).toFixed(2) + "%";
+      if (s2 < 1) f.style.height = (parseFloat(f.style.height) * s2).toFixed(2) + "%";
+      if (sh && sh.classList.contains("bk-shadow")) sh.style.top = (parseFloat(sh.style.top) - up / a.height * 100).toFixed(2) + "%";
+    });
   }
   /* how far the camera may zoom about (50%, oy) before someone's head goes under the text card */
   function headCap(art, oy) {
@@ -1322,6 +1391,10 @@
       if (p.k === "choice") items.push({ t: T(p.choice.q) });
       if (p.k === "chant") items.push({ t: T(p.chant) });
     }
+    // a page read in the recorded voice never switches to the phone voice for a side line (quote, meaning) that has
+    // no recording yet: that line stays silent until it is recorded (owner, 23 Dec 2026)
+    var cp = W.BMVoice && BMVoice.canPlay, L = en() ? "en-US" : "id-ID";
+    if (cp && items.length > 1 && BMVoice.canPlay(items[0].t, L)) items = items.filter(function (it, k) { return !k || BMVoice.canPlay(it.t, it.lang || L); });
     var arEl = pg.querySelector(".bk-ar .a"), arWrap = { querySelectorAll: function () { return arEl ? [arEl] : []; } };
     var at = R.i;
     speakSeq(items.map(function (it) { return it.ar ? { t: it.t, lang: it.lang, el: arWrap } : it; }), function () { if (R && R.turns && R.turns[at]) showTurn(at, function () { autoNext(at); }); else autoNext(R && R.i); });
