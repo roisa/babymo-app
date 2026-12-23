@@ -107,7 +107,7 @@
         { k: "story", bg: "living", fx: 46, floor: 93, cast: [["umi-wave", 30, 45, "umi"], ["mo-wave", 68, 27, "mo"]], star: [88, 46],
           t: ["Mo berganti baju dan berlari ke ruang tengah. “Selamat pagi, Sayang!” sapa Umi.", "Mo gets dressed and runs to the living room. “Good morning, sweetheart!” says Umi."],
           s: ["“Selamat pagi, Sayang!” kata Umi.", "“Good morning, sweetheart!” says Umi."] },
-        { k: "choice", bg: "living", fx: 62, floor: 76, cast: [["umi-explain", 28, 38, "umi"], ["mo-idea", 70, 23, "mo"]], star: [12, 40],
+        { k: "choice", bg: "living", fx: 62, floor: 76, cast: [["umi-explain", 28, 34, "umi"], ["mo-idea", 70, 23, "mo"]], star: [12, 40],
           t: ["Mainan Mo ada di lantai. Mo ingin langsung main! Tapi pagi ini Umi mau mengajak Mo belajar doa pagi.", "Mo's toys are on the floor. Mo wants to play right away! But this morning Umi wants to learn the morning du'as with Mo."],
           s: ["Mo mau main. Tapi Umi mengajak belajar doa.", "Mo wants to play. But Umi says: let's learn du'as."],
           choice: { q: ["Apa yang Mo lakukan?", "What should Mo do?"], o: [
@@ -191,12 +191,27 @@
         '<path d="M6 22Q40 8 80 16T150 14T220 16T294 22L298 100Q150 116 2 100Z" fill="url(#' + id + ')"/>' + dots +
         '<path d="M6 22Q40 8 80 16T150 14T220 16T294 22L296 34Q150 22 4 34Z" fill="#fff" opacity=".92"/><path d="M40 42Q150 54 262 42" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>' +
         '<path d="M2 60L298 60L298 100Q150 116 2 100Z" fill="url(#bfS)"/><rect x="0" y="98" width="300" height="18" rx="8" fill="#C98A55"/><rect x="0" y="98" width="300" height="5" rx="2.5" fill="#E2A673"/>'; }],
+    // a kids' tennis racket (held in a hand via a cast entry's hold spec, or lying on the lawn)
+    racket: [60, 150, function () { var h = '<defs><linearGradient id="rkF" x1="0" x2="1"><stop offset="0" stop-color="#FF7A3D"/><stop offset=".5" stop-color="#FFB347"/><stop offset="1" stop-color="#E8590C"/></linearGradient><clipPath id="rkC"><ellipse cx="30" cy="40" rx="22" ry="30"/></clipPath></defs>' +
+        '<rect x="26" y="74" width="8" height="18" rx="3" fill="#E8590C"/><rect x="25" y="92" width="10" height="52" rx="5" fill="#2E4A7A"/><path d="M25.5 100h9M25.5 110h9M25.5 120h9M25.5 130h9" stroke="#4E6FA8" stroke-width="2"/>' +
+        '<ellipse cx="30" cy="40" rx="22" ry="30" fill="rgba(255,255,255,.16)"/><g clip-path="url(#rkC)" stroke="#fff" stroke-width="1.4" opacity=".9">';
+      for (var x = 12; x < 50; x += 6) h += '<path d="M' + x + ' 8V72"/>';
+      for (var y = 14; y < 70; y += 6) h += '<path d="M6 ' + y + 'H54"/>';
+      return h + '</g><ellipse cx="30" cy="40" rx="24" ry="32" fill="none" stroke="url(#rkF)" stroke-width="5.5"/><ellipse cx="24" cy="24" rx="5" ry="9" fill="#fff" opacity=".35" transform="rotate(-20 24 24)"/>'; }],
+    // white court lines painted on the lawn, seen in perspective (behind the figures)
+    court: [400, 60, function () { return '<g fill="none" stroke="#fff" stroke-linejoin="round" opacity=".92"><path d="M70 6H330L398 56H2Z" stroke-width="3.2"/><path d="M110 6 64 56M290 6 336 56" stroke-width="2.4"/>' +
+        '<path d="M46 32H354" stroke-width="2.6"/><path d="M200 32V56" stroke-width="2.4"/></g><path d="M70 6H330L398 56H2Z" fill="#fff" opacity=".06"/>'; }],
     // the little step stool a child stands on at the sink
     stool: [120, 70, function () { return '<defs><linearGradient id="stT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E7EF"/></linearGradient></defs>' +
       '<path d="M8 24L14 68H34L38 34H82L86 68H106L112 24Z" fill="#F4F6FA"/><path d="M38 34H82L86 68" fill="none" stroke="#C9D0DC" stroke-width="3"/>' +
       '<rect x="2" y="8" width="116" height="20" rx="9" fill="url(#stT)"/><path d="M60 12l3.5 7 7.7 1.1-5.6 5.4 1.3 7.7L60 29.6l-6.9 3.6 1.3-7.7-5.6-5.4 7.7-1.1z" fill="#FFC93C" transform="translate(0 -6) scale(1 .75)"/>'; }],
     card: [60, 74, function (l, c) { return '<rect x="3" y="3" width="54" height="68" rx="10" fill="#fff" stroke="' + (c || "#17A86B") + '" stroke-width="4"/><text x="30" y="52" text-anchor="middle" font-size="40" fill="' + (c || "#17A86B") + '" font-family="Scheherazade New,Amiri,serif">' + l + "</text>"; }]
   };
+  // something held in a figure's hand: cast entry c[7] = [prop, x%, y% of the figure box, height % of the figure, rotate°]
+  function hold(c) {
+    var q = c[7], P = q && PROPS[q[0]]; if (!P) return "";
+    return '<div class="bk-hold" style="left:' + (c[4] ? 100 - q[1] : q[1]) + "%;top:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translate(-50%,-50%) rotate(" + (c[4] ? -(q[4] || 0) : (q[4] || 0)) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5]) + "</svg></div>";
+  }
   function prop(q, p) {
     if (p && p.bgx) { q = q.slice(); q[1] = bgX(p, q[1]); }
     if (q[0] === "icon" && q[6] === "bub") return '<div class="bk-prop bk-bub" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + (q[3] * 1.5) + '%;aspect-ratio:1.15"><img src="' + q[5] + '" alt=""></div>';
@@ -441,6 +456,9 @@
       ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}",
       ".bk-fig img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
       ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
+      ".bk-hold{position:absolute;pointer-events:none;transform-origin:50% 50%}.bk-hold svg{width:100%;height:100%;display:block;overflow:visible}",
+      ".bk-bg.dry{filter:saturate(.32) sepia(.5) hue-rotate(-6deg) brightness(1.02) contrast(.94)}",
+      ".bk-act.rep .bk-q{display:none}.bk-act.rep .bk-reply{order:-1;flex:0 0 100%}",
       ".bk-pg.in .bk-fig{animation:bkPop .7s cubic-bezier(.3,1.5,.5,1) both}.bk-pg.in .bk-fig:nth-of-type(2){animation-delay:.12s}",
       "@keyframes bkPop{from{opacity:0;transform:translateX(-50%) translateY(14%) scale(.9)}to{opacity:1;transform:translateX(-50%)}}",
       "@keyframes bkBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}@keyframes bkBreathF{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) scaleY(1.018)}}",
@@ -1005,7 +1023,7 @@
     if (p.svg) h += '<div class="bk-svgw">' + p.svg.replace("<svg", '<svg preserveAspectRatio="xMidYMax slice"') + "</div>";
     if (p.bg) { var zc = (p.k !== "cover" && SCN[p.bg]) || {}, bz = p.bz || zc.z || 1, by = p.by != null ? p.by : (zc.y != null ? zc.y : 50);
       var bgPos = (p.fx || 50) + "% " + by + "%", bgSz = bz > 1 ? "auto " + (bz * 100).toFixed(0) + "%" : "cover";
-      h += '<div class="bk-bg" style="background-image:url(' + BGP + p.bg + '-v' + (BGV[p.bg] || 2) + '.webp);background-position:' + bgPos + ";background-size:" + bgSz + '"></div>';
+      h += '<div class="bk-bg' + (p.dry ? " dry" : "") + '" style="background-image:url(' + BGP + p.bg + '-v' + (BGV[p.bg] || 2) + '.webp);background-position:' + bgPos + ";background-size:" + bgSz + '"></div>';
       // fg: a cut of the picture itself drawn over the figures (the bed's own quilt), masked by <bg>-<fg>-mask.png and moving with the picture
       if (p.fg) { var mk = "url(" + BGP + p.bg + "-" + p.fg + "-mask.png)";
         var fgH = '<div class="bk-bg bk-fg" style="background-image:url(' + BGP + p.bg + '-v' + (BGV[p.bg] || 2) + '.webp);background-position:' + bgPos + ";background-size:" + bgSz +
@@ -1019,7 +1037,7 @@
       var air = AIR[c[0]] || 0;
       h += (NOSH[c[0]] || (p.fg && !c[5]) ? "" : '<div class="bk-shadow' + (air ? " air" : "") + '" data-f="' + c[0] + '" style="left:' + c[1] + '%;top:' + floor + '%;width:' + (c[2] * 0.4) + '%"><i style="left:50%;width:60%"></i></div>') +
         '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor + air * c[2]).toFixed(2) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' +
-          (p.fgcut && !c[5] ? ' style="clip-path:inset(0 0 ' + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + '% 0)"' : "") + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '></div>';
+          (p.fgcut && !c[5] ? ' style="clip-path:inset(0 0 ' + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + '% 0)"' : "") + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '>' + hold(c) + '</div>';
       if (c[5]) { front += h; h = h0; }
     });
     if (typeof fgH === "string") h += fgH;
@@ -1314,6 +1332,7 @@
       btn.onclick = function () {
         var o = p.choice.o[+btn.getAttribute("data-k")], act = pg.querySelector(".bk-act"), r = act.querySelector(".bk-reply");
         if (!r) { r = D.createElement("div"); r.className = "bk-reply"; act.appendChild(r); }
+        act.classList.add("rep");   // the answer takes the question's place, so the box doesn't grow over faces
         r.textContent = T(o.r);
         if (o.ok) { btn.classList.add("right"); sfx("win"); confetti(); act.querySelectorAll(".bk-opt").forEach(function (x) { x.disabled = true; });
           sayOne(T(o.r), function () { autoNext(i, 1); }); }
