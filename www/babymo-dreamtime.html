@@ -1456,7 +1456,7 @@ function splashDrops(btn){
    caller brings it back after a pause with Hand.later(). Fingertip = the point. */
 var Hand=(function(){
   var el=null, tm=0, cur=null;
-  var SVG='<svg viewBox="-24 -4 64 66" width="64" height="66" aria-hidden="true"><g transform="rotate(-16)">'
+  var SVG='<svg viewBox="-24 -4 74 66" width="74" height="66" overflow="visible" aria-hidden="true"><g transform="rotate(-16)">'
     +'<path d="M-6 30V6A6 6 0 0 1 6 6V22C6 17 16 17 16 23C16 19 25 19 25 25C25 22 33 22 33 28V40C33 52 24 58 12 58H4C-6 58-12 50-14 42L-20 31C-22 25-15 22-11 27L-6 33Z" fill="#fff" stroke="#4B44A8" stroke-width="2.6" stroke-linejoin="round"/>'
     +'<path d="M16 23V31M25 25V32M-2.5 4.5Q0 2.5 2.5 4.5" fill="none" stroke="#4B44A8" stroke-width="2" stroke-linecap="round" opacity=".7"/></g></svg>';
   function pt(t,fx,fy){ var r=t.getBoundingClientRect(); return [r.left+r.width*(fx==null?.5:fx), r.top+r.height*(fy==null?.5:fy)]; }
@@ -3260,8 +3260,8 @@ html[data-bm-theme="classic"] #doaLanjut.aam:disabled .aam-lock{background:#2E32
 @media (prefers-reduced-motion:reduce){.rb.run .rb-in img,.rbq.on{animation:none}}
 
 /* step 3a: gratitude cards */
-.tk{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 16px 16px}
-.tk-mo{height:min(24vh,190px);flex:0 1 auto;min-height:90px}.tk-mo img{height:100%;width:auto;display:block;filter:drop-shadow(0 8px 14px rgba(60,50,160,.25))}
+.tk{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:2px 16px 22px}
+.tk-mo{height:min(28vh,230px);flex:0 1 auto;min-height:90px}.tk-mo img{height:100%;width:auto;display:block;filter:drop-shadow(0 8px 14px rgba(60,50,160,.25))}
 .tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:420px}
 .tkc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 9px;border-radius:20px;border:3px solid #DCD7FF;background:#fff;color:#2A247A;font:900 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 10px 22px -16px rgba(60,50,160,.6);-webkit-tap-highlight-color:transparent}
 .tkc .tk-a{width:min(13vw,58px);height:min(13vw,58px)}.tkc .tk-a svg{width:100%;height:100%;display:block}
@@ -3270,7 +3270,7 @@ html[data-bm-theme="classic"] #doaLanjut.aam:disabled .aam-lock{background:#2E32
 .tkc.on{border-color:#2FBF71;background:#E8FFF2}.tkc.on .tk-ok{display:block}
 .tkc.hi{animation:tkHi .5s cubic-bezier(.3,1.7,.5,1)}
 @keyframes tkHi{40%{transform:scale(1.1) rotate(-3deg)}}
-.tk-go{margin-top:auto;width:100%;max-width:420px;min-height:56px;border:0;border-radius:18px;font:900 17px Nunito,sans-serif;color:#3A2A10;background:linear-gradient(135deg,#F7C96B,#FFE29A);opacity:.45;cursor:pointer;transition:opacity .3s}
+.tk-go{margin-top:6px;width:100%;max-width:420px;min-height:56px;border:0;border-radius:18px;font:900 17px Nunito,sans-serif;color:#3A2A10;background:linear-gradient(135deg,#F7C96B,#FFE29A);opacity:.45;cursor:pointer;transition:opacity .3s}
 .tk-go.ready{opacity:1;box-shadow:0 10px 22px -12px rgba(200,140,40,.8)}
 @media (max-height:700px){.tk-mo{height:19vh}.tkc{padding:7px 3px 6px;font-size:13px}.tkc .tk-a{width:44px;height:44px}.tk{gap:8px}}
 
