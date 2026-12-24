@@ -119,11 +119,11 @@
         { k: "story", bg: "living", fx: 40, floor: 93, cast: [["umi-hug-mo", 50, 32, "umi"]], star: [14, 62], cheer: 1,
           t: ["Hore! Berkat bantuanmu, Mo membaca doa dengan suara yang indah. Umi memeluk Mo erat-erat.", "Hooray! Thanks to you, Mo read the du'as so beautifully. Umi gives Mo a big hug."],
           s: ["Hore! Mo bisa! Umi memeluk Mo.", "Hooray! Mo did it! Umi hugs Mo."] },
-        { k: "story", bg: "kitchen", fx: 50, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 71, floor: 77, cast: [["mo-thanks", 52.6, 33, "mo"], ["umi-offer", 43, 45, "umi", 0, 1, 90]], props: [["chair", 52.6, 14, 26], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [86, 40],
+        { k: "story", bg: "kitchen", fx: 50, bz: 1.25, by: 80, bgx: 1, fg: "table2", floor: 71.5, cast: [["mo-pose12", 52.6, 27, "mo"], ["umi-offer", 43, 45, "umi", 0, 1, 90]], props: [["chair", 52.6, 14, 26], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [86, 40],
           t: ["Sarapan sudah siap! Sebelum makan, Mo membaca doa:", "Breakfast is ready! Before eating, Mo says:"],
           s: ["Sarapan! Mo membaca doa:", "Breakfast! Mo says:"],
           ar: { a: "بِسْمِ اللَّهِ", m: ["Dengan nama Allah.", "In the name of Allah."] } },
-        { k: "story", bg: "kitchen", fx: 52, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 71, floor: 77, cast: [["mo-pose07", 52.6, 33, "mo"]], props: [["chair", 52.6, 14, 26], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [12, 56],
+        { k: "story", bg: "kitchen", fx: 52, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 69, floor: 77.5, cast: [["mo-pose07", 52.6, 33, "mo"], ["mo-pose12", 52.6, 27, "mo", 0, 0, 71.5, null, 69]], props: [["chair", 52.6, 14, 26], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [12, 56],
           t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
           s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
         { k: "story", bg: "living", fx: 22, floor: 93, cast: [["umi-cheer", 36, 45, "umi"], ["mo-yeyy", 70, 30, "mo"]], star: [84, 34],
@@ -220,15 +220,14 @@
       h += '<path d="M' + f[0] + " " + f[1] + "V" + (f[1] - fh - 1) + "M" + n[0] + " " + n[1] + "V" + (n[1] - nh - 1) + '" stroke="#C9D0DC" stroke-width="3" stroke-linecap="round"/>';
       return h; }],
     // a plate of nasi goreng with a fried egg (Selamat Pagi breakfast)
-    // a kids' chair seen from the front, behind the table: Mo sits on its seat (seat top at y 76 of 180), legs on the floor
-    chair: [100, 180, function (c) { c = c || ["#F4789C", "#C94F76", "#F2A23A", "#C97A1E", "#A98BEA", "#7D62C9"];
-      return '<defs><linearGradient id="chL" x1="0" x2="1"><stop offset="0" stop-color="' + c[3] + '"/><stop offset=".45" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></linearGradient><linearGradient id="chB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[4] + '"/><stop offset="1" stop-color="' + c[5] + '"/></linearGradient></defs>' +
-        '<ellipse cx="50" cy="178" rx="46" ry="4" fill="#3A2A40" opacity=".18"/>' +
-        '<path d="M14 14Q14 4 26 4H74Q86 4 86 14V60H78V22Q78 14 70 14H30Q22 14 22 22V60H14Z" fill="url(#chB)"/><path d="M20 9Q26 7 34 7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>' +
-        '<rect x="14" y="56" width="8" height="24" fill="' + c[5] + '"/><rect x="78" y="56" width="8" height="24" fill="' + c[5] + '"/>' +
-        '<path d="M20 90L14 176Q14 179 18 179H22Q25 179 25 176L29 90Z" fill="url(#chL)"/><path d="M80 90L86 176Q86 179 82 179H78Q75 179 75 176L71 90Z" fill="url(#chL)"/>' +
-        '<path d="M30 90L32 162Q32 165 35 165H37Q39 165 39 162L38 90ZM70 90L68 162Q68 165 65 165H63Q61 165 61 162L62 90Z" fill="' + c[3] + '" opacity=".8"/>' +
-        '<path d="M8 76Q8 72 14 72H86Q92 72 92 76V86Q92 92 86 92H14Q8 92 8 86Z" fill="' + c[1] + '"/><path d="M10 74Q10 71 16 71H84Q90 71 90 74V79H10Z" fill="' + c[0] + '"/><path d="M16 74H60" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>'; }],
+    // a kids' chair seen from the front, behind the table: a seated Mo sits on its seat (seat top at y 75 of 180), legs on the floor
+    chair: [130, 180, function (c) { c = c || ["#F4789C", "#C94F76", "#F2A23A", "#C97A1E", "#A98BEA", "#7D62C9"];
+      return '<defs><linearGradient id="chL" x1="0" x2="1"><stop offset="0" stop-color="' + c[3] + '"/><stop offset=".45" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></linearGradient><linearGradient id="chB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[4] + '"/><stop offset="1" stop-color="' + c[5] + '"/></linearGradient><radialGradient id="chF" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3A2A40" stop-opacity=".28"/><stop offset="1" stop-color="#3A2A40" stop-opacity="0"/></radialGradient></defs>' +
+        '<ellipse cx="65" cy="177" rx="66" ry="7" fill="url(#chF)"/>' +
+        '<path d="M16 14Q16 4 30 4H100Q114 4 114 14V70H104V22Q104 14 94 14H36Q26 14 26 22V70H16Z" fill="url(#chB)"/><path d="M24 9Q32 7 44 7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>' +
+        '<path d="M36 94L38 162Q38 165 41 165H44Q47 165 47 162L47 94ZM94 94L92 162Q92 165 89 165H86Q83 165 83 162L83 94Z" fill="' + c[3] + '" opacity=".75"/>' +
+        '<path d="M14 92L10 174Q10 178 15 178H20Q24 178 24 174L28 92Z" fill="url(#chL)"/><path d="M116 92L120 174Q120 178 115 178H110Q106 178 106 174L102 92Z" fill="url(#chL)"/>' +
+        '<path d="M6 80Q6 75 13 75H117Q124 75 124 80V88Q124 94 117 94H13Q6 94 6 88Z" fill="' + c[1] + '"/><path d="M8 78Q8 74 15 74H115Q122 74 122 78V82H8Z" fill="' + c[0] + '"/><path d="M16 77H70" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>'; }],
     rice: [120, 56, function () { return '<defs><radialGradient id="rcR" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#F2B661"/><stop offset="1" stop-color="#C9792E"/></radialGradient></defs>' +
         '<ellipse cx="60" cy="44" rx="56" ry="11" fill="#E6EBF3"/><ellipse cx="60" cy="41" rx="50" ry="9" fill="#fff"/><path d="M22 40C24 18 44 10 60 10S96 18 98 40Z" fill="url(#rcR)"/>' +
         '<g fill="#E9A04F" opacity=".8"><circle cx="40" cy="30" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="74" cy="26" r="2"/><circle cx="84" cy="34" r="2"/><circle cx="62" cy="32" r="2"/></g>' +
@@ -243,9 +242,15 @@
   /* "look" books: the figures take the room's light. LIGHT[bg] = [angle of the light (deg, CSS gradient), lit colour, shade colour, cast-shadow skew]
      a soft-light wash masked to the figure's own outline, a thin rim of window light, and a soft shadow thrown on the floor */
   var LIGHT = { bedroom: [115, "rgba(255,226,178,.45)", "#4A5A8C", -38], living: [110, "rgba(255,228,184,.45)", "#5E4E7E", -40], kitchen: [150, "rgba(255,240,206,.45)", "#4E5F8C", 28] };
+  // which part of a figure shows: in-bed / behind-table figures are cut at p.fgcut; a cast entry's 9th item (page y) shows only
+  // what is below it (the crossed legs of a seated pose under a table, joined to another pose's upper body above the tabletop)
+  function figClip(c, p, floor) {
+    if (c[8] != null) return "inset(" + Math.max(0, (c[8] - (floor - c[2])) / c[2] * 100).toFixed(1) + "% 0 0 0)";
+    return p.fgcut && !c[5] ? "inset(0 0 " + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + "% 0)" : "";
+  }
   function lit(c, p, floor, lk) {
     var src = "url(" + FIG + c[0] + ".webp)", a = c[4] ? 360 - lk[0] : lk[0];
-    var clip = p.fgcut && !c[5] ? "clip-path:inset(0 0 " + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + "% 0);" : "";
+    var clip = figClip(c, p, floor); clip = clip ? "clip-path:" + clip + ";" : "";
     var t = '<i class="bk-tint" style="' + clip + "-webkit-mask-image:" + src + ";mask-image:" + src + ";background:linear-gradient(" + a + "deg," + lk[1] + " 0%,rgba(128,128,128,0) 45%," + lk[2] + ' 100%)"></i>';
     if ((p.fg && !c[5]) || NOSH[c[0]] || AIR[c[0]]) return t;
     return t + '<img class="bk-cs" src="' + FIG + c[0] + '.webp" alt="" aria-hidden="true" draggable="false" style="transform:skewX(' + (c[4] ? -lk[3] : lk[3]) + 'deg) scaleY(.2)">';
@@ -548,7 +553,7 @@
       ".bk-pg.night .bk-prop{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3)) brightness(.8) saturate(.9)}.bk-pg.night .bk-fig{filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.bk-pg.night .bk-fig img{filter:brightness(.82) saturate(.78) contrast(1.06)}",
       ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}",
       ".bk-fig img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
-      ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
+      ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}.bk-fig.legs img,.bk-fig.legs .bk-tint{animation:none}",
       ".bk-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.4;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 100%;mask-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}.bk-fig.flip .bk-tint{animation-name:bkBreathF}",
       ".bk-cs{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:brightness(0) blur(4px);opacity:.3;z-index:-1;pointer-events:none;animation:none!important}.bk-fig.flip .bk-cs{scale:-1 1}",
       ".bk-lk .bk-fig{isolation:isolate}.bk-lk .bk-fig>img:first-child{filter:saturate(1.05) contrast(1.03)}.bk-lk .bk-bg:not(.bk-fg){filter:blur(.7px) saturate(1.03)}",
@@ -1142,8 +1147,8 @@
       var floor = c[6] || p.floor || 92, fs = (p.k !== "cover" && p.bg && SCN[p.bg] && SCN[p.bg].fs) || 1; c = c.slice(); c[1] = bgX(p, c[1]); c[2] = +(c[2] * fs).toFixed(2);
       var air = AIR[c[0]] || 0;
       h += (NOSH[c[0]] || (p.fg && !c[5]) ? "" : '<div class="bk-shadow' + (air ? " air" : "") + '" data-f="' + c[0] + '" style="left:' + c[1] + '%;top:' + floor + '%;width:' + (c[2] * 0.4) + '%"><i style="left:50%;width:60%"></i></div>') +
-        '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor + air * c[2]).toFixed(2) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' +
-          (p.fgcut && !c[5] ? ' style="clip-path:inset(0 0 ' + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + '% 0)"' : "") + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '>' + (lk ? lit(c, p, floor, lk) : "") + hold(c) + '</div>';
+        '<div class="bk-fig' + (c[4] ? " flip" : "") + (c[8] != null ? " legs" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor + air * c[2]).toFixed(2) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' +
+(function (k) { return k ? ' style="clip-path:' + k + '"' : ""; })(figClip(c, p, floor)) + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '>' + (lk ? lit(c, p, floor, lk) : "") + hold(c) + '</div>';
       if (c[5]) { front += h; h = h0; }
     });
     if (typeof fgH === "string") h += fgH;
