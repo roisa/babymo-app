@@ -226,11 +226,20 @@
       h += '<path d="M' + f[0] + " " + (f[1] - fh) + "L" + n[0] + " " + (n[1] - nh) + '" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
       h += '<path d="M' + f[0] + " " + f[1] + "V" + (f[1] - fh - 1) + "M" + n[0] + " " + n[1] + "V" + (n[1] - nh - 1) + '" stroke="#C9D0DC" stroke-width="3" stroke-linecap="round"/>';
       return h; }],
-    // a plate of nasi goreng with a fried egg (Selamat Pagi breakfast)
+    // a watering can the child drags onto the flower bed (Kebun Ais)
+    can: [120, 90, function () { return '<defs><linearGradient id="wcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD8FF"/><stop offset="1" stop-color="#2F9BE0"/></linearGradient></defs>' +
+        '<ellipse cx="58" cy="86" rx="40" ry="4" fill="#000" opacity=".15"/><path d="M86 52 116 22l3 4-26 34z" fill="#2F9BE0"/><ellipse cx="117" cy="23" rx="6" ry="8" transform="rotate(40 117 23)" fill="#1C7FC4"/>' +
+        '<path d="M26 40h62l-4 44H30z" fill="url(#wcB)"/><rect x="22" y="34" width="70" height="9" rx="4.5" fill="#1C7FC4"/><path d="M36 34C36 6 78 6 78 34" fill="none" stroke="#1C7FC4" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M36 50h10v26h-6z" fill="#fff" opacity=".35"/><circle cx="60" cy="62" r="8" fill="#FFD84D"/><circle cx="60" cy="62" r="3.5" fill="#FF8A3D"/>'; }],
+    // a little bedside lamp: tap it and the room goes dark (Cerita Mo chapter 7)
+    lamp: [70, 110, function () { return '<defs><radialGradient id="lpG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>' +
+        '<circle class="lp-glow" cx="35" cy="34" r="34" fill="url(#lpG)"/><path class="lp-shade" d="M16 12h38l10 38H6z" fill="#FFD77A" stroke="#E8A93A" stroke-width="2"/><rect x="31" y="50" width="8" height="40" rx="3" fill="#C98A4B"/>' +
+        '<ellipse cx="35" cy="96" rx="22" ry="8" fill="#A86A33"/><ellipse cx="35" cy="93" rx="22" ry="7" fill="#C98A4B"/>'; }],
     // a kids' chair seen from the front, behind the table: a seated Mo sits on its seat (seat top at y 75 of 180), legs on the floor
     chair: [130, 180, function (c) { return chairSvg(c, 0); }],
     // the same kids' chair with longer legs: a higher seat, for a small Mo at the table
     chairT: [130, 230, function (c) { return chairSvg(c, 50); }],
+    // a plate of nasi goreng with a fried egg (Selamat Pagi breakfast)
     rice: [120, 56, function () { return '<defs><radialGradient id="rcR" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#F2B661"/><stop offset="1" stop-color="#C9792E"/></radialGradient></defs>' +
         '<ellipse cx="60" cy="44" rx="56" ry="11" fill="#E6EBF3"/><ellipse cx="60" cy="41" rx="50" ry="9" fill="#fff"/><path d="M22 40C24 18 44 10 60 10S96 18 98 40Z" fill="url(#rcR)"/>' +
         '<g fill="#E9A04F" opacity=".8"><circle cx="40" cy="30" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="74" cy="26" r="2"/><circle cx="84" cy="34" r="2"/><circle cx="62" cy="32" r="2"/></g>' +
@@ -261,7 +270,7 @@
   // something held in a figure's hand: cast entry c[7] = [prop, x%, y% of the figure box, height % of the figure, rotate°]
   function hold(c) {
     var q = c[7], P = q && PROPS[q[0]]; if (!P) return "";
-    return '<div class="bk-hold" style="left:' + (c[4] ? 100 - q[1] : q[1]) + "%;top:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translate(-50%,-50%) rotate(" + (c[4] ? -(q[4] || 0) : (q[4] || 0)) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5]) + "</svg></div>";
+    return '<div class="bk-hold" style="left:' + (c[4] ? 100 - q[1] : q[1]) + "%;top:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translate(-50%,-50%) rotate(" + (c[4] ? -(q[4] || 0) : (q[4] || 0)) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
   }
   /* a Dreamtime-style quilt tucked over someone in one of the bedroom picture's beds (owner, 24 Dec 2026: "Mo on bed feels weird").
      q = ["duvet", bed, x (picture %), cuff y (picture px of 2160), half width (px), 0, 0, 2]; drawn in picture pixels so it
@@ -951,6 +960,7 @@
     var txt = String((p.t && (p.t[0] + " " + p.t[1])) || "");
     if (run > 0 && FEEL.test(txt)) cam = "close";
     if (R.turns && R.turns[i] && R.turns[i].some(hands)) cam = "est";   // hands-on pages stay wide and still, so nothing drifts away from a finger
+    if (p.cam) cam = p.cam;   // a page can pin its framing (e.g. "est" when a wide cast would be cut off)
     if (land() && cam !== "est") cam = "push";   // landscape: a gentle push-in only, so nobody drifts under the text column
     if (cam === "close" || cam === "push") {
       // frame the characters: origin at their feet, as close as fits under the text card
@@ -1324,7 +1334,7 @@
          7: [cp("Tepuk tangan bersama Mo, yuk! Prok, prok, prok!", "Clap along with Mo! Clap, clap, clap!")] },
     4: { 2: [cp("Tiup seperti angin… fuuuh!", "Blow like the wind… whooosh!")],
          6: [{ k: "order", sel: '.bk-prop[data-k="card"]', say: ["Susun kartunya! Ketuk Alif dulu, lalu Ba, Ta, Tsa, Jim.", "Put the cards in order! Tap Alif first, then Ba, Ta, Tsa, Jim."],
-               names: ["Alif", "Ba", "Ta", "Tsa", "Jim"], slots: [[30, 42], [40, 42], [50, 42], [60, 42], [70, 42]] }] },
+               names: ["Alif", "Ba", "Ta", "Tsa", "Jim"], slots: [[30, 15], [40, 15], [50, 15], [60, 15], [70, 15]] }] },
     5: { 1: [cp("Tirukan suara anak kucing, yuk… meong, meong!", "Make a little kitten sound… meow, meow!")],
          4: [dr('.bk-prop[data-k="bowl"]', '.bk-fig[data-who="ais"]', "Geser mangkuknya ke anak kucing!", "Drag the bowl to the kitten!", function (pg) { swapFig(pg, "ais", "ais-hug-cat"); var a = pg.querySelector('.bk-fig[data-who="ais"]'); if (a) { var r = a.getBoundingClientRect(); burst(pg, r.left + r.width / 2, r.top + r.height * .45, 1); } })],
          8: [cp("Elus Mimi pelan-pelan… usap, usap!", "Stroke Mimi gently… pat, pat!")] },
@@ -1470,6 +1480,10 @@
   // tap the letter cards in order; each right one flies to its place in the row
   function orderTurn(pg, t, ok) {
     var cards = Array.prototype.slice.call(pg.querySelectorAll(".bk-art " + t.sel)), n = 0;
+    if (land()) {   // landscape: the row goes in the free side of the scene, not under the text column (as landPage does for the cast)
+      var cp = colPct(), l = pg.classList.contains("sl"), f0 = l ? cp + 1 : 2, f1 = l ? 98 : 99 - cp;
+      t = Object.create(t); t.slots = t.slots.map(function (q) { return [+(f0 + q[0] / 100 * (f1 - f0)).toFixed(1), q[1]]; });
+    }
     cards.forEach(function (c, k) {
       c.addEventListener("click", function (e) {
         if (n >= cards.length || c.classList.contains("put")) return;
@@ -1480,6 +1494,12 @@
       });
     });
     cards[0].classList.add("bk-drag");
+    // the page says every card is back in place: if the child leaves them, they line up by themselves after a while
+    var me = R.i; setTimeout(function tidy() {
+      if (!R || R.i !== me || n >= cards.length) return;
+      var c = cards[n]; cards.forEach(function (x) { x.classList.remove("bk-drag"); }); c.classList.add("put"); c.style.left = t.slots[n][0] + "%"; c.style.bottom = t.slots[n][1] + "%"; c.style.transform = "translateX(-50%) rotate(0deg)";
+      n++; if (n < cards.length) setTimeout(tidy, 300); else setTimeout(ok, 500);
+    }, 14000);
   }
   function wire(pg, p, i) {
     var svgw = pg.querySelector(".bk-svgw"); if (svgw) svgw.addEventListener("click", function (e) { artTap(pg, e); });
