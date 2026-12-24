@@ -119,11 +119,11 @@
         { k: "story", bg: "living", fx: 40, floor: 93, cast: [["umi-hug-mo", 50, 32, "umi"]], star: [14, 62], cheer: 1,
           t: ["Hore! Berkat bantuanmu, Mo membaca doa dengan suara yang indah. Umi memeluk Mo erat-erat.", "Hooray! Thanks to you, Mo read the du'as so beautifully. Umi gives Mo a big hug."],
           s: ["Hore! Mo bisa! Umi memeluk Mo.", "Hooray! Mo did it! Umi hugs Mo."] },
-        { k: "story", bg: "kitchen", fx: 50, bz: 1.25, by: 80, bgx: 1, fg: "table2", floor: 71.5, cast: [["mo-pose12", 52.6, 27, "mo"], ["umi-offer", 43, 45, "umi", 0, 1, 90]], props: [["chair", 52.6, 14, 26], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [86, 40],
+        { k: "story", bg: "kitchen", fx: 50, bz: 1.25, by: 80, bgx: 1, fg: "table2", floor: 67.5, cast: [["mo-pose12", 52.6, 19, "mo"], ["umi-offer", 43, 45, "umi", 0, 1, 90]], props: [["chairT", 52.6, 14, 28.2], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [86, 40],
           t: ["Sarapan sudah siap! Sebelum makan, Mo membaca doa:", "Breakfast is ready! Before eating, Mo says:"],
           s: ["Sarapan! Mo membaca doa:", "Breakfast! Mo says:"],
           ar: { a: "بِسْمِ اللَّهِ", m: ["Dengan nama Allah.", "In the name of Allah."] } },
-        { k: "story", bg: "kitchen", fx: 52, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 69, floor: 77.5, cast: [["mo-pose07", 52.6, 33, "mo"], ["mo-pose12", 52.6, 27, "mo", 0, 0, 71.5, null, 69]], props: [["chair", 52.6, 14, 26], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [12, 56],
+        { k: "story", bg: "kitchen", fx: 52, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 69, floor: 73, cast: [["mo-pose07", 52.6, 24.5, "mo"]], props: [["chairT", 52.6, 14, 28.2], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [12, 56],
           t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
           s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
         { k: "story", bg: "living", fx: 22, floor: 93, cast: [["umi-cheer", 36, 45, "umi"], ["mo-yeyy", 70, 30, "mo"]], star: [84, 34],
@@ -147,6 +147,13 @@
     '<ellipse cx="' + w / 2 + '" cy="' + (h - 8) + '" rx="' + (w / 2 - 2) + '" ry="7" fill="#1F4A1A" opacity=".25"/><path d="M6 ' + (h - 10) + "Q" + w / 2 + " " + (h - 38) + " " + (w - 6) + " " + (h - 10) + "Q" + w / 2 + " " + (h - 2) + " 6 " + (h - 10) + 'Z" fill="url(#slG)"/>' +
     '<path d="M24 ' + (h - 18) + "Q" + w / 2 + " " + (h - 34) + " " + (w - 24) + " " + (h - 18) + '" fill="none" stroke="#B57A48" stroke-width="3" opacity=".6" stroke-linecap="round"/>'; }
   function leaf(x, y, rx, ry, rot, c1, c2) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + c1 + '" transform="rotate(' + rot + " " + x + " " + y + ')"/><path d="M' + (x - rx * .8) + " " + y + "H" + (x + rx * .8) + '" stroke="' + c2 + '" stroke-width="1.4" transform="rotate(' + rot + " " + x + " " + y + ')"/>'; }
+  function chairSvg(c, E) { c = c || ["#F4789C", "#C94F76", "#F2A23A", "#C97A1E", "#A98BEA", "#7D62C9"];
+      return '<defs><linearGradient id="chL" x1="0" x2="1"><stop offset="0" stop-color="' + c[3] + '"/><stop offset=".45" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></linearGradient><linearGradient id="chB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[4] + '"/><stop offset="1" stop-color="' + c[5] + '"/></linearGradient><radialGradient id="chF" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3A2A40" stop-opacity=".28"/><stop offset="1" stop-color="#3A2A40" stop-opacity="0"/></radialGradient></defs>' +
+        '<ellipse cx="65" cy="' + (177 + E) + '" rx="66" ry="7" fill="url(#chF)"/>' +
+        '<path d="M16 14Q16 4 30 4H100Q114 4 114 14V70H104V22Q104 14 94 14H36Q26 14 26 22V70H16Z" fill="url(#chB)"/><path d="M24 9Q32 7 44 7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>' +
+        '<path d="M36 94L38 ' + (162 + E) + 'Q38 ' + (165 + E) + ' 41 ' + (165 + E) + 'H44Q47 ' + (165 + E) + ' 47 ' + (162 + E) + 'L47 94ZM94 94L92 ' + (162 + E) + 'Q92 ' + (165 + E) + ' 89 ' + (165 + E) + 'H86Q83 ' + (165 + E) + ' 83 ' + (162 + E) + 'L83 94Z" fill="' + c[3] + '" opacity=".75"/>' +
+        '<path d="M14 92L10 ' + (174 + E) + 'Q10 ' + (178 + E) + ' 15 ' + (178 + E) + 'H20Q24 ' + (178 + E) + ' 24 ' + (174 + E) + 'L28 92Z" fill="url(#chL)"/><path d="M116 92L120 ' + (174 + E) + 'Q120 ' + (178 + E) + ' 115 ' + (178 + E) + 'H110Q106 ' + (178 + E) + ' 106 ' + (174 + E) + 'L102 92Z" fill="url(#chL)"/>' +
+        '<path d="M6 80Q6 75 13 75H117Q124 75 124 80V88Q124 94 117 94H13Q6 94 6 88Z" fill="' + c[1] + '"/><path d="M8 78Q8 74 15 74H115Q122 74 122 78V82H8Z" fill="' + c[0] + '"/><path d="M16 77H70" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>'; }
   /* drawn scenery props: [kind, x%, bottom%, height%, rotate°, arg]; viewBox → width from aspect-ratio */
   var PROPS = {
     // flower beds (Kebun Ais): a soil mound with five plants; bedWilt droops, bedBloom flowers
@@ -221,13 +228,9 @@
       return h; }],
     // a plate of nasi goreng with a fried egg (Selamat Pagi breakfast)
     // a kids' chair seen from the front, behind the table: a seated Mo sits on its seat (seat top at y 75 of 180), legs on the floor
-    chair: [130, 180, function (c) { c = c || ["#F4789C", "#C94F76", "#F2A23A", "#C97A1E", "#A98BEA", "#7D62C9"];
-      return '<defs><linearGradient id="chL" x1="0" x2="1"><stop offset="0" stop-color="' + c[3] + '"/><stop offset=".45" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></linearGradient><linearGradient id="chB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[4] + '"/><stop offset="1" stop-color="' + c[5] + '"/></linearGradient><radialGradient id="chF" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3A2A40" stop-opacity=".28"/><stop offset="1" stop-color="#3A2A40" stop-opacity="0"/></radialGradient></defs>' +
-        '<ellipse cx="65" cy="177" rx="66" ry="7" fill="url(#chF)"/>' +
-        '<path d="M16 14Q16 4 30 4H100Q114 4 114 14V70H104V22Q104 14 94 14H36Q26 14 26 22V70H16Z" fill="url(#chB)"/><path d="M24 9Q32 7 44 7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>' +
-        '<path d="M36 94L38 162Q38 165 41 165H44Q47 165 47 162L47 94ZM94 94L92 162Q92 165 89 165H86Q83 165 83 162L83 94Z" fill="' + c[3] + '" opacity=".75"/>' +
-        '<path d="M14 92L10 174Q10 178 15 178H20Q24 178 24 174L28 92Z" fill="url(#chL)"/><path d="M116 92L120 174Q120 178 115 178H110Q106 178 106 174L102 92Z" fill="url(#chL)"/>' +
-        '<path d="M6 80Q6 75 13 75H117Q124 75 124 80V88Q124 94 117 94H13Q6 94 6 88Z" fill="' + c[1] + '"/><path d="M8 78Q8 74 15 74H115Q122 74 122 78V82H8Z" fill="' + c[0] + '"/><path d="M16 77H70" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>'; }],
+    chair: [130, 180, function (c) { return chairSvg(c, 0); }],
+    // the same kids' chair with longer legs: a higher seat, for a small Mo at the table
+    chairT: [130, 230, function (c) { return chairSvg(c, 50); }],
     rice: [120, 56, function () { return '<defs><radialGradient id="rcR" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#F2B661"/><stop offset="1" stop-color="#C9792E"/></radialGradient></defs>' +
         '<ellipse cx="60" cy="44" rx="56" ry="11" fill="#E6EBF3"/><ellipse cx="60" cy="41" rx="50" ry="9" fill="#fff"/><path d="M22 40C24 18 44 10 60 10S96 18 98 40Z" fill="url(#rcR)"/>' +
         '<g fill="#E9A04F" opacity=".8"><circle cx="40" cy="30" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="74" cy="26" r="2"/><circle cx="84" cy="34" r="2"/><circle cx="62" cy="32" r="2"/></g>' +
