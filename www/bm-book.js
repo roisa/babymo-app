@@ -104,7 +104,7 @@
           s: ["Bangun tidur, baca doa dulu!", "Wake up, say a du'a first!"],
           ar: { a: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", m: ["Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami.", "All praise to Allah who revived us after death."] },
           chant: ["Giliranmu! Ucapkan bersama Mo: Alhamdulillah!", "Your turn! Say it with Mo: Alhamdulillah!"] },
-        { k: "story", bg: "living", fx: 46, floor: 93, cast: [["umi-wave", 30, 45, "umi"], ["mo-wave", 68, 27, "mo"]], star: [88, 46],
+        { k: "story", bg: "living", fx: 46, floor: 93, cast: [["umi-wave", 30, 49.5, "umi"], ["mo-wave", 68, 27, "mo"]], star: [88, 46],
           t: ["Mo berganti baju dan berlari ke ruang tengah. “Selamat pagi, Sayang!” sapa Umi.", "Mo gets dressed and runs to the living room. “Good morning, sweetheart!” says Umi."],
           s: ["“Selamat pagi, Sayang!” kata Umi.", "“Good morning, sweetheart!” says Umi."] },
         { k: "choice", bg: "living", fx: 62, floor: 76, cast: [["umi-explain", 28, 34, "umi"], ["mo-idea", 70, 23, "mo"]], star: [12, 40],

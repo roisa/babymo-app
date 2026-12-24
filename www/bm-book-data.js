@@ -252,7 +252,7 @@ window.BM_BOOKS = {
         t: ["Umi duduk di samping Mo. Mereka berdoa bersama:", "Umi sits beside Mo. They say the du'a together:"],
         ar: { a: "بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ", m: ["Dengan nama-Mu ya Allah aku hidup dan dengan nama-Mu aku mati.", "With Your name, O Allah, I live and with Your name I die."] },
         chant: ["Giliranmu! Ucapkan bersama Mo: Aamiin!", "Your turn! Say it with Mo: Ameen!"] },
-      { k: "story", bg: "living", fx: 56, floor: 93, night: 1, cast: [["abi-thumbs-up-stand", 24, 47, "abi"], ["umi-cheer", 50, 45, "umi"], ["mo-pj", 78, 24, "mo"]], star: [90, 34],
+      { k: "story", bg: "living", fx: 56, floor: 93, night: 1, cast: [["abi-thumbs-up-stand", 24, 50.5, "abi"], ["umi-cheer", 50, 45, "umi"], ["mo-pj", 78, 24, "mo"]], star: [90, 34],
         t: ["“Abi dan Umi bangga padamu, Mo. Pekan ini kamu sudah banyak berbuat baik!” Mo tersenyum malu-malu.", "“We're so proud of you, Mo. You did so many good things this week!” Mo smiles shyly."],
         s: ["“Abi dan Umi bangga padamu!”", "“We're so proud of you!”"] },
       { k: "story", bg: "bedroom", fx: 64, bz: 1.8, by: 70, bgx: 1, fg: "quilt", floor: 67, night: 1, star: [24, 56], cast: [["mo-bed-sleep", 61, 22, "mo"]], props: [["duvet", "green", 61, 1398, 80, 0, 0, 2], ["lamp", 53, 35.5, 10, 0, 0, 0, 1]],
