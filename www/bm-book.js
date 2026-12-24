@@ -95,7 +95,7 @@
       gameName: ["Doa Harian", "Daily Du'as"], icon: "icons/games/doa-harian.svg",
       sticker: { id: "pagi-ceria", name: ["Pagi Ceria", "Happy Morning"], c1: "#FFD34D", c2: "#FF8A3D" },
       pages: [
-        { k: "cover", bg: "bedroom", fx: 56, floor: 76, cast: [["mo-pj", 50, 30, "mo"]] },
+        { k: "cover", bg: "bedroom", fx: 56, floor: 88, cast: [["mo-pj", 50, 36, "mo"]] },
         { k: "story", bg: "bedroom", fx: 42, bz: 1.8, by: 70, bgx: 1, fg: "quilt", fgcut: 78, floor: 71, cast: [["mo-wake-sit", 44, 20, "mo"]], star: [16, 52],
           t: ["Kukuruyuk! Matahari mengintip dari jendela kamar. Baby Mo membuka mata pelan-pelan.", "Cock-a-doodle-doo! The sun peeks in through the window. Baby Mo slowly opens his eyes."],
           s: ["Kukuruyuk! Mo bangun.", "Cock-a-doodle-doo! Mo wakes up."] },
