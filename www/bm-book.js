@@ -112,7 +112,7 @@
           s: ["Mo mau main. Tapi Umi mengajak belajar doa.", "Mo wants to play. But Umi says: let's learn du'as."],
           choice: { q: ["Apa yang Mo lakukan?", "What should Mo do?"], o: [
             { l: ["Main dulu, doanya nanti", "Play first, du'a later"], ok: false, r: ["Hmm, kalau main dulu, nanti Mo bisa lupa. Coba lagi!", "Hmm, if Mo plays first, Mo might forget. Try again!"] },
-            { l: ["Belajar doa bersama Umi", "Learn du'as with Umi"], ok: true, r: ["Betul! Doa dulu, main kemudian.", "That's right! Du'a first, then play."] }] } },
+            { l: ["Belajar doa bersama Umi", "Learn du'as with Umi"], ok: true, r: ["Betul! Doa dulu, main kemudian.", "That's right! Du'a first, then play."] }], win: [["umi", "umi-cheer"], ["mo", "mo-yes"]] } },
         { k: "help", bg: "living", fx: 50, floor: 76, cast: [["umi-think", 26, 38, "umi"], ["mo-pose03", 68, 23, "mo"]], star: [90, 50],
           t: ["Ada banyak doa pagi. Tapi Mo masih sering lupa! {n}, maukah kamu membantu Mo membaca doa?", "There are lots of morning du'as, but Mo still forgets! {n}, will you help Mo read the du'as?"],
           s: ["Mo lupa doanya! {n}, bantu Mo, yuk!", "Mo forgot the du'as! {n}, help Mo!"] },
@@ -201,6 +201,15 @@
     // white court lines painted on the lawn, seen in perspective (behind the figures)
     court: [400, 60, function () { return '<g fill="none" stroke="#fff" stroke-linejoin="round" opacity=".92"><path d="M70 6H330L398 56H2Z" stroke-width="3.2"/><path d="M110 6 64 56M290 6 336 56" stroke-width="2.4"/>' +
         '<path d="M46 32H354" stroke-width="2.6"/><path d="M200 32V56" stroke-width="2.4"/></g><path d="M70 6H330L398 56H2Z" fill="#fff" opacity=".06"/>'; }],
+    // a watering can the child drags onto the flower bed (Kebun Ais)
+    can: [120, 90, function () { return '<defs><linearGradient id="wcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD8FF"/><stop offset="1" stop-color="#2F9BE0"/></linearGradient></defs>' +
+        '<ellipse cx="58" cy="86" rx="40" ry="4" fill="#000" opacity=".15"/><path d="M86 52 116 22l3 4-26 34z" fill="#2F9BE0"/><ellipse cx="117" cy="23" rx="6" ry="8" transform="rotate(40 117 23)" fill="#1C7FC4"/>' +
+        '<path d="M26 40h62l-4 44H30z" fill="url(#wcB)"/><rect x="22" y="34" width="70" height="9" rx="4.5" fill="#1C7FC4"/><path d="M36 34C36 6 78 6 78 34" fill="none" stroke="#1C7FC4" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M36 50h10v26h-6z" fill="#fff" opacity=".35"/><circle cx="60" cy="62" r="8" fill="#FFD84D"/><circle cx="60" cy="62" r="3.5" fill="#FF8A3D"/>'; }],
+    // a little bedside lamp: tap it and the room goes dark (Cerita Mo chapter 7)
+    lamp: [70, 110, function () { return '<defs><radialGradient id="lpG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>' +
+        '<circle class="lp-glow" cx="35" cy="34" r="34" fill="url(#lpG)"/><path class="lp-shade" d="M16 12h38l10 38H6z" fill="#FFD77A" stroke="#E8A93A" stroke-width="2"/><rect x="31" y="50" width="8" height="40" rx="3" fill="#C98A4B"/>' +
+        '<ellipse cx="35" cy="96" rx="22" ry="8" fill="#A86A33"/><ellipse cx="35" cy="93" rx="22" ry="7" fill="#C98A4B"/>'; }],
     // the little step stool a child stands on at the sink
     stool: [120, 70, function () { return '<defs><linearGradient id="stT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E7EF"/></linearGradient></defs>' +
       '<path d="M8 24L14 68H34L38 34H82L86 68H106L112 24Z" fill="#F4F6FA"/><path d="M38 34H82L86 68" fill="none" stroke="#C9D0DC" stroke-width="3"/>' +
@@ -217,7 +226,7 @@
     if (q[0] === "icon" && q[6] === "bub") return '<div class="bk-prop bk-bub" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + (q[3] * 1.5) + '%;aspect-ratio:1.15"><img src="' + q[5] + '" alt=""></div>';
     if (q[0] === "icon") return '<img class="bk-prop" src="' + q[5] + '" alt="" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:1;transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)">';
     var P = PROPS[q[0]]; if (!P) return "";
-    return '<div class="bk-prop" data-k="' + q[0] + '" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
+    return '<div class="bk-prop" data-k="' + q[0] + '"' + (q[0] === "card" ? ' data-l="' + q[5] + '"' : "") + ' style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
   }
   function nightSky() {
     var st = "", pts = [[12, 10], [26, 22], [70, 8], [86, 20], [58, 26], [40, 6], [92, 34], [8, 32]];
@@ -458,6 +467,13 @@
       ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
       ".bk-hold{position:absolute;pointer-events:none;transform-origin:50% 50%}.bk-hold svg{width:100%;height:100%;display:block;overflow:visible}",
       ".bk-bg.dry{filter:saturate(.32) sepia(.5) hue-rotate(-6deg) brightness(1.02) contrast(.94)}",
+      ".bk-drag{animation:bkDrag 1.2s ease-in-out infinite;z-index:6;cursor:grab}@keyframes bkDrag{0%,100%{filter:drop-shadow(0 0 0 rgba(255,211,77,0)) drop-shadow(0 3px 4px rgba(0,0,0,.2))}50%{filter:drop-shadow(0 0 12px #FFD34D) drop-shadow(0 3px 4px rgba(0,0,0,.2))}}",
+      ".bk-over img,.bk-prop.bk-over{filter:drop-shadow(0 0 14px #7CF2B0)!important}.bk-gone{opacity:0;transition:opacity .5s .3s}",
+      ".bk-prop[data-k=card]{transition:left .45s cubic-bezier(.3,1.4,.5,1),bottom .45s cubic-bezier(.3,1.4,.5,1),transform .45s}.bk-prop.shake{animation:bkShk .4s}@keyframes bkShk{20%,60%{translate:-7px 0}40%,80%{translate:7px 0}}",
+      ".bk-fly{animation:bkFly 1.1s cubic-bezier(.3,.6,.4,1) forwards}@keyframes bkFly{0%{translate:0 0}45%{translate:-60% -340%}100%{translate:-900% -60%;opacity:0}}",
+      ".bk-rain{animation:bkRain 1.4s ease-in 2 forwards;pointer-events:none}@keyframes bkRain{0%{opacity:0;translate:0 -40%}30%{opacity:1}100%{opacity:0;translate:0 60%}}",
+      ".bk-pg .bk-art::before{content:'';position:absolute;inset:-10%;background:rgba(8,10,40,.6);opacity:0;transition:opacity 1.2s;pointer-events:none;z-index:4}.bk-pg.lightsoff .bk-art::before{opacity:1}",
+      ".bk-pg.lightsoff .lp-glow{opacity:0}.bk-pg.lightsoff .lp-shade{fill:#B8A57A}.bk-prop .lp-glow{transition:opacity .8s}",
       ".bk-act.rep .bk-q{display:none}.bk-act.rep .bk-reply{order:-1;flex:0 0 100%}",
       ".bk-pg.in .bk-fig{animation:bkPop .7s cubic-bezier(.3,1.5,.5,1) both}.bk-pg.in .bk-fig:nth-of-type(2){animation-delay:.12s}",
       "@keyframes bkPop{from{opacity:0;transform:translateX(-50%) translateY(14%) scale(.9)}to{opacity:1;transform:translateX(-50%)}}",
@@ -838,6 +854,7 @@
     var cams = ["close", "push", "panl", "close", "panr", "low"], cam = run === 0 ? "est" : cams[(run - 1 + (i % 2)) % cams.length];
     var txt = String((p.t && (p.t[0] + " " + p.t[1])) || "");
     if (run > 0 && FEEL.test(txt)) cam = "close";
+    if (R.turns && R.turns[i] && R.turns[i].some(hands)) cam = "est";   // hands-on pages stay wide and still, so nothing drifts away from a finger
     if (land() && cam !== "est") cam = "push";   // landscape: a gentle push-in only, so nobody drifts under the text column
     if (cam === "close" || cam === "push") {
       // frame the characters: origin at their feet, as close as fits under the text card
@@ -1194,15 +1211,42 @@
   /* Cerita Mo chapters: hand-picked moments on their story pages (the chapters already have a choice, a chant and a "help Mo" page) */
   function cp(id, en) { return { k: "copy", a: "x", say: [id, en] }; }
   function fw(k) { return { k: "find", sel: '.bk-fig[data-who="' + k + '"]', say: ["Mana " + WHO[k] + "? Ketuk " + WHO[k] + "!", "Where's " + WHO[k] + "? Tap " + WHO[k] + "!"] }; }
+  // hands-on moments: drag a thing onto someone (k "drag"), tap something to make it happen (find + fx),
+  // tap the letter cards in order (k "order"); fx runs when the child has done it
+  function dr(sel, to, id, en, fx) { return { k: "drag", sel: sel, to: to, say: [id, en], fx: fx }; }
   var CHTURN = {
     0: { 1: [cp("Bangun, yuk! Regangkan badanmu tinggi-tinggi!", "Wake up! Stretch up high, like Mo!")], 8: [cp("Pura-pura makan dengan tangan kanan… nyam, nyam!", "Pretend to eat with your right hand… yum, yum!")] },
-    1: { 5: [cp("Pura-pura menyiram bunga, yuk! Ciprat, ciprat!", "Pretend to water the flowers! Splish, splash!")], 8: [fw("ais")] },
-    2: { 2: [fw("abi")], 8: [cp("Peluk dirimu erat-erat, seperti Mo memeluk Abi!", "Give yourself a big hug, like Mo hugs Abi!")] },
-    3: { 1: [{ k: "find", sel: '.bk-prop[data-k="ball"]', say: ["Cari bolanya! Ketuk, ketuk!", "Find the ball! Tap, tap!"] }, fw("adam")], 7: [cp("Tepuk tangan bersama Mo, yuk! Prok, prok, prok!", "Clap along with Mo! Clap, clap, clap!")] },
-    4: { 2: [cp("Tiup seperti angin… fuuuh!", "Blow like the wind… whooosh!")], 6: [cp("Hore! Tepuk tangan, yuk!", "Hooray! Let's clap!")] },
-    5: { 1: [cp("Tirukan suara anak kucing, yuk… meong, meong!", "Make a little kitten sound… meow, meow!")], 8: [fw("ais")] },
-    6: { 1: [fw("umi"), fw("abi")], 8: [cp("Pejamkan matamu sebentar… selamat tidur!", "Close your eyes for a moment… good night!")] }
+    1: { 5: [dr('.bk-prop[data-k="can"]', '.bk-prop[data-k="bedWilt"]', "Geser penyiramnya ke tanaman! Byur!", "Drag the watering can to the plants! Splash!", function (pg) {
+          swapProp(pg, "bedWilt", "bedBloom"); addDrops(pg, '.bk-prop[data-k="bedBloom"]'); swapFig(pg, "ais", "ais-jump-joy"); })],
+         8: [cp("Angguk-angguk kepalamu seperti Mo… iya, iya!", "Nod your head like Mo… yes, yes!")] },
+    2: { 2: [fw("abi")], 5: [dr('.bk-prop[data-k="drops"]', '.bk-fig[data-who="mo"]', "Geser airnya ke Mo! Basuh, basuh!", "Drag the water to Mo! Wash, wash!", function (pg, it) { it.classList.add("bk-gone"); var m = pg.querySelector('.bk-fig[data-who="mo"]'); if (m) { poke(m); var r = m.getBoundingClientRect(); burst(pg, r.left + r.width / 2, r.top + r.height * .3); } })],
+         8: [cp("Peluk dirimu erat-erat, seperti Mo memeluk Abi!", "Give yourself a big hug, like Mo hugs Abi!")] },
+    3: { 1: [fw("adam")], 4: [{ k: "find", sel: '.bk-prop[data-k="ball"]', say: ["Pukul bolanya! Ketuk bolanya!", "Hit the ball! Tap the ball!"], fx: function (pg, it) { it.classList.add("bk-fly"); } }],
+         7: [cp("Tepuk tangan bersama Mo, yuk! Prok, prok, prok!", "Clap along with Mo! Clap, clap, clap!")] },
+    4: { 2: [cp("Tiup seperti angin… fuuuh!", "Blow like the wind… whooosh!")],
+         6: [{ k: "order", sel: '.bk-prop[data-k="card"]', say: ["Susun kartunya! Ketuk Alif dulu, lalu Ba, Ta, Tsa, Jim.", "Put the cards in order! Tap Alif first, then Ba, Ta, Tsa, Jim."],
+               names: ["Alif", "Ba", "Ta", "Tsa", "Jim"], slots: [[30, 42], [40, 42], [50, 42], [60, 42], [70, 42]] }] },
+    5: { 1: [cp("Tirukan suara anak kucing, yuk… meong, meong!", "Make a little kitten sound… meow, meow!")],
+         4: [dr('.bk-prop[data-k="bowl"]', '.bk-fig[data-who="ais"]', "Geser mangkuknya ke anak kucing!", "Drag the bowl to the kitten!", function (pg) { swapFig(pg, "ais", "ais-hug-cat"); var a = pg.querySelector('.bk-fig[data-who="ais"]'); if (a) { var r = a.getBoundingClientRect(); burst(pg, r.left + r.width / 2, r.top + r.height * .45, 1); } })],
+         8: [cp("Elus Mimi pelan-pelan… usap, usap!", "Stroke Mimi gently… pat, pat!")] },
+    6: { 1: [fw("umi"), fw("abi")], 8: [{ k: "find", sel: '.bk-prop[data-k="lamp"]', say: ["Matikan lampunya! Ketuk lampunya.", "Turn off the lamp! Tap the lamp."], fx: function (pg) { pg.classList.add("lightsoff"); sfx("tap"); } }] }
   };
+  // what a moment changes in the picture
+  function swapFig(pg, who, fig) {
+    var f = pg.querySelector('.bk-art .bk-fig[data-who="' + who + '"]'), im = f && f.querySelector("img"); if (!im) return;
+    var n = new Image(); n.onload = function () { im.src = n.src; if (FIGAR[fig]) f.style.aspectRatio = FIGAR[fig]; poke(f); }; n.src = FIG + fig + ".webp";
+  }
+  function swapProp(pg, from, to) {
+    var q = pg.querySelector('.bk-art .bk-prop[data-k="' + from + '"]'), P = PROPS[to]; if (!q || !P) return;
+    q.setAttribute("data-k", to); q.style.aspectRatio = P[0] + "/" + P[1]; q.querySelector("svg").setAttribute("viewBox", "0 0 " + P[0] + " " + P[1]); q.querySelector("svg").innerHTML = P[2](); poke(q);
+  }
+  function addDrops(pg, sel) {
+    var q = pg.querySelector(".bk-art " + sel); if (!q) return; var d = D.createElement("div"); d.className = "bk-prop bk-rain"; d.setAttribute("data-k", "drops");
+    d.style.cssText = "left:" + q.style.left + ";bottom:calc(" + q.style.bottom + " + " + q.style.height + ");height:6%;aspect-ratio:80/60;transform:translateX(-50%)";
+    d.innerHTML = '<svg viewBox="0 0 80 60" aria-hidden="true">' + PROPS.drops[2]() + "</svg>"; q.parentNode.appendChild(d);
+  }
+  // a choice's right answer changes the picture: choice.win = [[who, pose], …]
+  function choiceWin(pg, p) { (p.choice.win || []).forEach(function (w) { swapFig(pg, w[0], w[1]); }); pg.querySelectorAll(".bk-art .bk-fig").forEach(function (f, k) { setTimeout(function () { poke(f); }, 120 * k); }); }
   function turnsOf(b) {
     if (b.ch >= 0 && CHTURN[b.ch]) return CHTURN[b.ch];
     var P = b.pages, story = [], i;
@@ -1240,6 +1284,9 @@
   /* for the voice builder: every moment prompt of a book */
   function turnLines(b, lang) { var k = lang === "en" ? 1 : 0, o = [], t = turnsOf(b); Object.keys(t).forEach(function (i) { t[i].forEach(function (x) { o.push(x.say[k]); }); }); return o; }
 
+  function hands(x) { return x.k === "drag" || x.k === "order" || !!x.fx; }
+  function onScr(el, pg) { var r = el.getBoundingClientRect(), a = pg.getBoundingClientRect(), cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+    return r.width > 10 && cx > a.left + 8 && cx < a.right - 8 && cy > a.top + 60 && cy < a.bottom - 40; }
   function seen(el, pg) {
     var r = el.getBoundingClientRect(), a = pg.getBoundingClientRect(); if (r.width < 24 || r.height < 24) return false;
     var cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
@@ -1251,11 +1298,12 @@
     if (!R || R.i !== i || !R.turns || !R.turns[i]) { if (then) then(); return; }
     var pg = R.root.querySelector(".bk-pg:not(.out)"); if (!pg || pg.querySelector(".bk-turn")) return;
     var t = null, target = null;
-    R.turns[i].some(function (x) { if (x.k === "copy") { t = x; return true; } var el = pg.querySelector(".bk-art " + x.sel); if (el && seen(el, pg)) { t = x; target = el; return true; } return false; });
+    R.turns[i].some(function (x) { if (x.k === "copy") { t = x; return true; } var el = pg.querySelector(".bk-art " + x.sel); if (el && (hands(x) ? onScr(el, pg) : seen(el, pg))) { t = x; target = el; return true; } return false; });
     if (!t) { if (then) then(); return; }
     var box = D.createElement("div"); box.className = "bk-turn"; box.setAttribute("role", "status");
     box.innerHTML = '<img src="baby-mo-poses/baby-mo-yes.webp" alt=""><div class="tx"><b>' + L("Giliranmu!", "Your turn!") + "</b><span>" + esc(T(t.say)) + "</span></div>" +
       (t.k === "copy" ? '<button class="bk-btn g bk-did">' + IC.check + L("Sudah!", "I did it!") + "</button>" : "");
+    if (t.k === "drag" || t.k === "order") box.classList.add("hands");
     pg.appendChild(box); sfx("star"); R.want = target;
     // the bubble sits at the bottom or just under the text card, wherever it hides less of the characters' faces
     // (top 45% of each figure); it never covers what the child has to find
@@ -1268,6 +1316,7 @@
           c += (ov(ft, fc) * 8 + ov(fc, fb) * 3 + ov(fb, r.bottom - pr.top)) * (f === target ? 1000 : 1) * (f.getAttribute("data-who") === "mo" ? 1.5 : 1); });
         pg.querySelectorAll(".bk-art .bk-prop").forEach(function (q) { var r = q.getBoundingClientRect(); c += Math.max(0, Math.min(r.bottom - pr.top, y + h) - Math.max(r.top - pr.top, y)) * .5; });
         if (target) { var tr = target.getBoundingClientRect(), tt = tr.top - pr.top, tb = tr.bottom - pr.top; if (Math.min(tb, y + h) > Math.max(tt, y)) c += 1e6; }
+        if (hands(t)) pg.querySelectorAll(".bk-art " + t.sel + (t.to ? ",.bk-art " + t.to : "")).forEach(function (q) { var r = q.getBoundingClientRect(); c += Math.max(0, Math.min(r.bottom - pr.top, y + h) - Math.max(r.top - pr.top, y)) * 1e4; });
         return c; }
       // try the bottom, just under the card and the spots in between; the bottom wins a tie
       var best = y0, bc = cost(y0);
@@ -1279,14 +1328,17 @@
     var done = false, hint = 0, idle = setTimeout(function () { if (!done && then) { var t2 = then; then = null; t2(); } }, 15000);   // never hold up auto page turns for long
     function ok() {
       if (done || !R || R.i !== i) return; done = true; clearTimeout(hint); clearTimeout(idle); R.want = null;
-      if (target) target.classList.remove("bk-hint");
+      if (target) target.classList.remove("bk-hint", "bk-drag");
+      if (t.fx) try { t.fx(pg, target); } catch (e) {}
       R.turnsDone = (R.turnsDone || 0) + 1; confetti(); sfx("win");
-      box.classList.add("ok"); box.innerHTML = '<img src="baby-mo-poses/baby-mo-yeyy.webp" alt=""><div class="tx"><b>' + (t.k === "find" ? L("Ketemu! Hebat!", "You found it! Great job!") : L("Hebat sekali!", "Well done!")) + "</b></div>";
+      box.classList.add("ok"); box.innerHTML = '<img src="baby-mo-poses/baby-mo-yeyy.webp" alt=""><div class="tx"><b>' + (t.k === "find" && !t.fx ? L("Ketemu! Hebat!", "You found it! Great job!") : L("Hebat sekali!", "Well done!")) + "</b></div>";
       try { W.dispatchEvent(new CustomEvent("bm:bookturn", { detail: { k: t.k, page: i } })); } catch (e) {}
       var fin = function () { setTimeout(function () { if (box.parentNode) box.classList.add("bye"); setTimeout(function () { box.remove(); }, 400); if (then) then(); }, 900); };
-      if (!muted()) sayOne(t.k === "find" ? L("Ketemu! Hebat!", "You found it! Great job!") : L("Hebat sekali!", "Well done!"), fin, true); else fin();
+      if (!muted()) sayOne(t.k === "find" && !t.fx ? L("Ketemu! Hebat!", "You found it! Great job!") : L("Hebat sekali!", "Well done!"), fin, true); else fin();
     }
     if (t.k === "copy") box.querySelector(".bk-did").onclick = function (e) { e.stopPropagation(); ok(); };
+    else if (t.k === "drag") dragTurn(pg, target, t, ok);
+    else if (t.k === "order") orderTurn(pg, t, ok);
     else {
       var onTap = function (e) { var x = e.detail || {}; if (x.page === i && target && (target.getAttribute("data-k") === x.k || target.getAttribute("data-who") === x.k)) { W.removeEventListener("bm:booktap", onTap); setTimeout(ok, 350); } };
       W.addEventListener("bm:booktap", onTap);
@@ -1294,9 +1346,44 @@
     }
   }
 
+  // drag the item onto its target (a tap on the item without moving sends it there by itself, for the littlest hands)
+  function dragTurn(pg, it, t, ok) {
+    var to = pg.querySelector(".bk-art " + t.to); if (!it || !to) return;
+    it.classList.add("bk-drag"); var st = null, moved = false;
+    var sc = function () { return it.getBoundingClientRect().width / (it.offsetWidth || 1) || 1; };
+    var hit = function () { var a = it.getBoundingClientRect(), b = to.getBoundingClientRect(), m = 24; return a.right > b.left - m && a.left < b.right + m && a.bottom > b.top - m && a.top < b.bottom + m; };
+    var land = function () {   // fly the item onto the target, then the moment is done
+      var a = it.getBoundingClientRect(), b = to.getBoundingClientRect(), k = sc(), dx = (b.left + b.width / 2 - (a.left + a.width / 2)) / k, dy = (b.top + b.height * .55 - (a.top + a.height / 2)) / k;
+      var bx = st ? st.bx : 0, by = st ? st.by : 0;
+      it.style.transition = "translate .45s cubic-bezier(.3,1.4,.5,1)"; it.style.translate = (bx + dx) + "px " + (by + dy) + "px";
+      it.onpointerdown = it.onpointermove = it.onpointerup = null; setTimeout(ok, 420);
+    };
+    it.style.touchAction = "none";
+    it.onpointerdown = function (e) { e.stopPropagation(); e.preventDefault(); var tr = (it.style.translate || "0px 0px").split(" ");
+      st = { x: e.clientX, y: e.clientY, bx: parseFloat(tr[0]) || 0, by: parseFloat(tr[1]) || 0, k: sc() }; moved = false; it.style.transition = "none"; try { it.setPointerCapture(e.pointerId); } catch (x) {} };
+    it.onpointermove = function (e) { if (!st) return; var dx = e.clientX - st.x, dy = e.clientY - st.y; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+      it.style.translate = (st.bx + dx / st.k) + "px " + (st.by + dy / st.k) + "px"; to.classList.toggle("bk-over", hit()); };
+    it.onpointerup = function () { if (!st) return; to.classList.remove("bk-over");
+      if (!moved || hit()) { st = { bx: parseFloat((it.style.translate || "0").split(" ")[0]) || 0, by: parseFloat((it.style.translate || "0px 0px").split(" ")[1]) || 0 }; land(); return; }
+      it.style.transition = "translate .35s ease"; it.style.translate = st.bx + "px " + st.by + "px"; st = null; sfx("tap"); };
+  }
+  // tap the letter cards in order; each right one flies to its place in the row
+  function orderTurn(pg, t, ok) {
+    var cards = Array.prototype.slice.call(pg.querySelectorAll(".bk-art " + t.sel)), n = 0;
+    cards.forEach(function (c, k) {
+      c.addEventListener("click", function (e) {
+        if (n >= cards.length || c.classList.contains("put")) return;
+        if (c !== cards[n]) { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); sfx("wrong"); if (!muted()) sayOne(L("Cari huruf " + t.names[n] + ", ya!", "Look for " + t.names[n] + "!")); return; }
+        c.classList.add("put"); c.style.left = t.slots[k][0] + "%"; c.style.bottom = t.slots[k][1] + "%"; c.style.transform = "translateX(-50%) rotate(0deg)";
+        if (!muted()) sayOne(t.names[k], null, true); n++;
+        if (n === cards.length) setTimeout(ok, 500);
+      });
+    });
+    cards[0].classList.add("bk-drag");
+  }
   function wire(pg, p, i) {
     var svgw = pg.querySelector(".bk-svgw"); if (svgw) svgw.addEventListener("click", function (e) { artTap(pg, e); });
-    pg.querySelectorAll(".bk-prop").forEach(function (q) { q.addEventListener("click", function (e) { poke(q); sfx("tap"); burst(pg, e.clientX, e.clientY); try { W.dispatchEvent(new CustomEvent("bm:booktap", { detail: { k: q.getAttribute("data-k"), page: R.i } })); } catch (x) {} }); });
+    pg.querySelectorAll(".bk-prop").forEach(function (q) { q.addEventListener("click", function (e) { if (!q.style.translate) poke(q); sfx("tap"); burst(pg, e.clientX, e.clientY); try { W.dispatchEvent(new CustomEvent("bm:booktap", { detail: { k: q.getAttribute("data-k"), page: R.i } })); } catch (x) {} }); });
     pg.querySelectorAll(".bk-fig").forEach(function (f) {
       f.addEventListener("click", function (e) {
         f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); sfx("correct"); burst(pg, e.clientX, e.clientY, true);
@@ -1334,7 +1421,7 @@
         if (!r) { r = D.createElement("div"); r.className = "bk-reply"; act.appendChild(r); }
         act.classList.add("rep");   // the answer takes the question's place, so the box doesn't grow over faces
         r.textContent = T(o.r);
-        if (o.ok) { btn.classList.add("right"); sfx("win"); confetti(); act.querySelectorAll(".bk-opt").forEach(function (x) { x.disabled = true; });
+        if (o.ok) { btn.classList.add("right"); sfx("win"); confetti(); choiceWin(pg, p); act.querySelectorAll(".bk-opt").forEach(function (x) { x.disabled = true; });
           sayOne(T(o.r), function () { autoNext(i, 1); }); }
         else { btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake"); sfx("wrong"); sayOne(T(o.r)); }
       };
@@ -1459,7 +1546,8 @@
     });
     Object.keys(UI).forEach(function (u) { add(UI[u], "Buku Cerita Mo · " + u); });
     // "Giliranmu!" moments: the chapters' prompts and the praise after any moment
-    Object.keys(CHTURN).forEach(function (ch) { Object.keys(CHTURN[ch]).forEach(function (i) { CHTURN[ch][i].forEach(function (x) { add(x.say, "Buku Cerita Mo bab " + (+ch + 1) + " · giliranmu / your turn"); }); }); });
+    Object.keys(CHTURN).forEach(function (ch) { Object.keys(CHTURN[ch]).forEach(function (i) { CHTURN[ch][i].forEach(function (x) { add(x.say, "Buku Cerita Mo bab " + (+ch + 1) + " · giliranmu / your turn");
+      (x.names || []).forEach(function (n) { add([n, n], "Buku Cerita Mo · nama huruf / letter name"); add(["Cari huruf " + n + ", ya!", "Look for " + n + "!"], "Buku Cerita Mo · susun kartu / card order"); }); }); }); });
     add(["Ketemu! Hebat!", "You found it! Great job!"], "Buku Cerita · giliranmu berhasil / your turn done"); add(["Hebat sekali!", "Well done!"], "Buku Cerita · giliranmu berhasil / your turn done");
     return out;
   }
