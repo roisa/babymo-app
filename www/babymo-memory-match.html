@@ -827,6 +827,7 @@ html[data-bm-theme="classic"] .mm-more small{color:rgba(255,255,255,.65)}
 /* level choice lives on the play card; the separate "Pilih level lain" row is gone */
 #mm-more{display:none!important}
 .mp-wrap{position:relative;width:100%;align-self:stretch;margin:0 0 12px}
+@media (min-width:760px){.mp-wrap{margin:0 auto 12px}}   /* iPad: the play button sits in the centred column, not against the left edge */
 .mp-wrap>.mm-play{margin:0!important}
 .mp-wrap #mp-s{visibility:hidden}
 .mp-lvl{position:absolute;transform:translateY(-50%);display:inline-flex;align-items:center;gap:2px;min-height:28px;padding:2px 7px 2px 10px;border-radius:999px;cursor:pointer;

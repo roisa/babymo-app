@@ -1413,5 +1413,14 @@ window.addEventListener("pageshow",function(e){ if(e.persisted) onWake(); });
   if(document.readyState!=='loading') fitHero(); else document.addEventListener('DOMContentLoaded',fitHero);
 })();
 </script>
+<script>
+/* a pill's verse label (e.g. "Qur'an 80:24–27") is hidden when it would cut the pill's own label ("Refl…") */
+(function () {
+  function fit() { document.querySelectorAll(".hm-pill").forEach(function (p) { var b = p.querySelector("b"), s = p.querySelector("small"); if (!b || !s) return;
+    s.style.display = ""; if (getComputedStyle(s).display === "none") return; if (b.scrollWidth > b.clientWidth + 1) s.style.display = "none"; }); }
+  addEventListener("load", fit); addEventListener("resize", fit); setTimeout(fit, 600); setTimeout(fit, 2000);
+  try { new MutationObserver(function () { requestAnimationFrame(fit); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
+})();
+</script>
 </body>
 </html>
