@@ -119,11 +119,11 @@
         { k: "story", bg: "living", fx: 40, floor: 93, cast: [["umi-hug-mo", 50, 32, "umi"]], star: [14, 62], cheer: 1,
           t: ["Hore! Berkat bantuanmu, Mo membaca doa dengan suara yang indah. Umi memeluk Mo erat-erat.", "Hooray! Thanks to you, Mo read the du'as so beautifully. Umi gives Mo a big hug."],
           s: ["Hore! Mo bisa! Umi memeluk Mo.", "Hooray! Mo did it! Umi hugs Mo."] },
-        { k: "story", bg: "kitchen", fx: 50, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 71, floor: 77, cast: [["mo-thanks", 52.6, 33, "mo"], ["umi-offer", 43, 45, "umi", 0, 1, 90]], props: [["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [86, 40],
+        { k: "story", bg: "kitchen", fx: 50, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 71, floor: 77, cast: [["mo-thanks", 52.6, 33, "mo"], ["umi-offer", 43, 45, "umi", 0, 1, 90]], props: [["chair", 52.6, 14, 26], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [86, 40],
           t: ["Sarapan sudah siap! Sebelum makan, Mo membaca doa:", "Breakfast is ready! Before eating, Mo says:"],
           s: ["Sarapan! Mo membaca doa:", "Breakfast! Mo says:"],
           ar: { a: "بِسْمِ اللَّهِ", m: ["Dengan nama Allah.", "In the name of Allah."] } },
-        { k: "story", bg: "kitchen", fx: 52, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 71, floor: 77, cast: [["mo-pose07", 52.6, 33, "mo"]], props: [["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [12, 56],
+        { k: "story", bg: "kitchen", fx: 52, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 71, floor: 77, cast: [["mo-pose07", 52.6, 33, "mo"]], props: [["chair", 52.6, 14, 26], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [12, 56],
           t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
           s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
         { k: "story", bg: "living", fx: 22, floor: 93, cast: [["umi-cheer", 36, 45, "umi"], ["mo-yeyy", 70, 30, "mo"]], star: [84, 34],
@@ -220,6 +220,15 @@
       h += '<path d="M' + f[0] + " " + f[1] + "V" + (f[1] - fh - 1) + "M" + n[0] + " " + n[1] + "V" + (n[1] - nh - 1) + '" stroke="#C9D0DC" stroke-width="3" stroke-linecap="round"/>';
       return h; }],
     // a plate of nasi goreng with a fried egg (Selamat Pagi breakfast)
+    // a kids' chair seen from the front, behind the table: Mo sits on its seat (seat top at y 76 of 180), legs on the floor
+    chair: [100, 180, function (c) { c = c || ["#F4789C", "#C94F76", "#F2A23A", "#C97A1E", "#A98BEA", "#7D62C9"];
+      return '<defs><linearGradient id="chL" x1="0" x2="1"><stop offset="0" stop-color="' + c[3] + '"/><stop offset=".45" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></linearGradient><linearGradient id="chB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[4] + '"/><stop offset="1" stop-color="' + c[5] + '"/></linearGradient></defs>' +
+        '<ellipse cx="50" cy="178" rx="46" ry="4" fill="#3A2A40" opacity=".18"/>' +
+        '<path d="M14 14Q14 4 26 4H74Q86 4 86 14V60H78V22Q78 14 70 14H30Q22 14 22 22V60H14Z" fill="url(#chB)"/><path d="M20 9Q26 7 34 7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>' +
+        '<rect x="14" y="56" width="8" height="24" fill="' + c[5] + '"/><rect x="78" y="56" width="8" height="24" fill="' + c[5] + '"/>' +
+        '<path d="M20 90L14 176Q14 179 18 179H22Q25 179 25 176L29 90Z" fill="url(#chL)"/><path d="M80 90L86 176Q86 179 82 179H78Q75 179 75 176L71 90Z" fill="url(#chL)"/>' +
+        '<path d="M30 90L32 162Q32 165 35 165H37Q39 165 39 162L38 90ZM70 90L68 162Q68 165 65 165H63Q61 165 61 162L62 90Z" fill="' + c[3] + '" opacity=".8"/>' +
+        '<path d="M8 76Q8 72 14 72H86Q92 72 92 76V86Q92 92 86 92H14Q8 92 8 86Z" fill="' + c[1] + '"/><path d="M10 74Q10 71 16 71H84Q90 71 90 74V79H10Z" fill="' + c[0] + '"/><path d="M16 74H60" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>'; }],
     rice: [120, 56, function () { return '<defs><radialGradient id="rcR" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#F2B661"/><stop offset="1" stop-color="#C9792E"/></radialGradient></defs>' +
         '<ellipse cx="60" cy="44" rx="56" ry="11" fill="#E6EBF3"/><ellipse cx="60" cy="41" rx="50" ry="9" fill="#fff"/><path d="M22 40C24 18 44 10 60 10S96 18 98 40Z" fill="url(#rcR)"/>' +
         '<g fill="#E9A04F" opacity=".8"><circle cx="40" cy="30" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="74" cy="26" r="2"/><circle cx="84" cy="34" r="2"/><circle cx="62" cy="32" r="2"/></g>' +
@@ -254,32 +263,43 @@
   function duvet(q, p) {
     var B = BEDS[q[1]]; if (!B) return "";
     var zc = SCN[p.bg] || {}, bz = p.bz || zc.z || 1, by = p.by != null ? p.by : 50, PW = 3840, PH = 2160;
-    var mx = q[2] / 100 * PW, cuff = q[3], hw = q[4] || 70, x0 = B.l - 24, x1 = B.r + 24, y0 = cuff - 30, y1 = B.f + 46, yb = B.b + 10;
-    var c = B.c, id = "dv" + q[1];
-    function ty(x, off) { var d = Math.abs(x - mx), g = d < hw ? 1 : d < hw + 64 ? 0.5 + 0.5 * Math.cos(Math.PI * (d - hw) / 64) : 0; return yb - (yb - cuff) * g + off * (0.55 + 0.45 * g); }
-    function edge(off, mv) { var d = "", N = 26, prev = null;
-      for (var i = 0; i <= N; i++) { var x = B.l - 6 + (B.r + 6 - B.l + 6) * i / N, y = ty(x, off) + ((i === 0 || i === N) ? 5 : 0);
-        if (!prev) d += (mv === false ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
-        else d += " Q" + ((prev[0] + x) / 2).toFixed(1) + " " + ((prev[1] + y) / 2 - 3).toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1);
-        prev = [x, y]; }
-      return d; }
-    function back(off) { var d = "", N = 26; for (var i = N; i >= 0; i--) { var x = B.l - 6 + (B.r + 6 - B.l + 6) * i / N; d += " L" + x.toFixed(1) + " " + (ty(x, off) + ((i === 0 || i === N) ? 5 : 0)).toFixed(1); } return d; }
-    var hem = B.f + 34, body = edge(0) + " L" + (B.r + 8) + " " + (hem - 10) + " Q" + (B.r + 8) + " " + hem + " " + (B.r - 6) + " " + hem + " Q" + ((B.l + B.r) / 2) + " " + (hem + 8) + " " + (B.l + 6) + " " + hem + " Q" + (B.l - 8) + " " + hem + " " + (B.l - 8) + " " + (hem - 10) + " Z";
-    var pat = '<pattern id="' + id + 'P" patternUnits="userSpaceOnUse" width="52" height="52" patternTransform="translate(' + mx.toFixed(0) + ' ' + cuff + ')"><rect width="52" height="52" fill="' + c[0] + '"/><path d="M0 0L52 52M52 0L0 52" stroke="' + c[1] + '" stroke-width="1.8" stroke-dasharray="3.4 3.4" opacity=".7"/>' +
-      '<path transform="translate(26 26) scale(1.15)" d="M0-10.5l2.1 4.6 5 .5-3.7 3.4 1 4.9L0 0.4-4.4 2.9l1-4.9-3.7-3.4 5-.5Z" fill="' + c[2] + '"/><circle cx="0" cy="0" r="3.4" fill="' + c[3] + '"/><circle cx="52" cy="0" r="3.4" fill="' + c[3] + '"/><circle cx="0" cy="52" r="3.4" fill="' + c[3] + '"/><circle cx="52" cy="52" r="3.4" fill="' + c[3] + '"/></pattern>';
-    var te = (B.f - cuff) / (hem - cuff);
-    var defs = "<defs>" + pat + '<linearGradient id="' + id + 'S" gradientUnits="userSpaceOnUse" x1="0" y1="' + cuff + '" x2="0" y2="' + hem + '"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="' + (te * .35).toFixed(3) + '" stop-color="#fff" stop-opacity="0"/><stop offset="' + (te - .03).toFixed(3) + '" stop-color="#fff" stop-opacity=".14"/><stop offset="' + te.toFixed(3) + '" stop-color="#fff" stop-opacity=".3"/><stop offset="' + (te + .05).toFixed(3) + '" stop-color="' + c[4] + '" stop-opacity=".32"/><stop offset="1" stop-color="' + c[4] + '" stop-opacity=".58"/></linearGradient>' +
-      '<linearGradient id="' + id + 'C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#E9E1FA"/></linearGradient></defs>';
-    var folds = '<g fill="none" stroke="' + c[4] + '" stroke-linecap="round" opacity=".28">' +
-      '<path stroke-width="6" d="M' + (mx - hw * 0.45) + " " + (cuff + 44) + " Q" + (mx - hw * 0.6) + " " + (yb + 30) + " " + (mx - hw * 0.9) + " " + (B.f - 6) + '"/>' +
-      '<path stroke-width="5" d="M' + (mx + hw * 0.4) + " " + (cuff + 46) + " Q" + (mx + hw * 0.62) + " " + (yb + 34) + " " + (mx + hw * 1.0) + " " + (B.f - 4) + '"/>' +
-      '</g><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4" d="M' + (B.l + 2) + " " + (B.f - 2) + " Q" + ((B.l + B.r) / 2) + " " + (B.f + 6) + " " + (B.r - 2) + " " + (B.f - 2) + '"/>' +
-      '<path fill="none" stroke="' + c[4] + '" stroke-width="4" stroke-linecap="round" opacity=".3" d="M' + (B.l + 60) + " " + (hem - 4) + " Q" + (B.l + 90) + " " + (B.f + 14) + " " + (B.l + 120) + " " + (hem - 2) + " M" + (B.r - 150) + " " + (hem - 2) + " Q" + (B.r - 120) + " " + (B.f + 12) + " " + (B.r - 86) + " " + (hem - 4) + '"/>';
-    var svg = defs + '<path d="' + body + '" fill="url(#' + id + 'P)"/><path d="' + body + '" fill="url(#' + id + 'S)"/>' + folds +
-      '<path d="' + edge(22) + back(30).replace(/^ L/, " L") + ' Z" fill="' + c[4] + '" opacity=".25"/>' +
-      '<path d="' + edge(0) + back(22) + ' Z" fill="url(#' + id + 'C)"/>' +
-      '<path d="' + edge(15) + '" fill="none" stroke="#FFD36B" stroke-width="2.6" stroke-dasharray="1.2 7" stroke-linecap="round"/>' +
-      '<path d="' + edge(4) + '" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 60 160 900" opacity=".8"/>';
+    var mx = q[2] / 100 * PW, cuff = q[3], hw = q[4] || 70, yb = B.b + 12, L = B.l - 8, Rr = B.r + 8, hemY = B.f + 30;
+    var x0 = B.l - 40, x1 = B.r + 40, y0 = cuff - 40, y1 = hemY + 50, c = B.c, id = "dv" + q[1] + Math.round(mx);
+    function bump(x) { return Math.exp(-Math.pow(Math.abs(x - mx) / (hw * 1.18), 2.4)); }
+    // the soft top edge: a body-shaped rise over Mo, a lazy wave elsewhere (no stiff scallops)
+    function ty(x, off) { var g = bump(x); return yb - (yb - cuff) * g + 2.6 * Math.sin(x / 41 + 0.7) + 1.6 * Math.sin(x / 17) * (1 - g) + off * (0.6 + 0.4 * g); }
+    function hy(x) { var u = x - B.l, v = B.r - x; return hemY + 5 * Math.sin(u / 47) + 3 * Math.sin(u / 19 + 2) + 20 * Math.exp(-Math.pow(u / 46, 2)) + 20 * Math.exp(-Math.pow(v / 46, 2)); }
+    function line(fn, a0, a1, mv) { var d = "", N = 48; for (var i = 0; i <= N; i++) { var x = a0 + (a1 - a0) * i / N; d += (i || mv === false ? " L" : "M") + x.toFixed(1) + " " + fn(x).toFixed(1); } return d; }
+    function edge(off) { return line(function (x) { return ty(x, off); }, L, Rr); }
+    function back(off) { return line(function (x) { return ty(x, off); }, Rr, L, false); }
+    var th = function (x) { return 22 + 8 * bump(x) + 2 * Math.sin(x / 23); };
+    var cuffBot = line(function (x) { return ty(x, 0) + th(x); }, Rr, L, false);
+    var body = edge(0) + " Q" + (Rr + 10) + " " + ((yb + hemY) / 2) + " " + (Rr + 6) + " " + hy(Rr).toFixed(1) + line(hy, Rr, L, false) + " Q" + (L - 10) + " " + ((yb + hemY) / 2) + " " + L + " " + ty(L, 0).toFixed(1) + " Z";
+    var te = (B.f - cuff) / (y1 - cuff);
+    var pat = '<pattern id="' + id + 'P" patternUnits="userSpaceOnUse" width="56" height="56" patternTransform="translate(' + mx.toFixed(0) + " " + cuff + ') rotate(4)"><rect width="56" height="56" fill="' + c[0] + '"/><path d="M0 0L56 56M56 0L0 56" stroke="' + c[1] + '" stroke-width="1.6" opacity=".35"/>' +
+      '<path transform="translate(28 28) scale(1.1)" d="M0-10.5l2.1 4.6 5 .5-3.7 3.4 1 4.9L0 0.4-4.4 2.9l1-4.9-3.7-3.4 5-.5Z" fill="' + c[2] + '" opacity=".9"/><circle cx="0" cy="0" r="3" fill="' + c[3] + '" opacity=".8"/><circle cx="56" cy="0" r="3" fill="' + c[3] + '" opacity=".8"/><circle cx="0" cy="56" r="3" fill="' + c[3] + '" opacity=".8"/><circle cx="56" cy="56" r="3" fill="' + c[3] + '" opacity=".8"/></pattern>';
+    var defs = "<defs>" + pat + '<filter id="' + id + 'B" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><filter id="' + id + 'b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>' +
+      '<clipPath id="' + id + 'K"><path d="' + body + '"/></clipPath>' +
+      '<linearGradient id="' + id + 'S" gradientUnits="userSpaceOnUse" x1="0" y1="' + cuff + '" x2="0" y2="' + y1 + '"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="' + (te * .45).toFixed(3) + '" stop-color="#fff" stop-opacity="0"/><stop offset="' + (te - .04).toFixed(3) + '" stop-color="#fff" stop-opacity=".16"/><stop offset="' + (te + .02).toFixed(3) + '" stop-color="#fff" stop-opacity=".2"/><stop offset="' + (te + .12).toFixed(3) + '" stop-color="' + c[4] + '" stop-opacity=".3"/><stop offset="1" stop-color="' + c[4] + '" stop-opacity=".55"/></linearGradient>' +
+      '<linearGradient id="' + id + 'X" gradientUnits="userSpaceOnUse" x1="' + L + '" y1="0" x2="' + Rr + '" y2="0"><stop offset="0" stop-color="' + c[4] + '" stop-opacity=".3"/><stop offset=".12" stop-color="' + c[4] + '" stop-opacity="0"/><stop offset=".88" stop-color="' + c[4] + '" stop-opacity="0"/><stop offset="1" stop-color="' + c[4] + '" stop-opacity=".34"/></linearGradient>' +
+      '<linearGradient id="' + id + 'C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".6" stop-color="#F6F1FC"/><stop offset="1" stop-color="#DCD3EE"/></linearGradient></defs>';
+    var mid = (yb + B.f) / 2, k = hw * 0.85;
+    // soft shapes inside the quilt, clipped to it: knees lump in front of Mo, sagging folds to the corners, the rolled front edge
+    var soft = '<g clip-path="url(#' + id + 'K)">' +
+      '<ellipse cx="' + (mx + 10) + '" cy="' + (mid + 4) + '" rx="' + (k * 1.25) + '" ry="26" fill="#fff" opacity=".16" filter="url(#' + id + 'B)"/>' +
+      '<ellipse cx="' + (mx + 14) + '" cy="' + (mid + 30) + '" rx="' + (k * 1.2) + '" ry="14" fill="' + c[4] + '" opacity=".2" filter="url(#' + id + 'B)"/>' +
+      '<g fill="none" stroke-linecap="round" filter="url(#' + id + 'b)">' +
+      '<path stroke="' + c[4] + '" stroke-opacity=".22" stroke-width="9" d="M' + (mx - k) + " " + (cuff + 40) + " C" + (mx - k * 1.3) + " " + (yb + 20) + " " + (B.l + 110) + " " + (B.f - 10) + " " + (B.l + 50) + " " + (hemY + 18) + '"/>' +
+      '<path stroke="#fff" stroke-opacity=".16" stroke-width="7" d="M' + (mx - k + 12) + " " + (cuff + 44) + " C" + (mx - k * 1.3 + 14) + " " + (yb + 24) + " " + (B.l + 126) + " " + (B.f - 6) + " " + (B.l + 70) + " " + (hemY + 18) + '"/>' +
+      '<path stroke="' + c[4] + '" stroke-opacity=".2" stroke-width="9" d="M' + (mx + k) + " " + (cuff + 42) + " C" + (mx + k * 1.4) + " " + (yb + 22) + " " + (B.r - 120) + " " + (B.f - 8) + " " + (B.r - 54) + " " + (hemY + 18) + '"/>' +
+      '<path stroke="' + c[4] + '" stroke-opacity=".16" stroke-width="7" d="M' + (mx + k * 2.1) + " " + (yb + 6) + " Q" + (mx + k * 2.4) + " " + (B.f - 4) + " " + (mx + k * 2.2) + " " + (hemY + 10) + '"/>' +
+      '<path stroke="#fff" stroke-opacity=".32" stroke-width="8" d="' + line(function (x) { return B.f - 3 + 4 * Math.sin((x - B.l) / 47); }, B.l + 14, B.r - 14) + '"/>' +
+      '<path stroke="' + c[4] + '" stroke-opacity=".22" stroke-width="10" d="' + line(function (x) { return B.f + 12 + 4 * Math.sin((x - B.l) / 47); }, B.l + 20, B.r - 20) + '"/></g>' +
+      '<path d="' + line(function (x) { return ty(x, 0) + th(x); }, L, Rr) + line(function (x) { return ty(x, 0) + th(x) + 16; }, Rr, L, false) + ' Z" fill="' + c[4] + '" opacity=".26" filter="url(#' + id + 'b)"/></g>';
+    var svg = defs + '<path d="' + body + '" fill="url(#' + id + 'P)"/><path d="' + body + '" fill="url(#' + id + 'S)"/><path d="' + body + '" fill="url(#' + id + 'X)"/>' + soft +
+      '<path d="' + edge(0) + cuffBot + ' Z" fill="url(#' + id + 'C)"/>' +
+      '<path d="' + line(function (x) { return ty(x, 0) + th(x) - 3; }, L + 10, Rr - 10) + '" fill="none" stroke="#C9BEE6" stroke-width="2.4" opacity=".7"/>' +
+      '<path d="' + line(function (x) { return ty(x, 3); }, mx - hw * 1.3, mx + hw * 0.9) + '" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85" filter="url(#' + id + 'b)"/>';
     var top = by * (1 - bz) + bz * 100 * y0 / PH, bot = by * (1 - bz) + bz * 100 * y1 / PH;
     var lx = bgX(p, (x0 + x1) / 2 / PW * 100);
     return '<div class="bk-dvl"><div class="bk-duvet" style="left:' + lx + "%;bottom:" + (100 - bot).toFixed(2) + "%;height:" + (bot - top).toFixed(2) + "%;aspect-ratio:" + (x1 - x0) + "/" + (y1 - y0) + '"><svg viewBox="' + x0 + " " + y0 + " " + (x1 - x0) + " " + (y1 - y0) + '" aria-hidden="true" style="overflow:visible">' + svg + "</svg></div></div>";
