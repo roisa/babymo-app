@@ -96,10 +96,10 @@
       sticker: { id: "pagi-ceria", name: ["Pagi Ceria", "Happy Morning"], c1: "#FFD34D", c2: "#FF8A3D" },
       pages: [
         { k: "cover", bg: "bedroom", fx: 56, floor: 88, cast: [["mo-pj", 50, 36, "mo"]] },
-        { k: "story", bg: "bedroom", fx: 42, bz: 1.8, by: 70, bgx: 1, fg: "quilt", fgcut: 78, floor: 71, cast: [["mo-wake-sit", 44, 20, "mo"]], star: [16, 52],
+        { k: "story", bg: "bedroom", fx: 42, bz: 1.8, by: 70, bgx: 1, fg: "quilt", fgcut: 78, floor: 71, cast: [["mo-wake-sit", 44, 20, "mo"]], props: [["duvet", "pink", 44, 1428, 64, 0, 0, 2]], star: [16, 52],
           t: ["Kukuruyuk! Matahari mengintip dari jendela kamar. Baby Mo membuka mata pelan-pelan.", "Cock-a-doodle-doo! The sun peeks in through the window. Baby Mo slowly opens his eyes."],
           s: ["Kukuruyuk! Mo bangun.", "Cock-a-doodle-doo! Mo wakes up."] },
-        { k: "chant", bg: "bedroom", fx: 42, bz: 1.8, by: 62, bgx: 1, fg: "quilt", fgcut: 84.4, floor: 77.4, cast: [["mo-pose12", 45, 25, "mo"]], star: [86, 86],
+        { k: "chant", bg: "bedroom", fx: 42, bz: 1.8, by: 62, bgx: 1, fg: "quilt", fgcut: 84.4, floor: 77.4, cast: [["mo-pose12", 45, 25, "mo"]], props: [["duvet", "pink", 45, 1408, 70, 0, 0, 2]], star: [86, 86],
           t: ["Sebelum turun dari kasur, Mo ingat pesan Umi: bangun tidur, baca doa dulu!", "Before getting out of bed, Mo remembers what Umi says: when you wake up, say a du'a first!"],
           s: ["Bangun tidur, baca doa dulu!", "Wake up, say a du'a first!"],
           ar: { a: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", m: ["Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami.", "All praise to Allah who revived us after death."] },
@@ -246,7 +246,46 @@
     var q = c[7], P = q && PROPS[q[0]]; if (!P) return "";
     return '<div class="bk-hold" style="left:' + (c[4] ? 100 - q[1] : q[1]) + "%;top:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translate(-50%,-50%) rotate(" + (c[4] ? -(q[4] || 0) : (q[4] || 0)) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5]) + "</svg></div>";
   }
+  /* a Dreamtime-style quilt tucked over someone in one of the bedroom picture's beds (owner, 24 Dec 2026: "Mo on bed feels weird").
+     q = ["duvet", bed, x (picture %), cuff y (picture px of 2160), half width (px), 0, 0, 2]; drawn in picture pixels so it
+     sits exactly on that bed's mattress at any zoom; flag 2 = over the in-bed figure but behind anyone standing in front. */
+  var BEDS = { pink: { l: 1452, r: 1928, b: 1436, f: 1518, c: ["#F59AC0", "#FFC2DB", "#fff", "#FFE6F1", "#B8487C"] },
+    green: { l: 2082, r: 2615, b: 1424, f: 1497, c: ["#7462E6", "#9C8DF7", "#FFD36B", "#FFF3D6", "#2A1C86"] } };
+  function duvet(q, p) {
+    var B = BEDS[q[1]]; if (!B) return "";
+    var zc = SCN[p.bg] || {}, bz = p.bz || zc.z || 1, by = p.by != null ? p.by : 50, PW = 3840, PH = 2160;
+    var mx = q[2] / 100 * PW, cuff = q[3], hw = q[4] || 70, x0 = B.l - 24, x1 = B.r + 24, y0 = cuff - 30, y1 = B.f + 46, yb = B.b + 10;
+    var c = B.c, id = "dv" + q[1];
+    function ty(x, off) { var d = Math.abs(x - mx), g = d < hw ? 1 : d < hw + 64 ? 0.5 + 0.5 * Math.cos(Math.PI * (d - hw) / 64) : 0; return yb - (yb - cuff) * g + off * (0.55 + 0.45 * g); }
+    function edge(off, mv) { var d = "", N = 26, prev = null;
+      for (var i = 0; i <= N; i++) { var x = B.l - 6 + (B.r + 6 - B.l + 6) * i / N, y = ty(x, off) + ((i === 0 || i === N) ? 5 : 0);
+        if (!prev) d += (mv === false ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+        else d += " Q" + ((prev[0] + x) / 2).toFixed(1) + " " + ((prev[1] + y) / 2 - 3).toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1);
+        prev = [x, y]; }
+      return d; }
+    function back(off) { var d = "", N = 26; for (var i = N; i >= 0; i--) { var x = B.l - 6 + (B.r + 6 - B.l + 6) * i / N; d += " L" + x.toFixed(1) + " " + (ty(x, off) + ((i === 0 || i === N) ? 5 : 0)).toFixed(1); } return d; }
+    var hem = B.f + 34, body = edge(0) + " L" + (B.r + 8) + " " + (hem - 10) + " Q" + (B.r + 8) + " " + hem + " " + (B.r - 6) + " " + hem + " Q" + ((B.l + B.r) / 2) + " " + (hem + 8) + " " + (B.l + 6) + " " + hem + " Q" + (B.l - 8) + " " + hem + " " + (B.l - 8) + " " + (hem - 10) + " Z";
+    var pat = '<pattern id="' + id + 'P" patternUnits="userSpaceOnUse" width="52" height="52" patternTransform="translate(' + mx.toFixed(0) + ' ' + cuff + ')"><rect width="52" height="52" fill="' + c[0] + '"/><path d="M0 0L52 52M52 0L0 52" stroke="' + c[1] + '" stroke-width="1.8" stroke-dasharray="3.4 3.4" opacity=".7"/>' +
+      '<path transform="translate(26 26) scale(1.15)" d="M0-10.5l2.1 4.6 5 .5-3.7 3.4 1 4.9L0 0.4-4.4 2.9l1-4.9-3.7-3.4 5-.5Z" fill="' + c[2] + '"/><circle cx="0" cy="0" r="3.4" fill="' + c[3] + '"/><circle cx="52" cy="0" r="3.4" fill="' + c[3] + '"/><circle cx="0" cy="52" r="3.4" fill="' + c[3] + '"/><circle cx="52" cy="52" r="3.4" fill="' + c[3] + '"/></pattern>';
+    var te = (B.f - cuff) / (hem - cuff);
+    var defs = "<defs>" + pat + '<linearGradient id="' + id + 'S" gradientUnits="userSpaceOnUse" x1="0" y1="' + cuff + '" x2="0" y2="' + hem + '"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="' + (te * .35).toFixed(3) + '" stop-color="#fff" stop-opacity="0"/><stop offset="' + (te - .03).toFixed(3) + '" stop-color="#fff" stop-opacity=".14"/><stop offset="' + te.toFixed(3) + '" stop-color="#fff" stop-opacity=".3"/><stop offset="' + (te + .05).toFixed(3) + '" stop-color="' + c[4] + '" stop-opacity=".32"/><stop offset="1" stop-color="' + c[4] + '" stop-opacity=".58"/></linearGradient>' +
+      '<linearGradient id="' + id + 'C" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#E9E1FA"/></linearGradient></defs>';
+    var folds = '<g fill="none" stroke="' + c[4] + '" stroke-linecap="round" opacity=".28">' +
+      '<path stroke-width="6" d="M' + (mx - hw * 0.45) + " " + (cuff + 44) + " Q" + (mx - hw * 0.6) + " " + (yb + 30) + " " + (mx - hw * 0.9) + " " + (B.f - 6) + '"/>' +
+      '<path stroke-width="5" d="M' + (mx + hw * 0.4) + " " + (cuff + 46) + " Q" + (mx + hw * 0.62) + " " + (yb + 34) + " " + (mx + hw * 1.0) + " " + (B.f - 4) + '"/>' +
+      '</g><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4" d="M' + (B.l + 2) + " " + (B.f - 2) + " Q" + ((B.l + B.r) / 2) + " " + (B.f + 6) + " " + (B.r - 2) + " " + (B.f - 2) + '"/>' +
+      '<path fill="none" stroke="' + c[4] + '" stroke-width="4" stroke-linecap="round" opacity=".3" d="M' + (B.l + 60) + " " + (hem - 4) + " Q" + (B.l + 90) + " " + (B.f + 14) + " " + (B.l + 120) + " " + (hem - 2) + " M" + (B.r - 150) + " " + (hem - 2) + " Q" + (B.r - 120) + " " + (B.f + 12) + " " + (B.r - 86) + " " + (hem - 4) + '"/>';
+    var svg = defs + '<path d="' + body + '" fill="url(#' + id + 'P)"/><path d="' + body + '" fill="url(#' + id + 'S)"/>' + folds +
+      '<path d="' + edge(22) + back(30).replace(/^ L/, " L") + ' Z" fill="' + c[4] + '" opacity=".25"/>' +
+      '<path d="' + edge(0) + back(22) + ' Z" fill="url(#' + id + 'C)"/>' +
+      '<path d="' + edge(15) + '" fill="none" stroke="#FFD36B" stroke-width="2.6" stroke-dasharray="1.2 7" stroke-linecap="round"/>' +
+      '<path d="' + edge(4) + '" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 60 160 900" opacity=".8"/>';
+    var top = by * (1 - bz) + bz * 100 * y0 / PH, bot = by * (1 - bz) + bz * 100 * y1 / PH;
+    var lx = bgX(p, (x0 + x1) / 2 / PW * 100);
+    return '<div class="bk-dvl"><div class="bk-duvet" style="left:' + lx + "%;bottom:" + (100 - bot).toFixed(2) + "%;height:" + (bot - top).toFixed(2) + "%;aspect-ratio:" + (x1 - x0) + "/" + (y1 - y0) + '"><svg viewBox="' + x0 + " " + y0 + " " + (x1 - x0) + " " + (y1 - y0) + '" aria-hidden="true" style="overflow:visible">' + svg + "</svg></div></div>";
+  }
   function prop(q, p) {
+    if (q[0] === "duvet") return duvet(q, p);
     if (p && p.bgx) { q = q.slice(); q[1] = bgX(p, q[1]); }
     if (q[0] === "icon" && q[6] === "bub") return '<div class="bk-prop bk-bub" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + (q[3] * 1.5) + '%;aspect-ratio:1.15"><img src="' + q[5] + '" alt=""></div>';
     if (q[0] === "icon") return '<img class="bk-prop" src="' + q[5] + '" alt="" style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:1;transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)">';
@@ -481,7 +520,7 @@
       ".bk-end .stk.thumb{position:relative;width:150px;height:188px;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(60,30,0,.6)}.bk-end .stk.thumb .ok{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:#10A765;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}.bk-end .stk.thumb .ok svg{width:24px;height:24px}",
       "html[data-theme='dark'] .bk-quote{background:rgba(16,167,101,.16);color:#D8C8B8}",
       ".bk-quote.fold{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;position:relative;padding:0 30px 0 10px;border:solid transparent;border-width:8px 0}.bk-quote.fold::after{content:'';position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:.55}.bk-quote.fold.open{display:block;-webkit-line-clamp:unset}.bk-quote.fold.open::after{transform:rotate(-135deg);margin-top:-2px}",
-      ".bk-bg{position:absolute;inset:0;background-size:cover;transform-origin:50% 86%;animation:bkKen 16s ease-in-out infinite alternate}.bk-fg{pointer-events:none;background-repeat:no-repeat}",
+      ".bk-bg{position:absolute;inset:0;background-size:cover;transform-origin:50% 86%;animation:bkKen 16s ease-in-out infinite alternate}.bk-fg{pointer-events:none;background-repeat:no-repeat}.bk-dvl{position:absolute;inset:0;pointer-events:none;transform-origin:50% 86%;animation:bkKen 16s ease-in-out infinite alternate}.bk-duvet{position:absolute;transform:translateX(-50%);filter:drop-shadow(0 -2px 3px rgba(40,20,80,.25))}.bk-duvet svg{width:100%;height:100%;display:block}.night .bk-duvet{filter:drop-shadow(0 -2px 3px rgba(0,0,0,.35)) brightness(.78) saturate(.85)}",
       "@keyframes bkKen{from{transform:scale(1.02)}to{transform:scale(1.08)}}",
       ".bk-prop{position:absolute;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}.bk-prop svg{width:100%;height:100%;display:block;overflow:visible;filter:blur(.3px) saturate(.92)}.bk-bub{transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#EDEBFF);box-shadow:0 4px 14px rgba(20,10,60,.35);display:flex;align-items:center;justify-content:center;filter:none;opacity:.94}.bk-bub img{height:62%;width:auto}.bk-bub::before,.bk-bub::after{content:'';position:absolute;border-radius:50%;background:#F4F2FF;box-shadow:0 2px 6px rgba(20,10,60,.3)}.bk-bub::before{width:20%;height:17%;left:44%;bottom:-16%}.bk-bub::after{width:11%;height:9.5%;left:49%;bottom:-31%}.bk-prop[data-k=net] svg{transform:perspective(520px) rotateY(34deg);transform-origin:50% 100%}",
       ".bk-night{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,20,70,.72),rgba(30,26,90,.5) 60%,rgba(20,16,60,.55));pointer-events:none}",
@@ -638,7 +677,7 @@
       "html[data-theme='dark'] .bk-hook{background:rgba(255,179,122,.12);color:#F3DCC8}html[data-theme='dark'] details.bk-hook summary{color:#FFB37A}",
       "@media (min-width:600px){.bk-cvw .bk-act.cov{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bk-cvw .bk-act.cov .bk-cont,.bk-cvw .bk-act.cov .bk-setc{grid-column:1/-1;justify-self:center}.bk-cvw .bk-act.cov .bk-cont{justify-self:stretch}}",
       "@media (max-height:700px){.bk-cvw{gap:9px}.bk-cvw .bk-title{font-size:25px}.bk-cvw .bk-act.cov .bk-btn{min-height:50px;font-size:16px}.bk-cvw .bk-cover{padding:10px 12px 9px}}",
-      "@media (prefers-reduced-motion:reduce){.bk-art,.bk-bg,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i,.bk-wv i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
+      "@media (prefers-reduced-motion:reduce){.bk-art,.bk-bg,.bk-dvl,.bk-fig img,.bk-star,.bk-arrow.pulse,.bk-mic,.bk-eq i,.bk-wv i{animation:none!important}.bk-pg.in,.bk-pg.out{animation-duration:.01s!important}}"
     ];
     /* .bk.dk (a night-time book, e.g. from Dreamtime) uses the dark-theme look in any theme */
     rules = rules.concat(rules.filter(function (r) { return r.indexOf("html[data-theme='dark'] ") === 0; }).map(function (r) {
@@ -1088,8 +1127,9 @@
       if (c[5]) { front += h; h = h0; }
     });
     if (typeof fgH === "string") h += fgH;
+    (p.props || []).forEach(function (q) { if (q[7] === 2) h += prop(q, p); });
     h += front;
-    (p.props || []).forEach(function (q) { if (q[7]) h += prop(q, p); });
+    (p.props || []).forEach(function (q) { if (q[7] && q[7] !== 2) h += prop(q, p); });
     if (lk) h += '<div class="bk-grain" aria-hidden="true"></div>';
     h = '<div class="bk-art">' + h + "</div>";
     if (p.k !== "cover") h = '<div class="bk-artc">' + h + "</div>";   // clips the camera's zoom (in a spread the text page sits beside it)
