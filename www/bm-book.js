@@ -126,7 +126,7 @@
         { k: "story", bg: "kitchen", fx: 52, bz: 1.25, by: 80, bgx: 1, fg: "table2", fgcut: 69, floor: 73, cast: [["mo-pose07", 52.6, 24.5, "mo"]], props: [["chairT", 52.6, 14, 28.2], ["rice", 52.4, 32, 4.2, 0, 0, 0, 1]], star: [12, 56],
           t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
           s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
-        { k: "story", bg: "living", fx: 22, floor: 93, cast: [["umi-cheer", 36, 45, "umi"], ["mo-yeyy", 70, 30, "mo"]], star: [84, 34],
+        { k: "story", bg: "living", fx: 22, floor: 93, cast: [["umi-cheer", 36, 45, "umi"], ["mo-yeyy", 70, 27, "mo"]], star: [84, 34],
           t: ["“Setiap pagi adalah hadiah dari Allah,” kata Umi. “Terima kasih, ya Allah, untuk pagi yang indah!” seru Mo.", "“Every morning is a gift from Allah,” says Umi. “Thank you, Allah, for this beautiful morning!” Mo cheers."],
           s: ["“Terima kasih, ya Allah!” seru Mo.", "“Thank you, Allah!” Mo cheers."] },
         { k: "parent", title: ["Pagi Bersama Doa", "Mornings with Du'a"],
