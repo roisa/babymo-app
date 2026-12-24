@@ -198,18 +198,27 @@
       for (var x = 12; x < 50; x += 6) h += '<path d="M' + x + ' 8V72"/>';
       for (var y = 14; y < 70; y += 6) h += '<path d="M6 ' + y + 'H54"/>';
       return h + '</g><ellipse cx="30" cy="40" rx="24" ry="32" fill="none" stroke="url(#rkF)" stroke-width="5.5"/><ellipse cx="24" cy="24" rx="5" ry="9" fill="#fff" opacity=".35" transform="rotate(-20 24 24)"/>'; }],
-    // white court lines painted on the lawn, seen in perspective (behind the figures)
-    court: [400, 60, function () { return '<g fill="none" stroke="#fff" stroke-linejoin="round" opacity=".92"><path d="M70 6H330L398 56H2Z" stroke-width="3.2"/><path d="M110 6 64 56M290 6 336 56" stroke-width="2.4"/>' +
-        '<path d="M46 32H354" stroke-width="2.6"/><path d="M200 32V56" stroke-width="2.4"/></g><path d="M70 6H330L398 56H2Z" fill="#fff" opacity=".06"/>'; }],
-    // a watering can the child drags onto the flower bed (Kebun Ais)
-    can: [120, 90, function () { return '<defs><linearGradient id="wcB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD8FF"/><stop offset="1" stop-color="#2F9BE0"/></linearGradient></defs>' +
-        '<ellipse cx="58" cy="86" rx="40" ry="4" fill="#000" opacity=".15"/><path d="M86 52 116 22l3 4-26 34z" fill="#2F9BE0"/><ellipse cx="117" cy="23" rx="6" ry="8" transform="rotate(40 117 23)" fill="#1C7FC4"/>' +
-        '<path d="M26 40h62l-4 44H30z" fill="url(#wcB)"/><rect x="22" y="34" width="70" height="9" rx="4.5" fill="#1C7FC4"/><path d="M36 34C36 6 78 6 78 34" fill="none" stroke="#1C7FC4" stroke-width="7" stroke-linecap="round"/>' +
-        '<path d="M36 50h10v26h-6z" fill="#fff" opacity=".35"/><circle cx="60" cy="62" r="8" fill="#FFD84D"/><circle cx="60" cy="62" r="3.5" fill="#FF8A3D"/>'; }],
-    // a little bedside lamp: tap it and the room goes dark (Cerita Mo chapter 7)
-    lamp: [70, 110, function () { return '<defs><radialGradient id="lpG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>' +
-        '<circle class="lp-glow" cx="35" cy="34" r="34" fill="url(#lpG)"/><path class="lp-shade" d="M16 12h38l10 38H6z" fill="#FFD77A" stroke="#E8A93A" stroke-width="2"/><rect x="31" y="50" width="8" height="40" rx="3" fill="#C98A4B"/>' +
-        '<ellipse cx="35" cy="96" rx="22" ry="8" fill="#A86A33"/><ellipse cx="35" cy="93" rx="22" ry="7" fill="#C98A4B"/>'; }],
+    // a kids' tennis court seen from the side, net built in (so court and net always line up):
+    // blue surface with a green apron, white lines, the net slanting from the far sideline to the near one
+    court: [400, 100, function () {
+      var P = function (u, v) { return [((90 + 280 * u) * (1 - v) + (4 + 392 * u) * v).toFixed(1), (30 + v * 64).toFixed(1)]; };
+      var pt = function (u, v) { return P(u, v).join(" "); }, ln = function (a, b, c, d, w) { return '<path d="M' + pt(a, b) + "L" + pt(c, d) + '" stroke="#fff" stroke-width="' + (w || 2.4) + '" stroke-linecap="round"/>'; };
+      var h = '<defs><linearGradient id="ctS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FA6E0"/><stop offset="1" stop-color="#3F7FCB"/></linearGradient>' +
+        '<linearGradient id="ctA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC46E"/><stop offset="1" stop-color="#5DAE55"/></linearGradient></defs>';
+      h += '<path d="M' + pt(-.05, -.1) + "L" + pt(1.05, -.1) + "L" + pt(1.05, 1.08) + "L" + pt(-.05, 1.08) + 'Z" fill="url(#ctA)"/>';   // grass apron
+      h += '<path d="M' + pt(0, 0) + "L" + pt(1, 0) + "L" + pt(1, 1) + "L" + pt(0, 1) + 'Z" fill="url(#ctS)"/>';
+      h += ln(0, 0, 1, 0, 2) + ln(0, 1, 1, 1, 3) + ln(0, 0, 0, 1, 2.6) + ln(1, 0, 1, 1, 2.6) + ln(0, .12, 1, .12, 1.6) + ln(0, .88, 1, .88, 2.2) +   // outline + doubles alleys
+        ln(.25, .12, .25, .88, 2) + ln(.75, .12, .75, .88, 2) + ln(.25, .5, .75, .5, 2);   // service lines + centre line
+      // the net: posts just outside the sidelines, taller nearer the viewer
+      var f = P(.5, -.05), n = P(.5, 1.05), fh = 11, nh = 24;
+      h += '<path d="M' + f[0] + " " + (+f[1] + 1) + "L" + n[0] + " " + (+n[1] + 1) + "L" + (n[0] - 14) + " " + (+n[1] + 4) + "L" + (f[0] - 6) + " " + (+f[1] + 2) + 'Z" fill="#000" opacity=".14"/>';   // its shadow
+      h += '<path d="M' + f[0] + " " + f[1] + "L" + n[0] + " " + n[1] + "L" + n[0] + " " + (n[1] - nh) + "L" + f[0] + " " + (f[1] - fh) + 'Z" fill="#2A3442" opacity=".55"/>';
+      for (var k = 1; k < 12; k++) { var t = k / 12, x = (+f[0] + (n[0] - f[0]) * t).toFixed(1), yb = (+f[1] + (n[1] - f[1]) * t), hh = fh + (nh - fh) * t;
+        h += '<path d="M' + x + " " + yb.toFixed(1) + "V" + (yb - hh).toFixed(1) + '" stroke="#fff" stroke-width=".7" opacity=".6"/>'; }
+      for (var r = 1; r < 4; r++) { var q = r / 4; h += '<path d="M' + f[0] + " " + (f[1] - fh * q).toFixed(1) + "L" + n[0] + " " + (n[1] - nh * q).toFixed(1) + '" stroke="#fff" stroke-width=".7" opacity=".6"/>'; }
+      h += '<path d="M' + f[0] + " " + (f[1] - fh) + "L" + n[0] + " " + (n[1] - nh) + '" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
+      h += '<path d="M' + f[0] + " " + f[1] + "V" + (f[1] - fh - 1) + "M" + n[0] + " " + n[1] + "V" + (n[1] - nh - 1) + '" stroke="#C9D0DC" stroke-width="3" stroke-linecap="round"/>';
+      return h; }],
     // the little step stool a child stands on at the sink
     stool: [120, 70, function () { return '<defs><linearGradient id="stT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E7EF"/></linearGradient></defs>' +
       '<path d="M8 24L14 68H34L38 34H82L86 68H106L112 24Z" fill="#F4F6FA"/><path d="M38 34H82L86 68" fill="none" stroke="#C9D0DC" stroke-width="3"/>' +
