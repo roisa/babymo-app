@@ -9,7 +9,7 @@ window.BM_BOOKS = {
     gameName: ["Kebun Ais", "Ais's Garden"], icon: "icons/games/kebun-ais.svg",
     sticker: { id: "jari-hijau", name: ["Jari Hijau", "Green Thumb"], c1: "#86EFAC", c2: "#16A34A" },
     pages: [
-      { k: "cover", bg: "garden", fx: 50, floor: 66, cast: [["ais-watering-can", 36, 22, "ais"], ["mo-wave", 68, 27, "mo"]], props: [["bedBloom", 50, 30, 9]] },
+      { k: "cover", bg: "garden", fx: 50, floor: 88, cast: [["ais-watering-can", 32, 29, "ais"], ["mo-wave", 70, 36, "mo"]], props: [["bedBloom", 51, 9, 11]] },
       { k: "story", bg: "garden", fx: 74, floor: 88, cast: [["ais-wave-hello", 34, 27, "ais"]], props: [["bedWilt", 72, 18, 10]], star: [88, 40],
         t: ["Pagi itu cerah sekali. Ais berlari ke kebun kecilnya di depan rumah. “Halo, bunga-bungaku!”", "It's a sunny morning. Ais runs to her little garden in front of the house. “Hello, my flowers!”"],
         s: ["Ais ke kebun. “Halo, bunga!”", "Ais runs to the garden. “Hello, flowers!”"] },
@@ -53,7 +53,7 @@ window.BM_BOOKS = {
     gameName: ["Wudhu", "Wudu"], icon: "icons/games/wudhu.svg",
     sticker: { id: "wudhu-segar", name: ["Wudhu Segar", "Fresh Wudu"], c1: "#7DD3FC", c2: "#0284C7" },
     pages: [
-      { k: "cover", bg: "mosque", fx: 50, floor: 74, cast: [["abi-wave-hello", 34, 38, "abi"], ["mo-wave", 66, 23, "mo"]] },
+      { k: "cover", bg: "mosque", fx: 50, floor: 90, cast: [["abi-wave-hello", 34, 52, "abi"], ["mo-wave", 66, 33, "mo"]] },
       { k: "story", bg: "living", fx: 30, floor: 92, cast: [["abi-tie-shoes", 34, 30, "abi"], ["mo-wow", 72, 27, "mo"]], star: [86, 44],
         t: ["Terdengar suara azan dari masjid. Abi memakai sepatu dan bersiap pergi sholat.", "The call to prayer rings out from the mosque. Abi puts on his shoes, ready to go and pray."],
         s: ["Azan! Abi siap ke masjid.", "The call to prayer! Abi gets ready."] },
@@ -96,7 +96,7 @@ window.BM_BOOKS = {
     gameName: ["Forehand Beat", "Forehand Beat"], icon: "icons/games/forehand-beat.svg",
     sticker: { id: "juara-sportif", name: ["Juara Sportif", "Good Sport"], c1: "#93C5FD", c2: "#F97316" },
     pages: [
-      { k: "cover", bg: "yard", fx: 62, floor: 66, cast: [["adam-tennis-hold-ball", 36, 28, "adam"], ["mo-yes", 68, 24, "mo"]] },
+      { k: "cover", bg: "yard", fx: 62, floor: 88, cast: [["adam-tennis-hold-ball", 31, 42, "adam"], ["mo-yes", 73, 35, "mo"]], props: [["court", 50, 1, 22]] },
       { k: "story", bg: "yard", fx: 62, floor: 88, cast: [["adam-tennis-hit-forehand", 40, 31, "adam"], ["mo-wow", 78, 27, "mo"]], props: [["court", 50, 2, 20], ["ball", 70, 58, 3]], star: [14, 40],
         t: ["Sore hari, Kak Adam latihan tenis di halaman. Duk! Duk! Bolanya memantul tinggi.", "In the afternoon, Kak Adam practises tennis in the yard. Bonk! Bonk! The ball bounces high."],
         s: ["Duk! Duk! Kak Adam main tenis.", "Bonk! Bonk! Kak Adam plays tennis."] },
@@ -137,7 +137,7 @@ window.BM_BOOKS = {
     gameName: ["Huruf Hijaiyah", "Hijaiyah Letters"], icon: "icons/games/huruf-hijaiyah.svg",
     sticker: { id: "sahabat-huruf", name: ["Sahabat Huruf", "Letter Friend"], c1: "#C4B5FD", c2: "#17A86B" },
     pages: [
-      { k: "cover", bg: "playroom", fx: 50, floor: 72, cast: [["mo-yes", 50, 26, "mo"]],
+      { k: "cover", bg: "playroom", fx: 50, floor: 90, cast: [["mo-yes", 50, 36, "mo"]],
         props: [["card", 22, 36, 7, -8, "ا", "#17A86B"], ["card", 78, 38, 7, 8, "ب", "#7B61FF"]] },
       { k: "story", bg: "playroom", fx: 50, floor: 85, cast: [["mo-pose06", 74, 22, "mo"]], star: [86, 34],
         props: [["card", 15, 15, 6, 0, "ا", "#17A86B"], ["card", 26, 15, 6, 0, "ب", "#7B61FF"], ["card", 38, 15, 6, 0, "ت", "#FF6FA3"], ["card", 49, 15, 6, 0, "ث", "#E88A00", 1], ["card", 60, 15, 6, 0, "ج", "#16A3E0", 1]],
@@ -185,7 +185,7 @@ window.BM_BOOKS = {
     gameName: ["Sahabat Hewan", "Animal Friends"], icon: "icons/games/sahabat-hewan.svg",
     sticker: { id: "sayang-hewan", name: ["Sayang Hewan", "Animal Friend"], c1: "#FDBA74", c2: "#EC4899" },
     pages: [
-      { k: "cover", bg: "pets", fx: 60, floor: 68, cast: [["ais-hug-kitten", 38, 20, "ais"], ["mo-wave", 66, 24, "mo"]] },
+      { k: "cover", bg: "pets", fx: 60, floor: 88, cast: [["ais-hug-kitten", 34, 27, "ais"], ["mo-wave", 68, 36, "mo"]] },
       { k: "story", bg: "pets", fx: 76, floor: 88, cast: [["ais-surprised", 34, 27, "ais"], ["mo-wow", 68, 27, "mo"]], star: [88, 46],
         t: ["Meong... meong... Ada suara kecil dari depan pintu. Mo dan Ais pelan-pelan mengintip.", "Meow... meow... There's a tiny sound by the front door. Mo and Ais take a careful peek."],
         s: ["Meong! Suara apa itu?", "Meow! What's that sound?"] },
@@ -229,7 +229,7 @@ window.BM_BOOKS = {
     gameName: ["Dreamtime", "Dreamtime"], icon: "icons/games/dreamtime.svg",
     sticker: { id: "mimpi-indah", name: ["Mimpi Indah", "Sweet Dreams"], c1: "#FDE68A", c2: "#6366F1" },
     pages: [
-      { k: "cover", bg: "bedroom", fx: 56, floor: 76, night: 1, cast: [["mo-pj", 50, 30, "mo"]] },
+      { k: "cover", bg: "bedroom", fx: 56, floor: 88, night: 1, cast: [["mo-pj", 50, 36, "mo"]] },
       { k: "story", bg: "living", fx: 46, floor: 93, night: 1, cast: [["abi-arms-open-welcome", 24, 46, "abi"], ["umi-welcome", 52, 45, "umi"], ["mo-pj", 80, 24, "mo"]], star: [88, 40],
         t: ["Langit sudah gelap. Bulan dan bintang bersinar. Satu pekan ini seru sekali!", "The sky is dark. The moon and stars are shining. What a wonderful week it has been!"],
         s: ["Sudah malam. Bulan bersinar.", "It's night. The moon is shining."] },
