@@ -10,7 +10,7 @@
      - same-origin static → cache-first (fast), refreshed in background.
      - cross-origin (fonts) → opportunistic cache.
    ============================================================ */
-const CACHE = "babymo-games-v503";
+const CACHE = "babymo-games-v504";
 
 const SHELL = [
   "/mo-jingle/babymo-v1.mp3", "/mo-jingle/bismillah-v1.mp3",
@@ -44,6 +44,8 @@ const SHELL = [
   "/book/fig/mo-pj.webp",
   "/book/fig/mo-pose03.webp",
   "/book/fig/mo-pose12.webp",
+  "/book/fig/mo-pose07.webp",
+  "/book/bg/kitchen-table-mask.png",
   "/book/fig/mo-pose24.webp",
   "/book/fig/mo-thanks.webp",
   "/book/fig/mo-wave.webp",

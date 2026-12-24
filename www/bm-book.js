@@ -76,7 +76,7 @@
   /* where each figure meets the ground, as fractions of its picture width: [planted-foot centre, width, both-feet centre, width]
      (measured from the alpha of the bottom 2.5% / 8% of each cutout). AIR lifts a mid-jump pose off the floor (fraction of its
      height) with a lighter shadow below; NOSH figures sit in bed and cast no floor shadow. */
-  var FOOT = {"umi-dua-kneel":[0.51,0.97,0.51,0.97],"abi-hug-mo":[0.48,0.97,0.48,0.97],"mo-pose23":[0.51,0.97,0.51,0.97],"mo-pose06":[0.39,0.97,0.39,0.97],"abi-arms-open-welcome":[0.48,0.47,0.48,0.47],"abi-dua-mat-kneel":[0.52,0.58,0.53,0.92],"abi-idea-point-stand":[0.53,0.69,0.53,0.69],"abi-kneel-arms-open":[0.48,0.54,0.49,0.59],"abi-thumbs-up-stand":[0.44,0.88,0.44,0.88],"abi-tie-shoes":[0.53,0.7,0.58,0.81],"abi-wave-hello":[0.47,0.76,0.47,0.76],"adam-clap-cheer":[0.5,0.54,0.5,0.56],"adam-crouch-pat":[0.38,0.57,0.38,0.58],"adam-give-ball":[0.46,0.87,0.46,0.87],"adam-high-five-mo":[0.47,0.87,0.47,0.87],"adam-kneel-talk":[0.4,0.26,0.34,0.69],"adam-offer":[0.56,0.69,0.56,0.69],"adam-proud-hands-hips":[0.57,0.84,0.57,0.84],"adam-tennis-hit-forehand":[0.41,0.82,0.41,0.83],"adam-tennis-hold-ball":[0.51,0.9,0.48,0.96],"adam-tennis-win-fist":[0.41,0.3,0.41,0.3],"ais-cheer-fist":[0.45,0.77,0.45,0.77],"ais-heart-hands-smile":[0.59,0.61,0.59,0.61],"ais-hug-cat":[0.46,0.71,0.45,0.76],"ais-hug-kitten":[0.5,0.69,0.51,0.89],"ais-idea-point":[0.49,0.65,0.49,0.65],"ais-jump-joy":[0.42,0.15,0.53,0.41],"ais-sad-tears":[0.64,0.65,0.58,0.8],"ais-surprised":[0.5,0.58,0.5,0.58],"ais-think-question":[0.53,0.77,0.53,0.77],"ais-watering-can":[0.8,0.26,0.48,0.95],"ais-wave-hello":[0.48,0.62,0.48,0.62],"mo-idea":[0.45,0.64,0.45,0.64],"mo-ok":[0.51,0.64,0.51,0.64],"mo-pj":[0.54,0.63,0.54,0.63],"mo-pose03":[0.54,0.32,0.6,0.44],"mo-pose12":[0.51,0.56,0.51,0.73],"mo-pose24":[0.52,0.51,0.52,0.51],"mo-sleep-lie":[0.89,0.12,0.84,0.18],"mo-takbir-mat":[0.51,0.95,0.5,1.0],"mo-thanks":[0.58,0.63,0.58,0.63],"mo-w01-niat-c":[0.49,0.35,0.58,0.6],"mo-w05-wajah-c":[0.52,0.35,0.62,0.64],"mo-w10-doa-c":[0.49,0.35,0.58,0.6],"mo-wake-sit":[0.63,0.14,0.54,0.9],"mo-wave":[0.41,0.7,0.41,0.7],"mo-wow":[0.43,0.77,0.43,0.77],"mo-yes":[0.43,0.51,0.43,0.51],"mo-yeyy":[0.56,0.33,0.53,0.4],"umi-cheer":[0.48,0.5,0.47,0.52],"umi-dua":[0.5,0.54,0.51,0.72],"umi-explain":[0.35,0.61,0.35,0.61],"umi-hold-quran":[0.47,0.56,0.49,0.6],"umi-hug-mo":[0.48,0.97,0.49,0.97],"umi-offer":[0.52,0.51,0.49,0.59],"umi-think":[0.45,0.64,0.52,0.79],"umi-wave":[0.55,0.47,0.5,0.58],"umi-welcome":[0.49,0.49,0.47,0.55]};
+  var FOOT = {"mo-pose07":[0.5,0.97,0.5,0.97],"umi-dua-kneel":[0.51,0.97,0.51,0.97],"abi-hug-mo":[0.48,0.97,0.48,0.97],"mo-pose23":[0.51,0.97,0.51,0.97],"mo-pose06":[0.39,0.97,0.39,0.97],"abi-arms-open-welcome":[0.48,0.47,0.48,0.47],"abi-dua-mat-kneel":[0.52,0.58,0.53,0.92],"abi-idea-point-stand":[0.53,0.69,0.53,0.69],"abi-kneel-arms-open":[0.48,0.54,0.49,0.59],"abi-thumbs-up-stand":[0.44,0.88,0.44,0.88],"abi-tie-shoes":[0.53,0.7,0.58,0.81],"abi-wave-hello":[0.47,0.76,0.47,0.76],"adam-clap-cheer":[0.5,0.54,0.5,0.56],"adam-crouch-pat":[0.38,0.57,0.38,0.58],"adam-give-ball":[0.46,0.87,0.46,0.87],"adam-high-five-mo":[0.47,0.87,0.47,0.87],"adam-kneel-talk":[0.4,0.26,0.34,0.69],"adam-offer":[0.56,0.69,0.56,0.69],"adam-proud-hands-hips":[0.57,0.84,0.57,0.84],"adam-tennis-hit-forehand":[0.41,0.82,0.41,0.83],"adam-tennis-hold-ball":[0.51,0.9,0.48,0.96],"adam-tennis-win-fist":[0.41,0.3,0.41,0.3],"ais-cheer-fist":[0.45,0.77,0.45,0.77],"ais-heart-hands-smile":[0.59,0.61,0.59,0.61],"ais-hug-cat":[0.46,0.71,0.45,0.76],"ais-hug-kitten":[0.5,0.69,0.51,0.89],"ais-idea-point":[0.49,0.65,0.49,0.65],"ais-jump-joy":[0.42,0.15,0.53,0.41],"ais-sad-tears":[0.64,0.65,0.58,0.8],"ais-surprised":[0.5,0.58,0.5,0.58],"ais-think-question":[0.53,0.77,0.53,0.77],"ais-watering-can":[0.8,0.26,0.48,0.95],"ais-wave-hello":[0.48,0.62,0.48,0.62],"mo-idea":[0.45,0.64,0.45,0.64],"mo-ok":[0.51,0.64,0.51,0.64],"mo-pj":[0.54,0.63,0.54,0.63],"mo-pose03":[0.54,0.32,0.6,0.44],"mo-pose12":[0.51,0.56,0.51,0.73],"mo-pose24":[0.52,0.51,0.52,0.51],"mo-sleep-lie":[0.89,0.12,0.84,0.18],"mo-takbir-mat":[0.51,0.95,0.5,1.0],"mo-thanks":[0.58,0.63,0.58,0.63],"mo-w01-niat-c":[0.49,0.35,0.58,0.6],"mo-w05-wajah-c":[0.52,0.35,0.62,0.64],"mo-w10-doa-c":[0.49,0.35,0.58,0.6],"mo-wake-sit":[0.63,0.14,0.54,0.9],"mo-wave":[0.41,0.7,0.41,0.7],"mo-wow":[0.43,0.77,0.43,0.77],"mo-yes":[0.43,0.51,0.43,0.51],"mo-yeyy":[0.56,0.33,0.53,0.4],"umi-cheer":[0.48,0.5,0.47,0.52],"umi-dua":[0.5,0.54,0.51,0.72],"umi-explain":[0.35,0.61,0.35,0.61],"umi-hold-quran":[0.47,0.56,0.49,0.6],"umi-hug-mo":[0.48,0.97,0.49,0.97],"umi-offer":[0.52,0.51,0.49,0.59],"umi-think":[0.45,0.64,0.52,0.79],"umi-wave":[0.55,0.47,0.5,0.58],"umi-welcome":[0.49,0.49,0.47,0.55]};
   /* which way a pose turns (1 = towards the right of the picture, -1 = left). With two or more people on a page, a pose turned
      away from the others is mirrored so they face each other (not when the page says right/left hand, not umi-hold-quran). */
   var FACE = {"adam-clap-cheer": 1, "adam-crouch-pat": 1, "adam-give-ball": 1, "adam-kneel-talk": 1, "adam-tennis-hit-forehand": 1, "ais-cheer-fist": 1, "ais-idea-point": 1,
@@ -88,10 +88,10 @@
       var want = c[1] < mid ? 1 : -1; if (f === want) return c; c = c.slice(); c[4] = 1; return c; });
   }
   var AIR = {"ais-jump-joy": .06}, NOSH = {"mo-sleep-lie": 1, "mo-wake-sit": 1, "mo-bed-wave": 1, "mo-bed-dua": 1, "mo-bed-sleep": 1};
-  var FIGAR = {"umi-dua-kneel":"245/398","abi-hug-mo":"272/461","mo-pose23":"310/521","mo-pose06":"321/483","abi-arms-open-welcome":"458/640","abi-dua-mat-kneel":"426/507","abi-idea-point-stand":"334/639","abi-kneel-arms-open":"390/436","abi-thumbs-up-stand":"216/587","abi-tie-shoes":"223/436","abi-wave-hello":"295/619","adam-clap-cheer":"402/640","adam-crouch-pat":"466/597","adam-give-ball":"274/619","adam-high-five-mo":"571/601","adam-kneel-talk":"452/597","adam-offer":"350/640","adam-proud-hands-hips":"352/640","adam-tennis-hit-forehand":"534/587","adam-tennis-hold-ball":"325/640","adam-tennis-win-fist":"405/606","ais-cheer-fist":"347/625","ais-heart-hands-smile":"299/613","ais-hug-cat":"372/489","ais-hug-kitten":"295/451","ais-idea-point":"349/640","ais-jump-joy":"388/557","ais-sad-tears":"278/500","ais-surprised":"320/640","ais-think-question":"315/582","ais-watering-can":"328/498","ais-wave-hello":"402/601","mo-idea":"313/601","mo-ok":"312/609","mo-pj":"189/360","mo-pose03":"308/596","mo-pose12":"308/479","mo-pose24":"319/600","mo-takbir-mat":"552/504","mo-thanks":"316/606","mo-w01-niat-c":"263/590","mo-w05-wajah-c":"262/590","mo-w10-doa-c":"263/590","mo-wake-sit":"401/502","mo-sleep-lie":"344/415","mo-bed-wave":"374/500","mo-bed-dua":"308/493","mo-bed-sleep":"364/499","mo-wave":"310/602","mo-wow":"281/605","mo-yes":"390/613","mo-yeyy":"401/590","umi-cheer":"240/596","umi-dua":"203/595","umi-explain":"311/600","umi-hold-quran":"197/593","umi-hug-mo":"279/352","umi-offer":"202/587","umi-think":"252/607","umi-wave":"222/585","umi-welcome":"244/594"};
+  var FIGAR = {"umi-dua-kneel":"245/398","abi-hug-mo":"272/461","mo-pose23":"310/521","mo-pose06":"321/483","abi-arms-open-welcome":"458/640","abi-dua-mat-kneel":"426/507","abi-idea-point-stand":"334/639","abi-kneel-arms-open":"390/436","abi-thumbs-up-stand":"216/587","abi-tie-shoes":"223/436","abi-wave-hello":"295/619","adam-clap-cheer":"402/640","adam-crouch-pat":"466/597","adam-give-ball":"274/619","adam-high-five-mo":"571/601","adam-kneel-talk":"452/597","adam-offer":"350/640","adam-proud-hands-hips":"352/640","adam-tennis-hit-forehand":"534/587","adam-tennis-hold-ball":"325/640","adam-tennis-win-fist":"405/606","ais-cheer-fist":"347/625","ais-heart-hands-smile":"299/613","ais-hug-cat":"372/489","ais-hug-kitten":"295/451","ais-idea-point":"349/640","ais-jump-joy":"388/557","ais-sad-tears":"278/500","ais-surprised":"320/640","ais-think-question":"315/582","ais-watering-can":"328/498","ais-wave-hello":"402/601","mo-idea":"313/601","mo-ok":"312/609","mo-pj":"189/360","mo-pose03":"308/596","mo-pose12":"308/479","mo-pose07":"335/600","mo-pose24":"319/600","mo-takbir-mat":"552/504","mo-thanks":"316/606","mo-w01-niat-c":"263/590","mo-w05-wajah-c":"262/590","mo-w10-doa-c":"263/590","mo-wake-sit":"401/502","mo-sleep-lie":"344/415","mo-bed-wave":"374/500","mo-bed-dua":"308/493","mo-bed-sleep":"364/499","mo-wave":"310/602","mo-wow":"281/605","mo-yes":"390/613","mo-yeyy":"401/590","umi-cheer":"240/596","umi-dua":"203/595","umi-explain":"311/600","umi-hold-quran":"197/593","umi-hug-mo":"279/352","umi-offer":"202/587","umi-think":"252/607","umi-wave":"222/585","umi-welcome":"244/594"};
   var BOOKS = {
     0: {
-      id: "pagi", title: ["Selamat Pagi, Mo!", "Good Morning, Mo!"], game: "doa-harian", task: "read", url: "babymo-doa-harian.html",
+      id: "pagi", look: 1, title: ["Selamat Pagi, Mo!", "Good Morning, Mo!"], game: "doa-harian", task: "read", url: "babymo-doa-harian.html",
       gameName: ["Doa Harian", "Daily Du'as"], icon: "icons/games/doa-harian.svg",
       sticker: { id: "pagi-ceria", name: ["Pagi Ceria", "Happy Morning"], c1: "#FFD34D", c2: "#FF8A3D" },
       pages: [
@@ -99,7 +99,7 @@
         { k: "story", bg: "bedroom", fx: 42, bz: 1.8, by: 70, bgx: 1, fg: "quilt", fgcut: 78, floor: 71, cast: [["mo-wake-sit", 44, 20, "mo"]], star: [16, 52],
           t: ["Kukuruyuk! Matahari mengintip dari jendela kamar. Baby Mo membuka mata pelan-pelan.", "Cock-a-doodle-doo! The sun peeks in through the window. Baby Mo slowly opens his eyes."],
           s: ["Kukuruyuk! Mo bangun.", "Cock-a-doodle-doo! Mo wakes up."] },
-        { k: "chant", bg: "bedroom", fx: 62, floor: 79, cast: [["mo-pj", 26, 24, "mo"]], star: [86, 86],
+        { k: "chant", bg: "bedroom", fx: 42, bz: 1.8, by: 62, bgx: 1, fg: "quilt", fgcut: 84.4, floor: 77.4, cast: [["mo-pose12", 45, 25, "mo"]], star: [86, 86],
           t: ["Sebelum turun dari kasur, Mo ingat pesan Umi: bangun tidur, baca doa dulu!", "Before getting out of bed, Mo remembers what Umi says: when you wake up, say a du'a first!"],
           s: ["Bangun tidur, baca doa dulu!", "Wake up, say a du'a first!"],
           ar: { a: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", m: ["Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami.", "All praise to Allah who revived us after death."] },
@@ -119,14 +119,14 @@
         { k: "story", bg: "living", fx: 40, floor: 93, cast: [["umi-hug-mo", 50, 32, "umi"]], star: [14, 62], cheer: 1,
           t: ["Hore! Berkat bantuanmu, Mo membaca doa dengan suara yang indah. Umi memeluk Mo erat-erat.", "Hooray! Thanks to you, Mo read the du'as so beautifully. Umi gives Mo a big hug."],
           s: ["Hore! Mo bisa! Umi memeluk Mo.", "Hooray! Mo did it! Umi hugs Mo."] },
-        { k: "story", bg: "kitchen", fx: 52, floor: 94, cast: [["umi-offer", 30, 45, "umi"], ["mo-yes", 70, 27, "mo"]], star: [86, 40],
+        { k: "story", bg: "kitchen", fx: 50, bz: 1.25, by: 80, bgx: 1, fg: "table", fgcut: 71, floor: 77, cast: [["mo-thanks", 56, 33, "mo"], ["umi-offer", 43, 45, "umi", 0, 1, 90]], props: [["rice", 56.5, 32, 4.2, 0, 0, 0, 1]], star: [86, 40],
           t: ["Sarapan sudah siap! Sebelum makan, Mo membaca doa:", "Breakfast is ready! Before eating, Mo says:"],
           s: ["Sarapan! Mo membaca doa:", "Breakfast! Mo says:"],
           ar: { a: "بِسْمِ اللَّهِ", m: ["Dengan nama Allah.", "In the name of Allah."] } },
-        { k: "story", bg: "kitchen", fx: 36, floor: 94, cast: [["mo-pose24", 54, 27, "mo"]], star: [12, 56],
+        { k: "story", bg: "kitchen", fx: 52, bz: 1.25, by: 80, bgx: 1, fg: "table", fgcut: 71, floor: 77, cast: [["mo-pose07", 56, 33, "mo"]], props: [["rice", 56.5, 32, 4.2, 0, 0, 0, 1]], star: [12, 56],
           t: ["Hap! Nasi goreng buatan Umi enak sekali. Mo makan dengan tangan kanan, pelan-pelan.", "Yum! Umi's fried rice is so tasty. Mo eats with the right hand, nice and slow."],
           s: ["Hap! Enak sekali!", "Yum! So tasty!"] },
-        { k: "story", bg: "garden", fx: 50, floor: 88, cast: [["umi-cheer", 32, 45, "umi"], ["mo-yeyy", 68, 30, "mo"]], star: [84, 34],
+        { k: "story", bg: "living", fx: 22, floor: 93, cast: [["umi-cheer", 36, 45, "umi"], ["mo-yeyy", 70, 30, "mo"]], star: [84, 34],
           t: ["“Setiap pagi adalah hadiah dari Allah,” kata Umi. “Terima kasih, ya Allah, untuk pagi yang indah!” seru Mo.", "“Every morning is a gift from Allah,” says Umi. “Thank you, Allah, for this beautiful morning!” Mo cheers."],
           s: ["“Terima kasih, ya Allah!” seru Mo.", "“Thank you, Allah!” Mo cheers."] },
         { k: "parent", title: ["Pagi Bersama Doa", "Mornings with Du'a"],
@@ -219,12 +219,28 @@
       h += '<path d="M' + f[0] + " " + (f[1] - fh) + "L" + n[0] + " " + (n[1] - nh) + '" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>';
       h += '<path d="M' + f[0] + " " + f[1] + "V" + (f[1] - fh - 1) + "M" + n[0] + " " + n[1] + "V" + (n[1] - nh - 1) + '" stroke="#C9D0DC" stroke-width="3" stroke-linecap="round"/>';
       return h; }],
+    // a plate of nasi goreng with a fried egg (Selamat Pagi breakfast)
+    rice: [120, 56, function () { return '<defs><radialGradient id="rcR" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#F2B661"/><stop offset="1" stop-color="#C9792E"/></radialGradient></defs>' +
+        '<ellipse cx="60" cy="44" rx="56" ry="11" fill="#E6EBF3"/><ellipse cx="60" cy="41" rx="50" ry="9" fill="#fff"/><path d="M22 40C24 18 44 10 60 10S96 18 98 40Z" fill="url(#rcR)"/>' +
+        '<g fill="#E9A04F" opacity=".8"><circle cx="40" cy="30" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="74" cy="26" r="2"/><circle cx="84" cy="34" r="2"/><circle cx="62" cy="32" r="2"/></g>' +
+        '<circle cx="46" cy="27" r="2.4" fill="#5DBB63"/><circle cx="80" cy="30" r="2.4" fill="#5DBB63"/><circle cx="66" cy="20" r="2" fill="#E8553E"/>' +
+        '<path d="M52 16c-6-9 10-14 18-8 9-1 12 9 4 12-6 4-18 4-22-4z" fill="#fff"/><circle cx="62" cy="13" r="5" fill="#FFC531"/><circle cx="60.5" cy="11.5" r="1.6" fill="#FFF3B8"/>'; }],
     // the little step stool a child stands on at the sink
     stool: [120, 70, function () { return '<defs><linearGradient id="stT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E7EF"/></linearGradient></defs>' +
       '<path d="M8 24L14 68H34L38 34H82L86 68H106L112 24Z" fill="#F4F6FA"/><path d="M38 34H82L86 68" fill="none" stroke="#C9D0DC" stroke-width="3"/>' +
       '<rect x="2" y="8" width="116" height="20" rx="9" fill="url(#stT)"/><path d="M60 12l3.5 7 7.7 1.1-5.6 5.4 1.3 7.7L60 29.6l-6.9 3.6 1.3-7.7-5.6-5.4 7.7-1.1z" fill="#FFC93C" transform="translate(0 -6) scale(1 .75)"/>'; }],
     card: [60, 74, function (l, c) { return '<rect x="3" y="3" width="54" height="68" rx="10" fill="#fff" stroke="' + (c || "#17A86B") + '" stroke-width="4"/><text x="30" y="52" text-anchor="middle" font-size="40" fill="' + (c || "#17A86B") + '" font-family="Scheherazade New,Amiri,serif">' + l + "</text>"; }]
   };
+  /* "look" books: the figures take the room's light. LIGHT[bg] = [angle of the light (deg, CSS gradient), lit colour, shade colour, cast-shadow skew]
+     a soft-light wash masked to the figure's own outline, a thin rim of window light, and a soft shadow thrown on the floor */
+  var LIGHT = { bedroom: [115, "rgba(255,226,178,.45)", "#4A5A8C", -38], living: [110, "rgba(255,228,184,.45)", "#5E4E7E", -40], kitchen: [150, "rgba(255,240,206,.45)", "#4E5F8C", 28] };
+  function lit(c, p, floor, lk) {
+    var src = "url(" + FIG + c[0] + ".webp)", a = c[4] ? 360 - lk[0] : lk[0];
+    var clip = p.fgcut && !c[5] ? "clip-path:inset(0 0 " + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + "% 0);" : "";
+    var t = '<i class="bk-tint" style="' + clip + "-webkit-mask-image:" + src + ";mask-image:" + src + ";background:linear-gradient(" + a + "deg," + lk[1] + " 0%,rgba(128,128,128,0) 45%," + lk[2] + ' 100%)"></i>';
+    if ((p.fg && !c[5]) || NOSH[c[0]] || AIR[c[0]]) return t;
+    return t + '<img class="bk-cs" src="' + FIG + c[0] + '.webp" alt="" aria-hidden="true" draggable="false" style="transform:skewX(' + (c[4] ? -lk[3] : lk[3]) + 'deg) scaleY(.2)">';
+  }
   // something held in a figure's hand: cast entry c[7] = [prop, x%, y% of the figure box, height % of the figure, rotate°]
   function hold(c) {
     var q = c[7], P = q && PROPS[q[0]]; if (!P) return "";
@@ -474,6 +490,10 @@
       ".bk-fig{position:absolute;transform:translateX(-50%);transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}",
       ".bk-fig img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}",
       ".bk-fig.flip img{transform:scaleX(-1);animation-name:bkBreathF}",
+      ".bk-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.4;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:50% 100%;mask-position:50% 100%;animation:bkBreath 3.2s ease-in-out infinite;transform-origin:50% 100%}.bk-fig.flip .bk-tint{animation-name:bkBreathF}",
+      ".bk-cs{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:brightness(0) blur(4px);opacity:.3;z-index:-1;pointer-events:none;animation:none!important}.bk-fig.flip .bk-cs{scale:-1 1}",
+      ".bk-lk .bk-fig{isolation:isolate}.bk-lk .bk-fig>img:first-child{filter:saturate(1.05) contrast(1.03)}.bk-lk .bk-bg:not(.bk-fg){filter:blur(.7px) saturate(1.03)}",
+      ".bk-grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\")}",
       ".bk-hold{position:absolute;pointer-events:none;transform-origin:50% 50%}.bk-hold svg{width:100%;height:100%;display:block;overflow:visible}",
       ".bk-bg.dry{filter:saturate(.32) sepia(.5) hue-rotate(-6deg) brightness(1.02) contrast(.94)}",
       ".bk-drag{animation:bkDrag 1.2s ease-in-out infinite;z-index:6;cursor:grab}@keyframes bkDrag{0%,100%{filter:drop-shadow(0 0 0 rgba(255,211,77,0)) drop-shadow(0 3px 4px rgba(0,0,0,.2))}50%{filter:drop-shadow(0 0 12px #FFD34D) drop-shadow(0 3px 4px rgba(0,0,0,.2))}}",
@@ -1055,6 +1075,7 @@
         var fgH = '<div class="bk-bg bk-fg" style="background-image:url(' + BGP + p.bg + '-v' + (BGV[p.bg] || 2) + '.webp);background-position:' + bgPos + ";background-size:" + bgSz +
           ";-webkit-mask-image:" + mk + ";mask-image:" + mk + ";-webkit-mask-position:" + bgPos + ";mask-position:" + bgPos + ";-webkit-mask-size:" + bgSz + ";mask-size:" + bgSz + ';-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat"></div>'; } }
     if (p.night) { h += nightSky(); pg.classList.add("night"); }
+    var lk = R.b.look && p.bg && LIGHT[p.bg]; if (lk) pg.classList.add("bk-lk");
     (p.props || []).forEach(function (q) { if (!q[7]) h += prop(q, p); });
     var front = "";   // cast entries with c[5] stand in front of the fg cut (e.g. Umi beside the bed)
     faceEachOther(p).forEach(function (c, j) {
@@ -1063,12 +1084,13 @@
       var air = AIR[c[0]] || 0;
       h += (NOSH[c[0]] || (p.fg && !c[5]) ? "" : '<div class="bk-shadow' + (air ? " air" : "") + '" data-f="' + c[0] + '" style="left:' + c[1] + '%;top:' + floor + '%;width:' + (c[2] * 0.4) + '%"><i style="left:50%;width:60%"></i></div>') +
         '<div class="bk-fig' + (c[4] ? " flip" : "") + '" data-who="' + c[3] + '" data-j="' + j + '" style="left:' + c[1] + "%;bottom:" + (100 - floor + air * c[2]).toFixed(2) + "%;height:" + c[2] + "%" + (FIGAR[c[0]] ? ";aspect-ratio:" + FIGAR[c[0]] : "") + '"><img src="' + FIG + c[0] + '.webp" alt="" draggable="false"' +
-          (p.fgcut && !c[5] ? ' style="clip-path:inset(0 0 ' + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + '% 0)"' : "") + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '>' + hold(c) + '</div>';
+          (p.fgcut && !c[5] ? ' style="clip-path:inset(0 0 ' + Math.max(0, (floor - p.fgcut) / c[2] * 100).toFixed(1) + '% 0)"' : "") + (FIGAR[c[0]] ? "" : ' onload="this.parentNode.style.aspectRatio=this.naturalWidth+\'/\'+this.naturalHeight"') + '>' + (lk ? lit(c, p, floor, lk) : "") + hold(c) + '</div>';
       if (c[5]) { front += h; h = h0; }
     });
     if (typeof fgH === "string") h += fgH;
     h += front;
     (p.props || []).forEach(function (q) { if (q[7]) h += prop(q, p); });
+    if (lk) h += '<div class="bk-grain" aria-hidden="true"></div>';
     h = '<div class="bk-art">' + h + "</div>";
     if (p.k !== "cover") h = '<div class="bk-artc">' + h + "</div>";   // clips the camera's zoom (in a spread the text page sits beside it)
     if (p.k === "cover") { var cv = cover(); h = '<div class="bk-cvw">' + cv[0] + h + cv[1] + "</div>"; pg.classList.add("cv"); }
@@ -1243,7 +1265,8 @@
   // what a moment changes in the picture
   function swapFig(pg, who, fig) {
     var f = pg.querySelector('.bk-art .bk-fig[data-who="' + who + '"]'), im = f && f.querySelector("img"); if (!im) return;
-    var n = new Image(); n.onload = function () { im.src = n.src; if (FIGAR[fig]) f.style.aspectRatio = FIGAR[fig]; poke(f); }; n.src = FIG + fig + ".webp";
+    var n = new Image(); n.onload = function () { im.src = n.src; if (FIGAR[fig]) f.style.aspectRatio = FIGAR[fig];
+      var t = f.querySelector(".bk-tint"), cs = f.querySelector(".bk-cs"); if (t) { t.style.webkitMaskImage = t.style.maskImage = "url(" + n.src + ")"; } if (cs) cs.src = n.src; poke(f); }; n.src = FIG + fig + ".webp";
   }
   function swapProp(pg, from, to) {
     var q = pg.querySelector('.bk-art .bk-prop[data-k="' + from + '"]'), P = PROPS[to]; if (!q || !P) return;
