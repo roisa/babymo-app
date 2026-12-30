@@ -329,7 +329,9 @@
     var P = PROPS[q[0]]; if (!P) return "";
     return '<div class="bk-prop" data-k="' + q[0] + '"' + (q[0] === "card" ? ' data-l="' + q[5] + '"' : "") + ' style="left:' + q[1] + "%;bottom:" + q[2] + "%;height:" + q[3] + "%;aspect-ratio:" + P[0] + "/" + P[1] + ";transform:translateX(-50%) rotate(" + (q[4] || 0) + 'deg)"><svg viewBox="0 0 ' + P[0] + " " + P[1] + '" aria-hidden="true">' + P[2](q[5], q[6]) + "</svg></div>";
   }
-  function nightSky() {
+  function nightSky(bg) {
+    // indoors (every night page so far) the room just gets darker: no sky moon/stars painted on the walls
+    if (!/^(garden|yard|pets|farm|house)$/.test(bg || "")) return '<div class="bk-night"></div>';
     var st = "", pts = [[12, 10], [26, 22], [70, 8], [86, 20], [58, 26], [40, 6], [92, 34], [8, 32]];
     pts.forEach(function (p, i) { st += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 3 ? 0.7 : 1.1) + '" fill="#FFF6C8" style="animation-delay:' + (i * 0.4) + 's"/>'; });
     return '<div class="bk-night"></div><svg class="bk-sky" viewBox="0 0 100 40" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="80" cy="12" r="5" fill="#FFF3B0"/><circle cx="82.4" cy="10.6" r="4.4" fill="#2A2C6A"/>' + st + "</svg>";
@@ -419,8 +421,15 @@
   function sayWord(el) {
     var w = String(el.textContent || "").replace(/[^\p{L}\p{N}'’-]+/gu, " ").trim(); if (!w) return;
     el.classList.remove("tap"); void el.offsetWidth; el.classList.add("tap");
-    if (muted() || !ss || !W.SpeechSynthesisUtterance) return;
+    if (muted()) return;
+    // a sound word (Kukuruyuk!, Byur!, Plok!…) plays its sound first, then the word is said
+    var wait = el.classList.contains("sfx") && W.BMBookSnd ? BMBookSnd.fx(w) : 0;
+    if (!ss || !W.SpeechSynthesisUtterance) return;
     stop(); if (R) R.paused = null; paintPP();
+    if (wait) { var at = R && R.i; setTimeout(function () { if (R && R.i === at && !cur) sayW(w); }, wait); return; }
+    sayW(w);
+  }
+  function sayW(w) {
     try { var u = new SpeechSynthesisUtterance(w); u.lang = en() ? "en-US" : "id-ID"; u.rate = slowPref() ? 0.6 : 0.75; u.bmVoice = false; ss.speak(u); } catch (e) {}
   }
   var duaA = null;
@@ -491,7 +500,7 @@
     if (!n && /\{n\}/.test(t)) t = String(t).replace(/\{n\},\s*/g, "").replace(/\{n\}/g, L("kamu", "you")).replace(/(^\s*|[.!?…]\s+)(\p{Ll})/gu, function (m, b, c) { return b + c.toUpperCase(); });
     return String(t).split(/\s+/).filter(function (w) { return w; }).map(function (w) {
       if (w.indexOf("{n}") >= 0) return '<b class="bk-name">' + esc(n) + "</b>" + esc(w.replace("{n}", ""));
-      var core = w.replace(/[^\p{L}-]/gu, ""), shout = /^(kukuruyuk|cock-a-doodle-doo|hap|yum|hore|hooray|byur|splash|duk|bonk|plok|thwack|wusss|whoosh|meong|meow|prrr|purrr)$/i.test(core);
+      var core = w.replace(/[^\p{L}-]/gu, ""), shout = /^(kukuruyuk|cock-a-doodle-doo|hap|yum|nyam|hore|hooray|byur|splash|duk|bonk|plok|thwack|wusss|whoosh|meong|meow|prrr|purrr)$/i.test(core);
       return '<span class="bk-w' + (shout ? " sfx" : "") + '">' + esc(w) + "</span>";
     }).join(" ");
   }
@@ -538,7 +547,7 @@
       ".bk.ls .bk-stage{width:100%}.bk.ls .bk-blur{display:none}",
       ".bk.ls .bk-card{left:auto;right:3%;width:min(36%,460px);top:calc(env(safe-area-inset-top) + 74px);max-height:calc(100% - 190px);overflow:auto;box-sizing:border-box}",
       ".bk.ls .bk-pg.hact .bk-card{max-height:calc(100% - 330px)}",
-      ".bk.ls .bk-txt{font-size:calc(21px * var(--bkz,1))}",
+      ".bk.ls .bk-txt{font-size:calc(21px * var(--bkz,1))}@media (min-width:1000px) and (min-height:700px){.bk.ls .bk-txt{font-size:calc(24px * var(--bkz,1))}}",
       ".bk.ls .bk-act,.bk.ls .bk-act.side,.bk.ls .bk-turn{left:auto;right:3%;width:min(36%,460px);box-sizing:border-box}",
       ".bk.ls .bk-act.side{flex-direction:row;align-items:center}.bk.ls .bk-act.side .bk-q{flex:1;text-align:left}",
       ".bk.ls .bk-pg.sl .bk-card,.bk.ls .bk-pg.sl .bk-act,.bk.ls .bk-pg.sl .bk-turn{right:auto;left:3%}",
@@ -869,6 +878,7 @@
   function close() {
     if (!R) return; stop(); recFree(); savePos();
     try { if (W.BMBookVoice) BMBookVoice.release(); } catch (e) {}
+    try { if (W.BMBookSnd) BMBookSnd.amb(null); } catch (e) {}
     var root = R.root, bk = R.b; R = null; root.classList.remove("open");
     if (bk.onClose) setTimeout(function () { try { bk.onClose(); } catch (e) {} }, 0);
     D.removeEventListener("keydown", onKey); W.removeEventListener("resize", onResize); D.documentElement.style.overflow = "";
@@ -882,7 +892,17 @@
   function helped() { return did(R.b.game, R.b.task); }
   function blocked(i) { var p = R.b.pages[R.i]; return p && p.k === "help" && !helped() && i > R.i; }
 
+  /* a quiet place sound under the reading (bm-booksnd.js): birds outdoors, crickets at night; only with the voice on */
+  function ambSync() {
+    if (!W.BMBookSnd) return; var p = R && R.b.pages[R.i], k = null;
+    if (R && R.sound && p && p.k !== "cover" && p.k !== "end" && p.k !== "parent") {
+      if (p.night || (R.b.web && R.root.classList.contains("dk"))) k = "night";
+      else if (p.bg && /^(garden|yard|pets|farm|house)$/.test(p.bg)) k = "birds";
+    }
+    BMBookSnd.amb(k);
+  }
   function paintTop() {
+    ambSync();
     var f = found().length, n = storyPages(), root = R.root;
     root.querySelector(".bk-fn").textContent = f + "/" + n;
     var snd = root.querySelector(".bk-snd"); snd.innerHTML = R.sound ? IC.sound : IC.mute; snd.classList.toggle("off", !R.sound);
@@ -1151,7 +1171,7 @@
       if (p.fg) { var mk = "url(" + BGP + p.bg + "-" + p.fg + "-mask.png)";
         var fgH = '<div class="bk-bg bk-fg" style="background-image:url(' + BGP + p.bg + '-v' + (BGV[p.bg] || 2) + '.webp);background-position:' + bgPos + ";background-size:" + bgSz +
           ";-webkit-mask-image:" + mk + ";mask-image:" + mk + ";-webkit-mask-position:" + bgPos + ";mask-position:" + bgPos + ";-webkit-mask-size:" + bgSz + ";mask-size:" + bgSz + ';-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat"></div>'; } }
-    if (p.night) { h += nightSky(); pg.classList.add("night"); }
+    if (p.night) { h += nightSky(p.bg); pg.classList.add("night"); }
     var lk = R.b.look && p.bg && LIGHT[p.bg]; if (lk) pg.classList.add("bk-lk");
     (p.props || []).forEach(function (q) { if (!q[7]) h += prop(q, p); });
     var front = "";   // cast entries with c[5] stand in front of the fg cut (e.g. Umi beside the bed)
