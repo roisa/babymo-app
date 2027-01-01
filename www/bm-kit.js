@@ -1216,6 +1216,40 @@
     } catch (e) {}
   }
 
+  // Website only (play.babymo.id), never in the iOS app: after a win, one quiet line that the
+  // game also works offline in the app (owner, 1 Jan 2027). Once per visit, under the
+  // "Coba juga" card when there is one.
+  function addOfflineNote(winEl) {
+    try {
+      if (isApp() || !winEl || sessionStorage.getItem("bm_off_note")) return;
+      sessionStorage.setItem("bm_off_note", "1");
+      var next = winEl.querySelector(".bm-next");
+      var box = next ? next.parentNode : (winEl.querySelector(".modal, .modal-card, .modal-box, .success-card") || winEl);
+      if (!document.getElementById("bm-off-style")) {
+        var st = document.createElement("style"); st.id = "bm-off-style";
+        st.textContent =
+          ".bm-off{display:flex;align-items:center;gap:10px;width:100%;max-width:360px;box-sizing:border-box;margin:8px auto 4px;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 8px 18px -12px rgba(30,60,110,.4);" +
+          "font:700 13px/1.35 'Nunito',system-ui,sans-serif;color:#5A6878;text-decoration:none;text-align:left;position:relative;z-index:2;" +
+          "animation:bmNext .5s 1.1s both cubic-bezier(.2,.9,.25,1.2)}" +
+          ".bm-off img{width:26px;height:26px;border-radius:7px;flex:0 0 26px}" +
+          ".bm-off b{color:#1E8C53;white-space:nowrap}" +
+          "html[data-bm-theme=classic] .bm-off,html[data-bm-theme=dark] .bm-off{background:rgba(24,52,34,.85);color:rgba(255,247,230,.8)}" +
+          "html[data-bm-theme=classic] .bm-off b,html[data-bm-theme=dark] .bm-off b{color:#7BE0A8}" +
+          "@keyframes bmNext{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}";
+        document.head.appendChild(st);
+      }
+      var en = moLang() === "en";
+      var a = document.createElement("a");
+      a.className = "bm-off";
+      a.href = "https://babymo.id/app/";
+      a.innerHTML = '<img alt="" src="/apple-touch-icon.png"><span>' +
+        (en ? "Playing in the car or on a plane? It works offline in the Baby Mo app. <b>See the app ›</b>"
+            : "Mau main di mobil atau pesawat? Ada di aplikasi Baby Mo, bisa offline. <b>Lihat aplikasinya ›</b>") +
+        "</span>";
+      if (next && next.nextSibling) box.insertBefore(a, next.nextSibling); else box.appendChild(a);
+    } catch (e) {}
+  }
+
   // Auto-celebrate when a known win/complete screen becomes visible (once).
   var WIN_SEL =
     "#completeScreen,#s-success,#gameover,#s-complete,#celebration,#celebOverlay,.complete-hero,#bdone,#pjdone";
@@ -1233,7 +1267,7 @@
         if (fired) return;
         var els = document.querySelectorAll(WIN_SEL);
         for (var i = 0; i < els.length; i++) {
-          if (vis(els[i])) { fired = true; addNextGame(els[i]); react("win"); if (obs) obs.disconnect(); return; }
+          if (vis(els[i])) { fired = true; addNextGame(els[i]); addOfflineNote(els[i]); react("win"); if (obs) obs.disconnect(); return; }
         }
       }
       // A win screen that fades in is still at opacity 0 when its class
