@@ -1156,19 +1156,20 @@
 
 
   // ---- "Coba juga" — suggest a related game on the win screen ----
+  // [icon, page, name ID, hint ID, name EN, hint EN]
   var NEXT = {
-    "babymo-doa-harian":      ["dua-journey",  "babymo-dua-game.html",       "Dua Journey",    "Cocokkan doa dengan momennya 🃏"],
-    "babymo-dua-game":        ["pray-with-mo", "babymo-pray-with-mo.html",   "Sholat Bareng Mo","Belajar gerakan sholat 🕌"],
-    "babymo-arabic-spelling": ["hijaiyah",     "babymo-hijaiyah.html",       "Pulau Hijaiyah", "Cari 28 huruf di pulau 🏝️"],
-    "babymo-look-and-find":   ["memory-match", "babymo-memory-match.html",   "Memory Match",   "Balik kartu, ingat letaknya 🧠"],
-    "babymo-memory-match":    ["cari-baby-mo", "babymo-look-and-find.html",  "Cari Baby Mo",   "Baby Mo sedang bersembunyi 🔍"],
-    "baby-mo-forehand-beat":  ["tenis-adam",   "babymo-tenis-adam.html",     "Tenis Kak Adam", "Belajar tenis bareng Kak Adam 🎾"],
-    "babymo-tenis-adam":      ["forehand-beat","baby-mo-forehand-beat.html", "Forehand Beat",  "Main forehand mengikuti irama 🎵"],
-    "babymo-sahabat-hewan":   ["kebun-ais",    "babymo-kebun-ais.html",      "Kebun Kecil Ais","Tanam, siram, lalu panen 🌱"],
-    "babymo-kebun-ais":       ["doa-harian",   "babymo-doa-harian.html",     "Doa Harian",     "Doa sebelum makan & tidur 🤲"],
-    "babymo-puzzle-katabaik": ["kata-islam",   "babymo-arabic-spelling.html","Kata Islam",     "Susun kata Arab pertamamu 🔤"],
-    "babymo-wudhu":           ["pray-with-mo", "babymo-pray-with-mo.html",   "Sholat Bareng Mo","Lanjut belajar sholat 🕌"],
-    "babymo-pray-with-mo":    ["doa-harian",   "babymo-doa-harian.html",     "Doa Harian",     "Doa-doa harian si kecil 🤲"]
+    "babymo-doa-harian":      ["dua-journey",  "babymo-dua-game.html",       "Dua Journey",    "Cocokkan doa dengan momennya 🃏", "Dua Journey", "Match each du\u2019a to its moment 🃏"],
+    "babymo-dua-game":        ["pray-with-mo", "babymo-pray-with-mo.html",   "Sholat Bareng Mo","Belajar gerakan sholat 🕌", "Pray with Mo", "Learn the prayer moves 🕌"],
+    "babymo-arabic-spelling": ["hijaiyah",     "babymo-hijaiyah.html",       "Pulau Hijaiyah", "Cari 28 huruf di pulau 🏝️", "Hijaiyah Island", "Find 28 letters on the island 🏝️"],
+    "babymo-look-and-find":   ["memory-match", "babymo-memory-match.html",   "Memory Match",   "Balik kartu, ingat letaknya 🧠", "Memory Match", "Flip the cards, remember them 🧠"],
+    "babymo-memory-match":    ["cari-baby-mo", "babymo-look-and-find.html",  "Cari Baby Mo",   "Baby Mo sedang bersembunyi 🔍", "Find Baby Mo", "Baby Mo is hiding somewhere 🔍"],
+    "baby-mo-forehand-beat":  ["tenis-adam",   "babymo-tenis-adam.html",     "Tenis Kak Adam", "Belajar tenis bareng Kak Adam 🎾", "Kak Adam's Tennis", "Learn tennis with Kak Adam 🎾"],
+    "babymo-tenis-adam":      ["forehand-beat","baby-mo-forehand-beat.html", "Forehand Beat",  "Main forehand mengikuti irama 🎵", "Forehand Beat", "Hit forehands to the beat 🎵"],
+    "babymo-sahabat-hewan":   ["kebun-ais",    "babymo-kebun-ais.html",      "Kebun Kecil Ais","Tanam, siram, lalu panen 🌱", "Ais's Little Garden", "Plant, water, then harvest 🌱"],
+    "babymo-kebun-ais":       ["doa-harian",   "babymo-doa-harian.html",     "Doa Harian",     "Doa sebelum makan & tidur 🤲", "Daily Du'as", "Du\u2019as before eating & sleeping 🤲"],
+    "babymo-puzzle-katabaik": ["kata-islam",   "babymo-arabic-spelling.html","Kata Islam",     "Susun kata Arab pertamamu 🔤", "Islamic Words", "Spell your first Arabic words 🔤"],
+    "babymo-wudhu":           ["pray-with-mo", "babymo-pray-with-mo.html",   "Sholat Bareng Mo","Lanjut belajar sholat 🕌", "Pray with Mo", "Keep learning to pray 🕌"],
+    "babymo-pray-with-mo":    ["doa-harian",   "babymo-doa-harian.html",     "Doa Harian",     "Doa-doa harian si kecil 🤲", "Daily Du'as", "Du\u2019as for every day 🤲"]
   };
   function addNextGame(winEl) {
     try {
@@ -1207,8 +1208,9 @@
       }
       var a = document.createElement("a");
       a.className = "bm-next"; a.href = "/" + n[1];
-      a.innerHTML = '<img alt="" src="/icons/games/' + n[0] + '.svg"><span class="t"><span class="e">Coba juga</span>' +
-        '<span class="n">' + n[2] + '</span><span class="h">' + n[3] + '</span></span><span class="c">›</span>';
+      var en = moLang() === "en";
+      a.innerHTML = '<img alt="" src="/icons/games/' + n[0] + '.svg"><span class="t"><span class="e">' + (en ? "Try this too" : "Coba juga") + '</span>' +
+        '<span class="n">' + (en ? n[4] : n[2]) + '</span><span class="h">' + (en ? n[5] : n[3]) + '</span></span><span class="c">›</span>';
       winEl.appendChild(a);
       keepToastsOffCard();
       placeMo();
