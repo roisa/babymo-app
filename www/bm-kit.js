@@ -1192,7 +1192,7 @@
           // glass sheen across the top of the card
           ".bm-next::before{content:\"\";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.1) 30%,rgba(255,255,255,0) 55%)}" +
           "html[data-bm-theme=classic] .bm-next::before,html[data-bm-theme=dark] .bm-next::before{background:linear-gradient(180deg,rgba(255,255,255,.1) 0,rgba(255,255,255,0) 50%)}" +
-          ".bm-next img{width:48px;height:48px;border-radius:12px;flex:0 0 48px;box-shadow:0 6px 12px -6px rgba(0,0,0,.4)}" +
+          ".bm-next img:not(.bm-emo){width:48px;height:48px;border-radius:12px;flex:0 0 48px;box-shadow:0 6px 12px -6px rgba(0,0,0,.4)}" +
           ".bm-next .t{flex:1;min-width:0}.bm-next .e{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#E8590C}" +
           ".bm-next .n{display:block;font-size:16px;font-weight:900;line-height:1.2}.bm-next .h{display:block;font-size:13px;font-weight:700;color:#5A6878}" +
           ".bm-next .c{font-size:22px;color:#8A97A6;font-weight:700}" +
@@ -1231,7 +1231,7 @@
           ".bm-off{display:flex;align-items:center;gap:10px;width:100%;max-width:360px;box-sizing:border-box;margin:8px auto 4px;padding:8px 12px;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 8px 18px -12px rgba(30,60,110,.4);" +
           "font:700 13px/1.35 'Nunito',system-ui,sans-serif;color:#5A6878;text-decoration:none;text-align:left;position:relative;z-index:2;" +
           "animation:bmNext .5s 1.1s both cubic-bezier(.2,.9,.25,1.2)}" +
-          ".bm-off img{width:26px;height:26px;border-radius:7px;flex:0 0 26px}" +
+          ".bm-off img:not(.bm-emo){width:26px;height:26px;border-radius:7px;flex:0 0 26px}" +
           ".bm-off b{color:#1E8C53;white-space:nowrap}" +
           "html[data-bm-theme=classic] .bm-off,html[data-bm-theme=dark] .bm-off{background:rgba(24,52,34,.85);color:rgba(255,247,230,.8)}" +
           "html[data-bm-theme=classic] .bm-off b,html[data-bm-theme=dark] .bm-off b{color:#7BE0A8}" +
